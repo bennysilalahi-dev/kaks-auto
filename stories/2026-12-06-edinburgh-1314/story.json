@@ -1,0 +1,774 @@
+{
+ "slug": "2026-12-06-edinburgh-1314",
+ "mood": "celtic",
+ "meta": {
+  "title": "He Climbed an \"Impossible\" Cliff for a Girl 😳",
+  "description": "In 1314, Edinburgh Castle had been held by the English for 18 years. Its north side was a sheer volcanic cliff everyone called impossible to climb.\n\nThen Thomas Randolph, Robert the Bruce's nephew, led about 30 men up that cliff in the dark, guided by William Francis. Halfway up, a guard shouted \"Away! I see you!\" and threw a stone. He was only joking.\n\nThey hooked a rope ladder over the wall and took the castle by surprise.\n\nThe twist? Francis knew the path because as a young man he lived in the castle and used to sneak down the rock at night to visit his girlfriend in town. 💘\n\nWould you have followed Francis up that cliff?",
+  "hashtags": [
+   "#shorts",
+   "#history",
+   "#edinburghcastle",
+   "#scotland",
+   "#medievalhistory"
+  ],
+  "tags": [
+   "edinburgh castle",
+   "edinburgh castle history",
+   "castle rock edinburgh",
+   "thomas randolph",
+   "robert the bruce",
+   "scottish history",
+   "wars of scottish independence",
+   "1314",
+   "medieval history",
+   "castle siege",
+   "history shorts",
+   "history facts",
+   "animated history"
+  ],
+  "sources": [
+   "https://blog.edinburghcastle.scot/?p=2811",
+   "https://journals.socantscot.org/index.php/psas/article/view/7298",
+   "https://www.scotsman.com/heritage-and-retro/heritage/on-this-day-1296-devastating-longshanks-siege-bombardment-of-edinburgh-castle-begins-545827"
+  ],
+  "dramatized": "Based on John Barbour's 14th-century poem \"The Bruce\"; dialogue and some details are dramatized. Sources give the party as about 20-30 men.",
+  "trend": "Example episode (hand-built pipeline test)."
+ },
+ "voices": {
+  "nf": [
+   "am_michael",
+   1.17
+  ],
+  "randolph": [
+   "bm_george",
+   1.0
+  ],
+  "francis": [
+   "am_puck",
+   1.06
+  ],
+  "sentry": [
+   "bm_lewis",
+   1.05
+  ]
+ },
+ "cast": {
+  "francis": {
+   "robe": "#D8A030",
+   "robeDark": "#B07E1C",
+   "belt": "#5A3A1C",
+   "hat": "beanie",
+   "hatColor": "#3E8A4A",
+   "hair": "none",
+   "stubble": true,
+   "facial": "#5A3A1C",
+   "rope": true
+  },
+  "randolph": {
+   "robe": "#2E4E9A",
+   "robeDark": "#1E3670",
+   "saltire": "#F4F4F0",
+   "belt": "#3A2414",
+   "hat": "helm",
+   "hatColor": "#AEB6C2",
+   "plume": "#3E7AE0",
+   "hair": "none",
+   "beard": "full",
+   "stache": "bushy",
+   "facial": "#C8582A"
+  },
+  "sentry": {
+   "robe": "#B8282E",
+   "robeDark": "#8A1A20",
+   "badge": "#E8B830",
+   "belt": "#3A2414",
+   "hat": "kettle",
+   "hatColor": "#9AA2AE",
+   "hair": "none",
+   "stubble": true,
+   "facial": "#4A3424"
+  },
+  "scot": {
+   "robe": "#22305A",
+   "robeDark": "#141E3C",
+   "belt": "#3A2414",
+   "hat": "leather",
+   "hatColor": "#7A4E2A",
+   "hair": "none",
+   "stache": "thin",
+   "facial": "#4A3424"
+  },
+  "constable": {
+   "robe": "#8A1A24",
+   "robeDark": "#5A1018",
+   "long": true,
+   "trim": "#E8B830",
+   "hat": "nightcap",
+   "hatColor": "#C8283A",
+   "hair": "none",
+   "stache": "handlebar",
+   "facial": "#5A3A22"
+  },
+  "sweetheart": {
+   "robe": "#6A8AD0",
+   "robeDark": "#4A68B0",
+   "long": true,
+   "apron": "#F4EEDC",
+   "hat": "kerchief",
+   "hatColor": "#F08AA8",
+   "hair": "bun",
+   "hairColor": "#8A4A22"
+  }
+ },
+ "lines": [
+  {
+   "v": "nf",
+   "text": "In 1314, thirty soldiers climbed a cliff in the dark that everyone said was impossible.",
+   "beat": "hook"
+  },
+  {
+   "v": "nf",
+   "text": "Above them sat Edinburgh Castle, held by the English for eighteen years.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "You see, the castle sits on an old volcanic rock, and the north side is almost a straight drop.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "Their commander, Thomas Randolph, has one weird advantage: a guide named William Francis, who swears he knows a secret path.",
+   "beat": "calm"
+  },
+  {
+   "v": "randolph",
+   "text": "Up there? In the dark?",
+   "beat": "comic"
+  },
+  {
+   "v": "francis",
+   "text": "Just follow my feet.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "Halfway up, they stop on a narrow ledge. Right above them, a guard is walking the wall.",
+   "beat": "tension"
+  },
+  {
+   "v": "sentry",
+   "text": "Away! I see you!",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "He throws a stone. It smashes down right next to them.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "Nobody moves. Nobody breathes.",
+   "beat": "silence"
+  },
+  {
+   "v": "nf",
+   "text": "But the guard can't see a thing. He was just fooling around.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "Then they hook a rope ladder over the wall and take the castle by surprise.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "So how did Francis know a path up a cliff nobody could climb?",
+   "beat": "twist"
+  },
+  {
+   "v": "nf",
+   "text": "Because years before, he lived in that castle, and he used to sneak down that rock at night to visit his girlfriend in town.",
+   "beat": "warm"
+  }
+ ],
+ "shots": [
+  {
+   "line": 0,
+   "set": "castleNight",
+   "cam": "drone",
+   "actors": [
+    {
+     "who": "francis",
+     "spot": "A",
+     "do": "climb"
+    },
+    {
+     "who": "randolph",
+     "spot": "B",
+     "do": "climb"
+    },
+    {
+     "who": "scot",
+     "spot": "C",
+     "do": "climb"
+    }
+   ],
+   "text": {
+    "kind": "word",
+    "text": "1314"
+   }
+  },
+  {
+   "line": 0,
+   "cue": "cliff in the",
+   "set": "cliffClimb",
+   "cam": "low",
+   "focus": "francis",
+   "actors": [
+    {
+     "who": "francis",
+     "spot": "A",
+     "do": "climb",
+     "expr": "grin"
+    },
+    {
+     "who": "randolph",
+     "spot": "B",
+     "do": "climb",
+     "expr": "worried"
+    },
+    {
+     "who": "scot",
+     "spot": "C",
+     "do": "climb",
+     "expr": "worried"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "set": "castleDay",
+   "cam": "drone",
+   "text": {
+    "kind": "tag",
+    "text": "EDINBURGH CASTLE",
+    "sub": "Scotland"
+   }
+  },
+  {
+   "line": 1,
+   "cue": "held by the",
+   "set": "wallWalkDay",
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "sentry",
+     "spot": "A",
+     "expr": "sideeye",
+     "hold": "apple"
+    }
+   ],
+   "text": {
+    "kind": "plaque",
+    "text": "18 YEARS",
+    "sub": "UNDER ENGLISH CONTROL"
+   }
+  },
+  {
+   "line": 2,
+   "set": "castleNight",
+   "cam": "drone",
+   "text": {
+    "kind": "label",
+    "text": "VOLCANIC ROCK"
+   }
+  },
+  {
+   "line": 2,
+   "cue": "and the",
+   "set": "cliffLedge",
+   "cam": "topdown",
+   "text": {
+    "kind": "word",
+    "text": "STRAIGHT DROP",
+    "color": "#FF9A6A"
+   }
+  },
+  {
+   "line": 3,
+   "set": "cliffBase",
+   "cam": "medium",
+   "focus": "randolph",
+   "actors": [
+    {
+     "who": "randolph",
+     "spot": "A",
+     "expr": "sideeye",
+     "hold": "sword"
+    },
+    {
+     "who": "scot",
+     "spot": "B",
+     "expr": "determined"
+    },
+    {
+     "who": "scot",
+     "spot": "C",
+     "expr": "worried"
+    }
+   ],
+   "text": {
+    "kind": "tag",
+    "text": "THOMAS RANDOLPH",
+    "sub": "Robert the Bruce's nephew"
+   }
+  },
+  {
+   "line": 3,
+   "cue": "a guide",
+   "set": "cliffBase",
+   "cam": "close",
+   "focus": "francis",
+   "actors": [
+    {
+     "who": "francis",
+     "spot": "A",
+     "expr": "wink",
+     "pose": "hips"
+    }
+   ],
+   "text": {
+    "kind": "tag",
+    "text": "WILLIAM FRANCIS",
+    "sub": "the guide"
+   }
+  },
+  {
+   "line": 4,
+   "set": "cliffBase",
+   "cam": "low",
+   "focus": "randolph",
+   "actors": [
+    {
+     "who": "randolph",
+     "spot": "A",
+     "expr": "sideeye",
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "set": "cliffBase",
+   "cam": "close",
+   "focus": "francis",
+   "actors": [
+    {
+     "who": "francis",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "hips"
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "set": "cliffClimb",
+   "cam": "medium",
+   "focus": "francis",
+   "actors": [
+    {
+     "who": "francis",
+     "spot": "A",
+     "do": "climb",
+     "expr": "determined"
+    },
+    {
+     "who": "randolph",
+     "spot": "B",
+     "do": "climb",
+     "expr": "worried"
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "cue": "Right above",
+   "set": "cliffLedge",
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "scot",
+     "spot": "C",
+     "expr": "worried"
+    },
+    {
+     "who": "randolph",
+     "spot": "A",
+     "expr": "worried"
+    },
+    {
+     "who": "francis",
+     "spot": "B",
+     "expr": "worried"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "set": "wallWalk",
+   "cam": "low",
+   "focus": "sentry",
+   "actors": [
+    {
+     "who": "sentry",
+     "spot": "A",
+     "expr": "shout",
+     "pose": "shout",
+     "hold": "rock"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "set": "wallWalk",
+   "cam": "medium",
+   "focus": "sentry",
+   "actors": [
+    {
+     "who": "sentry",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "point"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "cue": "It smashes",
+   "set": "cliffLedge",
+   "cam": "medium",
+   "fx": "shake",
+   "actors": [
+    {
+     "who": "scot",
+     "spot": "C",
+     "expr": "worried",
+     "then": {
+      "at": 0.25,
+      "expr": "shocked",
+      "pose": "armsUp"
+     }
+    },
+    {
+     "who": "randolph",
+     "spot": "A",
+     "expr": "worried",
+     "then": {
+      "at": 0.25,
+      "expr": "shocked",
+      "pose": "armsUp"
+     }
+    },
+    {
+     "who": "francis",
+     "spot": "B",
+     "expr": "worried",
+     "then": {
+      "at": 0.25,
+      "expr": "shocked",
+      "pose": "armsUp"
+     }
+    }
+   ],
+   "text": {
+    "kind": "word",
+    "text": "CRACK!",
+    "color": "#FFFFFF"
+   }
+  },
+  {
+   "line": 9,
+   "set": "cliffLedge",
+   "cam": "close",
+   "focus": "randolph",
+   "actors": [
+    {
+     "who": "randolph",
+     "spot": "A",
+     "expr": "shocked"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "cue": "Nobody",
+   "nth": 2,
+   "set": "cliffLedge",
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "scot",
+     "spot": "E",
+     "expr": "worried"
+    },
+    {
+     "who": "scot",
+     "spot": "C",
+     "expr": "worried"
+    },
+    {
+     "who": "randolph",
+     "spot": "A",
+     "expr": "worried"
+    },
+    {
+     "who": "francis",
+     "spot": "B",
+     "expr": "worried"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "set": "wallWalk",
+   "cam": "medium",
+   "focus": "sentry",
+   "actors": [
+    {
+     "who": "sentry",
+     "spot": "A",
+     "expr": "happy",
+     "do": "walk",
+     "to": "C",
+     "hold": "apple"
+    }
+   ],
+   "text": {
+    "kind": "word",
+    "text": "HA HA!",
+    "color": "#FFFFFF"
+   },
+   "sfx": [
+    "laugh"
+   ]
+  },
+  {
+   "line": 10,
+   "cue": "He was just",
+   "set": "cliffLedge",
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "randolph",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "facepalm"
+    },
+    {
+     "who": "francis",
+     "spot": "B",
+     "expr": "wink",
+     "pose": "hips"
+    }
+   ],
+   "sfx": [
+    "sigh"
+   ]
+  },
+  {
+   "line": 11,
+   "set": "wallWalk",
+   "cam": "medium",
+   "setProps": {
+    "ladder": 24
+   },
+   "focus": "scot",
+   "actors": [
+    {
+     "who": "scot",
+     "spot": "D",
+     "expr": "determined",
+     "pose": "armsUp"
+    }
+   ],
+   "sfx": [
+    "clink"
+   ]
+  },
+  {
+   "line": 11,
+   "cue": "take the",
+   "set": "courtyard",
+   "cam": "orbit",
+   "setProps": {
+    "flag": 0.9
+   },
+   "actors": [
+    {
+     "who": "constable",
+     "spot": "B",
+     "expr": "shocked",
+     "pose": "armsUp"
+    },
+    {
+     "who": "randolph",
+     "spot": "E",
+     "do": "run",
+     "to": "A",
+     "expr": "determined",
+     "hold": "sword"
+    },
+    {
+     "who": "scot",
+     "spot": "C",
+     "expr": "determined",
+     "pose": "cheer",
+     "hold": "sword"
+    }
+   ],
+   "sfx": [
+    "cheer",
+    "sword"
+   ]
+  },
+  {
+   "line": 12,
+   "set": "wallWalk",
+   "cam": "medium",
+   "setProps": {
+    "ladder": 24
+   },
+   "actors": [
+    {
+     "who": "francis",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "hips"
+    },
+    {
+     "who": "randolph",
+     "spot": "B",
+     "expr": "sideeye",
+     "hold": "sword",
+     "face": "francis"
+    }
+   ],
+   "text": {
+    "kind": "word",
+    "text": "SO HOW?"
+   },
+   "sfx": [
+    "scratch"
+   ]
+  },
+  {
+   "line": 12,
+   "cue": "a cliff",
+   "set": "wallWalk",
+   "cam": "close",
+   "focus": "randolph",
+   "actors": [
+    {
+     "who": "randolph",
+     "spot": "B",
+     "expr": "sideeye",
+     "pose": "chin"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "set": "townLane",
+   "cam": "medium",
+   "flashback": true,
+   "focus": "francis",
+   "actors": [
+    {
+     "who": "francis",
+     "spot": "B",
+     "expr": "love",
+     "do": "walk",
+     "to": "A",
+     "hold": "flower"
+    }
+   ],
+   "text": {
+    "kind": "flashback",
+    "text": "YEARS EARLIER"
+   }
+  },
+  {
+   "line": 13,
+   "cue": "to sneak",
+   "set": "cliffClimb",
+   "cam": "medium",
+   "flashback": true,
+   "focus": "francis",
+   "actors": [
+    {
+     "who": "francis",
+     "spot": "A",
+     "do": "descend",
+     "expr": "love"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "cue": "visit his",
+   "set": "townLane",
+   "cam": "wide",
+   "flashback": true,
+   "actors": [
+    {
+     "who": "sweetheart",
+     "spot": "W",
+     "expr": "love",
+     "pose": "wave"
+    },
+    {
+     "who": "francis",
+     "spot": "A",
+     "expr": "love",
+     "pose": "heart",
+     "hold": "flower"
+    }
+   ],
+   "sfx": [
+    "tweet"
+   ]
+  },
+  {
+   "line": 13,
+   "cue": "in town.",
+   "set": "wallWalk",
+   "cam": "push",
+   "focus": "francis",
+   "setProps": {
+    "ladder": 24
+   },
+   "actors": [
+    {
+     "who": "francis",
+     "spot": "A",
+     "expr": "wink",
+     "pose": "hips"
+    },
+    {
+     "who": "randolph",
+     "spot": "B",
+     "expr": "dazed",
+     "pose": "facepalm"
+    }
+   ]
+  }
+ ]
+}

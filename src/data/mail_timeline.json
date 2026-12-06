@@ -1,0 +1,665 @@
+{
+ "durationMs": 47503,
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1914, a couple mails their five-year-old daughter through the post office.",
+   "voice": "n",
+   "startMs": 0,
+   "endMs": 5002
+  },
+  {
+   "i": 1,
+   "text": "You want to mail a child? Is she fragile?",
+   "voice": "clerk",
+   "startMs": 5172,
+   "endMs": 7838
+  },
+  {
+   "i": 2,
+   "text": "You see, Grandma lives 73 miles away, across the mountains.",
+   "voice": "n",
+   "startMs": 8008,
+   "endMs": 12036
+  },
+  {
+   "i": 3,
+   "text": "Train tickets cost too much. But parcel post is brand new.",
+   "voice": "n",
+   "startMs": 12206,
+   "endMs": 15757
+  },
+  {
+   "i": 4,
+   "text": "Anything under 50 pounds can ship. May weighs 48 and a half.",
+   "voice": "n",
+   "startMs": 15927,
+   "endMs": 19874
+  },
+  {
+   "i": 5,
+   "text": "And the rulebook never says no children.",
+   "voice": "n",
+   "startMs": 20044,
+   "endMs": 22101
+  },
+  {
+   "i": 6,
+   "text": "So 53 cents in stamps go right on her coat.",
+   "voice": "n",
+   "startMs": 22271,
+   "endMs": 25064
+  },
+  {
+   "i": 7,
+   "text": "She rides the mail car, tucked between sacks of letters.",
+   "voice": "n",
+   "startMs": 25234,
+   "endMs": 28401
+  },
+  {
+   "i": 8,
+   "text": "Her guard? The mail clerk, her mother's cousin.",
+   "voice": "n",
+   "startMs": 28571,
+   "endMs": 30936
+  },
+  {
+   "i": 9,
+   "text": "In Lewiston, he walks her right to Grandma's door.",
+   "voice": "n",
+   "startMs": 31106,
+   "endMs": 33976
+  },
+  {
+   "i": 10,
+   "text": "But a conductor tells the newspapers, and the whole country laughs.",
+   "voice": "n",
+   "startMs": 34146,
+   "endMs": 37651
+  },
+  {
+   "i": 11,
+   "text": "The clerk's boss doesn't.",
+   "voice": "n",
+   "startMs": 37821,
+   "endMs": 39031
+  },
+  {
+   "i": 12,
+   "text": "500 demerits!",
+   "voice": "boss",
+   "startMs": 39201,
+   "endMs": 40853
+  },
+  {
+   "i": 13,
+   "text": "Then the Postmaster General bans mailing people.",
+   "voice": "n",
+   "startMs": 41023,
+   "endMs": 43645
+  },
+  {
+   "i": 14,
+   "text": "Cheapest ride over the mountains: 53 cents.",
+   "voice": "n",
+   "startMs": 43815,
+   "endMs": 46733
+  }
+ ],
+ "captions": [
+  {
+   "text": " In 1914,",
+   "startMs": 0,
+   "endMs": 1122,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " a couple",
+   "startMs": 1122,
+   "endMs": 1683,
+   "timestampMs": 1122,
+   "confidence": null
+  },
+  {
+   "text": " mails their",
+   "startMs": 1683,
+   "endMs": 2384,
+   "timestampMs": 1683,
+   "confidence": null
+  },
+  {
+   "text": " five-year-old",
+   "startMs": 2384,
+   "endMs": 3108,
+   "timestampMs": 2384,
+   "confidence": null
+  },
+  {
+   "text": " daughter",
+   "startMs": 3108,
+   "endMs": 3599,
+   "timestampMs": 3108,
+   "confidence": null
+  },
+  {
+   "text": " through the",
+   "startMs": 3599,
+   "endMs": 4300,
+   "timestampMs": 3599,
+   "confidence": null
+  },
+  {
+   "text": " post office.",
+   "startMs": 4300,
+   "endMs": 5002,
+   "timestampMs": 4300,
+   "confidence": null
+  },
+  {
+   "text": " You want to",
+   "startMs": 5172,
+   "endMs": 5994,
+   "timestampMs": 5172,
+   "confidence": null
+  },
+  {
+   "text": " mail a",
+   "startMs": 5994,
+   "endMs": 6492,
+   "timestampMs": 5994,
+   "confidence": null
+  },
+  {
+   "text": " child?",
+   "startMs": 6492,
+   "endMs": 6866,
+   "timestampMs": 6492,
+   "confidence": null
+  },
+  {
+   "text": " Is she",
+   "startMs": 6866,
+   "endMs": 7364,
+   "timestampMs": 6866,
+   "confidence": null
+  },
+  {
+   "text": " fragile?",
+   "startMs": 7364,
+   "endMs": 7838,
+   "timestampMs": 7364,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 8008,
+   "endMs": 8623,
+   "timestampMs": 8008,
+   "confidence": null
+  },
+  {
+   "text": " Grandma",
+   "startMs": 8623,
+   "endMs": 9155,
+   "timestampMs": 8623,
+   "confidence": null
+  },
+  {
+   "text": " lives 73",
+   "startMs": 9155,
+   "endMs": 9826,
+   "timestampMs": 9155,
+   "confidence": null
+  },
+  {
+   "text": " miles away,",
+   "startMs": 9826,
+   "endMs": 10609,
+   "timestampMs": 9826,
+   "confidence": null
+  },
+  {
+   "text": " across the",
+   "startMs": 10609,
+   "endMs": 11393,
+   "timestampMs": 10609,
+   "confidence": null
+  },
+  {
+   "text": " mountains.",
+   "startMs": 11393,
+   "endMs": 12036,
+   "timestampMs": 11393,
+   "confidence": null
+  },
+  {
+   "text": " Train",
+   "startMs": 12206,
+   "endMs": 12568,
+   "timestampMs": 12206,
+   "confidence": null
+  },
+  {
+   "text": " tickets cost",
+   "startMs": 12568,
+   "endMs": 13341,
+   "timestampMs": 12568,
+   "confidence": null
+  },
+  {
+   "text": " too much.",
+   "startMs": 13341,
+   "endMs": 13921,
+   "timestampMs": 13341,
+   "confidence": null
+  },
+  {
+   "text": " But parcel",
+   "startMs": 13921,
+   "endMs": 14597,
+   "timestampMs": 13921,
+   "confidence": null
+  },
+  {
+   "text": " post is",
+   "startMs": 14597,
+   "endMs": 15129,
+   "timestampMs": 14597,
+   "confidence": null
+  },
+  {
+   "text": " brand new.",
+   "startMs": 15129,
+   "endMs": 15757,
+   "timestampMs": 15129,
+   "confidence": null
+  },
+  {
+   "text": " Anything",
+   "startMs": 15927,
+   "endMs": 16465,
+   "timestampMs": 15927,
+   "confidence": null
+  },
+  {
+   "text": " under 50",
+   "startMs": 16465,
+   "endMs": 17080,
+   "timestampMs": 16465,
+   "confidence": null
+  },
+  {
+   "text": " pounds can",
+   "startMs": 17080,
+   "endMs": 17798,
+   "timestampMs": 17080,
+   "confidence": null
+  },
+  {
+   "text": " ship.",
+   "startMs": 17798,
+   "endMs": 18131,
+   "timestampMs": 17798,
+   "confidence": null
+  },
+  {
+   "text": " May weighs",
+   "startMs": 18131,
+   "endMs": 18849,
+   "timestampMs": 18131,
+   "confidence": null
+  },
+  {
+   "text": " 48 and a",
+   "startMs": 18849,
+   "endMs": 19541,
+   "timestampMs": 18849,
+   "confidence": null
+  },
+  {
+   "text": " half.",
+   "startMs": 19541,
+   "endMs": 19874,
+   "timestampMs": 19541,
+   "confidence": null
+  },
+  {
+   "text": " And the",
+   "startMs": 20044,
+   "endMs": 20492,
+   "timestampMs": 20044,
+   "confidence": null
+  },
+  {
+   "text": " rulebook",
+   "startMs": 20492,
+   "endMs": 20920,
+   "timestampMs": 20492,
+   "confidence": null
+  },
+  {
+   "text": " never says",
+   "startMs": 20920,
+   "endMs": 21490,
+   "timestampMs": 20920,
+   "confidence": null
+  },
+  {
+   "text": " no children.",
+   "startMs": 21490,
+   "endMs": 22101,
+   "timestampMs": 21490,
+   "confidence": null
+  },
+  {
+   "text": " So 53 cents",
+   "startMs": 22271,
+   "endMs": 23066,
+   "timestampMs": 22271,
+   "confidence": null
+  },
+  {
+   "text": " in stamps go",
+   "startMs": 23066,
+   "endMs": 23908,
+   "timestampMs": 23066,
+   "confidence": null
+  },
+  {
+   "text": " right on her",
+   "startMs": 23908,
+   "endMs": 24751,
+   "timestampMs": 23908,
+   "confidence": null
+  },
+  {
+   "text": " coat.",
+   "startMs": 24751,
+   "endMs": 25064,
+   "timestampMs": 24751,
+   "confidence": null
+  },
+  {
+   "text": " She rides",
+   "startMs": 25234,
+   "endMs": 25822,
+   "timestampMs": 25234,
+   "confidence": null
+  },
+  {
+   "text": " the mail",
+   "startMs": 25822,
+   "endMs": 26365,
+   "timestampMs": 25822,
+   "confidence": null
+  },
+  {
+   "text": " car,",
+   "startMs": 26365,
+   "endMs": 26614,
+   "timestampMs": 26365,
+   "confidence": null
+  },
+  {
+   "text": " tucked",
+   "startMs": 26614,
+   "endMs": 26998,
+   "timestampMs": 26614,
+   "confidence": null
+  },
+  {
+   "text": " between",
+   "startMs": 26998,
+   "endMs": 27428,
+   "timestampMs": 26998,
+   "confidence": null
+  },
+  {
+   "text": " sacks of",
+   "startMs": 27428,
+   "endMs": 27971,
+   "timestampMs": 27428,
+   "confidence": null
+  },
+  {
+   "text": " letters.",
+   "startMs": 27971,
+   "endMs": 28401,
+   "timestampMs": 27971,
+   "confidence": null
+  },
+  {
+   "text": " Her guard?",
+   "startMs": 28571,
+   "endMs": 29110,
+   "timestampMs": 28571,
+   "confidence": null
+  },
+  {
+   "text": " The mail",
+   "startMs": 29110,
+   "endMs": 29608,
+   "timestampMs": 29110,
+   "confidence": null
+  },
+  {
+   "text": " clerk,",
+   "startMs": 29608,
+   "endMs": 29919,
+   "timestampMs": 29608,
+   "confidence": null
+  },
+  {
+   "text": " her mother's",
+   "startMs": 29919,
+   "endMs": 30583,
+   "timestampMs": 29919,
+   "confidence": null
+  },
+  {
+   "text": " cousin.",
+   "startMs": 30583,
+   "endMs": 30936,
+   "timestampMs": 30583,
+   "confidence": null
+  },
+  {
+   "text": " In Lewiston,",
+   "startMs": 31106,
+   "endMs": 31795,
+   "timestampMs": 31106,
+   "confidence": null
+  },
+  {
+   "text": " he walks her",
+   "startMs": 31795,
+   "endMs": 32599,
+   "timestampMs": 31795,
+   "confidence": null
+  },
+  {
+   "text": " right to",
+   "startMs": 32599,
+   "endMs": 33150,
+   "timestampMs": 32599,
+   "confidence": null
+  },
+  {
+   "text": " Grandma's",
+   "startMs": 33150,
+   "endMs": 33678,
+   "timestampMs": 33150,
+   "confidence": null
+  },
+  {
+   "text": " door.",
+   "startMs": 33678,
+   "endMs": 33976,
+   "timestampMs": 33678,
+   "confidence": null
+  },
+  {
+   "text": " But a",
+   "startMs": 34146,
+   "endMs": 34529,
+   "timestampMs": 34146,
+   "confidence": null
+  },
+  {
+   "text": " conductor",
+   "startMs": 34529,
+   "endMs": 35017,
+   "timestampMs": 34529,
+   "confidence": null
+  },
+  {
+   "text": " tells the",
+   "startMs": 35017,
+   "endMs": 35569,
+   "timestampMs": 35017,
+   "confidence": null
+  },
+  {
+   "text": " newspapers,",
+   "startMs": 35569,
+   "endMs": 36101,
+   "timestampMs": 35569,
+   "confidence": null
+  },
+  {
+   "text": " and the",
+   "startMs": 36101,
+   "endMs": 36568,
+   "timestampMs": 36101,
+   "confidence": null
+  },
+  {
+   "text": " whole",
+   "startMs": 36568,
+   "endMs": 36887,
+   "timestampMs": 36568,
+   "confidence": null
+  },
+  {
+   "text": " country",
+   "startMs": 36887,
+   "endMs": 37290,
+   "timestampMs": 36887,
+   "confidence": null
+  },
+  {
+   "text": " laughs.",
+   "startMs": 37290,
+   "endMs": 37651,
+   "timestampMs": 37290,
+   "confidence": null
+  },
+  {
+   "text": " The clerk's",
+   "startMs": 37821,
+   "endMs": 38407,
+   "timestampMs": 37821,
+   "confidence": null
+  },
+  {
+   "text": " boss",
+   "startMs": 38407,
+   "endMs": 38661,
+   "timestampMs": 38407,
+   "confidence": null
+  },
+  {
+   "text": " doesn't.",
+   "startMs": 38661,
+   "endMs": 39031,
+   "timestampMs": 38661,
+   "confidence": null
+  },
+  {
+   "text": " 500",
+   "startMs": 39201,
+   "endMs": 39769,
+   "timestampMs": 39201,
+   "confidence": null
+  },
+  {
+   "text": " demerits!",
+   "startMs": 39769,
+   "endMs": 40853,
+   "timestampMs": 39769,
+   "confidence": null
+  },
+  {
+   "text": " Then the",
+   "startMs": 41023,
+   "endMs": 41561,
+   "timestampMs": 41023,
+   "confidence": null
+  },
+  {
+   "text": " Postmaster",
+   "startMs": 41561,
+   "endMs": 42121,
+   "timestampMs": 41561,
+   "confidence": null
+  },
+  {
+   "text": " General bans",
+   "startMs": 42121,
+   "endMs": 42838,
+   "timestampMs": 42121,
+   "confidence": null
+  },
+  {
+   "text": " mailing",
+   "startMs": 42838,
+   "endMs": 43264,
+   "timestampMs": 42838,
+   "confidence": null
+  },
+  {
+   "text": " people.",
+   "startMs": 43264,
+   "endMs": 43645,
+   "timestampMs": 43264,
+   "confidence": null
+  },
+  {
+   "text": " Cheapest",
+   "startMs": 43815,
+   "endMs": 44399,
+   "timestampMs": 43815,
+   "confidence": null
+  },
+  {
+   "text": " ride over",
+   "startMs": 44399,
+   "endMs": 45121,
+   "timestampMs": 44399,
+   "confidence": null
+  },
+  {
+   "text": " the",
+   "startMs": 45121,
+   "endMs": 45427,
+   "timestampMs": 45121,
+   "confidence": null
+  },
+  {
+   "text": " mountains:",
+   "startMs": 45427,
+   "endMs": 46066,
+   "timestampMs": 45427,
+   "confidence": null
+  },
+  {
+   "text": " 53 cents.",
+   "startMs": 46066,
+   "endMs": 46733,
+   "timestampMs": 46066,
+   "confidence": null
+  }
+ ]
+}

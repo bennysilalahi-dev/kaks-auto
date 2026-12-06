@@ -1,0 +1,756 @@
+{
+ "durationMs": 52333,
+ "lines": [
+  {
+   "i": 0,
+   "text": "He swore he saw a hundred-foot wave.",
+   "voice": "n",
+   "startMs": 0,
+   "endMs": 1980
+  },
+  {
+   "i": 1,
+   "text": "Scientists called him a liar for nearly a hundred and seventy years.",
+   "voice": "n",
+   "startMs": 2150,
+   "endMs": 6012
+  },
+  {
+   "i": 2,
+   "text": "You see, back in 1826, a French captain was crossing the Indian Ocean,",
+   "voice": "n",
+   "startMs": 6182,
+   "endMs": 11044
+  },
+  {
+   "i": 3,
+   "text": "when the sea stood up taller than a ten-story building.",
+   "voice": "n",
+   "startMs": 11124,
+   "endMs": 13642
+  },
+  {
+   "i": 4,
+   "text": "He and three officers wrote it down.",
+   "voice": "n",
+   "startMs": 13812,
+   "endMs": 15621
+  },
+  {
+   "i": 5,
+   "text": "Back in Paris, he showed the top scientists.",
+   "voice": "n",
+   "startMs": 15791,
+   "endMs": 18380
+  },
+  {
+   "i": 6,
+   "text": "They all burst out laughing.",
+   "voice": "n",
+   "startMs": 18550,
+   "endMs": 19977
+  },
+  {
+   "i": 7,
+   "text": "Waves never top thirty feet!",
+   "voice": "prof",
+   "startMs": 20147,
+   "endMs": 22610
+  },
+  {
+   "i": 8,
+   "text": "Lively imagination, Captain.",
+   "voice": "prof",
+   "startMs": 22780,
+   "endMs": 25199
+  },
+  {
+   "i": 9,
+   "text": "Even his shipmate looked away.",
+   "voice": "n",
+   "startMs": 25369,
+   "endMs": 26912
+  },
+  {
+   "i": 10,
+   "text": "The number got crossed out.",
+   "voice": "n",
+   "startMs": 27082,
+   "endMs": 28391
+  },
+  {
+   "i": 11,
+   "text": "Later, experts even did the math: once in ten thousand years.",
+   "voice": "n",
+   "startMs": 28561,
+   "endMs": 32380
+  },
+  {
+   "i": 12,
+   "text": "Ships vanished. Nobody believed the survivors.",
+   "voice": "n",
+   "startMs": 32550,
+   "endMs": 35423
+  },
+  {
+   "i": 13,
+   "text": "Then, on New Year's Day 1995, a storm hit a gas platform in the North Sea.",
+   "voice": "n",
+   "startMs": 35593,
+   "endMs": 40875
+  },
+  {
+   "i": 14,
+   "text": "Nobody on board. Just a laser, pointed at the water.",
+   "voice": "n",
+   "startMs": 41045,
+   "endMs": 44394
+  },
+  {
+   "i": 15,
+   "text": "It drew a calm line, then a spike.",
+   "voice": "n",
+   "startMs": 44564,
+   "endMs": 46262
+  },
+  {
+   "i": 16,
+   "text": "Eighty-four feet.",
+   "voice": "n",
+   "startMs": 46432,
+   "endMs": 47387
+  },
+  {
+   "i": 17,
+   "text": "The impossible wave was real.",
+   "voice": "n",
+   "startMs": 47557,
+   "endMs": 49328
+  },
+  {
+   "i": 18,
+   "text": "So much for a lively imagination.",
+   "voice": "n",
+   "startMs": 49498,
+   "endMs": 51563
+  }
+ ],
+ "captions": [
+  {
+   "text": " He swore he",
+   "startMs": 0,
+   "endMs": 703,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " saw a",
+   "startMs": 703,
+   "endMs": 1086,
+   "timestampMs": 703,
+   "confidence": null
+  },
+  {
+   "text": " hundred-foot",
+   "startMs": 1086,
+   "endMs": 1704,
+   "timestampMs": 1086,
+   "confidence": null
+  },
+  {
+   "text": " wave.",
+   "startMs": 1704,
+   "endMs": 1980,
+   "timestampMs": 1704,
+   "confidence": null
+  },
+  {
+   "text": " Scientists",
+   "startMs": 2150,
+   "endMs": 2712,
+   "timestampMs": 2150,
+   "confidence": null
+  },
+  {
+   "text": " called him a",
+   "startMs": 2712,
+   "endMs": 3497,
+   "timestampMs": 2712,
+   "confidence": null
+  },
+  {
+   "text": " liar for",
+   "startMs": 3497,
+   "endMs": 4036,
+   "timestampMs": 3497,
+   "confidence": null
+  },
+  {
+   "text": " nearly a",
+   "startMs": 4036,
+   "endMs": 4575,
+   "timestampMs": 4036,
+   "confidence": null
+  },
+  {
+   "text": " hundred and",
+   "startMs": 4575,
+   "endMs": 5249,
+   "timestampMs": 4575,
+   "confidence": null
+  },
+  {
+   "text": " seventy",
+   "startMs": 5249,
+   "endMs": 5675,
+   "timestampMs": 5249,
+   "confidence": null
+  },
+  {
+   "text": " years.",
+   "startMs": 5675,
+   "endMs": 6012,
+   "timestampMs": 5675,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 6182,
+   "endMs": 6704,
+   "timestampMs": 6182,
+   "confidence": null
+  },
+  {
+   "text": " back in",
+   "startMs": 6704,
+   "endMs": 7226,
+   "timestampMs": 6704,
+   "confidence": null
+  },
+  {
+   "text": " 1826,",
+   "startMs": 7226,
+   "endMs": 8245,
+   "timestampMs": 7226,
+   "confidence": null
+  },
+  {
+   "text": " a French",
+   "startMs": 8245,
+   "endMs": 8814,
+   "timestampMs": 8245,
+   "confidence": null
+  },
+  {
+   "text": " captain was",
+   "startMs": 8814,
+   "endMs": 9526,
+   "timestampMs": 8814,
+   "confidence": null
+  },
+  {
+   "text": " crossing the",
+   "startMs": 9526,
+   "endMs": 10285,
+   "timestampMs": 9526,
+   "confidence": null
+  },
+  {
+   "text": " Indian",
+   "startMs": 10285,
+   "endMs": 10688,
+   "timestampMs": 10285,
+   "confidence": null
+  },
+  {
+   "text": " Ocean,",
+   "startMs": 10688,
+   "endMs": 11044,
+   "timestampMs": 10688,
+   "confidence": null
+  },
+  {
+   "text": " when the sea",
+   "startMs": 11124,
+   "endMs": 11753,
+   "timestampMs": 11124,
+   "confidence": null
+  },
+  {
+   "text": " stood up",
+   "startMs": 11753,
+   "endMs": 12185,
+   "timestampMs": 11753,
+   "confidence": null
+  },
+  {
+   "text": " taller than",
+   "startMs": 12185,
+   "endMs": 12725,
+   "timestampMs": 12185,
+   "confidence": null
+  },
+  {
+   "text": " a ten-story",
+   "startMs": 12725,
+   "endMs": 13264,
+   "timestampMs": 12725,
+   "confidence": null
+  },
+  {
+   "text": " building.",
+   "startMs": 13264,
+   "endMs": 13642,
+   "timestampMs": 13264,
+   "confidence": null
+  },
+  {
+   "text": " He and three",
+   "startMs": 13812,
+   "endMs": 14493,
+   "timestampMs": 13812,
+   "confidence": null
+  },
+  {
+   "text": " officers",
+   "startMs": 14493,
+   "endMs": 14901,
+   "timestampMs": 14493,
+   "confidence": null
+  },
+  {
+   "text": " wrote it",
+   "startMs": 14901,
+   "endMs": 15368,
+   "timestampMs": 14901,
+   "confidence": null
+  },
+  {
+   "text": " down.",
+   "startMs": 15368,
+   "endMs": 15621,
+   "timestampMs": 15368,
+   "confidence": null
+  },
+  {
+   "text": " Back in",
+   "startMs": 15791,
+   "endMs": 16309,
+   "timestampMs": 15791,
+   "confidence": null
+  },
+  {
+   "text": " Paris,",
+   "startMs": 16309,
+   "endMs": 16662,
+   "timestampMs": 16309,
+   "confidence": null
+  },
+  {
+   "text": " he showed",
+   "startMs": 16662,
+   "endMs": 17274,
+   "timestampMs": 16662,
+   "confidence": null
+  },
+  {
+   "text": " the top",
+   "startMs": 17274,
+   "endMs": 17792,
+   "timestampMs": 17274,
+   "confidence": null
+  },
+  {
+   "text": " scientists.",
+   "startMs": 17792,
+   "endMs": 18380,
+   "timestampMs": 17792,
+   "confidence": null
+  },
+  {
+   "text": " They all",
+   "startMs": 18550,
+   "endMs": 19032,
+   "timestampMs": 18550,
+   "confidence": null
+  },
+  {
+   "text": " burst out",
+   "startMs": 19032,
+   "endMs": 19555,
+   "timestampMs": 19032,
+   "confidence": null
+  },
+  {
+   "text": " laughing.",
+   "startMs": 19555,
+   "endMs": 19977,
+   "timestampMs": 19555,
+   "confidence": null
+  },
+  {
+   "text": " Waves never",
+   "startMs": 20147,
+   "endMs": 21188,
+   "timestampMs": 20147,
+   "confidence": null
+  },
+  {
+   "text": " top thirty",
+   "startMs": 21188,
+   "endMs": 22159,
+   "timestampMs": 21188,
+   "confidence": null
+  },
+  {
+   "text": " feet!",
+   "startMs": 22159,
+   "endMs": 22610,
+   "timestampMs": 22159,
+   "confidence": null
+  },
+  {
+   "text": " Lively",
+   "startMs": 22780,
+   "endMs": 23433,
+   "timestampMs": 22780,
+   "confidence": null
+  },
+  {
+   "text": " imagination,",
+   "startMs": 23433,
+   "endMs": 24469,
+   "timestampMs": 23433,
+   "confidence": null
+  },
+  {
+   "text": " Captain.",
+   "startMs": 24469,
+   "endMs": 25199,
+   "timestampMs": 24469,
+   "confidence": null
+  },
+  {
+   "text": " Even his",
+   "startMs": 25369,
+   "endMs": 25863,
+   "timestampMs": 25369,
+   "confidence": null
+  },
+  {
+   "text": " shipmate",
+   "startMs": 25863,
+   "endMs": 26295,
+   "timestampMs": 25863,
+   "confidence": null
+  },
+  {
+   "text": " looked away.",
+   "startMs": 26295,
+   "endMs": 26912,
+   "timestampMs": 26295,
+   "confidence": null
+  },
+  {
+   "text": " The number",
+   "startMs": 27082,
+   "endMs": 27613,
+   "timestampMs": 27082,
+   "confidence": null
+  },
+  {
+   "text": " got crossed",
+   "startMs": 27613,
+   "endMs": 28183,
+   "timestampMs": 27613,
+   "confidence": null
+  },
+  {
+   "text": " out.",
+   "startMs": 28183,
+   "endMs": 28391,
+   "timestampMs": 28183,
+   "confidence": null
+  },
+  {
+   "text": " Later,",
+   "startMs": 28561,
+   "endMs": 28941,
+   "timestampMs": 28561,
+   "confidence": null
+  },
+  {
+   "text": " experts even",
+   "startMs": 28941,
+   "endMs": 29750,
+   "timestampMs": 28941,
+   "confidence": null
+  },
+  {
+   "text": " did the",
+   "startMs": 29750,
+   "endMs": 30306,
+   "timestampMs": 29750,
+   "confidence": null
+  },
+  {
+   "text": " math:",
+   "startMs": 30306,
+   "endMs": 30635,
+   "timestampMs": 30306,
+   "confidence": null
+  },
+  {
+   "text": " once in ten",
+   "startMs": 30635,
+   "endMs": 31470,
+   "timestampMs": 30635,
+   "confidence": null
+  },
+  {
+   "text": " thousand",
+   "startMs": 31470,
+   "endMs": 32001,
+   "timestampMs": 31470,
+   "confidence": null
+  },
+  {
+   "text": " years.",
+   "startMs": 32001,
+   "endMs": 32380,
+   "timestampMs": 32001,
+   "confidence": null
+  },
+  {
+   "text": " Ships",
+   "startMs": 32550,
+   "endMs": 32949,
+   "timestampMs": 32550,
+   "confidence": null
+  },
+  {
+   "text": " vanished.",
+   "startMs": 32949,
+   "endMs": 33508,
+   "timestampMs": 32949,
+   "confidence": null
+  },
+  {
+   "text": " Nobody",
+   "startMs": 33508,
+   "endMs": 33960,
+   "timestampMs": 33508,
+   "confidence": null
+  },
+  {
+   "text": " believed the",
+   "startMs": 33960,
+   "endMs": 34811,
+   "timestampMs": 33960,
+   "confidence": null
+  },
+  {
+   "text": " survivors.",
+   "startMs": 34811,
+   "endMs": 35423,
+   "timestampMs": 34811,
+   "confidence": null
+  },
+  {
+   "text": " Then,",
+   "startMs": 35593,
+   "endMs": 35900,
+   "timestampMs": 35593,
+   "confidence": null
+  },
+  {
+   "text": " on New",
+   "startMs": 35900,
+   "endMs": 36371,
+   "timestampMs": 35900,
+   "confidence": null
+  },
+  {
+   "text": " Year's Day",
+   "startMs": 36371,
+   "endMs": 37031,
+   "timestampMs": 36371,
+   "confidence": null
+  },
+  {
+   "text": " 1995,",
+   "startMs": 37031,
+   "endMs": 38093,
+   "timestampMs": 37031,
+   "confidence": null
+  },
+  {
+   "text": " a storm hit",
+   "startMs": 38093,
+   "endMs": 38871,
+   "timestampMs": 38093,
+   "confidence": null
+  },
+  {
+   "text": " a gas",
+   "startMs": 38871,
+   "endMs": 39295,
+   "timestampMs": 38871,
+   "confidence": null
+  },
+  {
+   "text": " platform in",
+   "startMs": 39295,
+   "endMs": 40003,
+   "timestampMs": 39295,
+   "confidence": null
+  },
+  {
+   "text": " the North",
+   "startMs": 40003,
+   "endMs": 40616,
+   "timestampMs": 40003,
+   "confidence": null
+  },
+  {
+   "text": " Sea.",
+   "startMs": 40616,
+   "endMs": 40875,
+   "timestampMs": 40616,
+   "confidence": null
+  },
+  {
+   "text": " Nobody on",
+   "startMs": 41045,
+   "endMs": 41715,
+   "timestampMs": 41045,
+   "confidence": null
+  },
+  {
+   "text": " board.",
+   "startMs": 41715,
+   "endMs": 42101,
+   "timestampMs": 41715,
+   "confidence": null
+  },
+  {
+   "text": " Just a",
+   "startMs": 42101,
+   "endMs": 42617,
+   "timestampMs": 42101,
+   "confidence": null
+  },
+  {
+   "text": " laser,",
+   "startMs": 42617,
+   "endMs": 43003,
+   "timestampMs": 42617,
+   "confidence": null
+  },
+  {
+   "text": " pointed at",
+   "startMs": 43003,
+   "endMs": 43724,
+   "timestampMs": 43003,
+   "confidence": null
+  },
+  {
+   "text": " the water.",
+   "startMs": 43724,
+   "endMs": 44394,
+   "timestampMs": 43724,
+   "confidence": null
+  },
+  {
+   "text": " It drew a",
+   "startMs": 44564,
+   "endMs": 45111,
+   "timestampMs": 44564,
+   "confidence": null
+  },
+  {
+   "text": " calm line,",
+   "startMs": 45111,
+   "endMs": 45602,
+   "timestampMs": 45111,
+   "confidence": null
+  },
+  {
+   "text": " then a",
+   "startMs": 45602,
+   "endMs": 45979,
+   "timestampMs": 45602,
+   "confidence": null
+  },
+  {
+   "text": " spike.",
+   "startMs": 45979,
+   "endMs": 46262,
+   "timestampMs": 45979,
+   "confidence": null
+  },
+  {
+   "text": " Eighty-four",
+   "startMs": 46432,
+   "endMs": 47076,
+   "timestampMs": 46432,
+   "confidence": null
+  },
+  {
+   "text": " feet.",
+   "startMs": 47076,
+   "endMs": 47387,
+   "timestampMs": 47076,
+   "confidence": null
+  },
+  {
+   "text": " The",
+   "startMs": 47557,
+   "endMs": 47823,
+   "timestampMs": 47557,
+   "confidence": null
+  },
+  {
+   "text": " impossible",
+   "startMs": 47823,
+   "endMs": 48430,
+   "timestampMs": 47823,
+   "confidence": null
+  },
+  {
+   "text": " wave was",
+   "startMs": 48430,
+   "endMs": 49012,
+   "timestampMs": 48430,
+   "confidence": null
+  },
+  {
+   "text": " real.",
+   "startMs": 49012,
+   "endMs": 49328,
+   "timestampMs": 49012,
+   "confidence": null
+  },
+  {
+   "text": " So much for",
+   "startMs": 49498,
+   "endMs": 50309,
+   "timestampMs": 49498,
+   "confidence": null
+  },
+  {
+   "text": " a lively",
+   "startMs": 50309,
+   "endMs": 50899,
+   "timestampMs": 50309,
+   "confidence": null
+  },
+  {
+   "text": " imagination.",
+   "startMs": 50899,
+   "endMs": 51563,
+   "timestampMs": 50899,
+   "confidence": null
+  }
+ ]
+}

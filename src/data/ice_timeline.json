@@ -1,0 +1,714 @@
+{
+ "durationMs": 54781,
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1806, a man ships a boatload of ice to the tropics.",
+   "voice": "n",
+   "startMs": 0,
+   "endMs": 3930
+  },
+  {
+   "i": 1,
+   "text": "Ice? In the tropics? He's mad!",
+   "voice": "critic",
+   "startMs": 4100,
+   "endMs": 6364
+  },
+  {
+   "i": 2,
+   "text": "You see, back then, nobody ships ice. Frederic Tudor cuts it from his family's pond anyway.",
+   "voice": "n",
+   "startMs": 6534,
+   "endMs": 12380
+  },
+  {
+   "i": 3,
+   "text": "Even the newspaper mocks him: We hope this won't prove a slippery speculation.",
+   "voice": "n",
+   "startMs": 12550,
+   "endMs": 17008
+  },
+  {
+   "i": 4,
+   "text": "Three weeks later: Martinique. Half his ice is water.",
+   "voice": "n",
+   "startMs": 17178,
+   "endMs": 20466
+  },
+  {
+   "i": 5,
+   "text": "Nobody there has ever seen ice. Nobody buys it.",
+   "voice": "n",
+   "startMs": 20636,
+   "endMs": 23678
+  },
+  {
+   "i": 6,
+   "text": "He loses $4,500.",
+   "voice": "n",
+   "startMs": 23848,
+   "endMs": 25889
+  },
+  {
+   "i": 7,
+   "text": "Back home, ship crews refuse him.",
+   "voice": "n",
+   "startMs": 26059,
+   "endMs": 27924
+  },
+  {
+   "i": 8,
+   "text": "We're not hauling your puddles!",
+   "voice": "dock",
+   "startMs": 28094,
+   "endMs": 29304
+  },
+  {
+   "i": 9,
+   "text": "By 1812, he's broke. Thrown in debtors' prison.",
+   "voice": "n",
+   "startMs": 29474,
+   "endMs": 32734
+  },
+  {
+   "i": 10,
+   "text": "But he keeps testing. Straw. Wood shavings. Then free sawdust.",
+   "voice": "n",
+   "startMs": 32904,
+   "endMs": 36278
+  },
+  {
+   "i": 11,
+   "text": "Packed in sawdust, the ice barely melts.",
+   "voice": "n",
+   "startMs": 36448,
+   "endMs": 38737
+  },
+  {
+   "i": 12,
+   "text": "In 1833, he ships a hundred eighty tons to Calcutta. Four months at sea.",
+   "voice": "n",
+   "startMs": 38907,
+   "endMs": 43887
+  },
+  {
+   "i": 13,
+   "text": "A hundred tons arrive. Still frozen.",
+   "voice": "n",
+   "startMs": 44057,
+   "endMs": 46378
+  },
+  {
+   "i": 14,
+   "text": "Ice houses rise in Calcutta, Bombay and Madras.",
+   "voice": "n",
+   "startMs": 46548,
+   "endMs": 49740
+  },
+  {
+   "i": 15,
+   "text": "Boston gives him a new name: the Ice King.",
+   "voice": "n",
+   "startMs": 49910,
+   "endMs": 52362
+  },
+  {
+   "i": 16,
+   "text": "Some slippery speculation.",
+   "voice": "n",
+   "startMs": 52532,
+   "endMs": 54011
+  }
+ ],
+ "captions": [
+  {
+   "text": " In 1806,",
+   "startMs": 0,
+   "endMs": 1055,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " a man ships",
+   "startMs": 1055,
+   "endMs": 1845,
+   "timestampMs": 1055,
+   "confidence": null
+  },
+  {
+   "text": " a boatload",
+   "startMs": 1845,
+   "endMs": 2516,
+   "timestampMs": 1845,
+   "confidence": null
+  },
+  {
+   "text": " of ice to",
+   "startMs": 2516,
+   "endMs": 3212,
+   "timestampMs": 2516,
+   "confidence": null
+  },
+  {
+   "text": " the tropics.",
+   "startMs": 3212,
+   "endMs": 3930,
+   "timestampMs": 3212,
+   "confidence": null
+  },
+  {
+   "text": " Ice?",
+   "startMs": 4100,
+   "endMs": 4437,
+   "timestampMs": 4100,
+   "confidence": null
+  },
+  {
+   "text": " In the",
+   "startMs": 4437,
+   "endMs": 5049,
+   "timestampMs": 4437,
+   "confidence": null
+  },
+  {
+   "text": " tropics?",
+   "startMs": 5049,
+   "endMs": 5630,
+   "timestampMs": 5049,
+   "confidence": null
+  },
+  {
+   "text": " He's mad!",
+   "startMs": 5630,
+   "endMs": 6364,
+   "timestampMs": 5630,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 6534,
+   "endMs": 7108,
+   "timestampMs": 6534,
+   "confidence": null
+  },
+  {
+   "text": " back then,",
+   "startMs": 7108,
+   "endMs": 7786,
+   "timestampMs": 7108,
+   "confidence": null
+  },
+  {
+   "text": " nobody ships",
+   "startMs": 7786,
+   "endMs": 8622,
+   "timestampMs": 7786,
+   "confidence": null
+  },
+  {
+   "text": " ice.",
+   "startMs": 8622,
+   "endMs": 8909,
+   "timestampMs": 8622,
+   "confidence": null
+  },
+  {
+   "text": " Frederic",
+   "startMs": 8909,
+   "endMs": 9457,
+   "timestampMs": 8909,
+   "confidence": null
+  },
+  {
+   "text": " Tudor cuts",
+   "startMs": 9457,
+   "endMs": 10188,
+   "timestampMs": 9457,
+   "confidence": null
+  },
+  {
+   "text": " it from his",
+   "startMs": 10188,
+   "endMs": 11049,
+   "timestampMs": 10188,
+   "confidence": null
+  },
+  {
+   "text": " family's",
+   "startMs": 11049,
+   "endMs": 11597,
+   "timestampMs": 11049,
+   "confidence": null
+  },
+  {
+   "text": " pond anyway.",
+   "startMs": 11597,
+   "endMs": 12380,
+   "timestampMs": 11597,
+   "confidence": null
+  },
+  {
+   "text": " Even the",
+   "startMs": 12550,
+   "endMs": 13104,
+   "timestampMs": 12550,
+   "confidence": null
+  },
+  {
+   "text": " newspaper",
+   "startMs": 13104,
+   "endMs": 13636,
+   "timestampMs": 13104,
+   "confidence": null
+  },
+  {
+   "text": " mocks him:",
+   "startMs": 13636,
+   "endMs": 14236,
+   "timestampMs": 13636,
+   "confidence": null
+  },
+  {
+   "text": " We hope this",
+   "startMs": 14236,
+   "endMs": 15044,
+   "timestampMs": 14236,
+   "confidence": null
+  },
+  {
+   "text": " won't prove",
+   "startMs": 15044,
+   "endMs": 15737,
+   "timestampMs": 15044,
+   "confidence": null
+  },
+  {
+   "text": " a slippery",
+   "startMs": 15737,
+   "endMs": 16384,
+   "timestampMs": 15737,
+   "confidence": null
+  },
+  {
+   "text": " speculation.",
+   "startMs": 16384,
+   "endMs": 17008,
+   "timestampMs": 16384,
+   "confidence": null
+  },
+  {
+   "text": " Three weeks",
+   "startMs": 17178,
+   "endMs": 17942,
+   "timestampMs": 17178,
+   "confidence": null
+  },
+  {
+   "text": " later:",
+   "startMs": 17942,
+   "endMs": 18325,
+   "timestampMs": 17942,
+   "confidence": null
+  },
+  {
+   "text": " Martinique.",
+   "startMs": 18325,
+   "endMs": 18962,
+   "timestampMs": 18325,
+   "confidence": null
+  },
+  {
+   "text": " Half his ice",
+   "startMs": 18962,
+   "endMs": 19854,
+   "timestampMs": 18962,
+   "confidence": null
+  },
+  {
+   "text": " is water.",
+   "startMs": 19854,
+   "endMs": 20466,
+   "timestampMs": 19854,
+   "confidence": null
+  },
+  {
+   "text": " Nobody there",
+   "startMs": 20636,
+   "endMs": 21454,
+   "timestampMs": 20636,
+   "confidence": null
+  },
+  {
+   "text": " has ever",
+   "startMs": 21454,
+   "endMs": 22067,
+   "timestampMs": 21454,
+   "confidence": null
+  },
+  {
+   "text": " seen ice.",
+   "startMs": 22067,
+   "endMs": 22681,
+   "timestampMs": 22067,
+   "confidence": null
+  },
+  {
+   "text": " Nobody buys",
+   "startMs": 22681,
+   "endMs": 23448,
+   "timestampMs": 22681,
+   "confidence": null
+  },
+  {
+   "text": " it.",
+   "startMs": 23448,
+   "endMs": 23678,
+   "timestampMs": 23448,
+   "confidence": null
+  },
+  {
+   "text": " He loses",
+   "startMs": 23848,
+   "endMs": 24453,
+   "timestampMs": 23848,
+   "confidence": null
+  },
+  {
+   "text": " $4,500.",
+   "startMs": 24453,
+   "endMs": 25889,
+   "timestampMs": 24453,
+   "confidence": null
+  },
+  {
+   "text": " Back home,",
+   "startMs": 26059,
+   "endMs": 26650,
+   "timestampMs": 26059,
+   "confidence": null
+  },
+  {
+   "text": " ship crews",
+   "startMs": 26650,
+   "endMs": 27287,
+   "timestampMs": 26650,
+   "confidence": null
+  },
+  {
+   "text": " refuse him.",
+   "startMs": 27287,
+   "endMs": 27924,
+   "timestampMs": 27287,
+   "confidence": null
+  },
+  {
+   "text": " We're not",
+   "startMs": 28094,
+   "endMs": 28502,
+   "timestampMs": 28094,
+   "confidence": null
+  },
+  {
+   "text": " hauling your",
+   "startMs": 28502,
+   "endMs": 29005,
+   "timestampMs": 28502,
+   "confidence": null
+  },
+  {
+   "text": " puddles!",
+   "startMs": 29005,
+   "endMs": 29304,
+   "timestampMs": 29005,
+   "confidence": null
+  },
+  {
+   "text": " By 1812,",
+   "startMs": 29474,
+   "endMs": 30528,
+   "timestampMs": 29474,
+   "confidence": null
+  },
+  {
+   "text": " he's broke.",
+   "startMs": 30528,
+   "endMs": 31200,
+   "timestampMs": 30528,
+   "confidence": null
+  },
+  {
+   "text": " Thrown in",
+   "startMs": 31200,
+   "endMs": 31823,
+   "timestampMs": 31200,
+   "confidence": null
+  },
+  {
+   "text": " debtors'",
+   "startMs": 31823,
+   "endMs": 32326,
+   "timestampMs": 31823,
+   "confidence": null
+  },
+  {
+   "text": " prison.",
+   "startMs": 32326,
+   "endMs": 32734,
+   "timestampMs": 32326,
+   "confidence": null
+  },
+  {
+   "text": " But he keeps",
+   "startMs": 32904,
+   "endMs": 33702,
+   "timestampMs": 32904,
+   "confidence": null
+  },
+  {
+   "text": " testing.",
+   "startMs": 33702,
+   "endMs": 34135,
+   "timestampMs": 33702,
+   "confidence": null
+  },
+  {
+   "text": " Straw.",
+   "startMs": 34135,
+   "endMs": 34477,
+   "timestampMs": 34135,
+   "confidence": null
+  },
+  {
+   "text": " Wood",
+   "startMs": 34477,
+   "endMs": 34773,
+   "timestampMs": 34477,
+   "confidence": null
+  },
+  {
+   "text": " shavings.",
+   "startMs": 34773,
+   "endMs": 35252,
+   "timestampMs": 34773,
+   "confidence": null
+  },
+  {
+   "text": " Then free",
+   "startMs": 35252,
+   "endMs": 35844,
+   "timestampMs": 35252,
+   "confidence": null
+  },
+  {
+   "text": " sawdust.",
+   "startMs": 35844,
+   "endMs": 36278,
+   "timestampMs": 35844,
+   "confidence": null
+  },
+  {
+   "text": " Packed in",
+   "startMs": 36448,
+   "endMs": 37049,
+   "timestampMs": 36448,
+   "confidence": null
+  },
+  {
+   "text": " sawdust,",
+   "startMs": 37049,
+   "endMs": 37488,
+   "timestampMs": 37049,
+   "confidence": null
+  },
+  {
+   "text": " the ice",
+   "startMs": 37488,
+   "endMs": 37997,
+   "timestampMs": 37488,
+   "confidence": null
+  },
+  {
+   "text": " barely",
+   "startMs": 37997,
+   "endMs": 38390,
+   "timestampMs": 37997,
+   "confidence": null
+  },
+  {
+   "text": " melts.",
+   "startMs": 38390,
+   "endMs": 38737,
+   "timestampMs": 38390,
+   "confidence": null
+  },
+  {
+   "text": " In 1833,",
+   "startMs": 38907,
+   "endMs": 40198,
+   "timestampMs": 38907,
+   "confidence": null
+  },
+  {
+   "text": " he ships a",
+   "startMs": 40198,
+   "endMs": 40913,
+   "timestampMs": 40198,
+   "confidence": null
+  },
+  {
+   "text": " hundred",
+   "startMs": 40913,
+   "endMs": 41351,
+   "timestampMs": 40913,
+   "confidence": null
+  },
+  {
+   "text": " eighty tons",
+   "startMs": 41351,
+   "endMs": 42043,
+   "timestampMs": 41351,
+   "confidence": null
+  },
+  {
+   "text": " to Calcutta.",
+   "startMs": 42043,
+   "endMs": 42735,
+   "timestampMs": 42043,
+   "confidence": null
+  },
+  {
+   "text": " Four months",
+   "startMs": 42735,
+   "endMs": 43426,
+   "timestampMs": 42735,
+   "confidence": null
+  },
+  {
+   "text": " at sea.",
+   "startMs": 43426,
+   "endMs": 43887,
+   "timestampMs": 43426,
+   "confidence": null
+  },
+  {
+   "text": " A hundred",
+   "startMs": 44057,
+   "endMs": 44743,
+   "timestampMs": 44057,
+   "confidence": null
+  },
+  {
+   "text": " tons arrive.",
+   "startMs": 44743,
+   "endMs": 45534,
+   "timestampMs": 44743,
+   "confidence": null
+  },
+  {
+   "text": " Still",
+   "startMs": 45534,
+   "endMs": 45930,
+   "timestampMs": 45534,
+   "confidence": null
+  },
+  {
+   "text": " frozen.",
+   "startMs": 45930,
+   "endMs": 46378,
+   "timestampMs": 45930,
+   "confidence": null
+  },
+  {
+   "text": " Ice houses",
+   "startMs": 46548,
+   "endMs": 47319,
+   "timestampMs": 46548,
+   "confidence": null
+  },
+  {
+   "text": " rise in",
+   "startMs": 47319,
+   "endMs": 47924,
+   "timestampMs": 47319,
+   "confidence": null
+  },
+  {
+   "text": " Calcutta,",
+   "startMs": 47924,
+   "endMs": 48502,
+   "timestampMs": 47924,
+   "confidence": null
+  },
+  {
+   "text": " Bombay and",
+   "startMs": 48502,
+   "endMs": 49272,
+   "timestampMs": 48502,
+   "confidence": null
+  },
+  {
+   "text": " Madras.",
+   "startMs": 49272,
+   "endMs": 49740,
+   "timestampMs": 49272,
+   "confidence": null
+  },
+  {
+   "text": " Boston gives",
+   "startMs": 49910,
+   "endMs": 50630,
+   "timestampMs": 49910,
+   "confidence": null
+  },
+  {
+   "text": " him a new",
+   "startMs": 50630,
+   "endMs": 51282,
+   "timestampMs": 50630,
+   "confidence": null
+  },
+  {
+   "text": " name:",
+   "startMs": 51282,
+   "endMs": 51575,
+   "timestampMs": 51282,
+   "confidence": null
+  },
+  {
+   "text": " the Ice",
+   "startMs": 51575,
+   "endMs": 52070,
+   "timestampMs": 51575,
+   "confidence": null
+  },
+  {
+   "text": " King.",
+   "startMs": 52070,
+   "endMs": 52362,
+   "timestampMs": 52070,
+   "confidence": null
+  },
+  {
+   "text": " Some",
+   "startMs": 52532,
+   "endMs": 52847,
+   "timestampMs": 52532,
+   "confidence": null
+  },
+  {
+   "text": " slippery",
+   "startMs": 52847,
+   "endMs": 53356,
+   "timestampMs": 52847,
+   "confidence": null
+  },
+  {
+   "text": " speculation.",
+   "startMs": 53356,
+   "endMs": 54011,
+   "timestampMs": 53356,
+   "confidence": null
+  }
+ ]
+}

@@ -1,0 +1,665 @@
+{
+ "durationMs": 47427,
+ "lines": [
+  {
+   "i": 0,
+   "text": "The strongest castle in Europe fell... because of a toilet.",
+   "voice": "n",
+   "startMs": 0,
+   "endMs": 3057
+  },
+  {
+   "i": 1,
+   "text": "You see, in 1196, Richard the Lionheart builds a monster fortress on a French cliff.",
+   "voice": "n",
+   "startMs": 3227,
+   "endMs": 8744
+  },
+  {
+   "i": 2,
+   "text": "Three rings of walls. Towers everywhere. Built in just two years.",
+   "voice": "n",
+   "startMs": 8914,
+   "endMs": 12869
+  },
+  {
+   "i": 3,
+   "text": "I'd take it even if its walls were iron!",
+   "voice": "philip",
+   "startMs": 13039,
+   "endMs": 15588
+  },
+  {
+   "i": 4,
+   "text": "And I'd hold it even if they were butter!",
+   "voice": "richard",
+   "startMs": 15758,
+   "endMs": 17865
+  },
+  {
+   "i": 5,
+   "text": "Then Richard dies. His brother John takes over and adds one small upgrade:",
+   "voice": "n",
+   "startMs": 18035,
+   "endMs": 22506
+  },
+  {
+   "i": 6,
+   "text": "a toilet, right next to the chapel.",
+   "voice": "n",
+   "startMs": 22586,
+   "endMs": 24379
+  },
+  {
+   "i": 7,
+   "text": "In 1203, the French surround the castle. Ladders too short. Walls too thick.",
+   "voice": "n",
+   "startMs": 24549,
+   "endMs": 29518
+  },
+  {
+   "i": 8,
+   "text": "Months go by. Then a soldier named Bogis looks up and spots a hole in the wall.",
+   "voice": "n",
+   "startMs": 29688,
+   "endMs": 34636
+  },
+  {
+   "i": 9,
+   "text": "The toilet chute.",
+   "voice": "n",
+   "startMs": 34806,
+   "endMs": 35692
+  },
+  {
+   "i": 10,
+   "text": "He climbs straight up it, into the chapel, and his men open the gates.",
+   "voice": "n",
+   "startMs": 35862,
+   "endMs": 39637
+  },
+  {
+   "i": 11,
+   "text": "In March 1204, the unbeatable castle surrenders.",
+   "voice": "n",
+   "startMs": 39807,
+   "endMs": 43325
+  },
+  {
+   "i": 12,
+   "text": "Walls of iron? Walls of butter? It fell to a toilet.",
+   "voice": "n",
+   "startMs": 43495,
+   "endMs": 46657
+  }
+ ],
+ "captions": [
+  {
+   "text": " The",
+   "startMs": 0,
+   "endMs": 237,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " strongest",
+   "startMs": 237,
+   "endMs": 732,
+   "timestampMs": 237,
+   "confidence": null
+  },
+  {
+   "text": " castle in",
+   "startMs": 732,
+   "endMs": 1292,
+   "timestampMs": 732,
+   "confidence": null
+  },
+  {
+   "text": " Europe",
+   "startMs": 1292,
+   "endMs": 1658,
+   "timestampMs": 1292,
+   "confidence": null
+  },
+  {
+   "text": " fell...",
+   "startMs": 1658,
+   "endMs": 1938,
+   "timestampMs": 1658,
+   "confidence": null
+  },
+  {
+   "text": " because of a",
+   "startMs": 1938,
+   "endMs": 2691,
+   "timestampMs": 1938,
+   "confidence": null
+  },
+  {
+   "text": " toilet.",
+   "startMs": 2691,
+   "endMs": 3057,
+   "timestampMs": 2691,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 3227,
+   "endMs": 3744,
+   "timestampMs": 3227,
+   "confidence": null
+  },
+  {
+   "text": " in 1196,",
+   "startMs": 3744,
+   "endMs": 4870,
+   "timestampMs": 3744,
+   "confidence": null
+  },
+  {
+   "text": " Richard the",
+   "startMs": 4870,
+   "endMs": 5575,
+   "timestampMs": 4870,
+   "confidence": null
+  },
+  {
+   "text": " Lionheart",
+   "startMs": 5575,
+   "endMs": 6115,
+   "timestampMs": 5575,
+   "confidence": null
+  },
+  {
+   "text": " builds a",
+   "startMs": 6115,
+   "endMs": 6678,
+   "timestampMs": 6115,
+   "confidence": null
+  },
+  {
+   "text": " monster",
+   "startMs": 6678,
+   "endMs": 7124,
+   "timestampMs": 6678,
+   "confidence": null
+  },
+  {
+   "text": " fortress on",
+   "startMs": 7124,
+   "endMs": 7828,
+   "timestampMs": 7124,
+   "confidence": null
+  },
+  {
+   "text": " a French",
+   "startMs": 7828,
+   "endMs": 8392,
+   "timestampMs": 7828,
+   "confidence": null
+  },
+  {
+   "text": " cliff.",
+   "startMs": 8392,
+   "endMs": 8744,
+   "timestampMs": 8392,
+   "confidence": null
+  },
+  {
+   "text": " Three rings",
+   "startMs": 8914,
+   "endMs": 9660,
+   "timestampMs": 8914,
+   "confidence": null
+  },
+  {
+   "text": " of walls.",
+   "startMs": 9660,
+   "endMs": 10257,
+   "timestampMs": 9660,
+   "confidence": null
+  },
+  {
+   "text": " Towers",
+   "startMs": 10257,
+   "endMs": 10680,
+   "timestampMs": 10257,
+   "confidence": null
+  },
+  {
+   "text": " everywhere.",
+   "startMs": 10680,
+   "endMs": 11302,
+   "timestampMs": 10680,
+   "confidence": null
+  },
+  {
+   "text": " Built in",
+   "startMs": 11302,
+   "endMs": 11899,
+   "timestampMs": 11302,
+   "confidence": null
+  },
+  {
+   "text": " just two",
+   "startMs": 11899,
+   "endMs": 12496,
+   "timestampMs": 11899,
+   "confidence": null
+  },
+  {
+   "text": " years.",
+   "startMs": 12496,
+   "endMs": 12869,
+   "timestampMs": 12496,
+   "confidence": null
+  },
+  {
+   "text": " I'd take it",
+   "startMs": 13039,
+   "endMs": 13825,
+   "timestampMs": 13039,
+   "confidence": null
+  },
+  {
+   "text": " even if its",
+   "startMs": 13825,
+   "endMs": 14611,
+   "timestampMs": 13825,
+   "confidence": null
+  },
+  {
+   "text": " walls were",
+   "startMs": 14611,
+   "endMs": 15278,
+   "timestampMs": 14611,
+   "confidence": null
+  },
+  {
+   "text": " iron!",
+   "startMs": 15278,
+   "endMs": 15588,
+   "timestampMs": 15278,
+   "confidence": null
+  },
+  {
+   "text": " And I'd hold",
+   "startMs": 15758,
+   "endMs": 16434,
+   "timestampMs": 15758,
+   "confidence": null
+  },
+  {
+   "text": " it even if",
+   "startMs": 16434,
+   "endMs": 17034,
+   "timestampMs": 16434,
+   "confidence": null
+  },
+  {
+   "text": " they were",
+   "startMs": 17034,
+   "endMs": 17537,
+   "timestampMs": 17034,
+   "confidence": null
+  },
+  {
+   "text": " butter!",
+   "startMs": 17537,
+   "endMs": 17865,
+   "timestampMs": 17537,
+   "confidence": null
+  },
+  {
+   "text": " Then Richard",
+   "startMs": 18035,
+   "endMs": 18809,
+   "timestampMs": 18035,
+   "confidence": null
+  },
+  {
+   "text": " dies.",
+   "startMs": 18809,
+   "endMs": 19123,
+   "timestampMs": 18809,
+   "confidence": null
+  },
+  {
+   "text": " His brother",
+   "startMs": 19123,
+   "endMs": 19848,
+   "timestampMs": 19123,
+   "confidence": null
+  },
+  {
+   "text": " John takes",
+   "startMs": 19848,
+   "endMs": 20525,
+   "timestampMs": 19848,
+   "confidence": null
+  },
+  {
+   "text": " over and",
+   "startMs": 20525,
+   "endMs": 21105,
+   "timestampMs": 20525,
+   "confidence": null
+  },
+  {
+   "text": " adds one",
+   "startMs": 21105,
+   "endMs": 21685,
+   "timestampMs": 21105,
+   "confidence": null
+  },
+  {
+   "text": " small",
+   "startMs": 21685,
+   "endMs": 22047,
+   "timestampMs": 21685,
+   "confidence": null
+  },
+  {
+   "text": " upgrade:",
+   "startMs": 22047,
+   "endMs": 22506,
+   "timestampMs": 22047,
+   "confidence": null
+  },
+  {
+   "text": " a toilet,",
+   "startMs": 22586,
+   "endMs": 23070,
+   "timestampMs": 22586,
+   "confidence": null
+  },
+  {
+   "text": " right next",
+   "startMs": 23070,
+   "endMs": 23634,
+   "timestampMs": 23070,
+   "confidence": null
+  },
+  {
+   "text": " to the",
+   "startMs": 23634,
+   "endMs": 24036,
+   "timestampMs": 23634,
+   "confidence": null
+  },
+  {
+   "text": " chapel.",
+   "startMs": 24036,
+   "endMs": 24379,
+   "timestampMs": 24036,
+   "confidence": null
+  },
+  {
+   "text": " In 1203,",
+   "startMs": 24549,
+   "endMs": 25605,
+   "timestampMs": 24549,
+   "confidence": null
+  },
+  {
+   "text": " the French",
+   "startMs": 25605,
+   "endMs": 26277,
+   "timestampMs": 25605,
+   "confidence": null
+  },
+  {
+   "text": " surround the",
+   "startMs": 26277,
+   "endMs": 27045,
+   "timestampMs": 26277,
+   "confidence": null
+  },
+  {
+   "text": " castle.",
+   "startMs": 27045,
+   "endMs": 27453,
+   "timestampMs": 27045,
+   "confidence": null
+  },
+  {
+   "text": " Ladders too",
+   "startMs": 27453,
+   "endMs": 28173,
+   "timestampMs": 27453,
+   "confidence": null
+  },
+  {
+   "text": " short.",
+   "startMs": 28173,
+   "endMs": 28533,
+   "timestampMs": 28173,
+   "confidence": null
+  },
+  {
+   "text": " Walls too",
+   "startMs": 28533,
+   "endMs": 29158,
+   "timestampMs": 28533,
+   "confidence": null
+  },
+  {
+   "text": " thick.",
+   "startMs": 29158,
+   "endMs": 29518,
+   "timestampMs": 29158,
+   "confidence": null
+  },
+  {
+   "text": " Months go",
+   "startMs": 29688,
+   "endMs": 30309,
+   "timestampMs": 29688,
+   "confidence": null
+  },
+  {
+   "text": " by.",
+   "startMs": 30309,
+   "endMs": 30524,
+   "timestampMs": 30309,
+   "confidence": null
+  },
+  {
+   "text": " Then a",
+   "startMs": 30524,
+   "endMs": 31002,
+   "timestampMs": 30524,
+   "confidence": null
+  },
+  {
+   "text": " soldier",
+   "startMs": 31002,
+   "endMs": 31457,
+   "timestampMs": 31002,
+   "confidence": null
+  },
+  {
+   "text": " named Bogis",
+   "startMs": 31457,
+   "endMs": 32174,
+   "timestampMs": 31457,
+   "confidence": null
+  },
+  {
+   "text": " looks up and",
+   "startMs": 32174,
+   "endMs": 33010,
+   "timestampMs": 32174,
+   "confidence": null
+  },
+  {
+   "text": " spots a hole",
+   "startMs": 33010,
+   "endMs": 33847,
+   "timestampMs": 33010,
+   "confidence": null
+  },
+  {
+   "text": " in the wall.",
+   "startMs": 33847,
+   "endMs": 34636,
+   "timestampMs": 33847,
+   "confidence": null
+  },
+  {
+   "text": " The toilet",
+   "startMs": 34806,
+   "endMs": 35383,
+   "timestampMs": 34806,
+   "confidence": null
+  },
+  {
+   "text": " chute.",
+   "startMs": 35383,
+   "endMs": 35692,
+   "timestampMs": 35383,
+   "confidence": null
+  },
+  {
+   "text": " He climbs",
+   "startMs": 35862,
+   "endMs": 36413,
+   "timestampMs": 35862,
+   "confidence": null
+  },
+  {
+   "text": " straight up",
+   "startMs": 36413,
+   "endMs": 37049,
+   "timestampMs": 36413,
+   "confidence": null
+  },
+  {
+   "text": " it,",
+   "startMs": 37049,
+   "endMs": 37240,
+   "timestampMs": 37049,
+   "confidence": null
+  },
+  {
+   "text": " into the",
+   "startMs": 37240,
+   "endMs": 37749,
+   "timestampMs": 37240,
+   "confidence": null
+  },
+  {
+   "text": " chapel,",
+   "startMs": 37749,
+   "endMs": 38110,
+   "timestampMs": 37749,
+   "confidence": null
+  },
+  {
+   "text": " and his men",
+   "startMs": 38110,
+   "endMs": 38810,
+   "timestampMs": 38110,
+   "confidence": null
+  },
+  {
+   "text": " open the",
+   "startMs": 38810,
+   "endMs": 39319,
+   "timestampMs": 38810,
+   "confidence": null
+  },
+  {
+   "text": " gates.",
+   "startMs": 39319,
+   "endMs": 39637,
+   "timestampMs": 39319,
+   "confidence": null
+  },
+  {
+   "text": " In March",
+   "startMs": 39807,
+   "endMs": 40432,
+   "timestampMs": 39807,
+   "confidence": null
+  },
+  {
+   "text": " 1204,",
+   "startMs": 40432,
+   "endMs": 41292,
+   "timestampMs": 40432,
+   "confidence": null
+  },
+  {
+   "text": " the",
+   "startMs": 41292,
+   "endMs": 41579,
+   "timestampMs": 41292,
+   "confidence": null
+  },
+  {
+   "text": " unbeatable",
+   "startMs": 41579,
+   "endMs": 42230,
+   "timestampMs": 41579,
+   "confidence": null
+  },
+  {
+   "text": " castle",
+   "startMs": 42230,
+   "endMs": 42673,
+   "timestampMs": 42230,
+   "confidence": null
+  },
+  {
+   "text": " surrenders.",
+   "startMs": 42673,
+   "endMs": 43325,
+   "timestampMs": 42673,
+   "confidence": null
+  },
+  {
+   "text": " Walls of",
+   "startMs": 43495,
+   "endMs": 44065,
+   "timestampMs": 43495,
+   "confidence": null
+  },
+  {
+   "text": " iron?",
+   "startMs": 44065,
+   "endMs": 44374,
+   "timestampMs": 44065,
+   "confidence": null
+  },
+  {
+   "text": " Walls of",
+   "startMs": 44374,
+   "endMs": 44945,
+   "timestampMs": 44374,
+   "confidence": null
+  },
+  {
+   "text": " butter?",
+   "startMs": 44945,
+   "endMs": 45349,
+   "timestampMs": 44945,
+   "confidence": null
+  },
+  {
+   "text": " It fell to",
+   "startMs": 45349,
+   "endMs": 46086,
+   "timestampMs": 45349,
+   "confidence": null
+  },
+  {
+   "text": " a toilet.",
+   "startMs": 46086,
+   "endMs": 46657,
+   "timestampMs": 46086,
+   "confidence": null
+  }
+ ]
+}

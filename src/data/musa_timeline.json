@@ -1,0 +1,707 @@
+{
+ "durationMs": 50094,
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1324, one king spent so much gold, he crashed the price of gold in an entire country.",
+   "voice": "nf",
+   "startMs": 0,
+   "endMs": 6360
+  },
+  {
+   "i": 1,
+   "text": "You see, Mansa Musa rules the Mali Empire, and Mali is sitting on mountains of gold.",
+   "voice": "nf",
+   "startMs": 6530,
+   "endMs": 11819
+  },
+  {
+   "i": 2,
+   "text": "So he heads to Mecca with a caravan of sixty thousand people and camels loaded with gold.",
+   "voice": "nf",
+   "startMs": 11989,
+   "endMs": 17190
+  },
+  {
+   "i": 3,
+   "text": "On the way, he stops in Cairo to meet the Sultan of Egypt.",
+   "voice": "nf",
+   "startMs": 17360,
+   "endMs": 20510
+  },
+  {
+   "i": 4,
+   "text": "Kiss the ground before the Sultan!",
+   "voice": "emir",
+   "startMs": 20680,
+   "endMs": 22727
+  },
+  {
+   "i": 5,
+   "text": "I bow only to God, who created me.",
+   "voice": "musa",
+   "startMs": 22897,
+   "endMs": 25264
+  },
+  {
+   "i": 6,
+   "text": "Then he starts handing out gold to officials, merchants, almost everyone.",
+   "voice": "nf",
+   "startMs": 25434,
+   "endMs": 29658
+  },
+  {
+   "i": 7,
+   "text": "Soon there's so much gold in Cairo, it isn't worth as much anymore.",
+   "voice": "nf",
+   "startMs": 29828,
+   "endMs": 33687
+  },
+  {
+   "i": 8,
+   "text": "Twelve years later, the price still hasn't recovered.",
+   "voice": "nf",
+   "startMs": 33857,
+   "endMs": 36468
+  },
+  {
+   "i": 9,
+   "text": "And the twist? He gives away so much, he runs out of money.",
+   "voice": "nf",
+   "startMs": 36638,
+   "endMs": 39852
+  },
+  {
+   "i": 10,
+   "text": "So the richest king on Earth has to borrow from the merchants he just made rich.",
+   "voice": "nf",
+   "startMs": 40022,
+   "endMs": 44480
+  },
+  {
+   "i": 11,
+   "text": "Pleasure doing business, Your Majesty!",
+   "voice": "merchant",
+   "startMs": 44650,
+   "endMs": 46222
+  },
+  {
+   "i": 12,
+   "text": "He crashed the price of gold, and still went home in debt.",
+   "voice": "nf",
+   "startMs": 46392,
+   "endMs": 49324
+  }
+ ],
+ "captions": [
+  {
+   "text": " In 1324,",
+   "startMs": 0,
+   "endMs": 1331,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " one king",
+   "startMs": 1331,
+   "endMs": 1923,
+   "timestampMs": 1331,
+   "confidence": null
+  },
+  {
+   "text": " spent so",
+   "startMs": 1923,
+   "endMs": 2514,
+   "timestampMs": 1923,
+   "confidence": null
+  },
+  {
+   "text": " much gold,",
+   "startMs": 2514,
+   "endMs": 3155,
+   "timestampMs": 2514,
+   "confidence": null
+  },
+  {
+   "text": " he crashed",
+   "startMs": 3155,
+   "endMs": 3845,
+   "timestampMs": 3155,
+   "confidence": null
+  },
+  {
+   "text": " the price of",
+   "startMs": 3845,
+   "endMs": 4708,
+   "timestampMs": 3845,
+   "confidence": null
+  },
+  {
+   "text": " gold in an",
+   "startMs": 4708,
+   "endMs": 5472,
+   "timestampMs": 4708,
+   "confidence": null
+  },
+  {
+   "text": " entire",
+   "startMs": 5472,
+   "endMs": 5891,
+   "timestampMs": 5472,
+   "confidence": null
+  },
+  {
+   "text": " country.",
+   "startMs": 5891,
+   "endMs": 6360,
+   "timestampMs": 5891,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 6530,
+   "endMs": 7078,
+   "timestampMs": 6530,
+   "confidence": null
+  },
+  {
+   "text": " Mansa Musa",
+   "startMs": 7078,
+   "endMs": 7777,
+   "timestampMs": 7078,
+   "confidence": null
+  },
+  {
+   "text": " rules the",
+   "startMs": 7777,
+   "endMs": 8426,
+   "timestampMs": 7777,
+   "confidence": null
+  },
+  {
+   "text": " Mali Empire,",
+   "startMs": 8426,
+   "endMs": 9174,
+   "timestampMs": 8426,
+   "confidence": null
+  },
+  {
+   "text": " and Mali is",
+   "startMs": 9174,
+   "endMs": 9997,
+   "timestampMs": 9174,
+   "confidence": null
+  },
+  {
+   "text": " sitting on",
+   "startMs": 9997,
+   "endMs": 10696,
+   "timestampMs": 9997,
+   "confidence": null
+  },
+  {
+   "text": " mountains of",
+   "startMs": 10696,
+   "endMs": 11494,
+   "timestampMs": 10696,
+   "confidence": null
+  },
+  {
+   "text": " gold.",
+   "startMs": 11494,
+   "endMs": 11819,
+   "timestampMs": 11494,
+   "confidence": null
+  },
+  {
+   "text": " So he heads",
+   "startMs": 11989,
+   "endMs": 12738,
+   "timestampMs": 11989,
+   "confidence": null
+  },
+  {
+   "text": " to Mecca",
+   "startMs": 12738,
+   "endMs": 13283,
+   "timestampMs": 12738,
+   "confidence": null
+  },
+  {
+   "text": " with a",
+   "startMs": 13283,
+   "endMs": 13738,
+   "timestampMs": 13283,
+   "confidence": null
+  },
+  {
+   "text": " caravan of",
+   "startMs": 13738,
+   "endMs": 14374,
+   "timestampMs": 13738,
+   "confidence": null
+  },
+  {
+   "text": " sixty",
+   "startMs": 14374,
+   "endMs": 14714,
+   "timestampMs": 14374,
+   "confidence": null
+  },
+  {
+   "text": " thousand",
+   "startMs": 14714,
+   "endMs": 15191,
+   "timestampMs": 14714,
+   "confidence": null
+  },
+  {
+   "text": " people and",
+   "startMs": 15191,
+   "endMs": 15827,
+   "timestampMs": 15191,
+   "confidence": null
+  },
+  {
+   "text": " camels",
+   "startMs": 15827,
+   "endMs": 16213,
+   "timestampMs": 15827,
+   "confidence": null
+  },
+  {
+   "text": " loaded with",
+   "startMs": 16213,
+   "endMs": 16895,
+   "timestampMs": 16213,
+   "confidence": null
+  },
+  {
+   "text": " gold.",
+   "startMs": 16895,
+   "endMs": 17190,
+   "timestampMs": 16895,
+   "confidence": null
+  },
+  {
+   "text": " On the way,",
+   "startMs": 17360,
+   "endMs": 17998,
+   "timestampMs": 17360,
+   "confidence": null
+  },
+  {
+   "text": " he stops in",
+   "startMs": 17998,
+   "endMs": 18678,
+   "timestampMs": 17998,
+   "confidence": null
+  },
+  {
+   "text": " Cairo to",
+   "startMs": 18678,
+   "endMs": 19172,
+   "timestampMs": 18678,
+   "confidence": null
+  },
+  {
+   "text": " meet the",
+   "startMs": 19172,
+   "endMs": 19666,
+   "timestampMs": 19172,
+   "confidence": null
+  },
+  {
+   "text": " Sultan of",
+   "startMs": 19666,
+   "endMs": 20201,
+   "timestampMs": 19666,
+   "confidence": null
+  },
+  {
+   "text": " Egypt.",
+   "startMs": 20201,
+   "endMs": 20510,
+   "timestampMs": 20201,
+   "confidence": null
+  },
+  {
+   "text": " Kiss the",
+   "startMs": 20680,
+   "endMs": 21251,
+   "timestampMs": 20680,
+   "confidence": null
+  },
+  {
+   "text": " ground",
+   "startMs": 21251,
+   "endMs": 21656,
+   "timestampMs": 21251,
+   "confidence": null
+  },
+  {
+   "text": " before the",
+   "startMs": 21656,
+   "endMs": 22322,
+   "timestampMs": 21656,
+   "confidence": null
+  },
+  {
+   "text": " Sultan!",
+   "startMs": 22322,
+   "endMs": 22727,
+   "timestampMs": 22322,
+   "confidence": null
+  },
+  {
+   "text": " I bow only",
+   "startMs": 22897,
+   "endMs": 23712,
+   "timestampMs": 22897,
+   "confidence": null
+  },
+  {
+   "text": " to God,",
+   "startMs": 23712,
+   "endMs": 24238,
+   "timestampMs": 23712,
+   "confidence": null
+  },
+  {
+   "text": " who created",
+   "startMs": 24238,
+   "endMs": 25027,
+   "timestampMs": 24238,
+   "confidence": null
+  },
+  {
+   "text": " me.",
+   "startMs": 25027,
+   "endMs": 25264,
+   "timestampMs": 25027,
+   "confidence": null
+  },
+  {
+   "text": " Then he",
+   "startMs": 25434,
+   "endMs": 25965,
+   "timestampMs": 25434,
+   "confidence": null
+  },
+  {
+   "text": " starts",
+   "startMs": 25965,
+   "endMs": 26375,
+   "timestampMs": 25965,
+   "confidence": null
+  },
+  {
+   "text": " handing out",
+   "startMs": 26375,
+   "endMs": 27099,
+   "timestampMs": 26375,
+   "confidence": null
+  },
+  {
+   "text": " gold to",
+   "startMs": 27099,
+   "endMs": 27631,
+   "timestampMs": 27099,
+   "confidence": null
+  },
+  {
+   "text": " officials,",
+   "startMs": 27631,
+   "endMs": 28186,
+   "timestampMs": 27631,
+   "confidence": null
+  },
+  {
+   "text": " merchants,",
+   "startMs": 28186,
+   "endMs": 28741,
+   "timestampMs": 28186,
+   "confidence": null
+  },
+  {
+   "text": " almost",
+   "startMs": 28741,
+   "endMs": 29151,
+   "timestampMs": 28741,
+   "confidence": null
+  },
+  {
+   "text": " everyone.",
+   "startMs": 29151,
+   "endMs": 29658,
+   "timestampMs": 29151,
+   "confidence": null
+  },
+  {
+   "text": " Soon there's",
+   "startMs": 29828,
+   "endMs": 30550,
+   "timestampMs": 29828,
+   "confidence": null
+  },
+  {
+   "text": " so much gold",
+   "startMs": 30550,
+   "endMs": 31340,
+   "timestampMs": 30550,
+   "confidence": null
+  },
+  {
+   "text": " in Cairo,",
+   "startMs": 31340,
+   "endMs": 31882,
+   "timestampMs": 31340,
+   "confidence": null
+  },
+  {
+   "text": " it isn't",
+   "startMs": 31882,
+   "endMs": 32423,
+   "timestampMs": 31882,
+   "confidence": null
+  },
+  {
+   "text": " worth as",
+   "startMs": 32423,
+   "endMs": 32965,
+   "timestampMs": 32423,
+   "confidence": null
+  },
+  {
+   "text": " much",
+   "startMs": 32965,
+   "endMs": 33258,
+   "timestampMs": 32965,
+   "confidence": null
+  },
+  {
+   "text": " anymore.",
+   "startMs": 33258,
+   "endMs": 33687,
+   "timestampMs": 33258,
+   "confidence": null
+  },
+  {
+   "text": " Twelve years",
+   "startMs": 33857,
+   "endMs": 34510,
+   "timestampMs": 33857,
+   "confidence": null
+  },
+  {
+   "text": " later,",
+   "startMs": 34510,
+   "endMs": 34816,
+   "timestampMs": 34510,
+   "confidence": null
+  },
+  {
+   "text": " the price",
+   "startMs": 34816,
+   "endMs": 35346,
+   "timestampMs": 34816,
+   "confidence": null
+  },
+  {
+   "text": " still hasn't",
+   "startMs": 35346,
+   "endMs": 35999,
+   "timestampMs": 35346,
+   "confidence": null
+  },
+  {
+   "text": " recovered.",
+   "startMs": 35999,
+   "endMs": 36468,
+   "timestampMs": 35999,
+   "confidence": null
+  },
+  {
+   "text": " And the",
+   "startMs": 36638,
+   "endMs": 37100,
+   "timestampMs": 36638,
+   "confidence": null
+  },
+  {
+   "text": " twist?",
+   "startMs": 37100,
+   "endMs": 37415,
+   "timestampMs": 37100,
+   "confidence": null
+  },
+  {
+   "text": " He gives",
+   "startMs": 37415,
+   "endMs": 37919,
+   "timestampMs": 37415,
+   "confidence": null
+  },
+  {
+   "text": " away so",
+   "startMs": 37919,
+   "endMs": 38381,
+   "timestampMs": 37919,
+   "confidence": null
+  },
+  {
+   "text": " much,",
+   "startMs": 38381,
+   "endMs": 38654,
+   "timestampMs": 38381,
+   "confidence": null
+  },
+  {
+   "text": " he runs out",
+   "startMs": 38654,
+   "endMs": 39348,
+   "timestampMs": 38654,
+   "confidence": null
+  },
+  {
+   "text": " of money.",
+   "startMs": 39348,
+   "endMs": 39852,
+   "timestampMs": 39348,
+   "confidence": null
+  },
+  {
+   "text": " So the",
+   "startMs": 40022,
+   "endMs": 40450,
+   "timestampMs": 40022,
+   "confidence": null
+  },
+  {
+   "text": " richest king",
+   "startMs": 40450,
+   "endMs": 41136,
+   "timestampMs": 40450,
+   "confidence": null
+  },
+  {
+   "text": " on Earth has",
+   "startMs": 41136,
+   "endMs": 41886,
+   "timestampMs": 41136,
+   "confidence": null
+  },
+  {
+   "text": " to borrow",
+   "startMs": 41886,
+   "endMs": 42444,
+   "timestampMs": 41886,
+   "confidence": null
+  },
+  {
+   "text": " from the",
+   "startMs": 42444,
+   "endMs": 42958,
+   "timestampMs": 42444,
+   "confidence": null
+  },
+  {
+   "text": " merchants he",
+   "startMs": 42958,
+   "endMs": 43644,
+   "timestampMs": 42958,
+   "confidence": null
+  },
+  {
+   "text": " just made",
+   "startMs": 43644,
+   "endMs": 44201,
+   "timestampMs": 43644,
+   "confidence": null
+  },
+  {
+   "text": " rich.",
+   "startMs": 44201,
+   "endMs": 44480,
+   "timestampMs": 44201,
+   "confidence": null
+  },
+  {
+   "text": " Pleasure",
+   "startMs": 44650,
+   "endMs": 45021,
+   "timestampMs": 44650,
+   "confidence": null
+  },
+  {
+   "text": " doing",
+   "startMs": 45021,
+   "endMs": 45286,
+   "timestampMs": 45021,
+   "confidence": null
+  },
+  {
+   "text": " business,",
+   "startMs": 45286,
+   "endMs": 45657,
+   "timestampMs": 45286,
+   "confidence": null
+  },
+  {
+   "text": " Your",
+   "startMs": 45657,
+   "endMs": 45886,
+   "timestampMs": 45657,
+   "confidence": null
+  },
+  {
+   "text": " Majesty!",
+   "startMs": 45886,
+   "endMs": 46222,
+   "timestampMs": 45886,
+   "confidence": null
+  },
+  {
+   "text": " He crashed",
+   "startMs": 46392,
+   "endMs": 46939,
+   "timestampMs": 46392,
+   "confidence": null
+  },
+  {
+   "text": " the price of",
+   "startMs": 46939,
+   "endMs": 47623,
+   "timestampMs": 46939,
+   "confidence": null
+  },
+  {
+   "text": " gold,",
+   "startMs": 47623,
+   "endMs": 47877,
+   "timestampMs": 47623,
+   "confidence": null
+  },
+  {
+   "text": " and still",
+   "startMs": 47877,
+   "endMs": 48385,
+   "timestampMs": 47877,
+   "confidence": null
+  },
+  {
+   "text": " went home in",
+   "startMs": 48385,
+   "endMs": 49069,
+   "timestampMs": 48385,
+   "confidence": null
+  },
+  {
+   "text": " debt.",
+   "startMs": 49069,
+   "endMs": 49324,
+   "timestampMs": 49069,
+   "confidence": null
+  }
+ ]
+}

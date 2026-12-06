@@ -1,0 +1,728 @@
+{
+ "durationMs": 49105,
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1671, a man stole the king's crown. And the king gave him a reward.",
+   "voice": "nf",
+   "startMs": 0,
+   "endMs": 5204
+  },
+  {
+   "i": 1,
+   "text": "You see, Colonel Thomas Blood dresses up as a priest and befriends the old jewel keeper at the Tower of London.",
+   "voice": "nf",
+   "startMs": 5374,
+   "endMs": 11517
+  },
+  {
+   "i": 2,
+   "text": "He even offers to marry his nephew to the keeper's daughter.",
+   "voice": "nf",
+   "startMs": 11687,
+   "endMs": 14661
+  },
+  {
+   "i": 3,
+   "text": "So the happy old man shows them the crown jewels.",
+   "voice": "nf",
+   "startMs": 14831,
+   "endMs": 17547
+  },
+  {
+   "i": 4,
+   "text": "Big mistake. Bonk!",
+   "voice": "nf",
+   "startMs": 17717,
+   "endMs": 18906
+  },
+  {
+   "i": 5,
+   "text": "They flatten the crown with a mallet, stuff the orb down their pants, and saw the sceptre in half.",
+   "voice": "nf",
+   "startMs": 19076,
+   "endMs": 23963
+  },
+  {
+   "i": 6,
+   "text": "But the keeper's son walks in at that exact moment.",
+   "voice": "nf",
+   "startMs": 24133,
+   "endMs": 26564
+  },
+  {
+   "i": 7,
+   "text": "Blood runs for the gate, gets tackled, and yells:",
+   "voice": "nf",
+   "startMs": 26734,
+   "endMs": 29309
+  },
+  {
+   "i": 8,
+   "text": "It was a gallant attempt! It was for a crown!",
+   "voice": "blood",
+   "startMs": 29389,
+   "endMs": 31940
+  },
+  {
+   "i": 9,
+   "text": "Then he demands to see the king. And King Charles the Second actually meets him.",
+   "voice": "nf",
+   "startMs": 32110,
+   "endMs": 36355
+  },
+  {
+   "i": 10,
+   "text": "What if I should give you your life?",
+   "voice": "king",
+   "startMs": 36525,
+   "endMs": 38406
+  },
+  {
+   "i": 11,
+   "text": "I would endeavour to deserve it, Sire!",
+   "voice": "blood",
+   "startMs": 38576,
+   "endMs": 40542
+  },
+  {
+   "i": 12,
+   "text": "The king pardons him, and gives him land in Ireland worth five hundred pounds a year.",
+   "voice": "nf",
+   "startMs": 40712,
+   "endMs": 45313
+  },
+  {
+   "i": 13,
+   "text": "He stole the king's crown. And the king paid him for it.",
+   "voice": "nf",
+   "startMs": 45483,
+   "endMs": 48335
+  }
+ ],
+ "captions": [
+  {
+   "text": " In 1671,",
+   "startMs": 0,
+   "endMs": 1283,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " a man stole",
+   "startMs": 1283,
+   "endMs": 2096,
+   "timestampMs": 1283,
+   "confidence": null
+  },
+  {
+   "text": " the king's",
+   "startMs": 2096,
+   "endMs": 2787,
+   "timestampMs": 2096,
+   "confidence": null
+  },
+  {
+   "text": " crown.",
+   "startMs": 2787,
+   "endMs": 3157,
+   "timestampMs": 2787,
+   "confidence": null
+  },
+  {
+   "text": " And the king",
+   "startMs": 3157,
+   "endMs": 4020,
+   "timestampMs": 3157,
+   "confidence": null
+  },
+  {
+   "text": " gave him a",
+   "startMs": 4020,
+   "endMs": 4785,
+   "timestampMs": 4020,
+   "confidence": null
+  },
+  {
+   "text": " reward.",
+   "startMs": 4785,
+   "endMs": 5204,
+   "timestampMs": 4785,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 5374,
+   "endMs": 5852,
+   "timestampMs": 5374,
+   "confidence": null
+  },
+  {
+   "text": " Colonel",
+   "startMs": 5852,
+   "endMs": 6264,
+   "timestampMs": 5852,
+   "confidence": null
+  },
+  {
+   "text": " Thomas Blood",
+   "startMs": 6264,
+   "endMs": 6959,
+   "timestampMs": 6264,
+   "confidence": null
+  },
+  {
+   "text": " dresses up",
+   "startMs": 6959,
+   "endMs": 7566,
+   "timestampMs": 6959,
+   "confidence": null
+  },
+  {
+   "text": " as a priest",
+   "startMs": 7566,
+   "endMs": 8283,
+   "timestampMs": 7566,
+   "confidence": null
+  },
+  {
+   "text": " and",
+   "startMs": 8283,
+   "endMs": 8522,
+   "timestampMs": 8283,
+   "confidence": null
+  },
+  {
+   "text": " befriends",
+   "startMs": 8522,
+   "endMs": 9021,
+   "timestampMs": 8522,
+   "confidence": null
+  },
+  {
+   "text": " the old",
+   "startMs": 9021,
+   "endMs": 9498,
+   "timestampMs": 9021,
+   "confidence": null
+  },
+  {
+   "text": " jewel keeper",
+   "startMs": 9498,
+   "endMs": 10193,
+   "timestampMs": 9498,
+   "confidence": null
+  },
+  {
+   "text": " at the Tower",
+   "startMs": 10193,
+   "endMs": 10953,
+   "timestampMs": 10193,
+   "confidence": null
+  },
+  {
+   "text": " of London.",
+   "startMs": 10953,
+   "endMs": 11517,
+   "timestampMs": 10953,
+   "confidence": null
+  },
+  {
+   "text": " He even",
+   "startMs": 11687,
+   "endMs": 12115,
+   "timestampMs": 11687,
+   "confidence": null
+  },
+  {
+   "text": " offers to",
+   "startMs": 12115,
+   "endMs": 12620,
+   "timestampMs": 12115,
+   "confidence": null
+  },
+  {
+   "text": " marry his",
+   "startMs": 12620,
+   "endMs": 13126,
+   "timestampMs": 12620,
+   "confidence": null
+  },
+  {
+   "text": " nephew to",
+   "startMs": 13126,
+   "endMs": 13631,
+   "timestampMs": 13126,
+   "confidence": null
+  },
+  {
+   "text": " the keeper's",
+   "startMs": 13631,
+   "endMs": 14253,
+   "timestampMs": 13631,
+   "confidence": null
+  },
+  {
+   "text": " daughter.",
+   "startMs": 14253,
+   "endMs": 14661,
+   "timestampMs": 14253,
+   "confidence": null
+  },
+  {
+   "text": " So the happy",
+   "startMs": 14831,
+   "endMs": 15574,
+   "timestampMs": 14831,
+   "confidence": null
+  },
+  {
+   "text": " old man",
+   "startMs": 15574,
+   "endMs": 16041,
+   "timestampMs": 15574,
+   "confidence": null
+  },
+  {
+   "text": " shows them",
+   "startMs": 16041,
+   "endMs": 16635,
+   "timestampMs": 16041,
+   "confidence": null
+  },
+  {
+   "text": " the crown",
+   "startMs": 16635,
+   "endMs": 17186,
+   "timestampMs": 16635,
+   "confidence": null
+  },
+  {
+   "text": " jewels.",
+   "startMs": 17186,
+   "endMs": 17547,
+   "timestampMs": 17186,
+   "confidence": null
+  },
+  {
+   "text": " Big mistake.",
+   "startMs": 17717,
+   "endMs": 18546,
+   "timestampMs": 17717,
+   "confidence": null
+  },
+  {
+   "text": " Bonk!",
+   "startMs": 18546,
+   "endMs": 18906,
+   "timestampMs": 18546,
+   "confidence": null
+  },
+  {
+   "text": " They flatten",
+   "startMs": 19076,
+   "endMs": 19704,
+   "timestampMs": 19076,
+   "confidence": null
+  },
+  {
+   "text": " the crown",
+   "startMs": 19704,
+   "endMs": 20214,
+   "timestampMs": 19704,
+   "confidence": null
+  },
+  {
+   "text": " with a",
+   "startMs": 20214,
+   "endMs": 20607,
+   "timestampMs": 20214,
+   "confidence": null
+  },
+  {
+   "text": " mallet,",
+   "startMs": 20607,
+   "endMs": 20941,
+   "timestampMs": 20607,
+   "confidence": null
+  },
+  {
+   "text": " stuff the",
+   "startMs": 20941,
+   "endMs": 21451,
+   "timestampMs": 20941,
+   "confidence": null
+  },
+  {
+   "text": " orb down",
+   "startMs": 21451,
+   "endMs": 21922,
+   "timestampMs": 21451,
+   "confidence": null
+  },
+  {
+   "text": " their pants,",
+   "startMs": 21922,
+   "endMs": 22511,
+   "timestampMs": 21922,
+   "confidence": null
+  },
+  {
+   "text": " and saw the",
+   "startMs": 22511,
+   "endMs": 23159,
+   "timestampMs": 22511,
+   "confidence": null
+  },
+  {
+   "text": " sceptre in",
+   "startMs": 23159,
+   "endMs": 23708,
+   "timestampMs": 23159,
+   "confidence": null
+  },
+  {
+   "text": " half.",
+   "startMs": 23708,
+   "endMs": 23963,
+   "timestampMs": 23708,
+   "confidence": null
+  },
+  {
+   "text": " But the",
+   "startMs": 24133,
+   "endMs": 24539,
+   "timestampMs": 24133,
+   "confidence": null
+  },
+  {
+   "text": " keeper's son",
+   "startMs": 24539,
+   "endMs": 25128,
+   "timestampMs": 24539,
+   "confidence": null
+  },
+  {
+   "text": " walks in at",
+   "startMs": 25128,
+   "endMs": 25735,
+   "timestampMs": 25128,
+   "confidence": null
+  },
+  {
+   "text": " that exact",
+   "startMs": 25735,
+   "endMs": 26251,
+   "timestampMs": 25735,
+   "confidence": null
+  },
+  {
+   "text": " moment.",
+   "startMs": 26251,
+   "endMs": 26564,
+   "timestampMs": 26251,
+   "confidence": null
+  },
+  {
+   "text": " Blood runs",
+   "startMs": 26734,
+   "endMs": 27330,
+   "timestampMs": 26734,
+   "confidence": null
+  },
+  {
+   "text": " for the",
+   "startMs": 27330,
+   "endMs": 27798,
+   "timestampMs": 27330,
+   "confidence": null
+  },
+  {
+   "text": " gate,",
+   "startMs": 27798,
+   "endMs": 28075,
+   "timestampMs": 27798,
+   "confidence": null
+  },
+  {
+   "text": " gets",
+   "startMs": 28075,
+   "endMs": 28351,
+   "timestampMs": 28075,
+   "confidence": null
+  },
+  {
+   "text": " tackled,",
+   "startMs": 28351,
+   "endMs": 28755,
+   "timestampMs": 28351,
+   "confidence": null
+  },
+  {
+   "text": " and yells:",
+   "startMs": 28755,
+   "endMs": 29309,
+   "timestampMs": 28755,
+   "confidence": null
+  },
+  {
+   "text": " It was a",
+   "startMs": 29389,
+   "endMs": 29972,
+   "timestampMs": 29389,
+   "confidence": null
+  },
+  {
+   "text": " gallant",
+   "startMs": 29972,
+   "endMs": 30383,
+   "timestampMs": 29972,
+   "confidence": null
+  },
+  {
+   "text": " attempt!",
+   "startMs": 30383,
+   "endMs": 30794,
+   "timestampMs": 30383,
+   "confidence": null
+  },
+  {
+   "text": " It was for",
+   "startMs": 30794,
+   "endMs": 31464,
+   "timestampMs": 30794,
+   "confidence": null
+  },
+  {
+   "text": " a crown!",
+   "startMs": 31464,
+   "endMs": 31940,
+   "timestampMs": 31464,
+   "confidence": null
+  },
+  {
+   "text": " Then he",
+   "startMs": 32110,
+   "endMs": 32570,
+   "timestampMs": 32110,
+   "confidence": null
+  },
+  {
+   "text": " demands to",
+   "startMs": 32570,
+   "endMs": 33155,
+   "timestampMs": 32570,
+   "confidence": null
+  },
+  {
+   "text": " see the",
+   "startMs": 33155,
+   "endMs": 33615,
+   "timestampMs": 33155,
+   "confidence": null
+  },
+  {
+   "text": " king.",
+   "startMs": 33615,
+   "endMs": 33887,
+   "timestampMs": 33615,
+   "confidence": null
+  },
+  {
+   "text": " And King",
+   "startMs": 33887,
+   "endMs": 34389,
+   "timestampMs": 33887,
+   "confidence": null
+  },
+  {
+   "text": " Charles the",
+   "startMs": 34389,
+   "endMs": 35017,
+   "timestampMs": 34389,
+   "confidence": null
+  },
+  {
+   "text": " Second",
+   "startMs": 35017,
+   "endMs": 35372,
+   "timestampMs": 35017,
+   "confidence": null
+  },
+  {
+   "text": " actually",
+   "startMs": 35372,
+   "endMs": 35811,
+   "timestampMs": 35372,
+   "confidence": null
+  },
+  {
+   "text": " meets him.",
+   "startMs": 35811,
+   "endMs": 36355,
+   "timestampMs": 35811,
+   "confidence": null
+  },
+  {
+   "text": " What if I",
+   "startMs": 36525,
+   "endMs": 37093,
+   "timestampMs": 36525,
+   "confidence": null
+  },
+  {
+   "text": " should give",
+   "startMs": 37093,
+   "endMs": 37681,
+   "timestampMs": 37093,
+   "confidence": null
+  },
+  {
+   "text": " you your",
+   "startMs": 37681,
+   "endMs": 38151,
+   "timestampMs": 37681,
+   "confidence": null
+  },
+  {
+   "text": " life?",
+   "startMs": 38151,
+   "endMs": 38406,
+   "timestampMs": 38151,
+   "confidence": null
+  },
+  {
+   "text": " I would",
+   "startMs": 38576,
+   "endMs": 39031,
+   "timestampMs": 38576,
+   "confidence": null
+  },
+  {
+   "text": " endeavour to",
+   "startMs": 39031,
+   "endMs": 39693,
+   "timestampMs": 39031,
+   "confidence": null
+  },
+  {
+   "text": " deserve it,",
+   "startMs": 39693,
+   "endMs": 40273,
+   "timestampMs": 39693,
+   "confidence": null
+  },
+  {
+   "text": " Sire!",
+   "startMs": 40273,
+   "endMs": 40542,
+   "timestampMs": 40273,
+   "confidence": null
+  },
+  {
+   "text": " The king",
+   "startMs": 40712,
+   "endMs": 41223,
+   "timestampMs": 40712,
+   "confidence": null
+  },
+  {
+   "text": " pardons him,",
+   "startMs": 41223,
+   "endMs": 41862,
+   "timestampMs": 41223,
+   "confidence": null
+  },
+  {
+   "text": " and gives",
+   "startMs": 41862,
+   "endMs": 42416,
+   "timestampMs": 41862,
+   "confidence": null
+  },
+  {
+   "text": " him land in",
+   "startMs": 42416,
+   "endMs": 43119,
+   "timestampMs": 42416,
+   "confidence": null
+  },
+  {
+   "text": " Ireland",
+   "startMs": 43119,
+   "endMs": 43523,
+   "timestampMs": 43119,
+   "confidence": null
+  },
+  {
+   "text": " worth five",
+   "startMs": 43523,
+   "endMs": 44120,
+   "timestampMs": 43523,
+   "confidence": null
+  },
+  {
+   "text": " hundred",
+   "startMs": 44120,
+   "endMs": 44525,
+   "timestampMs": 44120,
+   "confidence": null
+  },
+  {
+   "text": " pounds a",
+   "startMs": 44525,
+   "endMs": 45036,
+   "timestampMs": 44525,
+   "confidence": null
+  },
+  {
+   "text": " year.",
+   "startMs": 45036,
+   "endMs": 45313,
+   "timestampMs": 45036,
+   "confidence": null
+  },
+  {
+   "text": " He stole the",
+   "startMs": 45483,
+   "endMs": 46166,
+   "timestampMs": 45483,
+   "confidence": null
+  },
+  {
+   "text": " king's",
+   "startMs": 46166,
+   "endMs": 46499,
+   "timestampMs": 46166,
+   "confidence": null
+  },
+  {
+   "text": " crown.",
+   "startMs": 46499,
+   "endMs": 46792,
+   "timestampMs": 46499,
+   "confidence": null
+  },
+  {
+   "text": " And the king",
+   "startMs": 46792,
+   "endMs": 47475,
+   "timestampMs": 46792,
+   "confidence": null
+  },
+  {
+   "text": " paid him for",
+   "startMs": 47475,
+   "endMs": 48159,
+   "timestampMs": 47475,
+   "confidence": null
+  },
+  {
+   "text": " it.",
+   "startMs": 48159,
+   "endMs": 48335,
+   "timestampMs": 48159,
+   "confidence": null
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+name: Render daily Short
+
+on:
+  push:
+    branches: [main]
+    paths: ["stories/**/story.json"]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Story folder to render (empty = newest)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Pick the story
+        id: pick
+        run: |
+          SLUG="${{ github.event.inputs.slug }}"
+          if [ -z "$SLUG" ]; then SLUG=$(git diff --name-only HEAD~1 HEAD -- 'stories/*/story.json' | head -1 | cut -d/ -f2); fi
+          if [ -z "$SLUG" ]; then SLUG=$(ls stories | grep -E '^[0-9]{4}-' | sort | tail -1); fi
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          echo "Rendering $SLUG"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          npm ci
+          pip install kokoro-onnx soundfile numpy scipy
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg
+
+      - name: Kokoro voice model (cached)
+        uses: actions/cache@v4
+        with:
+          path: kokoro
+          key: kokoro-v1.0
+
+      - name: Download Kokoro model if missing
+        run: |
+          mkdir -p kokoro
+          [ -f kokoro/kokoro.int8.onnx ] || curl -fsSL -o kokoro/kokoro.int8.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx
+          [ -f kokoro/voices.bin ] || curl -fsSL -o kokoro/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+
+      - name: Validate story
+        run: node tools/validate_story.mjs "stories/${{ steps.pick.outputs.slug }}/story.json"
+
+      - name: Voice, music, sound effects, mix
+        run: |
+          cp "stories/${{ steps.pick.outputs.slug }}/story.json" src/data/story.json
+          python3 tools/story_voice.py kokoro
+          python3 tools/voice_env.py story
+          python3 tools/story_audio.py
+          bash tools/story_mix.sh
+
+      - name: Render (3D, ~60-80 min on 2 CPUs)
+        run: |
+          mkdir -p out
+          npx remotion render src/story/index.ts StoryShort "out/${{ steps.pick.outputs.slug }}.mp4" \
+            --gl=swangle --browser-executable="$(which google-chrome)" --concurrency=2 --crf 20 --timeout=120000
+
+      - name: Thumbnail frame
+        run: ffmpeg -y -loglevel error -ss 1.5 -i "out/${{ steps.pick.outputs.slug }}.mp4" -frames:v 1 "out/${{ steps.pick.outputs.slug }}-frame.jpg"
+
+      - name: Publish as a GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SLUG="${{ steps.pick.outputs.slug }}"
+          node tools/release_notes.mjs "stories/$SLUG/story.json" > out/notes.md
+          TITLE=$(node -e "console.log(JSON.parse(require('fs').readFileSync('stories/$SLUG/story.json')).meta.title)")
+          gh release delete "$SLUG" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$SLUG" "out/$SLUG.mp4" "out/$SLUG-frame.jpg" --title "$SLUG — $TITLE" --notes-file out/notes.md
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ steps.pick.outputs.slug }}
+          path: out/
+          retention-days: 14

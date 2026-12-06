@@ -1,0 +1,728 @@
+{
+ "durationMs": 53262,
+ "lines": [
+  {
+   "i": 0,
+   "text": "He said one flood carved an entire desert.",
+   "voice": "n",
+   "startMs": 0,
+   "endMs": 2232
+  },
+  {
+   "i": 1,
+   "text": "Geologists laughed at him for forty years.",
+   "voice": "n",
+   "startMs": 2402,
+   "endMs": 4797
+  },
+  {
+   "i": 2,
+   "text": "You see, back in 1923, Harlen Bretz found something strange in Washington State.",
+   "voice": "n",
+   "startMs": 4967,
+   "endMs": 10389
+  },
+  {
+   "i": 3,
+   "text": "Dry waterfalls. Giant ripples. Boulders in the middle of nowhere.",
+   "voice": "n",
+   "startMs": 10559,
+   "endMs": 14470
+  },
+  {
+   "i": 4,
+   "text": "He said one monster flood made it all, in days.",
+   "voice": "n",
+   "startMs": 14640,
+   "endMs": 17294
+  },
+  {
+   "i": 5,
+   "text": "Floods don't do that!",
+   "voice": "elder",
+   "startMs": 17464,
+   "endMs": 18975
+  },
+  {
+   "i": 6,
+   "text": "Top geologists invited him to a meeting. It was an ambush.",
+   "voice": "n",
+   "startMs": 19145,
+   "endMs": 23009
+  },
+  {
+   "i": 7,
+   "text": "Where would the water come from?",
+   "voice": "elder",
+   "startMs": 23179,
+   "endMs": 25020
+  },
+  {
+   "i": 8,
+   "text": "He went home crushed. His flood became a joke.",
+   "voice": "n",
+   "startMs": 25190,
+   "endMs": 28003
+  },
+  {
+   "i": 9,
+   "text": "Then another geologist found the answer:",
+   "voice": "n",
+   "startMs": 28173,
+   "endMs": 30381
+  },
+  {
+   "i": 10,
+   "text": "a giant lake, held back by a wall of ice two thousand feet high.",
+   "voice": "n",
+   "startMs": 30461,
+   "endMs": 34371
+  },
+  {
+   "i": 11,
+   "text": "When it burst, water raced out at fifty miles an hour.",
+   "voice": "n",
+   "startMs": 34541,
+   "endMs": 37642
+  },
+  {
+   "i": 12,
+   "text": "In 1965, top geologists toured the land and sent him a telegram:",
+   "voice": "n",
+   "startMs": 37812,
+   "endMs": 42555
+  },
+  {
+   "i": 13,
+   "text": "We are all now catastrophists!",
+   "voice": "elder",
+   "startMs": 42635,
+   "endMs": 44863
+  },
+  {
+   "i": 14,
+   "text": "In his late nineties, he got their highest medal.",
+   "voice": "n",
+   "startMs": 45033,
+   "endMs": 47726
+  },
+  {
+   "i": 15,
+   "text": "His only complaint?",
+   "voice": "n",
+   "startMs": 47896,
+   "endMs": 49073
+  },
+  {
+   "i": 16,
+   "text": "All my enemies are dead. I have no one to gloat over.",
+   "voice": "old",
+   "startMs": 49243,
+   "endMs": 52492
+  }
+ ],
+ "captions": [
+  {
+   "text": " He said one",
+   "startMs": 0,
+   "endMs": 682,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " flood carved",
+   "startMs": 682,
+   "endMs": 1343,
+   "timestampMs": 682,
+   "confidence": null
+  },
+  {
+   "text": " an entire",
+   "startMs": 1343,
+   "endMs": 1880,
+   "timestampMs": 1343,
+   "confidence": null
+  },
+  {
+   "text": " desert.",
+   "startMs": 1880,
+   "endMs": 2232,
+   "timestampMs": 1880,
+   "confidence": null
+  },
+  {
+   "text": " Geologists",
+   "startMs": 2402,
+   "endMs": 2972,
+   "timestampMs": 2402,
+   "confidence": null
+  },
+  {
+   "text": " laughed at",
+   "startMs": 2972,
+   "endMs": 3611,
+   "timestampMs": 2972,
+   "confidence": null
+  },
+  {
+   "text": " him for",
+   "startMs": 3611,
+   "endMs": 4112,
+   "timestampMs": 3611,
+   "confidence": null
+  },
+  {
+   "text": " forty years.",
+   "startMs": 4112,
+   "endMs": 4797,
+   "timestampMs": 4112,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 4967,
+   "endMs": 5488,
+   "timestampMs": 4967,
+   "confidence": null
+  },
+  {
+   "text": " back in",
+   "startMs": 5488,
+   "endMs": 6009,
+   "timestampMs": 5488,
+   "confidence": null
+  },
+  {
+   "text": " 1923,",
+   "startMs": 6009,
+   "endMs": 7121,
+   "timestampMs": 6009,
+   "confidence": null
+  },
+  {
+   "text": " Harlen Bretz",
+   "startMs": 7121,
+   "endMs": 7879,
+   "timestampMs": 7121,
+   "confidence": null
+  },
+  {
+   "text": " found",
+   "startMs": 7879,
+   "endMs": 8234,
+   "timestampMs": 7879,
+   "confidence": null
+  },
+  {
+   "text": " something",
+   "startMs": 8234,
+   "endMs": 8779,
+   "timestampMs": 8234,
+   "confidence": null
+  },
+  {
+   "text": " strange in",
+   "startMs": 8779,
+   "endMs": 9442,
+   "timestampMs": 8779,
+   "confidence": null
+  },
+  {
+   "text": " Washington",
+   "startMs": 9442,
+   "endMs": 10034,
+   "timestampMs": 9442,
+   "confidence": null
+  },
+  {
+   "text": " State.",
+   "startMs": 10034,
+   "endMs": 10389,
+   "timestampMs": 10034,
+   "confidence": null
+  },
+  {
+   "text": " Dry",
+   "startMs": 10559,
+   "endMs": 10835,
+   "timestampMs": 10559,
+   "confidence": null
+  },
+  {
+   "text": " waterfalls.",
+   "startMs": 10835,
+   "endMs": 11462,
+   "timestampMs": 10835,
+   "confidence": null
+  },
+  {
+   "text": " Giant",
+   "startMs": 11462,
+   "endMs": 11838,
+   "timestampMs": 11462,
+   "confidence": null
+  },
+  {
+   "text": " ripples.",
+   "startMs": 11838,
+   "endMs": 12314,
+   "timestampMs": 11838,
+   "confidence": null
+  },
+  {
+   "text": " Boulders in",
+   "startMs": 12314,
+   "endMs": 13066,
+   "timestampMs": 12314,
+   "confidence": null
+  },
+  {
+   "text": " the middle",
+   "startMs": 13066,
+   "endMs": 13768,
+   "timestampMs": 13066,
+   "confidence": null
+  },
+  {
+   "text": " of nowhere.",
+   "startMs": 13768,
+   "endMs": 14470,
+   "timestampMs": 13768,
+   "confidence": null
+  },
+  {
+   "text": " He said one",
+   "startMs": 14640,
+   "endMs": 15358,
+   "timestampMs": 14640,
+   "confidence": null
+  },
+  {
+   "text": " monster",
+   "startMs": 15358,
+   "endMs": 15771,
+   "timestampMs": 15358,
+   "confidence": null
+  },
+  {
+   "text": " flood made",
+   "startMs": 15771,
+   "endMs": 16381,
+   "timestampMs": 15771,
+   "confidence": null
+  },
+  {
+   "text": " it all,",
+   "startMs": 16381,
+   "endMs": 16816,
+   "timestampMs": 16381,
+   "confidence": null
+  },
+  {
+   "text": " in days.",
+   "startMs": 16816,
+   "endMs": 17294,
+   "timestampMs": 16816,
+   "confidence": null
+  },
+  {
+   "text": " Floods don't",
+   "startMs": 17464,
+   "endMs": 18359,
+   "timestampMs": 17464,
+   "confidence": null
+  },
+  {
+   "text": " do that!",
+   "startMs": 18359,
+   "endMs": 18975,
+   "timestampMs": 18359,
+   "confidence": null
+  },
+  {
+   "text": " Top",
+   "startMs": 19145,
+   "endMs": 19434,
+   "timestampMs": 19145,
+   "confidence": null
+  },
+  {
+   "text": " geologists",
+   "startMs": 19434,
+   "endMs": 20091,
+   "timestampMs": 19434,
+   "confidence": null
+  },
+  {
+   "text": " invited him",
+   "startMs": 20091,
+   "endMs": 20880,
+   "timestampMs": 20091,
+   "confidence": null
+  },
+  {
+   "text": " to a",
+   "startMs": 20880,
+   "endMs": 21300,
+   "timestampMs": 20880,
+   "confidence": null
+  },
+  {
+   "text": " meeting.",
+   "startMs": 21300,
+   "endMs": 21800,
+   "timestampMs": 21300,
+   "confidence": null
+  },
+  {
+   "text": " It was an",
+   "startMs": 21800,
+   "endMs": 22562,
+   "timestampMs": 21800,
+   "confidence": null
+  },
+  {
+   "text": " ambush.",
+   "startMs": 22562,
+   "endMs": 23009,
+   "timestampMs": 22562,
+   "confidence": null
+  },
+  {
+   "text": " Where would",
+   "startMs": 23179,
+   "endMs": 23853,
+   "timestampMs": 23179,
+   "confidence": null
+  },
+  {
+   "text": " the water",
+   "startMs": 23853,
+   "endMs": 24436,
+   "timestampMs": 23853,
+   "confidence": null
+  },
+  {
+   "text": " come from?",
+   "startMs": 24436,
+   "endMs": 25020,
+   "timestampMs": 24436,
+   "confidence": null
+  },
+  {
+   "text": " He went home",
+   "startMs": 25190,
+   "endMs": 26032,
+   "timestampMs": 25190,
+   "confidence": null
+  },
+  {
+   "text": " crushed.",
+   "startMs": 26032,
+   "endMs": 26489,
+   "timestampMs": 26032,
+   "confidence": null
+  },
+  {
+   "text": " His flood",
+   "startMs": 26489,
+   "endMs": 27114,
+   "timestampMs": 26489,
+   "confidence": null
+  },
+  {
+   "text": " became a",
+   "startMs": 27114,
+   "endMs": 27691,
+   "timestampMs": 27114,
+   "confidence": null
+  },
+  {
+   "text": " joke.",
+   "startMs": 27691,
+   "endMs": 28003,
+   "timestampMs": 27691,
+   "confidence": null
+  },
+  {
+   "text": " Then another",
+   "startMs": 28173,
+   "endMs": 28894,
+   "timestampMs": 28173,
+   "confidence": null
+  },
+  {
+   "text": " geologist",
+   "startMs": 28894,
+   "endMs": 29412,
+   "timestampMs": 28894,
+   "confidence": null
+  },
+  {
+   "text": " found the",
+   "startMs": 29412,
+   "endMs": 29998,
+   "timestampMs": 29412,
+   "confidence": null
+  },
+  {
+   "text": " answer:",
+   "startMs": 29998,
+   "endMs": 30381,
+   "timestampMs": 29998,
+   "confidence": null
+  },
+  {
+   "text": " a giant",
+   "startMs": 30461,
+   "endMs": 30973,
+   "timestampMs": 30461,
+   "confidence": null
+  },
+  {
+   "text": " lake,",
+   "startMs": 30973,
+   "endMs": 31276,
+   "timestampMs": 30973,
+   "confidence": null
+  },
+  {
+   "text": " held back by",
+   "startMs": 31276,
+   "endMs": 32090,
+   "timestampMs": 31276,
+   "confidence": null
+  },
+  {
+   "text": " a wall of",
+   "startMs": 32090,
+   "endMs": 32765,
+   "timestampMs": 32090,
+   "confidence": null
+  },
+  {
+   "text": " ice two",
+   "startMs": 32765,
+   "endMs": 33277,
+   "timestampMs": 32765,
+   "confidence": null
+  },
+  {
+   "text": " thousand",
+   "startMs": 33277,
+   "endMs": 33766,
+   "timestampMs": 33277,
+   "confidence": null
+  },
+  {
+   "text": " feet high.",
+   "startMs": 33766,
+   "endMs": 34371,
+   "timestampMs": 33766,
+   "confidence": null
+  },
+  {
+   "text": " When it",
+   "startMs": 34541,
+   "endMs": 35032,
+   "timestampMs": 34541,
+   "confidence": null
+  },
+  {
+   "text": " burst,",
+   "startMs": 35032,
+   "endMs": 35367,
+   "timestampMs": 35032,
+   "confidence": null
+  },
+  {
+   "text": " water raced",
+   "startMs": 35367,
+   "endMs": 36036,
+   "timestampMs": 35367,
+   "confidence": null
+  },
+  {
+   "text": " out at fifty",
+   "startMs": 36036,
+   "endMs": 36817,
+   "timestampMs": 36036,
+   "confidence": null
+  },
+  {
+   "text": " miles an",
+   "startMs": 36817,
+   "endMs": 37352,
+   "timestampMs": 36817,
+   "confidence": null
+  },
+  {
+   "text": " hour.",
+   "startMs": 37352,
+   "endMs": 37642,
+   "timestampMs": 37352,
+   "confidence": null
+  },
+  {
+   "text": " In 1965,",
+   "startMs": 37812,
+   "endMs": 39097,
+   "timestampMs": 37812,
+   "confidence": null
+  },
+  {
+   "text": " top",
+   "startMs": 39097,
+   "endMs": 39369,
+   "timestampMs": 39097,
+   "confidence": null
+  },
+  {
+   "text": " geologists",
+   "startMs": 39369,
+   "endMs": 39986,
+   "timestampMs": 39369,
+   "confidence": null
+  },
+  {
+   "text": " toured the",
+   "startMs": 39986,
+   "endMs": 40678,
+   "timestampMs": 39986,
+   "confidence": null
+  },
+  {
+   "text": " land and",
+   "startMs": 40678,
+   "endMs": 41271,
+   "timestampMs": 40678,
+   "confidence": null
+  },
+  {
+   "text": " sent him a",
+   "startMs": 41271,
+   "endMs": 42036,
+   "timestampMs": 41271,
+   "confidence": null
+  },
+  {
+   "text": " telegram:",
+   "startMs": 42036,
+   "endMs": 42555,
+   "timestampMs": 42036,
+   "confidence": null
+  },
+  {
+   "text": " We are all",
+   "startMs": 42635,
+   "endMs": 43556,
+   "timestampMs": 42635,
+   "confidence": null
+  },
+  {
+   "text": " now",
+   "startMs": 43556,
+   "endMs": 43883,
+   "timestampMs": 43556,
+   "confidence": null
+  },
+  {
+   "text": " catastrophists!",
+   "startMs": 43883,
+   "endMs": 44863,
+   "timestampMs": 43883,
+   "confidence": null
+  },
+  {
+   "text": " In his late",
+   "startMs": 45033,
+   "endMs": 45756,
+   "timestampMs": 45033,
+   "confidence": null
+  },
+  {
+   "text": " nineties,",
+   "startMs": 45756,
+   "endMs": 46216,
+   "timestampMs": 45756,
+   "confidence": null
+  },
+  {
+   "text": " he got their",
+   "startMs": 46216,
+   "endMs": 46982,
+   "timestampMs": 46216,
+   "confidence": null
+  },
+  {
+   "text": " highest",
+   "startMs": 46982,
+   "endMs": 47398,
+   "timestampMs": 46982,
+   "confidence": null
+  },
+  {
+   "text": " medal.",
+   "startMs": 47398,
+   "endMs": 47726,
+   "timestampMs": 47398,
+   "confidence": null
+  },
+  {
+   "text": " His only",
+   "startMs": 47896,
+   "endMs": 48497,
+   "timestampMs": 47896,
+   "confidence": null
+  },
+  {
+   "text": " complaint?",
+   "startMs": 48497,
+   "endMs": 49073,
+   "timestampMs": 48497,
+   "confidence": null
+  },
+  {
+   "text": " All my",
+   "startMs": 49243,
+   "endMs": 49707,
+   "timestampMs": 49243,
+   "confidence": null
+  },
+  {
+   "text": " enemies are",
+   "startMs": 49707,
+   "endMs": 50403,
+   "timestampMs": 49707,
+   "confidence": null
+  },
+  {
+   "text": " dead.",
+   "startMs": 50403,
+   "endMs": 50705,
+   "timestampMs": 50403,
+   "confidence": null
+  },
+  {
+   "text": " I have no",
+   "startMs": 50705,
+   "endMs": 51378,
+   "timestampMs": 50705,
+   "confidence": null
+  },
+  {
+   "text": " one to gloat",
+   "startMs": 51378,
+   "endMs": 52191,
+   "timestampMs": 51378,
+   "confidence": null
+  },
+  {
+   "text": " over.",
+   "startMs": 52191,
+   "endMs": 52492,
+   "timestampMs": 52191,
+   "confidence": null
+  }
+ ]
+}

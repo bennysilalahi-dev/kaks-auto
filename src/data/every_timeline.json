@@ -1,0 +1,791 @@
+{
+ "durationMs": 55965,
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1695, a pirate pulled off the richest heist on the ocean. And nobody ever caught him.",
+   "voice": "nf",
+   "startMs": 0,
+   "endMs": 6861
+  },
+  {
+   "i": 1,
+   "text": "You see, Henry Every is a sailor on an English ship stuck in a Spanish port, and nobody is getting paid.",
+   "voice": "nf",
+   "startMs": 7031,
+   "endMs": 12896
+  },
+  {
+   "i": 2,
+   "text": "So one night, while the captain is drunk in bed, Every takes the ship.",
+   "voice": "nf",
+   "startMs": 13066,
+   "endMs": 16799
+  },
+  {
+   "i": 3,
+   "text": "Anyone who doesn't want to be a pirate, get in the boat!",
+   "voice": "every",
+   "startMs": 16969,
+   "endMs": 19463
+  },
+  {
+   "i": 4,
+   "text": "He renames her the Fancy and sails all the way to the Indian Ocean.",
+   "voice": "nf",
+   "startMs": 19633,
+   "endMs": 23256
+  },
+  {
+   "i": 5,
+   "text": "There, he spots the Mughal emperor's treasure ship, packed with gold and silver.",
+   "voice": "nf",
+   "startMs": 23426,
+   "endMs": 27449
+  },
+  {
+   "i": 6,
+   "text": "One lucky cannon shot snaps her mainmast. Boom!",
+   "voice": "nf",
+   "startMs": 27619,
+   "endMs": 30544
+  },
+  {
+   "i": 7,
+   "text": "The pirates grab up to six hundred thousand pounds. Every sailor is suddenly rich.",
+   "voice": "nf",
+   "startMs": 30714,
+   "endMs": 35606
+  },
+  {
+   "i": 8,
+   "text": "Now the whole world wants his head. It's the first worldwide manhunt in history.",
+   "voice": "nf",
+   "startMs": 35776,
+   "endMs": 40254
+  },
+  {
+   "i": 9,
+   "text": "So Every sails to the Bahamas and hands the governor a gift. Ivory, cash, and the ship itself.",
+   "voice": "nf",
+   "startMs": 40424,
+   "endMs": 45878
+  },
+  {
+   "i": 10,
+   "text": "Welcome to Nassau, gentlemen!",
+   "voice": "gov",
+   "startMs": 46048,
+   "endMs": 48393
+  },
+  {
+   "i": 11,
+   "text": "Then the crew splits up. Six of them get caught and hanged.",
+   "voice": "nf",
+   "startMs": 48563,
+   "endMs": 51410
+  },
+  {
+   "i": 12,
+   "text": "And Henry Every? He vanishes.",
+   "voice": "nf",
+   "startMs": 51580,
+   "endMs": 53312
+  },
+  {
+   "i": 13,
+   "text": "They never caught him. Or the money.",
+   "voice": "nf",
+   "startMs": 53482,
+   "endMs": 55195
+  }
+ ],
+ "captions": [
+  {
+   "text": " In 1695,",
+   "startMs": 0,
+   "endMs": 677,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " a pirate",
+   "startMs": 677,
+   "endMs": 1415,
+   "timestampMs": 677,
+   "confidence": null
+  },
+  {
+   "text": " pulled off",
+   "startMs": 1415,
+   "endMs": 2277,
+   "timestampMs": 1415,
+   "confidence": null
+  },
+  {
+   "text": " the richest",
+   "startMs": 2277,
+   "endMs": 3200,
+   "timestampMs": 2277,
+   "confidence": null
+  },
+  {
+   "text": " heist on the",
+   "startMs": 3200,
+   "endMs": 4277,
+   "timestampMs": 3200,
+   "confidence": null
+  },
+  {
+   "text": " ocean.",
+   "startMs": 4277,
+   "endMs": 4738,
+   "timestampMs": 4277,
+   "confidence": null
+  },
+  {
+   "text": " And nobody",
+   "startMs": 4738,
+   "endMs": 5600,
+   "timestampMs": 4738,
+   "confidence": null
+  },
+  {
+   "text": " ever caught",
+   "startMs": 5600,
+   "endMs": 6523,
+   "timestampMs": 5600,
+   "confidence": null
+  },
+  {
+   "text": " him.",
+   "startMs": 6523,
+   "endMs": 6861,
+   "timestampMs": 6523,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 7031,
+   "endMs": 7514,
+   "timestampMs": 7031,
+   "confidence": null
+  },
+  {
+   "text": " Henry Every",
+   "startMs": 7514,
+   "endMs": 8173,
+   "timestampMs": 7514,
+   "confidence": null
+  },
+  {
+   "text": " is a sailor",
+   "startMs": 8173,
+   "endMs": 8898,
+   "timestampMs": 8173,
+   "confidence": null
+  },
+  {
+   "text": " on an",
+   "startMs": 8898,
+   "endMs": 9294,
+   "timestampMs": 8898,
+   "confidence": null
+  },
+  {
+   "text": " English ship",
+   "startMs": 9294,
+   "endMs": 9997,
+   "timestampMs": 9294,
+   "confidence": null
+  },
+  {
+   "text": " stuck in a",
+   "startMs": 9997,
+   "endMs": 10677,
+   "timestampMs": 9997,
+   "confidence": null
+  },
+  {
+   "text": " Spanish",
+   "startMs": 10677,
+   "endMs": 11095,
+   "timestampMs": 10677,
+   "confidence": null
+  },
+  {
+   "text": " port,",
+   "startMs": 11095,
+   "endMs": 11380,
+   "timestampMs": 11095,
+   "confidence": null
+  },
+  {
+   "text": " and nobody",
+   "startMs": 11380,
+   "endMs": 11996,
+   "timestampMs": 11380,
+   "confidence": null
+  },
+  {
+   "text": " is getting",
+   "startMs": 11996,
+   "endMs": 12611,
+   "timestampMs": 11996,
+   "confidence": null
+  },
+  {
+   "text": " paid.",
+   "startMs": 12611,
+   "endMs": 12896,
+   "timestampMs": 12611,
+   "confidence": null
+  },
+  {
+   "text": " So one",
+   "startMs": 13066,
+   "endMs": 13486,
+   "timestampMs": 13066,
+   "confidence": null
+  },
+  {
+   "text": " night,",
+   "startMs": 13486,
+   "endMs": 13800,
+   "timestampMs": 13486,
+   "confidence": null
+  },
+  {
+   "text": " while the",
+   "startMs": 13800,
+   "endMs": 14345,
+   "timestampMs": 13800,
+   "confidence": null
+  },
+  {
+   "text": " captain is",
+   "startMs": 14345,
+   "endMs": 14932,
+   "timestampMs": 14345,
+   "confidence": null
+  },
+  {
+   "text": " drunk in",
+   "startMs": 14932,
+   "endMs": 15436,
+   "timestampMs": 14932,
+   "confidence": null
+  },
+  {
+   "text": " bed,",
+   "startMs": 15436,
+   "endMs": 15666,
+   "timestampMs": 15436,
+   "confidence": null
+  },
+  {
+   "text": " Every takes",
+   "startMs": 15666,
+   "endMs": 16295,
+   "timestampMs": 15666,
+   "confidence": null
+  },
+  {
+   "text": " the ship.",
+   "startMs": 16295,
+   "endMs": 16799,
+   "timestampMs": 16295,
+   "confidence": null
+  },
+  {
+   "text": " Anyone who",
+   "startMs": 16969,
+   "endMs": 17447,
+   "timestampMs": 16969,
+   "confidence": null
+  },
+  {
+   "text": " doesn't want",
+   "startMs": 17447,
+   "endMs": 17994,
+   "timestampMs": 17447,
+   "confidence": null
+  },
+  {
+   "text": " to be a",
+   "startMs": 17994,
+   "endMs": 18421,
+   "timestampMs": 17994,
+   "confidence": null
+  },
+  {
+   "text": " pirate,",
+   "startMs": 18421,
+   "endMs": 18711,
+   "timestampMs": 18421,
+   "confidence": null
+  },
+  {
+   "text": " get in the",
+   "startMs": 18711,
+   "endMs": 19241,
+   "timestampMs": 18711,
+   "confidence": null
+  },
+  {
+   "text": " boat!",
+   "startMs": 19241,
+   "endMs": 19463,
+   "timestampMs": 19241,
+   "confidence": null
+  },
+  {
+   "text": " He renames",
+   "startMs": 19633,
+   "endMs": 20210,
+   "timestampMs": 19633,
+   "confidence": null
+  },
+  {
+   "text": " her the",
+   "startMs": 20210,
+   "endMs": 20663,
+   "timestampMs": 20210,
+   "confidence": null
+  },
+  {
+   "text": " Fancy and",
+   "startMs": 20663,
+   "endMs": 21198,
+   "timestampMs": 20663,
+   "confidence": null
+  },
+  {
+   "text": " sails all",
+   "startMs": 21198,
+   "endMs": 21733,
+   "timestampMs": 21198,
+   "confidence": null
+  },
+  {
+   "text": " the way to",
+   "startMs": 21733,
+   "endMs": 22371,
+   "timestampMs": 21733,
+   "confidence": null
+  },
+  {
+   "text": " the Indian",
+   "startMs": 22371,
+   "endMs": 22948,
+   "timestampMs": 22371,
+   "confidence": null
+  },
+  {
+   "text": " Ocean.",
+   "startMs": 22948,
+   "endMs": 23256,
+   "timestampMs": 22948,
+   "confidence": null
+  },
+  {
+   "text": " There,",
+   "startMs": 23426,
+   "endMs": 23736,
+   "timestampMs": 23426,
+   "confidence": null
+  },
+  {
+   "text": " he spots the",
+   "startMs": 23736,
+   "endMs": 24458,
+   "timestampMs": 23736,
+   "confidence": null
+  },
+  {
+   "text": " Mughal",
+   "startMs": 24458,
+   "endMs": 24809,
+   "timestampMs": 24458,
+   "confidence": null
+  },
+  {
+   "text": " emperor's",
+   "startMs": 24809,
+   "endMs": 25283,
+   "timestampMs": 24809,
+   "confidence": null
+  },
+  {
+   "text": " treasure",
+   "startMs": 25283,
+   "endMs": 25716,
+   "timestampMs": 25283,
+   "confidence": null
+  },
+  {
+   "text": " ship,",
+   "startMs": 25716,
+   "endMs": 25985,
+   "timestampMs": 25716,
+   "confidence": null
+  },
+  {
+   "text": " packed with",
+   "startMs": 25985,
+   "endMs": 26603,
+   "timestampMs": 25985,
+   "confidence": null
+  },
+  {
+   "text": " gold and",
+   "startMs": 26603,
+   "endMs": 27098,
+   "timestampMs": 26603,
+   "confidence": null
+  },
+  {
+   "text": " silver.",
+   "startMs": 27098,
+   "endMs": 27449,
+   "timestampMs": 27098,
+   "confidence": null
+  },
+  {
+   "text": " One lucky",
+   "startMs": 27619,
+   "endMs": 28275,
+   "timestampMs": 27619,
+   "confidence": null
+  },
+  {
+   "text": " cannon shot",
+   "startMs": 28275,
+   "endMs": 29031,
+   "timestampMs": 28275,
+   "confidence": null
+  },
+  {
+   "text": " snaps her",
+   "startMs": 29031,
+   "endMs": 29686,
+   "timestampMs": 29031,
+   "confidence": null
+  },
+  {
+   "text": " mainmast.",
+   "startMs": 29686,
+   "endMs": 30216,
+   "timestampMs": 29686,
+   "confidence": null
+  },
+  {
+   "text": " Boom!",
+   "startMs": 30216,
+   "endMs": 30544,
+   "timestampMs": 30216,
+   "confidence": null
+  },
+  {
+   "text": " The pirates",
+   "startMs": 30714,
+   "endMs": 31433,
+   "timestampMs": 30714,
+   "confidence": null
+  },
+  {
+   "text": " grab up to",
+   "startMs": 31433,
+   "endMs": 32176,
+   "timestampMs": 31433,
+   "confidence": null
+  },
+  {
+   "text": " six hundred",
+   "startMs": 32176,
+   "endMs": 32896,
+   "timestampMs": 32176,
+   "confidence": null
+  },
+  {
+   "text": " thousand",
+   "startMs": 32896,
+   "endMs": 33399,
+   "timestampMs": 32896,
+   "confidence": null
+  },
+  {
+   "text": " pounds.",
+   "startMs": 33399,
+   "endMs": 33807,
+   "timestampMs": 33399,
+   "confidence": null
+  },
+  {
+   "text": " Every sailor",
+   "startMs": 33807,
+   "endMs": 34574,
+   "timestampMs": 33807,
+   "confidence": null
+  },
+  {
+   "text": " is suddenly",
+   "startMs": 34574,
+   "endMs": 35294,
+   "timestampMs": 34574,
+   "confidence": null
+  },
+  {
+   "text": " rich.",
+   "startMs": 35294,
+   "endMs": 35606,
+   "timestampMs": 35294,
+   "confidence": null
+  },
+  {
+   "text": " Now the",
+   "startMs": 35776,
+   "endMs": 36268,
+   "timestampMs": 35776,
+   "confidence": null
+  },
+  {
+   "text": " whole world",
+   "startMs": 36268,
+   "endMs": 36940,
+   "timestampMs": 36268,
+   "confidence": null
+  },
+  {
+   "text": " wants his",
+   "startMs": 36940,
+   "endMs": 37522,
+   "timestampMs": 36940,
+   "confidence": null
+  },
+  {
+   "text": " head.",
+   "startMs": 37522,
+   "endMs": 37813,
+   "timestampMs": 37522,
+   "confidence": null
+  },
+  {
+   "text": " It's the",
+   "startMs": 37813,
+   "endMs": 38350,
+   "timestampMs": 37813,
+   "confidence": null
+  },
+  {
+   "text": " first",
+   "startMs": 38350,
+   "endMs": 38686,
+   "timestampMs": 38350,
+   "confidence": null
+  },
+  {
+   "text": " worldwide",
+   "startMs": 38686,
+   "endMs": 39201,
+   "timestampMs": 38686,
+   "confidence": null
+  },
+  {
+   "text": " manhunt in",
+   "startMs": 39201,
+   "endMs": 39828,
+   "timestampMs": 39201,
+   "confidence": null
+  },
+  {
+   "text": " history.",
+   "startMs": 39828,
+   "endMs": 40254,
+   "timestampMs": 39828,
+   "confidence": null
+  },
+  {
+   "text": " So Every",
+   "startMs": 40424,
+   "endMs": 40978,
+   "timestampMs": 40424,
+   "confidence": null
+  },
+  {
+   "text": " sails to the",
+   "startMs": 40978,
+   "endMs": 41787,
+   "timestampMs": 40978,
+   "confidence": null
+  },
+  {
+   "text": " Bahamas and",
+   "startMs": 41787,
+   "endMs": 42481,
+   "timestampMs": 41787,
+   "confidence": null
+  },
+  {
+   "text": " hands the",
+   "startMs": 42481,
+   "endMs": 43082,
+   "timestampMs": 42481,
+   "confidence": null
+  },
+  {
+   "text": " governor a",
+   "startMs": 43082,
+   "endMs": 43729,
+   "timestampMs": 43082,
+   "confidence": null
+  },
+  {
+   "text": " gift.",
+   "startMs": 43729,
+   "endMs": 44029,
+   "timestampMs": 43729,
+   "confidence": null
+  },
+  {
+   "text": " Ivory,",
+   "startMs": 44029,
+   "endMs": 44376,
+   "timestampMs": 44029,
+   "confidence": null
+  },
+  {
+   "text": " cash,",
+   "startMs": 44376,
+   "endMs": 44676,
+   "timestampMs": 44376,
+   "confidence": null
+  },
+  {
+   "text": " and the ship",
+   "startMs": 44676,
+   "endMs": 45485,
+   "timestampMs": 44676,
+   "confidence": null
+  },
+  {
+   "text": " itself.",
+   "startMs": 45485,
+   "endMs": 45878,
+   "timestampMs": 45485,
+   "confidence": null
+  },
+  {
+   "text": " Welcome to",
+   "startMs": 46048,
+   "endMs": 47014,
+   "timestampMs": 46048,
+   "confidence": null
+  },
+  {
+   "text": " Nassau,",
+   "startMs": 47014,
+   "endMs": 47600,
+   "timestampMs": 47014,
+   "confidence": null
+  },
+  {
+   "text": " gentlemen!",
+   "startMs": 47600,
+   "endMs": 48393,
+   "timestampMs": 47600,
+   "confidence": null
+  },
+  {
+   "text": " Then the",
+   "startMs": 48563,
+   "endMs": 49012,
+   "timestampMs": 48563,
+   "confidence": null
+  },
+  {
+   "text": " crew splits",
+   "startMs": 49012,
+   "endMs": 49574,
+   "timestampMs": 49012,
+   "confidence": null
+  },
+  {
+   "text": " up.",
+   "startMs": 49574,
+   "endMs": 49743,
+   "timestampMs": 49574,
+   "confidence": null
+  },
+  {
+   "text": " Six of them",
+   "startMs": 49743,
+   "endMs": 50361,
+   "timestampMs": 49743,
+   "confidence": null
+  },
+  {
+   "text": " get caught",
+   "startMs": 50361,
+   "endMs": 50886,
+   "timestampMs": 50361,
+   "confidence": null
+  },
+  {
+   "text": " and hanged.",
+   "startMs": 50886,
+   "endMs": 51410,
+   "timestampMs": 50886,
+   "confidence": null
+  },
+  {
+   "text": " And Henry",
+   "startMs": 51580,
+   "endMs": 52214,
+   "timestampMs": 51580,
+   "confidence": null
+  },
+  {
+   "text": " Every?",
+   "startMs": 52214,
+   "endMs": 52580,
+   "timestampMs": 52214,
+   "confidence": null
+  },
+  {
+   "text": " He vanishes.",
+   "startMs": 52580,
+   "endMs": 53312,
+   "timestampMs": 52580,
+   "confidence": null
+  },
+  {
+   "text": " They never",
+   "startMs": 53482,
+   "endMs": 54009,
+   "timestampMs": 53482,
+   "confidence": null
+  },
+  {
+   "text": " caught him.",
+   "startMs": 54009,
+   "endMs": 54536,
+   "timestampMs": 54009,
+   "confidence": null
+  },
+  {
+   "text": " Or the",
+   "startMs": 54536,
+   "endMs": 54913,
+   "timestampMs": 54536,
+   "confidence": null
+  },
+  {
+   "text": " money.",
+   "startMs": 54913,
+   "endMs": 55195,
+   "timestampMs": 54913,
+   "confidence": null
+  }
+ ]
+}

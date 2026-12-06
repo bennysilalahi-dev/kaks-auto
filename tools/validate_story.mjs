@@ -1,0 +1,87 @@
+// Checks a story.json against the engine's rules before it is pushed (no dependencies).
+// usage: node tools/validate_story.mjs stories/<slug>/story.json
+import fs from "node:fs";
+import path from "node:path";
+
+const file = process.argv[2];
+const S = JSON.parse(fs.readFileSync(file, "utf8"));
+const P = JSON.parse(fs.readFileSync(path.resolve("src/story/presets.json"), "utf8"));
+const errs = [], warns = [];
+const E = (m) => errs.push(m), W = (m) => warns.push(m);
+
+const MOODS = ["celtic", "arabian", "pirate", "epic", "tudor", "mystery", "asian"];
+const BEATS = ["hook", "context", "tension", "hit", "silence", "comic", "action", "triumph", "twist", "warm", "calm"];
+const CAMS = ["drone", "wide", "medium", "close", "low", "high", "orbit", "push", "ots", "topdown"];
+const EXPR = ["neutral", "smug", "angry", "shocked", "happy", "sneaky", "worried", "dazed", "determined", "love", "shout", "grin", "sideeye", "wink"];
+const POSES = ["idle", "hips", "wave", "point", "pointFwd", "cheer", "carry", "present", "give", "grab", "shrug", "armsUp", "sneaky", "chin", "shout", "bow", "handshake", "hold", "facepalm", "heart"];
+const DO = ["idle", "talk", "walk", "run", "cheer", "climb", "descend", "sit"];
+const HOLD = ["sword", "apple", "rock", "lantern", "flower", "staff", "gold", "goblet", "pouch", "scroll", "crown", "torch"];
+const PROPS = ["chest", "coins", "goldbars", "camel", "barrel", "cannon", "tent", "parasol", "crate"];
+const TEXT = ["word", "tag", "plaque", "label", "flashback"];
+const HATS = ["parson", "crown", "plume", "bandana", "cap", "bonnet", "tudor", "tricorn", "nightcap", "turban", "kufi", "wrap", "beanie", "helm", "kettle", "leather", "kerchief", "none"];
+const HAIR = ["wig", "bald", "bun", "messy", "short", "none"];
+const VOICES = ["af_heart", "af_bella", "af_nicole", "af_sarah", "af_sky", "am_adam", "am_echo", "am_eric", "am_fenrir", "am_liam", "am_michael", "am_onyx", "am_puck", "bf_alice", "bf_emma", "bf_isabella", "bf_lily", "bm_daniel", "bm_fable", "bm_george", "bm_lewis"];
+const SFX = ["whoosh", "crack", "clink", "clang", "sword", "unsheathe", "cheer", "crowd", "laugh", "crowdlaugh", "gasp", "steps", "creak", "wind", "waves", "gull", "coins", "boom", "cannon", "splash", "door", "scratch", "pop", "boing", "thud", "fire", "rain", "owl", "sigh", "tweet", "drums", "climb", "heartbeat", "riser"];
+const HEX = /^#[0-9A-Fa-f]{6}$/;
+
+if (!/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(S.slug ?? "") && S.slug !== "_test") E("slug must look like 2026-12-08-short-topic");
+if (!MOODS.includes(S.mood)) E(`mood must be one of ${MOODS}`);
+for (const k of ["title", "description", "tags", "sources"]) if (!S.meta?.[k]) E(`meta.${k} missing`);
+if (S.meta?.title && S.meta.title.length > 70) W("title longer than 70 chars");
+const voices = { nf: ["am_michael", 1.17], ...(S.voices ?? {}) };
+for (const [k, v] of Object.entries(voices)) if (!VOICES.includes(v[0]) || typeof v[1] !== "number") E(`voice ${k}: unknown kokoro voice ${v[0]}`);
+const cast = S.cast ?? {};
+for (const [k, c] of Object.entries(cast)) {
+  if (!HEX.test(c.robe ?? "") || !HEX.test(c.robeDark ?? "")) E(`cast ${k}: robe and robeDark must be #RRGGBB`);
+  if (c.hat && !HATS.includes(c.hat)) E(`cast ${k}: hat must be one of ${HATS}`);
+  if (c.hair && !HAIR.includes(c.hair)) E(`cast ${k}: hair must be one of ${HAIR}`);
+}
+const lines = S.lines ?? [];
+let words = 0;
+lines.forEach((l, i) => {
+  if (!voices[l.v]) E(`line ${i}: voice '${l.v}' not in voices`);
+  if (!BEATS.includes(l.beat)) E(`line ${i}: beat must be one of ${BEATS}`);
+  words += l.text.split(/\s+/).length;
+});
+if (words < 120 || words > 200) W(`script has ${words} words (target 140-180 for 45-60 s)`);
+const shots = S.shots ?? [];
+if (shots.length < 18 || shots.length > 34) W(`${shots.length} shots (target 22-30, one every ~2 s)`);
+let last = -1;
+const lineHas = new Set();
+shots.forEach((s, i) => {
+  const at = `shot ${i}`;
+  if (!(s.line >= 0 && s.line < lines.length)) return E(`${at}: bad line ${s.line}`);
+  if (s.line < last) E(`${at}: shots must follow line order`);
+  last = s.line; lineHas.add(s.line);
+  if (s.cue && !lines[s.line].text.toLowerCase().includes(s.cue.toLowerCase())) E(`${at}: cue '${s.cue}' is not in line ${s.line}`);
+  const pre = P[s.set];
+  if (!pre) return E(`${at}: unknown set '${s.set}'`);
+  if (s.cam && !CAMS.includes(s.cam)) E(`${at}: cam must be one of ${CAMS}`);
+  const acts = s.actors ?? [];
+  if (Object.keys(pre.spots).length === 0 && acts.length) E(`${at}: set ${s.set} is establishing-only (no actors)`);
+  if (acts.length > 4) W(`${at}: more than 4 actors gets crowded`);
+  for (const a of acts) {
+    if (!cast[a.who]) E(`${at}: actor '${a.who}' not in cast`);
+    if (!pre.spots[a.spot]) E(`${at}: spot '${a.spot}' not in ${s.set} (${Object.keys(pre.spots)})`);
+    if (a.to && !pre.spots[a.to]) E(`${at}: walk target '${a.to}' not in ${s.set}`);
+    if (a.expr && !EXPR.includes(a.expr)) E(`${at}: expr '${a.expr}'`);
+    if (a.pose && !POSES.includes(a.pose)) E(`${at}: pose '${a.pose}'`);
+    if (a.do && !DO.includes(a.do)) E(`${at}: do '${a.do}'`);
+    if (a.hold && !HOLD.includes(a.hold)) E(`${at}: hold '${a.hold}'`);
+    if (a.then?.expr && !EXPR.includes(a.then.expr)) E(`${at}: then.expr '${a.then.expr}'`);
+    if (a.then?.pose && !POSES.includes(a.then.pose)) E(`${at}: then.pose '${a.then.pose}'`);
+    const sp = pre.spots[a.spot];
+    const climbSpot = sp && !Array.isArray(sp) && (sp.climb || sp.climbRock);
+    if ((a.do === "climb" || a.do === "descend") && !climbSpot) E(`${at}: '${a.do}' only works on climb spots (cliffClimb / castleNight)`);
+    if ((a.do === "walk" || a.do === "run") && !a.to) E(`${at}: walk/run needs 'to'`);
+  }
+  for (const k of s.props ?? []) { if (!PROPS.includes(k.kind)) E(`${at}: prop '${k.kind}'`); if (k.spot && !pre.spots[k.spot]) E(`${at}: prop spot '${k.spot}'`); }
+  if (s.text && !TEXT.includes(s.text.kind)) E(`${at}: text.kind '${s.text.kind}'`);
+  for (const x of s.sfx ?? []) { const n = typeof x === "string" ? x : x.name; if (!SFX.includes(n)) E(`${at}: sfx '${n}'`); }
+});
+lines.forEach((_, i) => { if (!lineHas.has(i) && i > 0) W(`line ${i} starts no new shot (fine only if the line is very short)`); });
+if (shots[0]?.line !== 0) E("first shot must be on line 0");
+
+warns.forEach((w) => console.log("warn:", w));
+if (errs.length) { errs.forEach((e) => console.log("ERROR:", e)); console.log(`\n${errs.length} error(s)`); process.exit(1); }
+console.log(`ok: ${lines.length} lines, ${words} words (~${Math.round(words / 3)} s), ${shots.length} shots`);

@@ -1,0 +1,175 @@
+# Kaks Clips — daily story guide (for the scheduled Claude run)
+
+Every day, one **new true history story** becomes a ~50–60 s vertical 3D YouTube Short.
+Claude writes **one file**, `stories/<YYYY-MM-DD>-<short-slug>/story.json`, validates it, and pushes.
+GitHub Actions then makes the voice (Kokoro), music and SFX, renders the 3D video, and publishes
+a Release with the MP4 and the YouTube upload kit (title, description, tags, sources).
+
+Audience: US, English. Channel style: fast narrator, cartoon round-head characters in lit 3D sets,
+1–3 word captions, a twist at the end.
+
+---
+
+## 1. Daily procedure
+
+1. **Read the history.** Open `stories/INDEX.md`. Never repeat a topic or person. Vary era and region:
+   do not use the same `mood` three days running, and do not use the same main set two days running.
+2. **Find what is trending** (WebSearch, standard mode, several queries in one turn), for example:
+   - `trending history topics this week`, `viral history shorts this week`
+   - `on this day <today's month and day> history`
+   - `history news this week discovery` (new archaeology finds often go viral)
+   - anniversaries of famous events in the next 7 days
+   Pick a story that (a) is tied to something people are searching now, (b) has a clear **hook +
+   reversal/twist**, and (c) can be staged with the **set presets below**. Write one line on why it
+   is timely into `meta.trend`.
+3. **Verify the facts** with at least two independent, reliable sources (museum, university,
+   encyclopedia, national heritage body, reputable press). Put the URLs in `meta.sources`.
+   Anything legendary, disputed or dramatized (dialogue, exact numbers) goes into `meta.dramatized`.
+4. **Write `story.json`** (format below). Script 140–180 words, 12–16 lines, 22–30 shots.
+5. **Validate:** `node tools/validate_story.mjs stories/<slug>/story.json` must print `ok`.
+   Fix every ERROR; look at every warn.
+6. **Append one line to `stories/INDEX.md`:** `slug | topic | era/region | presets used`.
+7. **Commit and push to `main`:** `git add stories && git commit -m "story: <slug>" && git push`.
+   The push starts the render. Do not wait for it (it takes 60–90 minutes).
+8. Finish with a 3-line summary: the title, why it is timely, and the facts flagged as dramatized.
+
+---
+
+## 2. Script craft (beat map)
+
+| beat (use as `beat`) | what the line does |
+|---|---|
+| `hook` | Line 0. A wild action or claim plus a number or an image plus a clash. It must land within 3 s. |
+| `context` | "You see, …": the setting, why it seemed impossible, one hard number. |
+| `calm` | Introduce people (use name tags). |
+| `comic` | A sarcastic quoted line under 8 words, or a funny reaction. |
+| `tension` | Danger builds: a guard, a storm, a deadline. |
+| `hit` | A sudden event: a shout, a crash, a betrayal. |
+| `silence` | A frozen moment ("Nobody moves."). |
+| `action` | The plan happens fast. |
+| `triumph` | The win, the reveal of scale. |
+| `twist` | "So how did…?" / "But here's the thing…" |
+| `warm` | Emotional or romantic payoff, often a flashback. |
+
+Rules: present tense, short sentences, at most two named people, 2–3 quoted lines (each under 8 words,
+spoken by cast voices). The **last line is the twist**, short and concrete, with nothing after it.
+Write years as digits (1314); they are read aloud as years automatically.
+
+---
+
+## 3. `story.json` format
+
+```json
+{
+  "slug": "2026-12-08-short-topic",
+  "mood": "celtic | arabian | pirate | epic | tudor | mystery | asian",
+  "meta": {
+    "title": "max ~60 chars, curiosity + number/emoji ok",
+    "description": "3–5 short paragraphs telling the story, ending with a question to drive comments",
+    "hashtags": ["#shorts", "#history", "#..."],
+    "tags": ["10–15 search tags"],
+    "sources": ["https://...", "https://..."],
+    "dramatized": "what is legend / dramatized",
+    "trend": "why this is timely today"
+  },
+  "voices": { "nf": ["am_michael", 1.17], "king": ["bm_george", 1.0] },
+  "say": { "Tenochtitlan": "Tay-noch-teet-lahn" },
+  "cast": { "king": { "robe": "#8A1A24", "robeDark": "#5A1018", "long": true, "hat": "crown", "hatColor": "#E8B830", "hair": "short", "hairColor": "#4A3020", "beard": "full", "facial": "#4A3020" } },
+  "lines": [ { "v": "nf", "text": "In 1314, thirty soldiers climbed...", "beat": "hook" } ],
+  "shots": [
+    { "line": 0, "set": "castleNight", "cam": "drone", "text": { "kind": "word", "text": "1314" } },
+    { "line": 0, "cue": "cliff in the", "set": "cliffClimb", "cam": "low", "focus": "hero",
+      "actors": [ { "who": "hero", "spot": "A", "do": "climb", "expr": "determined" } ] }
+  ]
+}
+```
+
+**Shots.** A shot starts at its line, or at the first caption containing `cue` (a few words copied
+exactly from that line; use `nth: 2` for a second occurrence). Give every line at least one shot,
+and split long lines with cues so that a new image appears about every 2 s.
+
+**Voices** (Kokoro): narrator `nf` = `am_michael` at 1.17. For quoted characters use
+`bm_george`, `bm_lewis`, `bm_daniel`, `am_onyx`, `am_puck`, `am_eric`, `am_adam`; for women use
+`bf_emma`, `bf_isabella`, `af_bella`, `af_sarah`. Speed is 0.95–1.12. A line's `v` = a voice key; if
+that key is also a cast member, their mouth lip-syncs.
+
+**Cast** (one entry per character; the key is used as `who`):
+- `robe`, `robeDark`: `#RRGGBB`; `long`: true for long robes or dresses.
+- `hat`: one of `parson crown plume bandana cap bonnet tudor tricorn nightcap turban kufi wrap beanie helm kettle leather kerchief none`; `hatColor`.
+- `hair`: one of `wig bald bun messy short none`; `hairColor`.
+- `stache`: `handlebar thin bushy`; `beard`: `goatee full`; `facial` (colour); `stubble`, `specs`, `eyepatch`.
+- Extras: `skin` (`#RRGGBB` for darker skin tones), `belt`, `buttons`, `trim`, `sash`, `apron`, `stripes`, `ermine`, `collar` (`bands ruff lace`), `saltire`, `badge`, `plume`, `rope`.
+
+Give every main character a unique hat plus a unique robe colour, so they read at thumbnail size.
+
+**Actors** in a shot: `{ "who", "spot", "expr", "pose", "do", "to", "face", "hold", "then" }`
+- `expr`: `neutral smug angry shocked happy sneaky worried dazed determined love shout grin sideeye wink`
+- `pose`: `idle hips wave point pointFwd cheer carry present give grab shrug armsUp sneaky chin shout bow handshake hold facepalm heart`
+- `do`: `idle talk walk run cheer sit climb descend`. `walk` and `run` need `to` (a spot). `climb` and `descend` only work on climb spots.
+- `face`: another actor's `who` or spot, for a three-quarter turn toward them in dialogue.
+- `hold` (right hand): `sword apple rock lantern flower staff gold goblet pouch scroll crown torch`
+- `then`: `{ "at": 0.5, "expr": "shocked", "pose": "armsUp" }` makes a reaction change mid-shot, with a squash pop.
+
+**Camera** `cam`:
+- `drone`: an establishing flight. Some presets have a custom one; otherwise a high swoop.
+- `wide`, `medium` (default), `close` (face), `push` (medium to close).
+- `low` (hero angle from the knees), `high`, `orbit`, `ots` (over the second actor's shoulder onto the first), `topdown` (vertigo).
+- `focus`: who or which spot the camera frames (default: the group).
+
+**Extras:**
+- `text` kinds:
+  - `word` (big pop word or number),
+  - `tag` (name tag; `text` plus `sub`),
+  - `plaque` (big fact; `text` plus `sub`),
+  - `label` (arrow label),
+  - `flashback` (corner badge).
+- `flashback: true` gives a warm, grainy look.
+- `fx: "shake"` adds an impact shake plus a crack sound.
+- `props`: `[{ "kind": "chest|coins|goldbars|camel|barrel|cannon|tent|parasol|crate", "spot": "B" }]`.
+- `setProps`: see the table in section 4.
+- `sfx`: `whoosh crack clink clang sword unsheathe cheer crowd laugh crowdlaugh gasp steps creak wind waves gull coins boom cannon splash door scratch pop boing thud fire rain owl sigh tweet drums climb heartbeat riser`, as names or `{ "name", "at": 0..1 }`.
+
+Ambient sound, footsteps and climbing scrapes, pops on text, and drone whooshes are added automatically.
+
+---
+
+## 4. Set presets (see `src/story/presets.json` for exact spots)
+
+| preset | use it for | spots | setProps |
+|---|---|---|---|
+| `castleNight` | crag + castle at night (drone), climbers on the face | A–D (climb) | |
+| `castleDay` | the same castle by day (establishing only) | – | |
+| `cliffBase` | the foot of a cliff at night | A–E | |
+| `cliffClimb` | climbing a rock face | A–D (climb) | |
+| `cliffLedge` | a narrow ledge halfway up | A–E | |
+| `wallWalk` | castle battlements at night (looking out) | A–D | `ladder: 24` (hook + rope ladder) |
+| `wallWalkDay` | battlements by day | A–C | |
+| `courtyard` | castle courtyard at night with torches | A–E | `flag: 0..1` (saltire rising) |
+| `townLane` | medieval town street at night (W = balcony) | A, B, C, W | |
+| `castleSiege` | castle gate exterior | A–C | `phase: day / siege / winter / dawn` |
+| `warTent` | commander's tent, maps table | A–C | |
+| `desert` / `desertDusk` | dunes, caravans | A–D | |
+| `royalCourt` | mud-brick palace court with throne (A on the dais) | A–E | |
+| `pyramids` | Giza at sunset | A–C | |
+| `bazaar` | old Middle-Eastern market street | A–D | |
+| `shipDeck` | a ship at sea | A–D | `time: night / day / sunset / battle / fog` |
+| `harbour` | a quay with ships | A–C | |
+| `treasureHold` | gold coins, bars, chest | A–C | |
+| `tropicPorch` | an island beach + governor's porch | A–C | |
+| `towerLondon` | a Tudor/Stuart fortress courtyard | A–C | `dusk: true` |
+| `jewelRoom` | a dim treasure room with crown jewels | A–D | |
+
+Choose stories these sets can tell: castles, sieges, escapes, climbs, kings and queens, pirates,
+explorers, treasure, deserts, pharaohs, merchants, heists and royal scandals. Avoid stories that need
+modern cities, planes or cars: there are no sets for them yet.
+
+---
+
+## 5. Quality bar
+
+- The hook lands in under 3 s; there is a new image about every 2 s; the runtime is 45–60 s.
+- Every claim matches the sources; legends and invented dialogue are flagged in `meta.dramatized`.
+- Original story telling and characters; never copy another channel's script.
+- The title is 60 characters or less, uses curiosity and a concrete detail, and is not clickbait that the video doesn't deliver.
+- The description retells the story in 3–5 short paragraphs and ends with a question.
+- Use 3–5 hashtags, always including `#shorts` and `#history`.

@@ -1,0 +1,791 @@
+{
+ "durationMs": 56822,
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1314, thirty soldiers climbed a cliff in the dark that everyone said was impossible.",
+   "voice": "nf",
+   "startMs": 0,
+   "endMs": 5761
+  },
+  {
+   "i": 1,
+   "text": "Above them sat Edinburgh Castle, held by the English for eighteen years.",
+   "voice": "nf",
+   "startMs": 5931,
+   "endMs": 9979
+  },
+  {
+   "i": 2,
+   "text": "You see, the castle sits on an old volcanic rock, and the north side is almost a straight drop.",
+   "voice": "nf",
+   "startMs": 10149,
+   "endMs": 15666
+  },
+  {
+   "i": 3,
+   "text": "Their commander, Thomas Randolph, has one weird advantage: a guide named William Francis, who swears he knows a secret path.",
+   "voice": "nf",
+   "startMs": 15836,
+   "endMs": 23633
+  },
+  {
+   "i": 4,
+   "text": "Up there? In the dark?",
+   "voice": "randolph",
+   "startMs": 23803,
+   "endMs": 25352
+  },
+  {
+   "i": 5,
+   "text": "Just follow my feet.",
+   "voice": "francis",
+   "startMs": 25522,
+   "endMs": 26631
+  },
+  {
+   "i": 6,
+   "text": "Halfway up, they stop on a narrow ledge. Right above them, a guard is walking the wall.",
+   "voice": "nf",
+   "startMs": 26801,
+   "endMs": 31535
+  },
+  {
+   "i": 7,
+   "text": "Away! I see you!",
+   "voice": "sentry",
+   "startMs": 31705,
+   "endMs": 32833
+  },
+  {
+   "i": 8,
+   "text": "He throws a stone. It smashes down right next to them.",
+   "voice": "nf",
+   "startMs": 33003,
+   "endMs": 36054
+  },
+  {
+   "i": 9,
+   "text": "Nobody moves. Nobody breathes.",
+   "voice": "nf",
+   "startMs": 36224,
+   "endMs": 38312
+  },
+  {
+   "i": 10,
+   "text": "But the guard can't see a thing. He was just fooling around.",
+   "voice": "nf",
+   "startMs": 38482,
+   "endMs": 41415
+  },
+  {
+   "i": 11,
+   "text": "Then they hook a rope ladder over the wall and take the castle by surprise.",
+   "voice": "nf",
+   "startMs": 41585,
+   "endMs": 45691
+  },
+  {
+   "i": 12,
+   "text": "So how did Francis know a path up a cliff nobody could climb?",
+   "voice": "nf",
+   "startMs": 45861,
+   "endMs": 49197
+  },
+  {
+   "i": 13,
+   "text": "Because years before, he lived in that castle, and he used to sneak down that rock at night to visit his girlfriend in town.",
+   "voice": "nf",
+   "startMs": 49367,
+   "endMs": 56052
+  }
+ ],
+ "captions": [
+  {
+   "text": " In 1314,",
+   "startMs": 0,
+   "endMs": 1138,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " thirty",
+   "startMs": 1138,
+   "endMs": 1541,
+   "timestampMs": 1138,
+   "confidence": null
+  },
+  {
+   "text": " soldiers",
+   "startMs": 1541,
+   "endMs": 2039,
+   "timestampMs": 1541,
+   "confidence": null
+  },
+  {
+   "text": " climbed a",
+   "startMs": 2039,
+   "endMs": 2655,
+   "timestampMs": 2039,
+   "confidence": null
+  },
+  {
+   "text": " cliff in the",
+   "startMs": 2655,
+   "endMs": 3485,
+   "timestampMs": 2655,
+   "confidence": null
+  },
+  {
+   "text": " dark that",
+   "startMs": 3485,
+   "endMs": 4101,
+   "timestampMs": 3485,
+   "confidence": null
+  },
+  {
+   "text": " everyone",
+   "startMs": 4101,
+   "endMs": 4599,
+   "timestampMs": 4101,
+   "confidence": null
+  },
+  {
+   "text": " said was",
+   "startMs": 4599,
+   "endMs": 5168,
+   "timestampMs": 4599,
+   "confidence": null
+  },
+  {
+   "text": " impossible.",
+   "startMs": 5168,
+   "endMs": 5761,
+   "timestampMs": 5168,
+   "confidence": null
+  },
+  {
+   "text": " Above them",
+   "startMs": 5931,
+   "endMs": 6568,
+   "timestampMs": 5931,
+   "confidence": null
+  },
+  {
+   "text": " sat",
+   "startMs": 6568,
+   "endMs": 6818,
+   "timestampMs": 6568,
+   "confidence": null
+  },
+  {
+   "text": " Edinburgh",
+   "startMs": 6818,
+   "endMs": 7341,
+   "timestampMs": 6818,
+   "confidence": null
+  },
+  {
+   "text": " Castle,",
+   "startMs": 7341,
+   "endMs": 7728,
+   "timestampMs": 7341,
+   "confidence": null
+  },
+  {
+   "text": " held by the",
+   "startMs": 7728,
+   "endMs": 8478,
+   "timestampMs": 7728,
+   "confidence": null
+  },
+  {
+   "text": " English for",
+   "startMs": 8478,
+   "endMs": 9161,
+   "timestampMs": 8478,
+   "confidence": null
+  },
+  {
+   "text": " eighteen",
+   "startMs": 9161,
+   "endMs": 9638,
+   "timestampMs": 9161,
+   "confidence": null
+  },
+  {
+   "text": " years.",
+   "startMs": 9638,
+   "endMs": 9979,
+   "timestampMs": 9638,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 10149,
+   "endMs": 10649,
+   "timestampMs": 10149,
+   "confidence": null
+  },
+  {
+   "text": " the castle",
+   "startMs": 10649,
+   "endMs": 11285,
+   "timestampMs": 10649,
+   "confidence": null
+  },
+  {
+   "text": " sits on an",
+   "startMs": 11285,
+   "endMs": 11988,
+   "timestampMs": 11285,
+   "confidence": null
+  },
+  {
+   "text": " old volcanic",
+   "startMs": 11988,
+   "endMs": 12715,
+   "timestampMs": 11988,
+   "confidence": null
+  },
+  {
+   "text": " rock,",
+   "startMs": 12715,
+   "endMs": 13010,
+   "timestampMs": 12715,
+   "confidence": null
+  },
+  {
+   "text": " and the",
+   "startMs": 13010,
+   "endMs": 13509,
+   "timestampMs": 13010,
+   "confidence": null
+  },
+  {
+   "text": " north side",
+   "startMs": 13509,
+   "endMs": 14145,
+   "timestampMs": 13509,
+   "confidence": null
+  },
+  {
+   "text": " is almost a",
+   "startMs": 14145,
+   "endMs": 14894,
+   "timestampMs": 14145,
+   "confidence": null
+  },
+  {
+   "text": " straight",
+   "startMs": 14894,
+   "endMs": 15371,
+   "timestampMs": 14894,
+   "confidence": null
+  },
+  {
+   "text": " drop.",
+   "startMs": 15371,
+   "endMs": 15666,
+   "timestampMs": 15371,
+   "confidence": null
+  },
+  {
+   "text": " Their",
+   "startMs": 15836,
+   "endMs": 16226,
+   "timestampMs": 15836,
+   "confidence": null
+  },
+  {
+   "text": " commander,",
+   "startMs": 16226,
+   "endMs": 16824,
+   "timestampMs": 16226,
+   "confidence": null
+  },
+  {
+   "text": " Thomas",
+   "startMs": 16824,
+   "endMs": 17266,
+   "timestampMs": 16824,
+   "confidence": null
+  },
+  {
+   "text": " Randolph,",
+   "startMs": 17266,
+   "endMs": 17812,
+   "timestampMs": 17266,
+   "confidence": null
+  },
+  {
+   "text": " has one",
+   "startMs": 17812,
+   "endMs": 18383,
+   "timestampMs": 17812,
+   "confidence": null
+  },
+  {
+   "text": " weird",
+   "startMs": 18383,
+   "endMs": 18773,
+   "timestampMs": 18383,
+   "confidence": null
+  },
+  {
+   "text": " advantage:",
+   "startMs": 18773,
+   "endMs": 19371,
+   "timestampMs": 18773,
+   "confidence": null
+  },
+  {
+   "text": " a guide",
+   "startMs": 19371,
+   "endMs": 19943,
+   "timestampMs": 19371,
+   "confidence": null
+  },
+  {
+   "text": " named",
+   "startMs": 19943,
+   "endMs": 20333,
+   "timestampMs": 19943,
+   "confidence": null
+  },
+  {
+   "text": " William",
+   "startMs": 20333,
+   "endMs": 20826,
+   "timestampMs": 20333,
+   "confidence": null
+  },
+  {
+   "text": " Francis,",
+   "startMs": 20826,
+   "endMs": 21320,
+   "timestampMs": 20826,
+   "confidence": null
+  },
+  {
+   "text": " who swears",
+   "startMs": 21320,
+   "endMs": 22048,
+   "timestampMs": 21320,
+   "confidence": null
+  },
+  {
+   "text": " he knows a",
+   "startMs": 22048,
+   "endMs": 22854,
+   "timestampMs": 22048,
+   "confidence": null
+  },
+  {
+   "text": " secret path.",
+   "startMs": 22854,
+   "endMs": 23633,
+   "timestampMs": 22854,
+   "confidence": null
+  },
+  {
+   "text": " Up there?",
+   "startMs": 23803,
+   "endMs": 24456,
+   "timestampMs": 23803,
+   "confidence": null
+  },
+  {
+   "text": " In the dark?",
+   "startMs": 24456,
+   "endMs": 25352,
+   "timestampMs": 24456,
+   "confidence": null
+  },
+  {
+   "text": " Just follow",
+   "startMs": 25522,
+   "endMs": 26162,
+   "timestampMs": 25522,
+   "confidence": null
+  },
+  {
+   "text": " my feet.",
+   "startMs": 26162,
+   "endMs": 26631,
+   "timestampMs": 26162,
+   "confidence": null
+  },
+  {
+   "text": " Halfway up,",
+   "startMs": 26801,
+   "endMs": 27406,
+   "timestampMs": 26801,
+   "confidence": null
+  },
+  {
+   "text": " they stop on",
+   "startMs": 27406,
+   "endMs": 28163,
+   "timestampMs": 27406,
+   "confidence": null
+  },
+  {
+   "text": " a narrow",
+   "startMs": 28163,
+   "endMs": 28681,
+   "timestampMs": 28163,
+   "confidence": null
+  },
+  {
+   "text": " ledge.",
+   "startMs": 28681,
+   "endMs": 29006,
+   "timestampMs": 28681,
+   "confidence": null
+  },
+  {
+   "text": " Right above",
+   "startMs": 29006,
+   "endMs": 29654,
+   "timestampMs": 29006,
+   "confidence": null
+  },
+  {
+   "text": " them,",
+   "startMs": 29654,
+   "endMs": 29935,
+   "timestampMs": 29654,
+   "confidence": null
+  },
+  {
+   "text": " a guard is",
+   "startMs": 29935,
+   "endMs": 30605,
+   "timestampMs": 29935,
+   "confidence": null
+  },
+  {
+   "text": " walking the",
+   "startMs": 30605,
+   "endMs": 31254,
+   "timestampMs": 30605,
+   "confidence": null
+  },
+  {
+   "text": " wall.",
+   "startMs": 31254,
+   "endMs": 31535,
+   "timestampMs": 31254,
+   "confidence": null
+  },
+  {
+   "text": " Away!",
+   "startMs": 31705,
+   "endMs": 32054,
+   "timestampMs": 31705,
+   "confidence": null
+  },
+  {
+   "text": " I see you!",
+   "startMs": 32054,
+   "endMs": 32833,
+   "timestampMs": 32054,
+   "confidence": null
+  },
+  {
+   "text": " He throws a",
+   "startMs": 33003,
+   "endMs": 33728,
+   "timestampMs": 33003,
+   "confidence": null
+  },
+  {
+   "text": " stone.",
+   "startMs": 33728,
+   "endMs": 34057,
+   "timestampMs": 33728,
+   "confidence": null
+  },
+  {
+   "text": " It smashes",
+   "startMs": 34057,
+   "endMs": 34672,
+   "timestampMs": 34057,
+   "confidence": null
+  },
+  {
+   "text": " down right",
+   "startMs": 34672,
+   "endMs": 35286,
+   "timestampMs": 34672,
+   "confidence": null
+  },
+  {
+   "text": " next to",
+   "startMs": 35286,
+   "endMs": 35769,
+   "timestampMs": 35286,
+   "confidence": null
+  },
+  {
+   "text": " them.",
+   "startMs": 35769,
+   "endMs": 36054,
+   "timestampMs": 35769,
+   "confidence": null
+  },
+  {
+   "text": " Nobody",
+   "startMs": 36224,
+   "endMs": 36731,
+   "timestampMs": 36224,
+   "confidence": null
+  },
+  {
+   "text": " moves.",
+   "startMs": 36731,
+   "endMs": 37178,
+   "timestampMs": 36731,
+   "confidence": null
+  },
+  {
+   "text": " Nobody",
+   "startMs": 37178,
+   "endMs": 37685,
+   "timestampMs": 37178,
+   "confidence": null
+  },
+  {
+   "text": " breathes.",
+   "startMs": 37685,
+   "endMs": 38312,
+   "timestampMs": 37685,
+   "confidence": null
+  },
+  {
+   "text": " But the",
+   "startMs": 38482,
+   "endMs": 38901,
+   "timestampMs": 38482,
+   "confidence": null
+  },
+  {
+   "text": " guard can't",
+   "startMs": 38901,
+   "endMs": 39472,
+   "timestampMs": 38901,
+   "confidence": null
+  },
+  {
+   "text": " see a thing.",
+   "startMs": 39472,
+   "endMs": 40100,
+   "timestampMs": 39472,
+   "confidence": null
+  },
+  {
+   "text": " He was just",
+   "startMs": 40100,
+   "endMs": 40729,
+   "timestampMs": 40100,
+   "confidence": null
+  },
+  {
+   "text": " fooling",
+   "startMs": 40729,
+   "endMs": 41091,
+   "timestampMs": 40729,
+   "confidence": null
+  },
+  {
+   "text": " around.",
+   "startMs": 41091,
+   "endMs": 41415,
+   "timestampMs": 41091,
+   "confidence": null
+  },
+  {
+   "text": " Then they",
+   "startMs": 41585,
+   "endMs": 42132,
+   "timestampMs": 41585,
+   "confidence": null
+  },
+  {
+   "text": " hook a rope",
+   "startMs": 42132,
+   "endMs": 42827,
+   "timestampMs": 42132,
+   "confidence": null
+  },
+  {
+   "text": " ladder over",
+   "startMs": 42827,
+   "endMs": 43459,
+   "timestampMs": 42827,
+   "confidence": null
+  },
+  {
+   "text": " the wall and",
+   "startMs": 43459,
+   "endMs": 44196,
+   "timestampMs": 43459,
+   "confidence": null
+  },
+  {
+   "text": " take the",
+   "startMs": 44196,
+   "endMs": 44701,
+   "timestampMs": 44196,
+   "confidence": null
+  },
+  {
+   "text": " castle by",
+   "startMs": 44701,
+   "endMs": 45249,
+   "timestampMs": 44701,
+   "confidence": null
+  },
+  {
+   "text": " surprise.",
+   "startMs": 45249,
+   "endMs": 45691,
+   "timestampMs": 45249,
+   "confidence": null
+  },
+  {
+   "text": " So how did",
+   "startMs": 45861,
+   "endMs": 46503,
+   "timestampMs": 45861,
+   "confidence": null
+  },
+  {
+   "text": " Francis know",
+   "startMs": 46503,
+   "endMs": 47166,
+   "timestampMs": 46503,
+   "confidence": null
+  },
+  {
+   "text": " a path up",
+   "startMs": 47166,
+   "endMs": 47767,
+   "timestampMs": 47166,
+   "confidence": null
+  },
+  {
+   "text": " a cliff",
+   "startMs": 47767,
+   "endMs": 48223,
+   "timestampMs": 47767,
+   "confidence": null
+  },
+  {
+   "text": " nobody could",
+   "startMs": 48223,
+   "endMs": 48886,
+   "timestampMs": 48223,
+   "confidence": null
+  },
+  {
+   "text": " climb?",
+   "startMs": 48886,
+   "endMs": 49197,
+   "timestampMs": 48886,
+   "confidence": null
+  },
+  {
+   "text": " Because",
+   "startMs": 49367,
+   "endMs": 49769,
+   "timestampMs": 49367,
+   "confidence": null
+  },
+  {
+   "text": " years",
+   "startMs": 49769,
+   "endMs": 50086,
+   "timestampMs": 49769,
+   "confidence": null
+  },
+  {
+   "text": " before,",
+   "startMs": 50086,
+   "endMs": 50446,
+   "timestampMs": 50086,
+   "confidence": null
+  },
+  {
+   "text": " he lived in",
+   "startMs": 50446,
+   "endMs": 51144,
+   "timestampMs": 50446,
+   "confidence": null
+  },
+  {
+   "text": " that castle,",
+   "startMs": 51144,
+   "endMs": 51779,
+   "timestampMs": 51144,
+   "confidence": null
+  },
+  {
+   "text": " and he used",
+   "startMs": 51779,
+   "endMs": 52477,
+   "timestampMs": 51779,
+   "confidence": null
+  },
+  {
+   "text": " to sneak",
+   "startMs": 52477,
+   "endMs": 52984,
+   "timestampMs": 52477,
+   "confidence": null
+  },
+  {
+   "text": " down that",
+   "startMs": 52984,
+   "endMs": 53534,
+   "timestampMs": 52984,
+   "confidence": null
+  },
+  {
+   "text": " rock at",
+   "startMs": 53534,
+   "endMs": 54000,
+   "timestampMs": 53534,
+   "confidence": null
+  },
+  {
+   "text": " night to",
+   "startMs": 54000,
+   "endMs": 54507,
+   "timestampMs": 54000,
+   "confidence": null
+  },
+  {
+   "text": " visit his",
+   "startMs": 54507,
+   "endMs": 55057,
+   "timestampMs": 54507,
+   "confidence": null
+  },
+  {
+   "text": " girlfriend",
+   "startMs": 55057,
+   "endMs": 55586,
+   "timestampMs": 55057,
+   "confidence": null
+  },
+  {
+   "text": " in town.",
+   "startMs": 55586,
+   "endMs": 56052,
+   "timestampMs": 55586,
+   "confidence": null
+  }
+ ]
+}

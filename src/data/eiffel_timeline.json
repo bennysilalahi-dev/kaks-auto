@@ -1,0 +1,693 @@
+{
+ "durationMs": 52801,
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1925, a man sold the Eiffel Tower... for scrap metal.",
+   "voice": "nf",
+   "startMs": 0,
+   "endMs": 4186
+  },
+  {
+   "i": 1,
+   "text": "You see, con man Victor Lustig reads that the rusty tower costs a fortune to fix.",
+   "voice": "nf",
+   "startMs": 4356,
+   "endMs": 9325
+  },
+  {
+   "i": 2,
+   "text": "So he fakes government letters and invites scrap dealers to the fanciest hotel in Paris.",
+   "voice": "nf",
+   "startMs": 9495,
+   "endMs": 14377
+  },
+  {
+   "i": 3,
+   "text": "Gentlemen, the tower comes down. Seven thousand tons of iron. Top secret.",
+   "voice": "lustig",
+   "startMs": 14547,
+   "endMs": 19350
+  },
+  {
+   "i": 4,
+   "text": "One dealer, Andr\u00e9 Poisson, is new in town and desperate to win.",
+   "voice": "nf",
+   "startMs": 19520,
+   "endMs": 23442
+  },
+  {
+   "i": 5,
+   "text": "Then Lustig hints that a poor official could use... a little extra.",
+   "voice": "nf",
+   "startMs": 23612,
+   "endMs": 27211
+  },
+  {
+   "i": 6,
+   "text": "A bribe? Then he must be real!",
+   "voice": "poisson",
+   "startMs": 27381,
+   "endMs": 28779
+  },
+  {
+   "i": 7,
+   "text": "Poisson pays for the tower, plus the bribe. Lustig grabs the cash and flees to Vienna.",
+   "voice": "nf",
+   "startMs": 28949,
+   "endMs": 34218
+  },
+  {
+   "i": 8,
+   "text": "And Poisson? Too embarrassed to tell the police.",
+   "voice": "nf",
+   "startMs": 34388,
+   "endMs": 37140
+  },
+  {
+   "i": 9,
+   "text": "So a month later, Lustig comes back... and sells the tower again.",
+   "voice": "nf",
+   "startMs": 37310,
+   "endMs": 40793
+  },
+  {
+   "i": 10,
+   "text": "This buyer calls the cops. Lustig runs to America, and ends up in Alcatraz.",
+   "voice": "nf",
+   "startMs": 40963,
+   "endMs": 45945
+  },
+  {
+   "i": 11,
+   "text": "When he dies in 1947, his death certificate lists his job as...",
+   "voice": "nf",
+   "startMs": 46115,
+   "endMs": 50769
+  },
+  {
+   "i": 12,
+   "text": "apprentice salesman.",
+   "voice": "nf",
+   "startMs": 50939,
+   "endMs": 52031
+  }
+ ],
+ "captions": [
+  {
+   "text": " In 1925,",
+   "startMs": 0,
+   "endMs": 1338,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " a man sold",
+   "startMs": 1338,
+   "endMs": 2106,
+   "timestampMs": 1338,
+   "confidence": null
+  },
+  {
+   "text": " the Eiffel",
+   "startMs": 2106,
+   "endMs": 2799,
+   "timestampMs": 2106,
+   "confidence": null
+  },
+  {
+   "text": " Tower...",
+   "startMs": 2799,
+   "endMs": 3171,
+   "timestampMs": 2799,
+   "confidence": null
+  },
+  {
+   "text": " for scrap",
+   "startMs": 3171,
+   "endMs": 3815,
+   "timestampMs": 3171,
+   "confidence": null
+  },
+  {
+   "text": " metal.",
+   "startMs": 3815,
+   "endMs": 4186,
+   "timestampMs": 3815,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 4356,
+   "endMs": 4882,
+   "timestampMs": 4356,
+   "confidence": null
+  },
+  {
+   "text": " con man",
+   "startMs": 4882,
+   "endMs": 5408,
+   "timestampMs": 4882,
+   "confidence": null
+  },
+  {
+   "text": " Victor",
+   "startMs": 5408,
+   "endMs": 5814,
+   "timestampMs": 5408,
+   "confidence": null
+  },
+  {
+   "text": " Lustig reads",
+   "startMs": 5814,
+   "endMs": 6578,
+   "timestampMs": 5814,
+   "confidence": null
+  },
+  {
+   "text": " that the",
+   "startMs": 6578,
+   "endMs": 7151,
+   "timestampMs": 6578,
+   "confidence": null
+  },
+  {
+   "text": " rusty tower",
+   "startMs": 7151,
+   "endMs": 7868,
+   "timestampMs": 7151,
+   "confidence": null
+  },
+  {
+   "text": " costs a",
+   "startMs": 7868,
+   "endMs": 8394,
+   "timestampMs": 7868,
+   "confidence": null
+  },
+  {
+   "text": " fortune to",
+   "startMs": 8394,
+   "endMs": 9063,
+   "timestampMs": 8394,
+   "confidence": null
+  },
+  {
+   "text": " fix.",
+   "startMs": 9063,
+   "endMs": 9325,
+   "timestampMs": 9063,
+   "confidence": null
+  },
+  {
+   "text": " So he fakes",
+   "startMs": 9495,
+   "endMs": 10224,
+   "timestampMs": 9495,
+   "confidence": null
+  },
+  {
+   "text": " government",
+   "startMs": 10224,
+   "endMs": 10777,
+   "timestampMs": 10224,
+   "confidence": null
+  },
+  {
+   "text": " letters and",
+   "startMs": 10777,
+   "endMs": 11439,
+   "timestampMs": 10777,
+   "confidence": null
+  },
+  {
+   "text": " invites",
+   "startMs": 11439,
+   "endMs": 11859,
+   "timestampMs": 11439,
+   "confidence": null
+  },
+  {
+   "text": " scrap",
+   "startMs": 11859,
+   "endMs": 12190,
+   "timestampMs": 11859,
+   "confidence": null
+  },
+  {
+   "text": " dealers to",
+   "startMs": 12190,
+   "endMs": 12809,
+   "timestampMs": 12190,
+   "confidence": null
+  },
+  {
+   "text": " the fanciest",
+   "startMs": 12809,
+   "endMs": 13515,
+   "timestampMs": 12809,
+   "confidence": null
+  },
+  {
+   "text": " hotel in",
+   "startMs": 13515,
+   "endMs": 14046,
+   "timestampMs": 13515,
+   "confidence": null
+  },
+  {
+   "text": " Paris.",
+   "startMs": 14046,
+   "endMs": 14377,
+   "timestampMs": 14046,
+   "confidence": null
+  },
+  {
+   "text": " Gentlemen,",
+   "startMs": 14547,
+   "endMs": 15174,
+   "timestampMs": 14547,
+   "confidence": null
+  },
+  {
+   "text": " the tower",
+   "startMs": 15174,
+   "endMs": 15884,
+   "timestampMs": 15174,
+   "confidence": null
+  },
+  {
+   "text": " comes down.",
+   "startMs": 15884,
+   "endMs": 16648,
+   "timestampMs": 15884,
+   "confidence": null
+  },
+  {
+   "text": " Seven",
+   "startMs": 16648,
+   "endMs": 17057,
+   "timestampMs": 16648,
+   "confidence": null
+  },
+  {
+   "text": " thousand",
+   "startMs": 17057,
+   "endMs": 17630,
+   "timestampMs": 17057,
+   "confidence": null
+  },
+  {
+   "text": " tons of",
+   "startMs": 17630,
+   "endMs": 18231,
+   "timestampMs": 17630,
+   "confidence": null
+  },
+  {
+   "text": " iron.",
+   "startMs": 18231,
+   "endMs": 18585,
+   "timestampMs": 18231,
+   "confidence": null
+  },
+  {
+   "text": " Top secret.",
+   "startMs": 18585,
+   "endMs": 19350,
+   "timestampMs": 18585,
+   "confidence": null
+  },
+  {
+   "text": " One dealer,",
+   "startMs": 19520,
+   "endMs": 20189,
+   "timestampMs": 19520,
+   "confidence": null
+  },
+  {
+   "text": " Andr\u00e9",
+   "startMs": 20189,
+   "endMs": 20644,
+   "timestampMs": 20189,
+   "confidence": null
+  },
+  {
+   "text": " Poisson,",
+   "startMs": 20644,
+   "endMs": 21146,
+   "timestampMs": 20644,
+   "confidence": null
+  },
+  {
+   "text": " is new in",
+   "startMs": 21146,
+   "endMs": 21839,
+   "timestampMs": 21146,
+   "confidence": null
+  },
+  {
+   "text": " town and",
+   "startMs": 21839,
+   "endMs": 22413,
+   "timestampMs": 21839,
+   "confidence": null
+  },
+  {
+   "text": " desperate to",
+   "startMs": 22413,
+   "endMs": 23179,
+   "timestampMs": 22413,
+   "confidence": null
+  },
+  {
+   "text": " win.",
+   "startMs": 23179,
+   "endMs": 23442,
+   "timestampMs": 23179,
+   "confidence": null
+  },
+  {
+   "text": " Then Lustig",
+   "startMs": 23612,
+   "endMs": 24270,
+   "timestampMs": 23612,
+   "confidence": null
+  },
+  {
+   "text": " hints that a",
+   "startMs": 24270,
+   "endMs": 25038,
+   "timestampMs": 24270,
+   "confidence": null
+  },
+  {
+   "text": " poor",
+   "startMs": 25038,
+   "endMs": 25323,
+   "timestampMs": 25038,
+   "confidence": null
+  },
+  {
+   "text": " official",
+   "startMs": 25323,
+   "endMs": 25784,
+   "timestampMs": 25323,
+   "confidence": null
+  },
+  {
+   "text": " could use...",
+   "startMs": 25784,
+   "endMs": 26355,
+   "timestampMs": 25784,
+   "confidence": null
+  },
+  {
+   "text": " a little",
+   "startMs": 26355,
+   "endMs": 26882,
+   "timestampMs": 26355,
+   "confidence": null
+  },
+  {
+   "text": " extra.",
+   "startMs": 26882,
+   "endMs": 27211,
+   "timestampMs": 26882,
+   "confidence": null
+  },
+  {
+   "text": " A bribe?",
+   "startMs": 27381,
+   "endMs": 27770,
+   "timestampMs": 27381,
+   "confidence": null
+  },
+  {
+   "text": " Then he must",
+   "startMs": 27770,
+   "endMs": 28389,
+   "timestampMs": 27770,
+   "confidence": null
+  },
+  {
+   "text": " be real!",
+   "startMs": 28389,
+   "endMs": 28779,
+   "timestampMs": 28389,
+   "confidence": null
+  },
+  {
+   "text": " Poisson pays",
+   "startMs": 28949,
+   "endMs": 29771,
+   "timestampMs": 28949,
+   "confidence": null
+  },
+  {
+   "text": " for the",
+   "startMs": 29771,
+   "endMs": 30302,
+   "timestampMs": 29771,
+   "confidence": null
+  },
+  {
+   "text": " tower,",
+   "startMs": 30302,
+   "endMs": 30665,
+   "timestampMs": 30302,
+   "confidence": null
+  },
+  {
+   "text": " plus the",
+   "startMs": 30665,
+   "endMs": 31245,
+   "timestampMs": 30665,
+   "confidence": null
+  },
+  {
+   "text": " bribe.",
+   "startMs": 31245,
+   "endMs": 31608,
+   "timestampMs": 31245,
+   "confidence": null
+  },
+  {
+   "text": " Lustig grabs",
+   "startMs": 31608,
+   "endMs": 32381,
+   "timestampMs": 31608,
+   "confidence": null
+  },
+  {
+   "text": " the cash and",
+   "startMs": 32381,
+   "endMs": 33227,
+   "timestampMs": 32381,
+   "confidence": null
+  },
+  {
+   "text": " flees to",
+   "startMs": 33227,
+   "endMs": 33807,
+   "timestampMs": 33227,
+   "confidence": null
+  },
+  {
+   "text": " Vienna.",
+   "startMs": 33807,
+   "endMs": 34218,
+   "timestampMs": 33807,
+   "confidence": null
+  },
+  {
+   "text": " And Poisson?",
+   "startMs": 34388,
+   "endMs": 35122,
+   "timestampMs": 34388,
+   "confidence": null
+  },
+  {
+   "text": " Too",
+   "startMs": 35122,
+   "endMs": 35374,
+   "timestampMs": 35122,
+   "confidence": null
+  },
+  {
+   "text": " embarrassed",
+   "startMs": 35374,
+   "endMs": 35993,
+   "timestampMs": 35374,
+   "confidence": null
+  },
+  {
+   "text": " to tell the",
+   "startMs": 35993,
+   "endMs": 36750,
+   "timestampMs": 35993,
+   "confidence": null
+  },
+  {
+   "text": " police.",
+   "startMs": 36750,
+   "endMs": 37140,
+   "timestampMs": 36750,
+   "confidence": null
+  },
+  {
+   "text": " So a month",
+   "startMs": 37310,
+   "endMs": 37993,
+   "timestampMs": 37310,
+   "confidence": null
+  },
+  {
+   "text": " later,",
+   "startMs": 37993,
+   "endMs": 38324,
+   "timestampMs": 37993,
+   "confidence": null
+  },
+  {
+   "text": " Lustig comes",
+   "startMs": 38324,
+   "endMs": 39029,
+   "timestampMs": 38324,
+   "confidence": null
+  },
+  {
+   "text": " back...",
+   "startMs": 39029,
+   "endMs": 39316,
+   "timestampMs": 39029,
+   "confidence": null
+  },
+  {
+   "text": " and sells",
+   "startMs": 39316,
+   "endMs": 39889,
+   "timestampMs": 39316,
+   "confidence": null
+  },
+  {
+   "text": " the tower",
+   "startMs": 39889,
+   "endMs": 40462,
+   "timestampMs": 39889,
+   "confidence": null
+  },
+  {
+   "text": " again.",
+   "startMs": 40462,
+   "endMs": 40793,
+   "timestampMs": 40462,
+   "confidence": null
+  },
+  {
+   "text": " This buyer",
+   "startMs": 40963,
+   "endMs": 41705,
+   "timestampMs": 40963,
+   "confidence": null
+  },
+  {
+   "text": " calls the",
+   "startMs": 41705,
+   "endMs": 42394,
+   "timestampMs": 41705,
+   "confidence": null
+  },
+  {
+   "text": " cops.",
+   "startMs": 42394,
+   "endMs": 42738,
+   "timestampMs": 42394,
+   "confidence": null
+  },
+  {
+   "text": " Lustig runs",
+   "startMs": 42738,
+   "endMs": 43533,
+   "timestampMs": 42738,
+   "confidence": null
+  },
+  {
+   "text": " to America,",
+   "startMs": 43533,
+   "endMs": 44275,
+   "timestampMs": 43533,
+   "confidence": null
+  },
+  {
+   "text": " and ends up",
+   "startMs": 44275,
+   "endMs": 45150,
+   "timestampMs": 44275,
+   "confidence": null
+  },
+  {
+   "text": " in Alcatraz.",
+   "startMs": 45150,
+   "endMs": 45945,
+   "timestampMs": 45150,
+   "confidence": null
+  },
+  {
+   "text": " When he dies",
+   "startMs": 46115,
+   "endMs": 46981,
+   "timestampMs": 46115,
+   "confidence": null
+  },
+  {
+   "text": " in 1947,",
+   "startMs": 46981,
+   "endMs": 48318,
+   "timestampMs": 46981,
+   "confidence": null
+  },
+  {
+   "text": " his death",
+   "startMs": 48318,
+   "endMs": 48962,
+   "timestampMs": 48318,
+   "confidence": null
+  },
+  {
+   "text": " certificate",
+   "startMs": 48962,
+   "endMs": 49630,
+   "timestampMs": 48962,
+   "confidence": null
+  },
+  {
+   "text": " lists his",
+   "startMs": 49630,
+   "endMs": 50274,
+   "timestampMs": 49630,
+   "confidence": null
+  },
+  {
+   "text": " job as...",
+   "startMs": 50274,
+   "endMs": 50769,
+   "timestampMs": 50274,
+   "confidence": null
+  },
+  {
+   "text": " apprentice",
+   "startMs": 50939,
+   "endMs": 51532,
+   "timestampMs": 50939,
+   "confidence": null
+  },
+  {
+   "text": " salesman.",
+   "startMs": 51532,
+   "endMs": 52031,
+   "timestampMs": 51532,
+   "confidence": null
+  }
+ ]
+}

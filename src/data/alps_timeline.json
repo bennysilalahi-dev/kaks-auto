@@ -1,0 +1,749 @@
+{
+ "durationMs": 52830,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Four thousand years ago, someone tried to cross the Alps on foot. And the ice kept his stuff.",
+   "voice": "nf",
+   "startMs": 0,
+   "endMs": 5214
+  },
+  {
+   "i": 1,
+   "text": "You see, the L\u00f6tschen Pass in Switzerland is almost 2,700 meters high.",
+   "voice": "nf",
+   "startMs": 5384,
+   "endMs": 10103
+  },
+  {
+   "i": 2,
+   "text": "Freezing wind. Bears. Wolves. No map.",
+   "voice": "nf",
+   "startMs": 10273,
+   "endMs": 12807
+  },
+  {
+   "i": 3,
+   "text": "So he packs light: a bow, flint arrows, and a wooden box of flour. Just add water.",
+   "voice": "nf",
+   "startMs": 12977,
+   "endMs": 17955
+  },
+  {
+   "i": 4,
+   "text": "If the mountain lets me live, I'll pay it back.",
+   "voice": "otz",
+   "startMs": 18125,
+   "endMs": 20971
+  },
+  {
+   "i": 5,
+   "text": "When the wind gets brutal, he hides in a hollow under a giant rock.",
+   "voice": "nf",
+   "startMs": 21141,
+   "endMs": 24808
+  },
+  {
+   "i": 6,
+   "text": "And on this pass, someone leaves a bronze neck ring against a rock. Maybe a gift to the gods.",
+   "voice": "nf",
+   "startMs": 24978,
+   "endMs": 30391
+  },
+  {
+   "i": 7,
+   "text": "Then snow buries it all. For four thousand years.",
+   "voice": "nf",
+   "startMs": 30561,
+   "endMs": 33355
+  },
+  {
+   "i": 8,
+   "text": "In 2011, the ice starts melting, and a warden spots wood and leather.",
+   "voice": "nf",
+   "startMs": 33525,
+   "endMs": 37852
+  },
+  {
+   "i": 9,
+   "text": "Archaeologists dig up the bow, the arrows, and the box, with traces of flour still inside.",
+   "voice": "nf",
+   "startMs": 38022,
+   "endMs": 43232
+  },
+  {
+   "i": 10,
+   "text": "And this October, the bronze ring finally came out of the ice.",
+   "voice": "nf",
+   "startMs": 43402,
+   "endMs": 46921
+  },
+  {
+   "i": 11,
+   "text": "Did the mountain let him live? Nobody knows.",
+   "voice": "nf",
+   "startMs": 47091,
+   "endMs": 49679
+  },
+  {
+   "i": 12,
+   "text": "But it kept his lunch for four thousand years.",
+   "voice": "nf",
+   "startMs": 49849,
+   "endMs": 52060
+  }
+ ],
+ "captions": [
+  {
+   "text": " Four",
+   "startMs": 0,
+   "endMs": 287,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " thousand",
+   "startMs": 287,
+   "endMs": 751,
+   "timestampMs": 287,
+   "confidence": null
+  },
+  {
+   "text": " years ago,",
+   "startMs": 751,
+   "endMs": 1326,
+   "timestampMs": 751,
+   "confidence": null
+  },
+  {
+   "text": " someone",
+   "startMs": 1326,
+   "endMs": 1746,
+   "timestampMs": 1326,
+   "confidence": null
+  },
+  {
+   "text": " tried to",
+   "startMs": 1746,
+   "endMs": 2276,
+   "timestampMs": 1746,
+   "confidence": null
+  },
+  {
+   "text": " cross the",
+   "startMs": 2276,
+   "endMs": 2850,
+   "timestampMs": 2276,
+   "confidence": null
+  },
+  {
+   "text": " Alps on",
+   "startMs": 2850,
+   "endMs": 3336,
+   "timestampMs": 2850,
+   "confidence": null
+  },
+  {
+   "text": " foot.",
+   "startMs": 3336,
+   "endMs": 3624,
+   "timestampMs": 3336,
+   "confidence": null
+  },
+  {
+   "text": " And the ice",
+   "startMs": 3624,
+   "endMs": 4353,
+   "timestampMs": 3624,
+   "confidence": null
+  },
+  {
+   "text": " kept his",
+   "startMs": 4353,
+   "endMs": 4883,
+   "timestampMs": 4353,
+   "confidence": null
+  },
+  {
+   "text": " stuff.",
+   "startMs": 4883,
+   "endMs": 5214,
+   "timestampMs": 4883,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 5384,
+   "endMs": 5898,
+   "timestampMs": 5384,
+   "confidence": null
+  },
+  {
+   "text": " the L\u00f6tschen",
+   "startMs": 5898,
+   "endMs": 6599,
+   "timestampMs": 5898,
+   "confidence": null
+  },
+  {
+   "text": " Pass in",
+   "startMs": 6599,
+   "endMs": 7113,
+   "timestampMs": 6599,
+   "confidence": null
+  },
+  {
+   "text": " Switzerland",
+   "startMs": 7113,
+   "endMs": 7744,
+   "timestampMs": 7113,
+   "confidence": null
+  },
+  {
+   "text": " is almost",
+   "startMs": 7744,
+   "endMs": 8351,
+   "timestampMs": 7744,
+   "confidence": null
+  },
+  {
+   "text": " 2,700 meters",
+   "startMs": 8351,
+   "endMs": 9799,
+   "timestampMs": 8351,
+   "confidence": null
+  },
+  {
+   "text": " high.",
+   "startMs": 9799,
+   "endMs": 10103,
+   "timestampMs": 9799,
+   "confidence": null
+  },
+  {
+   "text": " Freezing",
+   "startMs": 10273,
+   "endMs": 10892,
+   "timestampMs": 10273,
+   "confidence": null
+  },
+  {
+   "text": " wind.",
+   "startMs": 10892,
+   "endMs": 11275,
+   "timestampMs": 10892,
+   "confidence": null
+  },
+  {
+   "text": " Bears.",
+   "startMs": 11275,
+   "endMs": 11717,
+   "timestampMs": 11275,
+   "confidence": null
+  },
+  {
+   "text": " Wolves.",
+   "startMs": 11717,
+   "endMs": 12218,
+   "timestampMs": 11717,
+   "confidence": null
+  },
+  {
+   "text": " No map.",
+   "startMs": 12218,
+   "endMs": 12807,
+   "timestampMs": 12218,
+   "confidence": null
+  },
+  {
+   "text": " So he packs",
+   "startMs": 12977,
+   "endMs": 13771,
+   "timestampMs": 12977,
+   "confidence": null
+  },
+  {
+   "text": " light:",
+   "startMs": 13771,
+   "endMs": 14131,
+   "timestampMs": 13771,
+   "confidence": null
+  },
+  {
+   "text": " a bow,",
+   "startMs": 14131,
+   "endMs": 14564,
+   "timestampMs": 14131,
+   "confidence": null
+  },
+  {
+   "text": " flint",
+   "startMs": 14564,
+   "endMs": 14925,
+   "timestampMs": 14564,
+   "confidence": null
+  },
+  {
+   "text": " arrows,",
+   "startMs": 14925,
+   "endMs": 15334,
+   "timestampMs": 14925,
+   "confidence": null
+  },
+  {
+   "text": " and a wooden",
+   "startMs": 15334,
+   "endMs": 16175,
+   "timestampMs": 15334,
+   "confidence": null
+  },
+  {
+   "text": " box of",
+   "startMs": 16175,
+   "endMs": 16656,
+   "timestampMs": 16175,
+   "confidence": null
+  },
+  {
+   "text": " flour.",
+   "startMs": 16656,
+   "endMs": 17017,
+   "timestampMs": 16656,
+   "confidence": null
+  },
+  {
+   "text": " Just add",
+   "startMs": 17017,
+   "endMs": 17594,
+   "timestampMs": 17017,
+   "confidence": null
+  },
+  {
+   "text": " water.",
+   "startMs": 17594,
+   "endMs": 17955,
+   "timestampMs": 17594,
+   "confidence": null
+  },
+  {
+   "text": " If the",
+   "startMs": 18125,
+   "endMs": 18591,
+   "timestampMs": 18125,
+   "confidence": null
+  },
+  {
+   "text": " mountain",
+   "startMs": 18591,
+   "endMs": 19081,
+   "timestampMs": 18591,
+   "confidence": null
+  },
+  {
+   "text": " lets me",
+   "startMs": 19081,
+   "endMs": 19595,
+   "timestampMs": 19081,
+   "confidence": null
+  },
+  {
+   "text": " live,",
+   "startMs": 19595,
+   "endMs": 19898,
+   "timestampMs": 19595,
+   "confidence": null
+  },
+  {
+   "text": " I'll pay it",
+   "startMs": 19898,
+   "endMs": 20668,
+   "timestampMs": 19898,
+   "confidence": null
+  },
+  {
+   "text": " back.",
+   "startMs": 20668,
+   "endMs": 20971,
+   "timestampMs": 20668,
+   "confidence": null
+  },
+  {
+   "text": " When the",
+   "startMs": 21141,
+   "endMs": 21647,
+   "timestampMs": 21141,
+   "confidence": null
+  },
+  {
+   "text": " wind gets",
+   "startMs": 21647,
+   "endMs": 22195,
+   "timestampMs": 21647,
+   "confidence": null
+  },
+  {
+   "text": " brutal,",
+   "startMs": 22195,
+   "endMs": 22553,
+   "timestampMs": 22195,
+   "confidence": null
+  },
+  {
+   "text": " he hides in",
+   "startMs": 22553,
+   "endMs": 23249,
+   "timestampMs": 22553,
+   "confidence": null
+  },
+  {
+   "text": " a hollow",
+   "startMs": 23249,
+   "endMs": 23754,
+   "timestampMs": 23249,
+   "confidence": null
+  },
+  {
+   "text": " under a",
+   "startMs": 23754,
+   "endMs": 24218,
+   "timestampMs": 23754,
+   "confidence": null
+  },
+  {
+   "text": " giant rock.",
+   "startMs": 24218,
+   "endMs": 24808,
+   "timestampMs": 24218,
+   "confidence": null
+  },
+  {
+   "text": " And on this",
+   "startMs": 24978,
+   "endMs": 25725,
+   "timestampMs": 24978,
+   "confidence": null
+  },
+  {
+   "text": " pass,",
+   "startMs": 25725,
+   "endMs": 26020,
+   "timestampMs": 25725,
+   "confidence": null
+  },
+  {
+   "text": " someone",
+   "startMs": 26020,
+   "endMs": 26450,
+   "timestampMs": 26020,
+   "confidence": null
+  },
+  {
+   "text": " leaves a",
+   "startMs": 26450,
+   "endMs": 26994,
+   "timestampMs": 26450,
+   "confidence": null
+  },
+  {
+   "text": " bronze neck",
+   "startMs": 26994,
+   "endMs": 27673,
+   "timestampMs": 26994,
+   "confidence": null
+  },
+  {
+   "text": " ring against",
+   "startMs": 27673,
+   "endMs": 28398,
+   "timestampMs": 27673,
+   "confidence": null
+  },
+  {
+   "text": " a rock.",
+   "startMs": 28398,
+   "endMs": 28851,
+   "timestampMs": 28398,
+   "confidence": null
+  },
+  {
+   "text": " Maybe a gift",
+   "startMs": 28851,
+   "endMs": 29644,
+   "timestampMs": 28851,
+   "confidence": null
+  },
+  {
+   "text": " to the gods.",
+   "startMs": 29644,
+   "endMs": 30391,
+   "timestampMs": 29644,
+   "confidence": null
+  },
+  {
+   "text": " Then snow",
+   "startMs": 30561,
+   "endMs": 31152,
+   "timestampMs": 30561,
+   "confidence": null
+  },
+  {
+   "text": " buries it",
+   "startMs": 31152,
+   "endMs": 31742,
+   "timestampMs": 31152,
+   "confidence": null
+  },
+  {
+   "text": " all.",
+   "startMs": 31742,
+   "endMs": 31992,
+   "timestampMs": 31742,
+   "confidence": null
+  },
+  {
+   "text": " For four",
+   "startMs": 31992,
+   "endMs": 32537,
+   "timestampMs": 31992,
+   "confidence": null
+  },
+  {
+   "text": " thousand",
+   "startMs": 32537,
+   "endMs": 33014,
+   "timestampMs": 32537,
+   "confidence": null
+  },
+  {
+   "text": " years.",
+   "startMs": 33014,
+   "endMs": 33355,
+   "timestampMs": 33014,
+   "confidence": null
+  },
+  {
+   "text": " In 2011,",
+   "startMs": 33525,
+   "endMs": 34431,
+   "timestampMs": 33525,
+   "confidence": null
+  },
+  {
+   "text": " the ice",
+   "startMs": 34431,
+   "endMs": 34930,
+   "timestampMs": 34431,
+   "confidence": null
+  },
+  {
+   "text": " starts",
+   "startMs": 34930,
+   "endMs": 35315,
+   "timestampMs": 34930,
+   "confidence": null
+  },
+  {
+   "text": " melting,",
+   "startMs": 35315,
+   "endMs": 35745,
+   "timestampMs": 35315,
+   "confidence": null
+  },
+  {
+   "text": " and a warden",
+   "startMs": 35745,
+   "endMs": 36538,
+   "timestampMs": 35745,
+   "confidence": null
+  },
+  {
+   "text": " spots wood",
+   "startMs": 36538,
+   "endMs": 37172,
+   "timestampMs": 36538,
+   "confidence": null
+  },
+  {
+   "text": " and leather.",
+   "startMs": 37172,
+   "endMs": 37852,
+   "timestampMs": 37172,
+   "confidence": null
+  },
+  {
+   "text": " Archaeologists",
+   "startMs": 38022,
+   "endMs": 38796,
+   "timestampMs": 38022,
+   "confidence": null
+  },
+  {
+   "text": " dig up the",
+   "startMs": 38796,
+   "endMs": 39524,
+   "timestampMs": 38796,
+   "confidence": null
+  },
+  {
+   "text": " bow,",
+   "startMs": 39524,
+   "endMs": 39782,
+   "timestampMs": 39524,
+   "confidence": null
+  },
+  {
+   "text": " the arrows,",
+   "startMs": 39782,
+   "endMs": 40439,
+   "timestampMs": 39782,
+   "confidence": null
+  },
+  {
+   "text": " and the box,",
+   "startMs": 40439,
+   "endMs": 41214,
+   "timestampMs": 40439,
+   "confidence": null
+  },
+  {
+   "text": " with traces",
+   "startMs": 41214,
+   "endMs": 41918,
+   "timestampMs": 41214,
+   "confidence": null
+  },
+  {
+   "text": " of flour",
+   "startMs": 41918,
+   "endMs": 42481,
+   "timestampMs": 41918,
+   "confidence": null
+  },
+  {
+   "text": " still",
+   "startMs": 42481,
+   "endMs": 42833,
+   "timestampMs": 42481,
+   "confidence": null
+  },
+  {
+   "text": " inside.",
+   "startMs": 42833,
+   "endMs": 43232,
+   "timestampMs": 42833,
+   "confidence": null
+  },
+  {
+   "text": " And this",
+   "startMs": 43402,
+   "endMs": 43937,
+   "timestampMs": 43402,
+   "confidence": null
+  },
+  {
+   "text": " October,",
+   "startMs": 43937,
+   "endMs": 44360,
+   "timestampMs": 43937,
+   "confidence": null
+  },
+  {
+   "text": " the bronze",
+   "startMs": 44360,
+   "endMs": 44983,
+   "timestampMs": 44360,
+   "confidence": null
+  },
+  {
+   "text": " ring finally",
+   "startMs": 44983,
+   "endMs": 45696,
+   "timestampMs": 44983,
+   "confidence": null
+  },
+  {
+   "text": " came out of",
+   "startMs": 45696,
+   "endMs": 46431,
+   "timestampMs": 45696,
+   "confidence": null
+  },
+  {
+   "text": " the ice.",
+   "startMs": 46431,
+   "endMs": 46921,
+   "timestampMs": 46431,
+   "confidence": null
+  },
+  {
+   "text": " Did the",
+   "startMs": 47091,
+   "endMs": 47609,
+   "timestampMs": 47091,
+   "confidence": null
+  },
+  {
+   "text": " mountain let",
+   "startMs": 47609,
+   "endMs": 48361,
+   "timestampMs": 47609,
+   "confidence": null
+  },
+  {
+   "text": " him live?",
+   "startMs": 48361,
+   "endMs": 48926,
+   "timestampMs": 48361,
+   "confidence": null
+  },
+  {
+   "text": " Nobody",
+   "startMs": 48926,
+   "endMs": 49326,
+   "timestampMs": 48926,
+   "confidence": null
+  },
+  {
+   "text": " knows.",
+   "startMs": 49326,
+   "endMs": 49679,
+   "timestampMs": 49326,
+   "confidence": null
+  },
+  {
+   "text": " But it kept",
+   "startMs": 49849,
+   "endMs": 50462,
+   "timestampMs": 49849,
+   "confidence": null
+  },
+  {
+   "text": " his lunch",
+   "startMs": 50462,
+   "endMs": 50945,
+   "timestampMs": 50462,
+   "confidence": null
+  },
+  {
+   "text": " for four",
+   "startMs": 50945,
+   "endMs": 51391,
+   "timestampMs": 50945,
+   "confidence": null
+  },
+  {
+   "text": " thousand",
+   "startMs": 51391,
+   "endMs": 51781,
+   "timestampMs": 51391,
+   "confidence": null
+  },
+  {
+   "text": " years.",
+   "startMs": 51781,
+   "endMs": 52060,
+   "timestampMs": 51781,
+   "confidence": null
+  }
+ ]
+}

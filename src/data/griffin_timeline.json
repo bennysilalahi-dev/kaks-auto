@@ -1,0 +1,651 @@
+{
+ "durationMs": 45776,
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1495, a king packed his warship to impress Sweden. Then it blew up.",
+   "voice": "nf",
+   "startMs": 0,
+   "endMs": 4852
+  },
+  {
+   "i": 1,
+   "text": "You see, King Hans of Denmark wants to be king of Sweden too.",
+   "voice": "nf",
+   "startMs": 5022,
+   "endMs": 8266
+  },
+  {
+   "i": 2,
+   "text": "So he sails his flagship, the Gribshunden, to a summit, loaded with guns, mercenaries, saffron, and a two-meter sturgeon.",
+   "voice": "nf",
+   "startMs": 8436,
+   "endMs": 15612
+  },
+  {
+   "i": 3,
+   "text": "One look at this ship, and Sweden is mine!",
+   "voice": "hans",
+   "startMs": 15782,
+   "endMs": 18462
+  },
+  {
+   "i": 4,
+   "text": "But one night, while Hans is ashore...",
+   "voice": "nf",
+   "startMs": 18632,
+   "endMs": 20510
+  },
+  {
+   "i": 5,
+   "text": "the ship explodes, burns, and sinks.",
+   "voice": "nf",
+   "startMs": 20680,
+   "endMs": 22558
+  },
+  {
+   "i": 6,
+   "text": "Men drown. The sturgeon goes down with it.",
+   "voice": "nf",
+   "startMs": 22728,
+   "endMs": 25009
+  },
+  {
+   "i": 7,
+   "text": "And the Swedish leader? He doesn't even show up until Hans has gone home.",
+   "voice": "nf",
+   "startMs": 25179,
+   "endMs": 28916
+  },
+  {
+   "i": 8,
+   "text": "It takes Hans two more years and a whole army to get Sweden.",
+   "voice": "nf",
+   "startMs": 29086,
+   "endMs": 32442
+  },
+  {
+   "i": 9,
+   "text": "Nearly five hundred years later, divers find the wreck. The sturgeon is still in its barrel.",
+   "voice": "nf",
+   "startMs": 32612,
+   "endMs": 37715
+  },
+  {
+   "i": 10,
+   "text": "And this month, they pulled up rare chain mail from under the deck.",
+   "voice": "nf",
+   "startMs": 37885,
+   "endMs": 41115
+  },
+  {
+   "i": 11,
+   "text": "So who's finally impressed by the king's ship?",
+   "voice": "nf",
+   "startMs": 41285,
+   "endMs": 43339
+  },
+  {
+   "i": 12,
+   "text": "Swedish archaeologists.",
+   "voice": "nf",
+   "startMs": 43509,
+   "endMs": 45006
+  }
+ ],
+ "captions": [
+  {
+   "text": " In 1495,",
+   "startMs": 0,
+   "endMs": 1248,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " a king",
+   "startMs": 1248,
+   "endMs": 1710,
+   "timestampMs": 1248,
+   "confidence": null
+  },
+  {
+   "text": " packed his",
+   "startMs": 1710,
+   "endMs": 2357,
+   "timestampMs": 1710,
+   "confidence": null
+  },
+  {
+   "text": " warship to",
+   "startMs": 2357,
+   "endMs": 3003,
+   "timestampMs": 2357,
+   "confidence": null
+  },
+  {
+   "text": " impress",
+   "startMs": 3003,
+   "endMs": 3442,
+   "timestampMs": 3003,
+   "confidence": null
+  },
+  {
+   "text": " Sweden.",
+   "startMs": 3442,
+   "endMs": 3835,
+   "timestampMs": 3442,
+   "confidence": null
+  },
+  {
+   "text": " Then it blew",
+   "startMs": 3835,
+   "endMs": 4644,
+   "timestampMs": 3835,
+   "confidence": null
+  },
+  {
+   "text": " up.",
+   "startMs": 4644,
+   "endMs": 4852,
+   "timestampMs": 4644,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 5022,
+   "endMs": 5471,
+   "timestampMs": 5022,
+   "confidence": null
+  },
+  {
+   "text": " King Hans of",
+   "startMs": 5471,
+   "endMs": 6185,
+   "timestampMs": 5471,
+   "confidence": null
+  },
+  {
+   "text": " Denmark",
+   "startMs": 6185,
+   "endMs": 6572,
+   "timestampMs": 6185,
+   "confidence": null
+  },
+  {
+   "text": " wants to be",
+   "startMs": 6572,
+   "endMs": 7245,
+   "timestampMs": 6572,
+   "confidence": null
+  },
+  {
+   "text": " king of",
+   "startMs": 7245,
+   "endMs": 7694,
+   "timestampMs": 7245,
+   "confidence": null
+  },
+  {
+   "text": " Sweden too.",
+   "startMs": 7694,
+   "endMs": 8266,
+   "timestampMs": 7694,
+   "confidence": null
+  },
+  {
+   "text": " So he sails",
+   "startMs": 8436,
+   "endMs": 9249,
+   "timestampMs": 8436,
+   "confidence": null
+  },
+  {
+   "text": " his",
+   "startMs": 9249,
+   "endMs": 9521,
+   "timestampMs": 9249,
+   "confidence": null
+  },
+  {
+   "text": " flagship,",
+   "startMs": 9521,
+   "endMs": 10039,
+   "timestampMs": 9521,
+   "confidence": null
+  },
+  {
+   "text": " the",
+   "startMs": 10039,
+   "endMs": 10310,
+   "timestampMs": 10039,
+   "confidence": null
+  },
+  {
+   "text": " Gribshunden,",
+   "startMs": 10310,
+   "endMs": 11074,
+   "timestampMs": 10310,
+   "confidence": null
+  },
+  {
+   "text": " to a summit,",
+   "startMs": 11074,
+   "endMs": 11888,
+   "timestampMs": 11074,
+   "confidence": null
+  },
+  {
+   "text": " loaded with",
+   "startMs": 11888,
+   "endMs": 12628,
+   "timestampMs": 11888,
+   "confidence": null
+  },
+  {
+   "text": " guns,",
+   "startMs": 12628,
+   "endMs": 12949,
+   "timestampMs": 12628,
+   "confidence": null
+  },
+  {
+   "text": " mercenaries,",
+   "startMs": 12949,
+   "endMs": 13615,
+   "timestampMs": 12949,
+   "confidence": null
+  },
+  {
+   "text": " saffron,",
+   "startMs": 13615,
+   "endMs": 14083,
+   "timestampMs": 13615,
+   "confidence": null
+  },
+  {
+   "text": " and a",
+   "startMs": 14083,
+   "endMs": 14527,
+   "timestampMs": 14083,
+   "confidence": null
+  },
+  {
+   "text": " two-meter",
+   "startMs": 14527,
+   "endMs": 15094,
+   "timestampMs": 14527,
+   "confidence": null
+  },
+  {
+   "text": " sturgeon.",
+   "startMs": 15094,
+   "endMs": 15612,
+   "timestampMs": 15094,
+   "confidence": null
+  },
+  {
+   "text": " One look at",
+   "startMs": 15782,
+   "endMs": 16594,
+   "timestampMs": 15782,
+   "confidence": null
+  },
+  {
+   "text": " this ship,",
+   "startMs": 16594,
+   "endMs": 17233,
+   "timestampMs": 16594,
+   "confidence": null
+  },
+  {
+   "text": " and Sweden",
+   "startMs": 17233,
+   "endMs": 17921,
+   "timestampMs": 17233,
+   "confidence": null
+  },
+  {
+   "text": " is mine!",
+   "startMs": 17921,
+   "endMs": 18462,
+   "timestampMs": 17921,
+   "confidence": null
+  },
+  {
+   "text": " But one",
+   "startMs": 18632,
+   "endMs": 19086,
+   "timestampMs": 18632,
+   "confidence": null
+  },
+  {
+   "text": " night,",
+   "startMs": 19086,
+   "endMs": 19396,
+   "timestampMs": 19086,
+   "confidence": null
+  },
+  {
+   "text": " while Hans",
+   "startMs": 19396,
+   "endMs": 19973,
+   "timestampMs": 19396,
+   "confidence": null
+  },
+  {
+   "text": " is ashore...",
+   "startMs": 19973,
+   "endMs": 20510,
+   "timestampMs": 19973,
+   "confidence": null
+  },
+  {
+   "text": " the ship",
+   "startMs": 20680,
+   "endMs": 21204,
+   "timestampMs": 20680,
+   "confidence": null
+  },
+  {
+   "text": " explodes,",
+   "startMs": 21204,
+   "endMs": 21662,
+   "timestampMs": 21204,
+   "confidence": null
+  },
+  {
+   "text": " burns,",
+   "startMs": 21662,
+   "endMs": 21990,
+   "timestampMs": 21662,
+   "confidence": null
+  },
+  {
+   "text": " and sinks.",
+   "startMs": 21990,
+   "endMs": 22558,
+   "timestampMs": 21990,
+   "confidence": null
+  },
+  {
+   "text": " Men drown.",
+   "startMs": 22728,
+   "endMs": 23287,
+   "timestampMs": 22728,
+   "confidence": null
+  },
+  {
+   "text": " The sturgeon",
+   "startMs": 23287,
+   "endMs": 23976,
+   "timestampMs": 23287,
+   "confidence": null
+  },
+  {
+   "text": " goes down",
+   "startMs": 23976,
+   "endMs": 24536,
+   "timestampMs": 23976,
+   "confidence": null
+  },
+  {
+   "text": " with it.",
+   "startMs": 24536,
+   "endMs": 25009,
+   "timestampMs": 24536,
+   "confidence": null
+  },
+  {
+   "text": " And the",
+   "startMs": 25179,
+   "endMs": 25621,
+   "timestampMs": 25179,
+   "confidence": null
+  },
+  {
+   "text": " Swedish",
+   "startMs": 25621,
+   "endMs": 26003,
+   "timestampMs": 25621,
+   "confidence": null
+  },
+  {
+   "text": " leader?",
+   "startMs": 26003,
+   "endMs": 26345,
+   "timestampMs": 26003,
+   "confidence": null
+  },
+  {
+   "text": " He doesn't",
+   "startMs": 26345,
+   "endMs": 26907,
+   "timestampMs": 26345,
+   "confidence": null
+  },
+  {
+   "text": " even show up",
+   "startMs": 26907,
+   "endMs": 27610,
+   "timestampMs": 26907,
+   "confidence": null
+  },
+  {
+   "text": " until Hans",
+   "startMs": 27610,
+   "endMs": 28173,
+   "timestampMs": 27610,
+   "confidence": null
+  },
+  {
+   "text": " has gone",
+   "startMs": 28173,
+   "endMs": 28655,
+   "timestampMs": 28173,
+   "confidence": null
+  },
+  {
+   "text": " home.",
+   "startMs": 28655,
+   "endMs": 28916,
+   "timestampMs": 28655,
+   "confidence": null
+  },
+  {
+   "text": " It takes",
+   "startMs": 29086,
+   "endMs": 29593,
+   "timestampMs": 29086,
+   "confidence": null
+  },
+  {
+   "text": " Hans two",
+   "startMs": 29593,
+   "endMs": 30099,
+   "timestampMs": 29593,
+   "confidence": null
+  },
+  {
+   "text": " more years",
+   "startMs": 30099,
+   "endMs": 30690,
+   "timestampMs": 30099,
+   "confidence": null
+  },
+  {
+   "text": " and a whole",
+   "startMs": 30690,
+   "endMs": 31387,
+   "timestampMs": 30690,
+   "confidence": null
+  },
+  {
+   "text": " army to get",
+   "startMs": 31387,
+   "endMs": 32084,
+   "timestampMs": 31387,
+   "confidence": null
+  },
+  {
+   "text": " Sweden.",
+   "startMs": 32084,
+   "endMs": 32442,
+   "timestampMs": 32084,
+   "confidence": null
+  },
+  {
+   "text": " Nearly five",
+   "startMs": 32612,
+   "endMs": 33284,
+   "timestampMs": 32612,
+   "confidence": null
+  },
+  {
+   "text": " hundred",
+   "startMs": 33284,
+   "endMs": 33709,
+   "timestampMs": 33284,
+   "confidence": null
+  },
+  {
+   "text": " years later,",
+   "startMs": 33709,
+   "endMs": 34380,
+   "timestampMs": 33709,
+   "confidence": null
+  },
+  {
+   "text": " divers find",
+   "startMs": 34380,
+   "endMs": 35052,
+   "timestampMs": 34380,
+   "confidence": null
+  },
+  {
+   "text": " the wreck.",
+   "startMs": 35052,
+   "endMs": 35634,
+   "timestampMs": 35052,
+   "confidence": null
+  },
+  {
+   "text": " The sturgeon",
+   "startMs": 35634,
+   "endMs": 36350,
+   "timestampMs": 35634,
+   "confidence": null
+  },
+  {
+   "text": " is still in",
+   "startMs": 36350,
+   "endMs": 37088,
+   "timestampMs": 36350,
+   "confidence": null
+  },
+  {
+   "text": " its barrel.",
+   "startMs": 37088,
+   "endMs": 37715,
+   "timestampMs": 37088,
+   "confidence": null
+  },
+  {
+   "text": " And this",
+   "startMs": 37885,
+   "endMs": 38338,
+   "timestampMs": 37885,
+   "confidence": null
+  },
+  {
+   "text": " month,",
+   "startMs": 38338,
+   "endMs": 38622,
+   "timestampMs": 38338,
+   "confidence": null
+  },
+  {
+   "text": " they pulled",
+   "startMs": 38622,
+   "endMs": 39188,
+   "timestampMs": 38622,
+   "confidence": null
+  },
+  {
+   "text": " up rare",
+   "startMs": 39188,
+   "endMs": 39604,
+   "timestampMs": 39188,
+   "confidence": null
+  },
+  {
+   "text": " chain mail",
+   "startMs": 39604,
+   "endMs": 40133,
+   "timestampMs": 39604,
+   "confidence": null
+  },
+  {
+   "text": " from under",
+   "startMs": 40133,
+   "endMs": 40662,
+   "timestampMs": 40133,
+   "confidence": null
+  },
+  {
+   "text": " the deck.",
+   "startMs": 40662,
+   "endMs": 41115,
+   "timestampMs": 40662,
+   "confidence": null
+  },
+  {
+   "text": " So who's",
+   "startMs": 41285,
+   "endMs": 41710,
+   "timestampMs": 41285,
+   "confidence": null
+  },
+  {
+   "text": " finally",
+   "startMs": 41710,
+   "endMs": 42047,
+   "timestampMs": 41710,
+   "confidence": null
+  },
+  {
+   "text": " impressed by",
+   "startMs": 42047,
+   "endMs": 42613,
+   "timestampMs": 42047,
+   "confidence": null
+  },
+  {
+   "text": " the king's",
+   "startMs": 42613,
+   "endMs": 43109,
+   "timestampMs": 42613,
+   "confidence": null
+  },
+  {
+   "text": " ship?",
+   "startMs": 43109,
+   "endMs": 43339,
+   "timestampMs": 43109,
+   "confidence": null
+  },
+  {
+   "text": " Swedish",
+   "startMs": 43509,
+   "endMs": 44056,
+   "timestampMs": 43509,
+   "confidence": null
+  },
+  {
+   "text": " archaeologists.",
+   "startMs": 44056,
+   "endMs": 45006,
+   "timestampMs": 44056,
+   "confidence": null
+  }
+ ]
+}

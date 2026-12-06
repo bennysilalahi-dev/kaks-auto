@@ -1,0 +1,700 @@
+{
+ "durationMs": 52741,
+ "lines": [
+  {
+   "i": 0,
+   "text": "This woman survived the Titanic. Four years later, its sister ship sank under her too.",
+   "voice": "nf",
+   "startMs": 0,
+   "endMs": 4899
+  },
+  {
+   "i": 1,
+   "text": "You see, Violet Jessop is a stewardess on the biggest ships in the world.",
+   "voice": "nf",
+   "startMs": 5069,
+   "endMs": 9035
+  },
+  {
+   "i": 2,
+   "text": "In 1911, her ship, the Olympic, gets rammed by a warship. She walks off without a scratch.",
+   "voice": "nf",
+   "startMs": 9205,
+   "endMs": 15024
+  },
+  {
+   "i": 3,
+   "text": "Next ship? The brand new Titanic.",
+   "voice": "nf",
+   "startMs": 15194,
+   "endMs": 17219
+  },
+  {
+   "i": 4,
+   "text": "April 1912. Iceberg. Violet is ordered into lifeboat 16, and an officer hands her a baby.",
+   "voice": "nf",
+   "startMs": 17389,
+   "endMs": 24133
+  },
+  {
+   "i": 5,
+   "text": "On the rescue ship, a woman snatches the baby back. Not even a thank you.",
+   "voice": "nf",
+   "startMs": 24303,
+   "endMs": 28456
+  },
+  {
+   "i": 6,
+   "text": "You're going back to sea?!",
+   "voice": "steward",
+   "startMs": 28626,
+   "endMs": 29660
+  },
+  {
+   "i": 7,
+   "text": "Of course I am!",
+   "voice": "violet",
+   "startMs": 29830,
+   "endMs": 30934
+  },
+  {
+   "i": 8,
+   "text": "1916. World War One. Violet is a nurse on the third sister ship, the Britannic.",
+   "voice": "nf",
+   "startMs": 31104,
+   "endMs": 36839
+  },
+  {
+   "i": 9,
+   "text": "It hits a mine. Violet runs to her cabin and grabs the one thing she missed after the Titanic...",
+   "voice": "nf",
+   "startMs": 37009,
+   "endMs": 42695
+  },
+  {
+   "i": 10,
+   "text": "her toothbrush.",
+   "voice": "nf",
+   "startMs": 42865,
+   "endMs": 43714
+  },
+  {
+   "i": 11,
+   "text": "Then the propellers start sucking in lifeboats. Violet can't swim. She jumps anyway, and cracks her skull on the keel...",
+   "voice": "nf",
+   "startMs": 43884,
+   "endMs": 50662
+  },
+  {
+   "i": 12,
+   "text": "and survives. Again.",
+   "voice": "nf",
+   "startMs": 50832,
+   "endMs": 51971
+  }
+ ],
+ "captions": [
+  {
+   "text": " This woman",
+   "startMs": 0,
+   "endMs": 644,
+   "timestampMs": 0,
+   "confidence": null
+  },
+  {
+   "text": " survived the",
+   "startMs": 644,
+   "endMs": 1380,
+   "timestampMs": 644,
+   "confidence": null
+  },
+  {
+   "text": " Titanic.",
+   "startMs": 1380,
+   "endMs": 1817,
+   "timestampMs": 1380,
+   "confidence": null
+  },
+  {
+   "text": " Four years",
+   "startMs": 1817,
+   "endMs": 2461,
+   "timestampMs": 1817,
+   "confidence": null
+  },
+  {
+   "text": " later,",
+   "startMs": 2461,
+   "endMs": 2806,
+   "timestampMs": 2461,
+   "confidence": null
+  },
+  {
+   "text": " its sister",
+   "startMs": 2806,
+   "endMs": 3450,
+   "timestampMs": 2806,
+   "confidence": null
+  },
+  {
+   "text": " ship sank",
+   "startMs": 3450,
+   "endMs": 4048,
+   "timestampMs": 3450,
+   "confidence": null
+  },
+  {
+   "text": " under her",
+   "startMs": 4048,
+   "endMs": 4646,
+   "timestampMs": 4048,
+   "confidence": null
+  },
+  {
+   "text": " too.",
+   "startMs": 4646,
+   "endMs": 4899,
+   "timestampMs": 4646,
+   "confidence": null
+  },
+  {
+   "text": " You see,",
+   "startMs": 5069,
+   "endMs": 5538,
+   "timestampMs": 5069,
+   "confidence": null
+  },
+  {
+   "text": " Violet",
+   "startMs": 5538,
+   "endMs": 5901,
+   "timestampMs": 5538,
+   "confidence": null
+  },
+  {
+   "text": " Jessop is a",
+   "startMs": 5901,
+   "endMs": 6604,
+   "timestampMs": 5901,
+   "confidence": null
+  },
+  {
+   "text": " stewardess",
+   "startMs": 6604,
+   "endMs": 7138,
+   "timestampMs": 6604,
+   "confidence": null
+  },
+  {
+   "text": " on the",
+   "startMs": 7138,
+   "endMs": 7564,
+   "timestampMs": 7138,
+   "confidence": null
+  },
+  {
+   "text": " biggest",
+   "startMs": 7564,
+   "endMs": 7969,
+   "timestampMs": 7564,
+   "confidence": null
+  },
+  {
+   "text": " ships in the",
+   "startMs": 7969,
+   "endMs": 8716,
+   "timestampMs": 7969,
+   "confidence": null
+  },
+  {
+   "text": " world.",
+   "startMs": 8716,
+   "endMs": 9035,
+   "timestampMs": 8716,
+   "confidence": null
+  },
+  {
+   "text": " In 1911,",
+   "startMs": 9205,
+   "endMs": 10250,
+   "timestampMs": 9205,
+   "confidence": null
+  },
+  {
+   "text": " her ship,",
+   "startMs": 10250,
+   "endMs": 10820,
+   "timestampMs": 10250,
+   "confidence": null
+  },
+  {
+   "text": " the Olympic,",
+   "startMs": 10820,
+   "endMs": 11533,
+   "timestampMs": 10820,
+   "confidence": null
+  },
+  {
+   "text": " gets rammed",
+   "startMs": 11533,
+   "endMs": 12245,
+   "timestampMs": 11533,
+   "confidence": null
+  },
+  {
+   "text": " by a",
+   "startMs": 12245,
+   "endMs": 12625,
+   "timestampMs": 12245,
+   "confidence": null
+  },
+  {
+   "text": " warship.",
+   "startMs": 12625,
+   "endMs": 13076,
+   "timestampMs": 12625,
+   "confidence": null
+  },
+  {
+   "text": " She walks",
+   "startMs": 13076,
+   "endMs": 13694,
+   "timestampMs": 13076,
+   "confidence": null
+  },
+  {
+   "text": " off without",
+   "startMs": 13694,
+   "endMs": 14406,
+   "timestampMs": 13694,
+   "confidence": null
+  },
+  {
+   "text": " a scratch.",
+   "startMs": 14406,
+   "endMs": 15024,
+   "timestampMs": 14406,
+   "confidence": null
+  },
+  {
+   "text": " Next ship?",
+   "startMs": 15194,
+   "endMs": 15836,
+   "timestampMs": 15194,
+   "confidence": null
+  },
+  {
+   "text": " The brand",
+   "startMs": 15836,
+   "endMs": 16478,
+   "timestampMs": 15836,
+   "confidence": null
+  },
+  {
+   "text": " new Titanic.",
+   "startMs": 16478,
+   "endMs": 17219,
+   "timestampMs": 16478,
+   "confidence": null
+  },
+  {
+   "text": " April 1912.",
+   "startMs": 17389,
+   "endMs": 18782,
+   "timestampMs": 17389,
+   "confidence": null
+  },
+  {
+   "text": " Iceberg.",
+   "startMs": 18782,
+   "endMs": 19312,
+   "timestampMs": 18782,
+   "confidence": null
+  },
+  {
+   "text": " Violet is",
+   "startMs": 19312,
+   "endMs": 20036,
+   "timestampMs": 19312,
+   "confidence": null
+  },
+  {
+   "text": " ordered into",
+   "startMs": 20036,
+   "endMs": 20928,
+   "timestampMs": 20036,
+   "confidence": null
+  },
+  {
+   "text": " lifeboat 16,",
+   "startMs": 20928,
+   "endMs": 21764,
+   "timestampMs": 20928,
+   "confidence": null
+  },
+  {
+   "text": " and an",
+   "startMs": 21764,
+   "endMs": 22322,
+   "timestampMs": 21764,
+   "confidence": null
+  },
+  {
+   "text": " officer",
+   "startMs": 22322,
+   "endMs": 22851,
+   "timestampMs": 22322,
+   "confidence": null
+  },
+  {
+   "text": " hands her a",
+   "startMs": 22851,
+   "endMs": 23771,
+   "timestampMs": 22851,
+   "confidence": null
+  },
+  {
+   "text": " baby.",
+   "startMs": 23771,
+   "endMs": 24133,
+   "timestampMs": 23771,
+   "confidence": null
+  },
+  {
+   "text": " On the",
+   "startMs": 24303,
+   "endMs": 24747,
+   "timestampMs": 24303,
+   "confidence": null
+  },
+  {
+   "text": " rescue ship,",
+   "startMs": 24747,
+   "endMs": 25413,
+   "timestampMs": 24747,
+   "confidence": null
+  },
+  {
+   "text": " a woman",
+   "startMs": 25413,
+   "endMs": 25902,
+   "timestampMs": 25413,
+   "confidence": null
+  },
+  {
+   "text": " snatches the",
+   "startMs": 25902,
+   "endMs": 26613,
+   "timestampMs": 25902,
+   "confidence": null
+  },
+  {
+   "text": " baby back.",
+   "startMs": 26613,
+   "endMs": 27190,
+   "timestampMs": 26613,
+   "confidence": null
+  },
+  {
+   "text": " Not even a",
+   "startMs": 27190,
+   "endMs": 27879,
+   "timestampMs": 27190,
+   "confidence": null
+  },
+  {
+   "text": " thank you.",
+   "startMs": 27879,
+   "endMs": 28456,
+   "timestampMs": 27879,
+   "confidence": null
+  },
+  {
+   "text": " You're going",
+   "startMs": 28626,
+   "endMs": 29135,
+   "timestampMs": 28626,
+   "confidence": null
+  },
+  {
+   "text": " back to",
+   "startMs": 29135,
+   "endMs": 29485,
+   "timestampMs": 29135,
+   "confidence": null
+  },
+  {
+   "text": " sea?!",
+   "startMs": 29485,
+   "endMs": 29660,
+   "timestampMs": 29485,
+   "confidence": null
+  },
+  {
+   "text": " Of course I",
+   "startMs": 29830,
+   "endMs": 30698,
+   "timestampMs": 29830,
+   "confidence": null
+  },
+  {
+   "text": " am!",
+   "startMs": 30698,
+   "endMs": 30934,
+   "timestampMs": 30698,
+   "confidence": null
+  },
+  {
+   "text": " 1916.",
+   "startMs": 31104,
+   "endMs": 32064,
+   "timestampMs": 31104,
+   "confidence": null
+  },
+  {
+   "text": " World War",
+   "startMs": 32064,
+   "endMs": 32739,
+   "timestampMs": 32064,
+   "confidence": null
+  },
+  {
+   "text": " One.",
+   "startMs": 32739,
+   "endMs": 33025,
+   "timestampMs": 32739,
+   "confidence": null
+  },
+  {
+   "text": " Violet is a",
+   "startMs": 33025,
+   "endMs": 33881,
+   "timestampMs": 33025,
+   "confidence": null
+  },
+  {
+   "text": " nurse on the",
+   "startMs": 33881,
+   "endMs": 34789,
+   "timestampMs": 33881,
+   "confidence": null
+  },
+  {
+   "text": " third sister",
+   "startMs": 34789,
+   "endMs": 35620,
+   "timestampMs": 34789,
+   "confidence": null
+  },
+  {
+   "text": " ship,",
+   "startMs": 35620,
+   "endMs": 35957,
+   "timestampMs": 35620,
+   "confidence": null
+  },
+  {
+   "text": " the",
+   "startMs": 35957,
+   "endMs": 36242,
+   "timestampMs": 35957,
+   "confidence": null
+  },
+  {
+   "text": " Britannic.",
+   "startMs": 36242,
+   "endMs": 36839,
+   "timestampMs": 36242,
+   "confidence": null
+  },
+  {
+   "text": " It hits a",
+   "startMs": 37009,
+   "endMs": 37688,
+   "timestampMs": 37009,
+   "confidence": null
+  },
+  {
+   "text": " mine.",
+   "startMs": 37688,
+   "endMs": 37992,
+   "timestampMs": 37688,
+   "confidence": null
+  },
+  {
+   "text": " Violet runs",
+   "startMs": 37992,
+   "endMs": 38694,
+   "timestampMs": 37992,
+   "confidence": null
+  },
+  {
+   "text": " to her cabin",
+   "startMs": 38694,
+   "endMs": 39513,
+   "timestampMs": 38694,
+   "confidence": null
+  },
+  {
+   "text": " and grabs",
+   "startMs": 39513,
+   "endMs": 40121,
+   "timestampMs": 39513,
+   "confidence": null
+  },
+  {
+   "text": " the one",
+   "startMs": 40121,
+   "endMs": 40636,
+   "timestampMs": 40121,
+   "confidence": null
+  },
+  {
+   "text": " thing she",
+   "startMs": 40636,
+   "endMs": 41244,
+   "timestampMs": 40636,
+   "confidence": null
+  },
+  {
+   "text": " missed after",
+   "startMs": 41244,
+   "endMs": 41993,
+   "timestampMs": 41244,
+   "confidence": null
+  },
+  {
+   "text": " the",
+   "startMs": 41993,
+   "endMs": 42250,
+   "timestampMs": 41993,
+   "confidence": null
+  },
+  {
+   "text": " Titanic...",
+   "startMs": 42250,
+   "endMs": 42695,
+   "timestampMs": 42250,
+   "confidence": null
+  },
+  {
+   "text": " her",
+   "startMs": 42865,
+   "endMs": 43124,
+   "timestampMs": 42865,
+   "confidence": null
+  },
+  {
+   "text": " toothbrush.",
+   "startMs": 43124,
+   "endMs": 43714,
+   "timestampMs": 43124,
+   "confidence": null
+  },
+  {
+   "text": " Then the",
+   "startMs": 43884,
+   "endMs": 44445,
+   "timestampMs": 43884,
+   "confidence": null
+  },
+  {
+   "text": " propellers",
+   "startMs": 44445,
+   "endMs": 45029,
+   "timestampMs": 44445,
+   "confidence": null
+  },
+  {
+   "text": " start",
+   "startMs": 45029,
+   "endMs": 45380,
+   "timestampMs": 45029,
+   "confidence": null
+  },
+  {
+   "text": " sucking in",
+   "startMs": 45380,
+   "endMs": 46034,
+   "timestampMs": 45380,
+   "confidence": null
+  },
+  {
+   "text": " lifeboats.",
+   "startMs": 46034,
+   "endMs": 46572,
+   "timestampMs": 46034,
+   "confidence": null
+  },
+  {
+   "text": " Violet can't",
+   "startMs": 46572,
+   "endMs": 47320,
+   "timestampMs": 46572,
+   "confidence": null
+  },
+  {
+   "text": " swim.",
+   "startMs": 47320,
+   "endMs": 47623,
+   "timestampMs": 47320,
+   "confidence": null
+  },
+  {
+   "text": " She jumps",
+   "startMs": 47623,
+   "endMs": 48231,
+   "timestampMs": 47623,
+   "confidence": null
+  },
+  {
+   "text": " anyway,",
+   "startMs": 48231,
+   "endMs": 48628,
+   "timestampMs": 48231,
+   "confidence": null
+  },
+  {
+   "text": " and cracks",
+   "startMs": 48628,
+   "endMs": 49283,
+   "timestampMs": 48628,
+   "confidence": null
+  },
+  {
+   "text": " her skull on",
+   "startMs": 49283,
+   "endMs": 50101,
+   "timestampMs": 49283,
+   "confidence": null
+  },
+  {
+   "text": " the keel...",
+   "startMs": 50101,
+   "endMs": 50662,
+   "timestampMs": 50101,
+   "confidence": null
+  },
+  {
+   "text": " and",
+   "startMs": 50832,
+   "endMs": 51098,
+   "timestampMs": 50832,
+   "confidence": null
+  },
+  {
+   "text": " survives.",
+   "startMs": 51098,
+   "endMs": 51607,
+   "timestampMs": 51098,
+   "confidence": null
+  },
+  {
+   "text": " Again.",
+   "startMs": 51607,
+   "endMs": 51971,
+   "timestampMs": 51607,
+   "confidence": null
+  }
+ ]
+}
