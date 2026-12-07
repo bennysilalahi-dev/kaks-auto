@@ -1,0 +1,893 @@
+{
+ "slug": "2026-12-08-matilda-snow-escape",
+ "mood": "epic",
+ "meta": {
+  "title": "She Escaped a Siege by Hiding in the Snow ❄️",
+  "description": "In 1142, England was torn by a civil war. Empress Matilda, daughter of the late King Henry I, and her cousin Stephen, who had grabbed the throne first, both claimed the crown.\n\nThat autumn Stephen trapped Matilda inside Oxford Castle. For about three months nothing got in and nothing got out. Food ran low, winter came, and the river around the castle froze.\n\nSo one December night, just before Christmas, Matilda was lowered from the castle tower on ropes with a few knights, all dressed in white to blend into the snow. They slipped past Stephen's camp, crossed the frozen Thames, walked about six miles through the snow to Abingdon and rode on to Wallingford. The next day Oxford surrendered, but Stephen had lost his prize.\n\nThe twist? Matilda never got her crown. But her son did: in December 1154 he was crowned King Henry II, the first Plantagenet king.\n\nWould you have risked that walk across the ice?",
+  "hashtags": [
+   "#shorts",
+   "#history",
+   "#medievalhistory",
+   "#england",
+   "#oxford"
+  ],
+  "tags": [
+   "empress matilda",
+   "matilda escape oxford",
+   "siege of oxford 1142",
+   "the anarchy",
+   "king stephen",
+   "henry ii",
+   "oxford castle",
+   "medieval history",
+   "english history",
+   "castle siege",
+   "history shorts",
+   "history facts",
+   "animated history",
+   "winter history",
+   "plantagenet"
+  ],
+  "sources": [
+   "https://museumofoxford.org/empress-matilda-lady-of-the-english/",
+   "https://www.thecollector.com/empress-matilda-5-key-events/",
+   "https://wallingfordtowncouncil.gov.uk/wallingfords-history-and-heritage/matilda-and-stephen",
+   "https://en.wikipedia.org/wiki/Siege_of_Oxford_(1142)"
+  ],
+  "dramatized": "Based on 12th-century chronicles (Gesta Stephani, William of Malmesbury, Henry of Huntingdon). All quoted dialogue is invented. Chroniclers differ on details: the number of knights (usually 3-4, shown as 'a few'), white cloaks vs. a white sheet ('bedsheet' is playful), whether it was snowing that night, and the exact date (December 1142, just before Christmas). The guards 'seeing nothing' is dramatized. The final scene shows Matilda beside her crowned son for effect; she was in Normandy at the time of his coronation.",
+  "trend": "December anniversary: Matilda's snowy escape happened in December 1142, just before Christmas, and her son Henry II was crowned on 19 December 1154; winter/snow history fits the season."
+ },
+ "voices": {
+  "nf": [
+   "am_michael",
+   1.17
+  ],
+  "matilda": [
+   "bf_emma",
+   1.02
+  ],
+  "stephen": [
+   "bm_george",
+   1.0
+  ],
+  "guard": [
+   "bm_lewis",
+   1.05
+  ]
+ },
+ "say": {
+  "Matilda": "Ma-TIL-da",
+  "Wallingford": "WALL-ing-ford"
+ },
+ "cast": {
+  "matilda": {
+   "robe": "#5A2A8A",
+   "robeDark": "#3C1A60",
+   "long": true,
+   "ermine": true,
+   "trim": "#E8B830",
+   "hat": "wrap",
+   "hatColor": "#E8B830",
+   "hair": "bun",
+   "hairColor": "#3A2414"
+  },
+  "matildaWhite": {
+   "robe": "#F2F4F8",
+   "robeDark": "#C8D0DC",
+   "long": true,
+   "hat": "wrap",
+   "hatColor": "#FFFFFF",
+   "hair": "bun",
+   "hairColor": "#3A2414"
+  },
+  "stephen": {
+   "robe": "#B8282E",
+   "robeDark": "#8A1A20",
+   "long": true,
+   "ermine": true,
+   "hat": "crown",
+   "hatColor": "#E8B830",
+   "hair": "short",
+   "hairColor": "#5A3A22",
+   "beard": "full",
+   "facial": "#5A3A22"
+  },
+  "knight": {
+   "robe": "#2E4E9A",
+   "robeDark": "#1E3670",
+   "belt": "#3A2414",
+   "hat": "helm",
+   "hatColor": "#AEB6C2",
+   "hair": "none",
+   "stache": "bushy",
+   "facial": "#4A3424"
+  },
+  "knightWhite": {
+   "robe": "#EEF2F6",
+   "robeDark": "#C4CCD8",
+   "belt": "#9AA2AE",
+   "hat": "helm",
+   "hatColor": "#E8ECF0",
+   "hair": "none",
+   "stache": "bushy",
+   "facial": "#4A3424"
+  },
+  "guard": {
+   "robe": "#9A3A2A",
+   "robeDark": "#6A2418",
+   "badge": "#E8B830",
+   "belt": "#3A2414",
+   "hat": "kettle",
+   "hatColor": "#9AA2AE",
+   "hair": "none",
+   "stubble": true,
+   "facial": "#4A3424"
+  },
+  "henry": {
+   "robe": "#2E7A4A",
+   "robeDark": "#1E5A34",
+   "long": true,
+   "ermine": true,
+   "hat": "crown",
+   "hatColor": "#F2C840",
+   "hair": "short",
+   "hairColor": "#C8582A",
+   "stubble": true,
+   "facial": "#C8582A"
+  }
+ },
+ "lines": [
+  {
+   "v": "nf",
+   "text": "In 1142, a queen escapes a besieged castle by turning invisible, with a bedsheet.",
+   "beat": "hook"
+  },
+  {
+   "v": "nf",
+   "text": "You see, England is in a civil war, and two cousins both claim the crown.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "Empress Matilda, the old king's daughter. And Stephen, the cousin who grabbed the throne first.",
+   "beat": "calm"
+  },
+  {
+   "v": "nf",
+   "text": "Now Stephen has her trapped in Oxford Castle. For three months, nothing gets in. Nothing gets out.",
+   "beat": "context"
+  },
+  {
+   "v": "stephen",
+   "text": "She'll be starving by Christmas.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "Food runs low. Then winter hits, and the river around the castle freezes solid.",
+   "beat": "tension"
+  },
+  {
+   "v": "matilda",
+   "text": "Bring me something white.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "One December night, she's lowered from the tower on ropes with a few knights, all dressed in white.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "They creep straight past Stephen's camp. A guard stares right at them.",
+   "beat": "tension"
+  },
+  {
+   "v": "guard",
+   "text": "Nothing out there. Just snow.",
+   "beat": "silence"
+  },
+  {
+   "v": "nf",
+   "text": "She crosses the frozen Thames on foot, walks six miles through the snow, and rides to Wallingford.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "The next day, Oxford surrenders. Stephen gets the castle, but not the queen.",
+   "beat": "triumph"
+  },
+  {
+   "v": "nf",
+   "text": "But here's the thing. Matilda never gets her crown.",
+   "beat": "twist"
+  },
+  {
+   "v": "nf",
+   "text": "Twelve years later, Stephen's crown goes to her son: King Henry the Second.",
+   "beat": "twist"
+  }
+ ],
+ "shots": [
+  {
+   "line": 0,
+   "set": "castleSiege",
+   "cam": "wide",
+   "setProps": {
+    "phase": "winter"
+   },
+   "actors": [
+    {
+     "who": "matildaWhite",
+     "spot": "A",
+     "do": "walk",
+     "to": "B",
+     "expr": "sneaky",
+     "pose": "sneaky"
+    }
+   ],
+   "text": {
+    "kind": "word",
+    "text": "1142"
+   }
+  },
+  {
+   "line": 0,
+   "cue": "turning invisible",
+   "set": "castleSiege",
+   "cam": "close",
+   "focus": "matildaWhite",
+   "setProps": {
+    "phase": "winter"
+   },
+   "actors": [
+    {
+     "who": "matildaWhite",
+     "spot": "A",
+     "expr": "wink",
+     "pose": "sneaky"
+    }
+   ],
+   "text": {
+    "kind": "word",
+    "text": "INVISIBLE?",
+    "color": "#BFE4FF"
+   }
+  },
+  {
+   "line": 1,
+   "set": "castleSiege",
+   "cam": "wide",
+   "setProps": {
+    "phase": "siege"
+   },
+   "actors": [
+    {
+     "who": "knight",
+     "spot": "B",
+     "expr": "angry",
+     "hold": "sword"
+    },
+    {
+     "who": "guard",
+     "spot": "C",
+     "expr": "angry",
+     "hold": "sword"
+    }
+   ],
+   "sfx": [
+    "sword",
+    "drums"
+   ],
+   "text": {
+    "kind": "plaque",
+    "text": "CIVIL WAR",
+    "sub": "ENGLAND, 1140s"
+   }
+  },
+  {
+   "line": 1,
+   "cue": "two cousins",
+   "set": "castleSiege",
+   "cam": "medium",
+   "setProps": {
+    "phase": "day"
+   },
+   "actors": [
+    {
+     "who": "matilda",
+     "spot": "B",
+     "expr": "angry",
+     "pose": "point",
+     "face": "stephen"
+    },
+    {
+     "who": "stephen",
+     "spot": "C",
+     "expr": "smug",
+     "pose": "hips",
+     "hold": "crown"
+    }
+   ],
+   "text": {
+    "kind": "word",
+    "text": "ONE CROWN"
+   }
+  },
+  {
+   "line": 2,
+   "set": "warTent",
+   "cam": "medium",
+   "focus": "matilda",
+   "actors": [
+    {
+     "who": "matilda",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "hips",
+     "hold": "scroll"
+    }
+   ],
+   "text": {
+    "kind": "tag",
+    "text": "EMPRESS MATILDA",
+    "sub": "King Henry I's daughter"
+   }
+  },
+  {
+   "line": 2,
+   "cue": "And Stephen",
+   "set": "warTent",
+   "cam": "push",
+   "focus": "stephen",
+   "actors": [
+    {
+     "who": "stephen",
+     "spot": "A",
+     "expr": "smug",
+     "pose": "chin",
+     "hold": "crown"
+    }
+   ],
+   "text": {
+    "kind": "tag",
+    "text": "KING STEPHEN",
+    "sub": "her cousin"
+   }
+  },
+  {
+   "line": 3,
+   "set": "castleSiege",
+   "cam": "drone",
+   "setProps": {
+    "phase": "siege"
+   },
+   "actors": [
+    {
+     "who": "guard",
+     "spot": "A",
+     "expr": "sideeye",
+     "hold": "sword"
+    },
+    {
+     "who": "knight",
+     "spot": "B",
+     "expr": "worried"
+    }
+   ],
+   "text": {
+    "kind": "tag",
+    "text": "OXFORD CASTLE",
+    "sub": "England"
+   }
+  },
+  {
+   "line": 3,
+   "cue": "For three months",
+   "set": "courtyard",
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "matilda",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "chin"
+    },
+    {
+     "who": "knight",
+     "spot": "B",
+     "expr": "dazed"
+    },
+    {
+     "who": "knight",
+     "spot": "C",
+     "expr": "worried"
+    }
+   ],
+   "text": {
+    "kind": "plaque",
+    "text": "3 MONTHS",
+    "sub": "UNDER SIEGE"
+   }
+  },
+  {
+   "line": 4,
+   "set": "warTent",
+   "cam": "low",
+   "focus": "stephen",
+   "actors": [
+    {
+     "who": "stephen",
+     "spot": "A",
+     "expr": "smug",
+     "pose": "hips",
+     "hold": "goblet"
+    },
+    {
+     "who": "guard",
+     "spot": "B",
+     "expr": "grin"
+    }
+   ],
+   "sfx": [
+    "laugh"
+   ]
+  },
+  {
+   "line": 5,
+   "set": "courtyard",
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "knight",
+     "spot": "A",
+     "expr": "dazed",
+     "hold": "apple"
+    },
+    {
+     "who": "knight",
+     "spot": "B",
+     "expr": "worried",
+     "pose": "shrug"
+    }
+   ],
+   "text": {
+    "kind": "word",
+    "text": "EMPTY",
+    "color": "#FF9A6A"
+   }
+  },
+  {
+   "line": 5,
+   "cue": "winter hits",
+   "set": "castleSiege",
+   "cam": "wide",
+   "setProps": {
+    "phase": "winter"
+   },
+   "sfx": [
+    "wind"
+   ],
+   "text": {
+    "kind": "word",
+    "text": "FROZEN",
+    "color": "#BFE4FF"
+   }
+  },
+  {
+   "line": 6,
+   "set": "courtyard",
+   "cam": "close",
+   "focus": "matilda",
+   "actors": [
+    {
+     "who": "matilda",
+     "spot": "A",
+     "expr": "sneaky",
+     "pose": "pointFwd"
+    }
+   ],
+   "sfx": [
+    "riser"
+   ]
+  },
+  {
+   "line": 7,
+   "set": "wallWalk",
+   "cam": "medium",
+   "setProps": {
+    "ladder": 24
+   },
+   "actors": [
+    {
+     "who": "matildaWhite",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "grab"
+    },
+    {
+     "who": "knightWhite",
+     "spot": "B",
+     "expr": "worried",
+     "pose": "hold"
+    }
+   ],
+   "sfx": [
+    "wind",
+    "creak"
+   ]
+  },
+  {
+   "line": 7,
+   "cue": "on ropes",
+   "set": "wallWalk",
+   "cam": "topdown",
+   "setProps": {
+    "ladder": 24
+   },
+   "actors": [
+    {
+     "who": "knightWhite",
+     "spot": "D",
+     "expr": "worried",
+     "pose": "armsUp"
+    }
+   ],
+   "text": {
+    "kind": "label",
+    "text": "THE TOWER"
+   }
+  },
+  {
+   "line": 7,
+   "cue": "all dressed",
+   "set": "castleSiege",
+   "cam": "medium",
+   "setProps": {
+    "phase": "winter"
+   },
+   "actors": [
+    {
+     "who": "knightWhite",
+     "spot": "B",
+     "expr": "sneaky",
+     "pose": "sneaky"
+    },
+    {
+     "who": "matildaWhite",
+     "spot": "A",
+     "expr": "sneaky",
+     "pose": "sneaky"
+    },
+    {
+     "who": "knightWhite",
+     "spot": "C",
+     "expr": "sneaky",
+     "pose": "sneaky"
+    }
+   ],
+   "text": {
+    "kind": "word",
+    "text": "ALL WHITE",
+    "color": "#FFFFFF"
+   }
+  },
+  {
+   "line": 8,
+   "set": "castleSiege",
+   "cam": "wide",
+   "setProps": {
+    "phase": "winter"
+   },
+   "actors": [
+    {
+     "who": "knightWhite",
+     "spot": "C",
+     "do": "walk",
+     "to": "B",
+     "expr": "sneaky"
+    },
+    {
+     "who": "matildaWhite",
+     "spot": "A",
+     "do": "walk",
+     "to": "B",
+     "expr": "sneaky",
+     "pose": "sneaky"
+    }
+   ],
+   "props": [
+    {
+     "kind": "tent",
+     "spot": "C"
+    }
+   ],
+   "sfx": [
+    "steps",
+    "heartbeat"
+   ]
+  },
+  {
+   "line": 8,
+   "cue": "A guard",
+   "set": "castleSiege",
+   "cam": "push",
+   "focus": "guard",
+   "setProps": {
+    "phase": "winter"
+   },
+   "actors": [
+    {
+     "who": "guard",
+     "spot": "A",
+     "expr": "sideeye",
+     "hold": "torch"
+    }
+   ],
+   "sfx": [
+    "heartbeat"
+   ]
+  },
+  {
+   "line": 9,
+   "set": "castleSiege",
+   "cam": "close",
+   "focus": "guard",
+   "setProps": {
+    "phase": "winter"
+   },
+   "actors": [
+    {
+     "who": "guard",
+     "spot": "A",
+     "expr": "dazed",
+     "pose": "shrug",
+     "hold": "torch"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "cue": "Just snow",
+   "set": "castleSiege",
+   "cam": "ots",
+   "focus": "matildaWhite",
+   "setProps": {
+    "phase": "winter"
+   },
+   "actors": [
+    {
+     "who": "matildaWhite",
+     "spot": "B",
+     "expr": "worried",
+     "pose": "sneaky"
+    },
+    {
+     "who": "guard",
+     "spot": "A",
+     "expr": "dazed",
+     "hold": "torch"
+    }
+   ],
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 10,
+   "set": "castleSiege",
+   "cam": "wide",
+   "setProps": {
+    "phase": "winter"
+   },
+   "actors": [
+    {
+     "who": "matildaWhite",
+     "spot": "A",
+     "do": "walk",
+     "to": "C",
+     "expr": "determined"
+    },
+    {
+     "who": "knightWhite",
+     "spot": "B",
+     "do": "walk",
+     "to": "C",
+     "expr": "worried"
+    }
+   ],
+   "text": {
+    "kind": "word",
+    "text": "FROZEN THAMES",
+    "color": "#BFE4FF"
+   },
+   "sfx": [
+    "crack"
+   ]
+  },
+  {
+   "line": 10,
+   "cue": "six miles",
+   "set": "castleSiege",
+   "cam": "high",
+   "setProps": {
+    "phase": "winter"
+   },
+   "actors": [
+    {
+     "who": "matildaWhite",
+     "spot": "A",
+     "do": "walk",
+     "to": "B",
+     "expr": "determined"
+    },
+    {
+     "who": "knightWhite",
+     "spot": "C",
+     "do": "walk",
+     "to": "B",
+     "expr": "dazed"
+    }
+   ],
+   "text": {
+    "kind": "plaque",
+    "text": "6 MILES",
+    "sub": "THROUGH THE SNOW"
+   }
+  },
+  {
+   "line": 10,
+   "cue": "rides to",
+   "set": "castleSiege",
+   "cam": "low",
+   "setProps": {
+    "phase": "day"
+   },
+   "actors": [
+    {
+     "who": "matilda",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "cheer"
+    },
+    {
+     "who": "knight",
+     "spot": "B",
+     "expr": "happy",
+     "pose": "cheer"
+    }
+   ],
+   "text": {
+    "kind": "tag",
+    "text": "WALLINGFORD",
+    "sub": "safe"
+   },
+   "sfx": [
+    "cheer"
+   ]
+  },
+  {
+   "line": 11,
+   "set": "castleSiege",
+   "cam": "medium",
+   "setProps": {
+    "phase": "dawn"
+   },
+   "actors": [
+    {
+     "who": "stephen",
+     "spot": "A",
+     "expr": "smug",
+     "pose": "cheer"
+    },
+    {
+     "who": "guard",
+     "spot": "B",
+     "expr": "happy",
+     "pose": "cheer"
+    }
+   ],
+   "sfx": [
+    "cheer"
+   ]
+  },
+  {
+   "line": 11,
+   "cue": "but not the queen",
+   "set": "castleSiege",
+   "cam": "close",
+   "focus": "stephen",
+   "setProps": {
+    "phase": "dawn"
+   },
+   "actors": [
+    {
+     "who": "stephen",
+     "spot": "A",
+     "expr": "smug",
+     "then": {
+      "at": 0.35,
+      "expr": "shocked",
+      "pose": "facepalm"
+     }
+    }
+   ],
+   "sfx": [
+    "scratch"
+   ],
+   "text": {
+    "kind": "word",
+    "text": "GONE!",
+    "color": "#FF9A6A"
+   }
+  },
+  {
+   "line": 12,
+   "set": "warTent",
+   "cam": "medium",
+   "focus": "matilda",
+   "actors": [
+    {
+     "who": "matilda",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "chin"
+    }
+   ],
+   "text": {
+    "kind": "word",
+    "text": "NO CROWN"
+   }
+  },
+  {
+   "line": 13,
+   "set": "courtyard",
+   "cam": "medium",
+   "flashback": false,
+   "actors": [
+    {
+     "who": "matilda",
+     "spot": "A",
+     "expr": "love",
+     "pose": "heart"
+    }
+   ],
+   "text": {
+    "kind": "flashback",
+    "text": "12 YEARS LATER"
+   }
+  },
+  {
+   "line": 13,
+   "cue": "King Henry",
+   "set": "courtyard",
+   "cam": "push",
+   "focus": "matilda",
+   "actors": [
+    {
+     "who": "henry",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "cheer",
+     "hold": "sword"
+    },
+    {
+     "who": "matilda",
+     "spot": "B",
+     "expr": "love",
+     "pose": "heart",
+     "face": "henry"
+    }
+   ],
+   "text": {
+    "kind": "tag",
+    "text": "KING HENRY II",
+    "sub": "crowned December 1154"
+   },
+   "sfx": [
+    "cheer",
+    "drums"
+   ]
+  }
+ ]
+}
