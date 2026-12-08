@@ -1,0 +1,955 @@
+{
+ "slug": "2026-12-09-geneva-soup-escalade",
+ "mood": "tudor",
+ "meta": {
+  "title": "A 60-Year-Old Cook Stopped an Army With Soup 🍲",
+  "description": "In December 1602, the Duke of Savoy tried to grab the small walled city of Geneva in a surprise night attack. About 2,000 soldiers waited outside while some 300 men climbed the walls on folding ladders to open a gate from the inside.\n\nThen a night patrol bumped into them. A shot rang out, the church bells woke the city, and a guard named Isaac Mercier cut the rope of the portcullis so the main army was shut out.\n\nAbove another gate lived Catherine Cheynel, a cook known as Mère Royaume (Mother Royaume). Legend says she poured her boiling vegetable soup on the attackers below her window and dropped the heavy pot on one soldier's head. By dawn the attack had failed.\n\nThe twist? Geneva still celebrates the \"Escalade\" every December, and families smash chocolate soup pots filled with marzipan vegetables, while the youngest and oldest say: \"Thus perish the enemies of the Republic!\"\n\nWhat would you have thrown out of the window? 👇",
+  "hashtags": [
+   "#shorts",
+   "#history",
+   "#geneva",
+   "#escalade",
+   "#switzerland"
+  ],
+  "tags": [
+   "escalade geneva",
+   "fete de l'escalade",
+   "mere royaume",
+   "mother royaume soup",
+   "catherine cheynel",
+   "geneva 1602",
+   "duke of savoy",
+   "marmite escalade",
+   "chocolate pot geneva",
+   "swiss history",
+   "history shorts",
+   "history facts",
+   "animated history",
+   "siege history",
+   "december history"
+  ],
+  "sources": [
+   "https://www.geneve.ch/en/what-geneva/discover-geneva-districts/histoire-geneve/history-escalade",
+   "https://www.aboutswitzerland.eda.admin.ch/en/history-culture-and-warm-heartedness-geneva-celebrates-the-fete-de-lescalade",
+   "https://www.swissinfo.ch/eng/history/geneva-remembers-decisive-battle-with-soup-and-chocolate/1794410",
+   "https://www.alimentarium.org/en/fact-sheet/escalade",
+   "https://en.wikipedia.org/wiki/L%27Escalade",
+   "https://www.geneve.com/en/events/la-fete-de-lescalade-2026"
+  ],
+  "dramatized": "Mère Royaume's soup is a legend: sources agree she threw a pot of vegetable soup from her window and that it killed one attacker, but historians note she was one of many citizens who fought and may not have raised the alarm. Her age (about 60) comes from the Swiss government's account. All quoted dialogue is invented. 'Darkest night' refers to the night of 11-12 December 1602 by the calendar Geneva used then (around the winter solstice). Troop numbers are approximate (about 2,000 outside, about 300 on the ladders). Shown 'soup' uses apples for the vegetables; the pot drop is shown with a barrel-shaped prop. Exact choreography of the gate and patrol scenes is dramatized.",
+  "trend": "Geneva's Fête de l'Escalade, marking the night of 11-12 December 1602, runs this weekend (11-13 December 2026), and chocolate 'marmite' soup pots are in shop windows now; a fresh December anniversary story."
+ },
+ "voices": {
+  "nf": [
+   "am_michael",
+   1.17
+  ],
+  "catherine": [
+   "bf_emma",
+   1.05
+  ],
+  "sentry": [
+   "bm_lewis",
+   1.05
+  ],
+  "savoy": [
+   "am_onyx",
+   1.0
+  ]
+ },
+ "say": {
+  "Cheynel": "Shay-nel",
+  "Royaume": "Roy-ohm",
+  "Mercier": "Mair-see-ay",
+  "portcullis": "port-cull-iss"
+ },
+ "cast": {
+  "catherine": {
+   "robe": "#B8282E",
+   "robeDark": "#8A1A20",
+   "long": true,
+   "apron": "#F4EEDC",
+   "hat": "bonnet",
+   "hatColor": "#F4F0E4",
+   "hair": "bun",
+   "hairColor": "#B8B0A8"
+  },
+  "mercier": {
+   "robe": "#E8B830",
+   "robeDark": "#B88A18",
+   "belt": "#3A2414",
+   "hat": "kettle",
+   "hatColor": "#9AA2AE",
+   "hair": "none",
+   "stache": "bushy",
+   "facial": "#5A3A22"
+  },
+  "sentry": {
+   "robe": "#3E6A3A",
+   "robeDark": "#264424",
+   "belt": "#3A2414",
+   "hat": "cap",
+   "hatColor": "#C8283A",
+   "hair": "none",
+   "stubble": true,
+   "facial": "#4A3424"
+  },
+  "savoy": {
+   "robe": "#22305A",
+   "robeDark": "#141E3C",
+   "belt": "#3A2414",
+   "hat": "helm",
+   "hatColor": "#3A3E46",
+   "hair": "none",
+   "stache": "thin",
+   "facial": "#2A2018"
+  },
+  "duke": {
+   "robe": "#5A2A8A",
+   "robeDark": "#3A1A60",
+   "long": true,
+   "collar": "ruff",
+   "hat": "plume",
+   "hatColor": "#1E1E24",
+   "hair": "short",
+   "hairColor": "#2A1A10",
+   "beard": "goatee",
+   "stache": "handlebar",
+   "facial": "#2A1A10",
+   "trim": "#E8B830"
+  },
+  "citizen": {
+   "robe": "#8A5A2A",
+   "robeDark": "#5E3C1A",
+   "belt": "#3A2414",
+   "hat": "leather",
+   "hatColor": "#5A3A1C",
+   "hair": "none",
+   "beard": "full",
+   "facial": "#6A4A2A"
+  }
+ },
+ "lines": [
+  {
+   "v": "nf",
+   "text": "In 1602, a sixty-year-old cook stopped an invading army with a pot of soup.",
+   "beat": "hook"
+  },
+  {
+   "v": "nf",
+   "text": "You see, Geneva is a tiny walled city, and the Duke of Savoy wants it.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "On the darkest night of December, two thousand of his soldiers wait outside the walls.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "Three hundred sneak up on folding ladders to open the gate from inside.",
+   "beat": "tension"
+  },
+  {
+   "v": "savoy",
+   "text": "Shh. They're all asleep.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "Then a night patrol walks straight into them.",
+   "beat": "hit"
+  },
+  {
+   "v": "sentry",
+   "text": "Enemy on the walls!",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "A gunshot cracks, and Geneva's church bells start ringing.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "At the main gate, guard Isaac Mercier cuts the rope. The iron portcullis slams down, locking the army out.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "Above another gate lives Catherine Cheynel, a cook everyone calls Mother Royaume.",
+   "beat": "calm"
+  },
+  {
+   "v": "nf",
+   "text": "Her vegetable soup is boiling, and right under her window, soldiers climb in.",
+   "beat": "tension"
+  },
+  {
+   "v": "catherine",
+   "text": "Hungry, boys? Dinner's served!",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "She pours the boiling soup on them, then drops the heavy pot on a soldier's head.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "By dawn, the whole town fights back, and the invaders flee down their ladders.",
+   "beat": "triumph"
+  },
+  {
+   "v": "nf",
+   "text": "But here's the thing: Geneva never forgot that pot.",
+   "beat": "twist"
+  },
+  {
+   "v": "nf",
+   "text": "This weekend, they smash chocolate copies of it, full of marzipan vegetables.",
+   "beat": "twist"
+  }
+ ],
+ "shots": [
+  {
+   "line": 0,
+   "set": "townLane",
+   "cam": "wide",
+   "crowd": false,
+   "actors": [
+    {
+     "who": "catherine",
+     "spot": "W",
+     "expr": "angry",
+     "pose": "armsUp"
+    },
+    {
+     "who": "savoy",
+     "spot": "A",
+     "expr": "sneaky",
+     "pose": "sneaky",
+     "then": {
+      "at": 0.45,
+      "expr": "shocked",
+      "pose": "armsUp"
+     }
+    }
+   ],
+   "throw": [
+    {
+     "kind": "apple",
+     "from": "W",
+     "to": "A",
+     "at": 0.25
+    },
+    {
+     "kind": "apple",
+     "from": "W",
+     "to": "A",
+     "at": 0.32
+    },
+    {
+     "kind": "apple",
+     "from": "W",
+     "to": "B",
+     "at": 0.38
+    }
+   ],
+   "sfx": [
+    {
+     "name": "splash",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "cue": "invading army",
+   "set": "castleSiege",
+   "cam": "low",
+   "setProps": {
+    "phase": "siege"
+   },
+   "actors": [
+    {
+     "who": "savoy",
+     "spot": "A",
+     "expr": "determined",
+     "hold": "sword"
+    },
+    {
+     "who": "savoy",
+     "spot": "B",
+     "expr": "angry",
+     "hold": "torch"
+    },
+    {
+     "who": "savoy",
+     "spot": "C",
+     "expr": "determined",
+     "hold": "sword"
+    }
+   ],
+   "sfx": [
+    "drums"
+   ]
+  },
+  {
+   "line": 0,
+   "cue": "pot of soup",
+   "set": "townLane",
+   "cam": "close",
+   "focus": "catherine",
+   "actors": [
+    {
+     "who": "catherine",
+     "spot": "W",
+     "expr": "smug",
+     "pose": "hips"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "set": "castleSiege",
+   "cam": "drone",
+   "setProps": {
+    "phase": "day"
+   }
+  },
+  {
+   "line": 1,
+   "cue": "Duke of Savoy",
+   "set": "warTent",
+   "cam": "push",
+   "focus": "duke",
+   "actors": [
+    {
+     "who": "duke",
+     "spot": "A",
+     "expr": "smug",
+     "pose": "chin"
+    },
+    {
+     "who": "savoy",
+     "spot": "B",
+     "expr": "neutral",
+     "hold": "scroll"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "set": "castleSiege",
+   "cam": "wide",
+   "setProps": {
+    "phase": "siege"
+   },
+   "crowd": true,
+   "actors": [
+    {
+     "who": "savoy",
+     "spot": "A",
+     "expr": "sneaky",
+     "hold": "sword"
+    },
+    {
+     "who": "savoy",
+     "spot": "B",
+     "expr": "sneaky"
+    },
+    {
+     "who": "savoy",
+     "spot": "C",
+     "expr": "sneaky",
+     "hold": "torch"
+    }
+   ],
+   "sfx": [
+    "owl"
+   ]
+  },
+  {
+   "line": 2,
+   "cue": "two thousand",
+   "set": "castleSiege",
+   "cam": "high",
+   "setProps": {
+    "phase": "siege"
+   },
+   "crowd": true
+  },
+  {
+   "line": 3,
+   "set": "wallWalk",
+   "cam": "medium",
+   "setProps": {
+    "ladder": 24
+   },
+   "crowd": false,
+   "focus": "savoy",
+   "actors": [
+    {
+     "who": "savoy",
+     "spot": "D",
+     "expr": "sneaky",
+     "pose": "sneaky"
+    }
+   ],
+   "sfx": [
+    "creak"
+   ]
+  },
+  {
+   "line": 3,
+   "cue": "to open",
+   "set": "courtyard",
+   "cam": "medium",
+   "crowd": false,
+   "actors": [
+    {
+     "who": "savoy",
+     "spot": "D",
+     "expr": "sneaky",
+     "do": "walk",
+     "to": "A"
+    },
+    {
+     "who": "savoy",
+     "spot": "B",
+     "expr": "sneaky",
+     "pose": "sneaky"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "set": "wallWalk",
+   "cam": "close",
+   "crowd": false,
+   "focus": "savoy",
+   "setProps": {
+    "ladder": 24
+   },
+   "actors": [
+    {
+     "who": "savoy",
+     "spot": "A",
+     "expr": "sneaky",
+     "pose": "sneaky"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "set": "wallWalk",
+   "cam": "wide",
+   "crowd": false,
+   "setProps": {
+    "ladder": 24
+   },
+   "actors": [
+    {
+     "who": "sentry",
+     "spot": "C",
+     "expr": "neutral",
+     "do": "walk",
+     "to": "B",
+     "hold": "lantern"
+    },
+    {
+     "who": "savoy",
+     "spot": "D",
+     "expr": "sneaky",
+     "then": {
+      "at": 0.6,
+      "expr": "shocked",
+      "pose": "armsUp"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "gasp",
+     "at": 0.65
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "set": "wallWalk",
+   "cam": "low",
+   "crowd": false,
+   "focus": "sentry",
+   "actors": [
+    {
+     "who": "sentry",
+     "spot": "A",
+     "expr": "shout",
+     "pose": "shout",
+     "hold": "lantern"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "set": "wallWalk",
+   "cam": "medium",
+   "crowd": false,
+   "fx": "shake",
+   "focus": "sentry",
+   "actors": [
+    {
+     "who": "sentry",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "pointFwd"
+    },
+    {
+     "who": "savoy",
+     "spot": "D",
+     "expr": "shocked",
+     "pose": "armsUp"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cannon",
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "cue": "church bells",
+   "set": "townLane",
+   "cam": "high",
+   "crowd": true,
+   "actors": [
+    {
+     "who": "citizen",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "armsUp"
+    },
+    {
+     "who": "catherine",
+     "spot": "W",
+     "expr": "worried"
+    }
+   ],
+   "sfx": [
+    "clang",
+    {
+     "name": "clang",
+     "at": 0.5
+    },
+    "crowd"
+   ]
+  },
+  {
+   "line": 8,
+   "set": "castleSiege",
+   "cam": "medium",
+   "setProps": {
+    "phase": "siege"
+   },
+   "crowd": false,
+   "focus": "mercier",
+   "actors": [
+    {
+     "who": "mercier",
+     "spot": "A",
+     "expr": "determined",
+     "do": "run",
+     "to": "C",
+     "hold": "sword"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "cue": "cuts the rope",
+   "set": "castleSiege",
+   "cam": "close",
+   "setProps": {
+    "phase": "siege"
+   },
+   "crowd": false,
+   "focus": "mercier",
+   "actors": [
+    {
+     "who": "mercier",
+     "spot": "C",
+     "expr": "shout",
+     "pose": "grab",
+     "hold": "sword"
+    }
+   ],
+   "sfx": [
+    "sword"
+   ]
+  },
+  {
+   "line": 8,
+   "cue": "slams down",
+   "set": "castleSiege",
+   "cam": "wide",
+   "setProps": {
+    "phase": "siege"
+   },
+   "fx": "shake",
+   "actors": [
+    {
+     "who": "mercier",
+     "spot": "C",
+     "expr": "grin",
+     "pose": "hips"
+    }
+   ],
+   "sfx": [
+    "thud",
+    "clang"
+   ]
+  },
+  {
+   "line": 8,
+   "cue": "locking the",
+   "set": "castleSiege",
+   "cam": "medium",
+   "setProps": {
+    "phase": "siege"
+   },
+   "actors": [
+    {
+     "who": "savoy",
+     "spot": "A",
+     "expr": "angry",
+     "pose": "facepalm"
+    },
+    {
+     "who": "savoy",
+     "spot": "B",
+     "expr": "dazed",
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "set": "townLane",
+   "cam": "wide",
+   "crowd": false,
+   "focus": "W",
+   "actors": [
+    {
+     "who": "catherine",
+     "spot": "W",
+     "expr": "happy",
+     "pose": "wave"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "cue": "Catherine Cheynel",
+   "set": "townLane",
+   "cam": "close",
+   "focus": "catherine",
+   "actors": [
+    {
+     "who": "catherine",
+     "spot": "W",
+     "expr": "smug",
+     "pose": "hips"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "set": "townLane",
+   "cam": "close",
+   "focus": "catherine",
+   "crowd": false,
+   "actors": [
+    {
+     "who": "catherine",
+     "spot": "W",
+     "expr": "happy",
+     "pose": "hold",
+     "hold": "goblet"
+    }
+   ],
+   "sfx": [
+    "fire"
+   ]
+  },
+  {
+   "line": 10,
+   "cue": "right under",
+   "set": "townLane",
+   "cam": "low",
+   "crowd": false,
+   "actors": [
+    {
+     "who": "savoy",
+     "spot": "A",
+     "expr": "sneaky",
+     "pose": "sneaky",
+     "hold": "sword"
+    },
+    {
+     "who": "savoy",
+     "spot": "B",
+     "expr": "sneaky",
+     "pose": "sneaky"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "set": "townLane",
+   "cam": "close",
+   "focus": "catherine",
+   "crowd": false,
+   "actors": [
+    {
+     "who": "catherine",
+     "spot": "W",
+     "expr": "grin",
+     "pose": "present"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "set": "townLane",
+   "cam": "wide",
+   "crowd": false,
+   "actors": [
+    {
+     "who": "catherine",
+     "spot": "W",
+     "expr": "angry",
+     "pose": "armsUp"
+    },
+    {
+     "who": "savoy",
+     "spot": "A",
+     "expr": "sneaky",
+     "then": {
+      "at": 0.4,
+      "expr": "shocked",
+      "pose": "armsUp"
+     }
+    },
+    {
+     "who": "savoy",
+     "spot": "B",
+     "expr": "sneaky",
+     "then": {
+      "at": 0.45,
+      "expr": "shocked",
+      "pose": "armsUp"
+     }
+    }
+   ],
+   "throw": [
+    {
+     "kind": "apple",
+     "from": "W",
+     "to": "A",
+     "at": 0.2
+    },
+    {
+     "kind": "apple",
+     "from": "W",
+     "to": "B",
+     "at": 0.26
+    },
+    {
+     "kind": "apple",
+     "from": "W",
+     "to": "A",
+     "at": 0.32
+    }
+   ],
+   "sfx": [
+    {
+     "name": "splash",
+     "at": 0.35
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "cue": "drops the heavy",
+   "set": "townLane",
+   "cam": "medium",
+   "crowd": false,
+   "fx": "shake",
+   "focus": "savoy",
+   "actors": [
+    {
+     "who": "savoy",
+     "spot": "A",
+     "expr": "worried",
+     "then": {
+      "at": 0.5,
+      "expr": "dazed",
+      "pose": "facepalm"
+     }
+    }
+   ],
+   "throw": [
+    {
+     "kind": "barrel",
+     "from": "W",
+     "to": "A",
+     "at": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "name": "boing",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "set": "courtyard",
+   "cam": "orbit",
+   "crowd": true,
+   "actors": [
+    {
+     "who": "mercier",
+     "spot": "E",
+     "expr": "determined",
+     "do": "run",
+     "to": "A",
+     "hold": "sword"
+    },
+    {
+     "who": "citizen",
+     "spot": "C",
+     "expr": "shout",
+     "pose": "cheer",
+     "hold": "torch"
+    },
+    {
+     "who": "savoy",
+     "spot": "B",
+     "expr": "shocked",
+     "do": "run",
+     "to": "D"
+    }
+   ],
+   "sfx": [
+    "cheer"
+   ]
+  },
+  {
+   "line": 13,
+   "cue": "the invaders flee",
+   "set": "castleSiege",
+   "cam": "wide",
+   "setProps": {
+    "phase": "dawn"
+   },
+   "actors": [
+    {
+     "who": "savoy",
+     "spot": "A",
+     "expr": "shocked",
+     "do": "run",
+     "to": "B"
+    },
+    {
+     "who": "savoy",
+     "spot": "C",
+     "expr": "worried",
+     "do": "run",
+     "to": "B"
+    }
+   ],
+   "sfx": [
+    "crowd"
+   ]
+  },
+  {
+   "line": 14,
+   "set": "townLane",
+   "cam": "push",
+   "focus": "catherine",
+   "actors": [
+    {
+     "who": "catherine",
+     "spot": "W",
+     "expr": "wink",
+     "pose": "hips"
+    }
+   ],
+   "sfx": [
+    "scratch"
+   ]
+  },
+  {
+   "line": 15,
+   "set": "courtyard",
+   "cam": "wide",
+   "crowd": true,
+   "actors": [
+    {
+     "who": "catherine",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "present"
+    },
+    {
+     "who": "citizen",
+     "spot": "C",
+     "expr": "grin",
+     "pose": "cheer"
+    },
+    {
+     "who": "mercier",
+     "spot": "B",
+     "expr": "happy",
+     "pose": "cheer"
+    }
+   ],
+   "throw": [
+    {
+     "kind": "coins",
+     "from": "A",
+     "to": "C",
+     "at": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "crack",
+     "at": 0.45
+    },
+    "cheer"
+   ]
+  },
+  {
+   "line": 15,
+   "cue": "marzipan vegetables",
+   "set": "townLane",
+   "cam": "close",
+   "focus": "catherine",
+   "actors": [
+    {
+     "who": "catherine",
+     "spot": "W",
+     "expr": "wink",
+     "pose": "heart"
+    }
+   ]
+  }
+ ]
+}
