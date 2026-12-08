@@ -233,7 +233,7 @@
   },
   {
    "line": 0,
-   "cue": "turning invisible",
+   "cue": "turning",
    "set": "castleSiege",
    "cam": "close",
    "focus": "matildaWhite",
@@ -287,7 +287,7 @@
   },
   {
    "line": 1,
-   "cue": "two cousins",
+   "cue": "cousins both",
    "set": "castleSiege",
    "cam": "medium",
    "setProps": {
@@ -383,7 +383,7 @@
   },
   {
    "line": 3,
-   "cue": "For three months",
+   "cue": "For three",
    "set": "courtyard",
    "cam": "wide",
    "actors": [
@@ -459,7 +459,7 @@
   },
   {
    "line": 5,
-   "cue": "winter hits",
+   "cue": "Then winter",
    "set": "castleSiege",
    "cam": "wide",
    "setProps": {
@@ -519,7 +519,7 @@
   },
   {
    "line": 7,
-   "cue": "on ropes",
+   "cue": "ropes with",
    "set": "wallWalk",
    "cam": "topdown",
    "setProps": {
@@ -707,7 +707,7 @@
   },
   {
    "line": 10,
-   "cue": "six miles",
+   "cue": "walks six",
    "set": "castleSiege",
    "cam": "high",
    "setProps": {
@@ -793,7 +793,7 @@
   },
   {
    "line": 11,
-   "cue": "but not the queen",
+   "cue": "but not the",
    "set": "castleSiege",
    "cam": "close",
    "focus": "stephen",
