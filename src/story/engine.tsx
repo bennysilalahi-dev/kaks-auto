@@ -7,6 +7,7 @@ import { CrownSE, Pouch3 } from "../blood3d/props3d";
 import { mat, P3, Toon3D, type Pose3 } from "../blood3d/rig";
 import { Crate3, JewelHouse3 } from "../blood3d/rooms3d";
 import { TowerComplex } from "../blood3d/tower3d";
+import { softTex } from "../alps/fx";
 import { Captions } from "../Captions";
 import { CastleExt, WarTent } from "../castle/sets";
 import { Barrel } from "../castle/stone";
@@ -46,13 +47,17 @@ export type StoryShot = {
   actors?: StoryActor[]; props?: { kind: string; spot?: string; at?: V3; ry?: number; s?: number }[];
   text?: { kind: "word" | "tag" | "plaque" | "label" | "flashback"; text: string; sub?: string; color?: string };
   flashback?: boolean; fx?: "shake"; sfx?: unknown[];
+  /** background extras (figuran) for presets that have a crowd; default true */
+  crowd?: boolean;
+  /** objects thrown / dropped with real ballistic arcs and bounces */
+  throw?: { kind: string; from: string | V3; to: string | V3; at?: number; arc?: number }[];
 };
 export type Story = {
   slug: string; mood?: string; voices?: Record<string, [string, number]>;
   cast?: Record<string, Record<string, unknown>>; lines: { v: string; text: string; beat?: string }[]; shots: StoryShot[];
 };
 const STORY = storyData as unknown as Story;
-type PresetMeta = { look: Look; face?: number; deck?: boolean; maxDist?: number; spots: Record<string, unknown> };
+type PresetMeta = { look: Look; face?: number; deck?: boolean; maxDist?: number; spots: Record<string, unknown>; crowd?: string; extras?: V3[] };
 const META = PRESETS as unknown as Record<string, PresetMeta>;
 
 /* register the story's original cast with the character rig */
@@ -72,16 +77,32 @@ const speak = (g: number, i: number) => {
   return clamp01((((ENV[g - 1] ?? 0) + 2 * (ENV[g] ?? 0) + (ENV[g + 1] ?? 0)) / 4) * 1.15);
 };
 export const STORY_FRAMES = msF(timeline.durationMs) + 20;
+const normW = (w: string) => w.toLowerCase().replace(/[^a-z0-9']/g, "");
+/** start (ms) of the word sequence `cue` inside line `line`, matched word by word across caption chunks */
+const cueMs = (line: number, cue: string, nth = 1) => {
+  const L = LINES[line];
+  const caps = (timeline.captions as Caption[]).filter((c) => c.startMs >= L.startMs && c.startMs <= L.endMs + 1);
+  const words = caps.flatMap((c) => c.text.split(/\s+/).filter(Boolean).map((w) => ({ w: normW(w), ms: c.startMs })));
+  const cw = cue.split(/\s+/).map(normW).filter(Boolean);
+  let hit = 0;
+  for (let i = 0; i + cw.length <= words.length; i++) if (cw.every((x, j) => words[i + j].w === x) && ++hit === nth) return words[i].ms;
+  return null;
+};
 const shotStart = (s: StoryShot) => {
   const l0 = LINES[s.line]?.startMs ?? 0;
   if (!s.cue) return msF(l0);
-  const cs = (timeline.captions as Caption[]).filter((c) => c.startMs >= l0 && c.text.toLowerCase().includes(s.cue!.toLowerCase()));
-  const c = cs[(s.nth ?? 1) - 1];
-  return c ? msF(c.startMs) : msF(l0);
+  const ms = cueMs(s.line, s.cue, s.nth ?? 1);
+  return msF(ms ?? l0);
 };
+/** shot boundaries, forced to move forward (min 8 frames per shot) even if a cue is off */
+const STARTS = (() => {
+  const out: number[] = [];
+  STORY.shots.forEach((s, k) => { const v = k === 0 ? 0 : shotStart(s) - LEAD; out.push(k === 0 ? 0 : Math.max(v, out[k - 1] + 8)); });
+  return out;
+})();
 export const SHOTS = STORY.shots.map((s, k) => {
-  const from = k === 0 ? 0 : shotStart(s) - LEAD;
-  const to = k === STORY.shots.length - 1 ? STORY_FRAMES : shotStart(STORY.shots[k + 1]) - LEAD;
+  const from = STARTS[k];
+  const to = k === STORY.shots.length - 1 ? STORY_FRAMES : STARTS[k + 1];
   return { s, from, dur: Math.max(8, to - from) };
 });
 
@@ -188,52 +209,169 @@ const cameraFor = (s: StoryShot, dur: number, pts: V3[], yb: number, focus: V3, 
     case "ots": {
       const A = pts[0] ?? focus, Bp = pts[1] ?? [focus[0] + 1, focus[1], focus[2] + 1];
       const dx = Bp[0] - A[0], dz = Bp[2] - A[2], n = Math.hypot(dx, dz) || 1;
-      const p0: V3 = [Bp[0] + (dx / n) * 0.9 + (dz / n) * 0.4, Bp[1] + 1.4, Bp[2] + (dz / n) * 0.9 - (dx / n) * 0.4];
-      const l: V3 = [A[0], A[1] + 1.1, A[2]];
-      return [{ f: 0, p: p0, l, fov: 42 }, { f: dur, p: [p0[0] - (dx / n) * 0.25, p0[1], p0[2] - (dz / n) * 0.25], l, fov: 42 }];
+      // behind and beside B's shoulder, B's head soft in the foreground edge, A framed
+      const side = (dz / n) * 0.75 * (yb === 0 ? 1 : -1);
+      const p0: V3 = [Bp[0] + (dx / n) * 1.7 + side, Bp[1] + 1.3, Bp[2] + (dz / n) * 1.7 - (dx / n) * 0.75];
+      const l: V3 = [A[0], A[1] + 1.05, A[2]];
+      return [{ f: 0, p: p0, l, fov: 38 }, { f: dur, p: [p0[0] - (dx / n) * 0.25, p0[1], p0[2] - (dz / n) * 0.25], l, fov: 38 }];
     }
     default: { const d = Math.max(3.2, fit(42)); return [{ f: 0, p: cam(T, d * 1.1, yb + 0.16, 0.07), l: T, fov: 42 }, { f: dur, p: cam(T, d * 0.95, yb + 0.1, 0.06), l: T, fov: 42 }]; }
   }
 };
 
 /* ------------------------------- actors ------------------------------- */
+const S_ACT = 1.15 / 1.08;
+const CLIMB_RATE = 1 / 18; // holds per frame
 const poseOf = (p?: string): Pose3 | string => (p && P3[p] ? p : "idle");
-const ActorView: React.FC<{ a: StoryActor; set: string; f: number; dur: number; g: number; line: number; voice: string; others: Record<string, V3>; yb: number }> = ({ a, set, f, dur, g, line, voice, others, yb }) => {
+type ThrowT = NonNullable<StoryShot["throw"]>[number];
+const ActorView: React.FC<{ a: StoryActor; set: string; f: number; dur: number; g: number; line: number; voice: string; others: Record<string, V3>; yb: number; speakerAt?: V3; throws: ThrowT[] }> = ({ a, set, f, dur, g, line, voice, others, yb, speakerAt, throws }) => {
   const climbing = a.do === "climb" || a.do === "descend";
-  const lift = climbing ? (a.do === "descend" ? -1 : 1) * f * 0.012 : 0;
-  const sp = resolveSpot(set, a.spot, lift);
+  const sp0 = resolveSpot(set, a.spot);
+  const c = climbing ? (a.do === "descend" ? -1 : 1) * f * CLIMB_RATE : undefined;
+  const sp = climbing ? resolveSpot(set, a.spot, 0.4 * S_ACT * (c ?? 0)) : sp0;
   let p = sp.p;
-  const s = 1.15 / 1.08;
   const late = a.then && f >= (a.then.at ?? 0.5) * dur;
   const expr = (late ? a.then!.expr : undefined) ?? a.expr ?? "neutral";
-  const pose = poseOf((late ? a.then!.pose : undefined) ?? a.pose);
+  let pose: Pose3 | string = poseOf((late ? a.then!.pose : undefined) ?? a.pose);
   const talk = a.who === voice ? speak(g, line) : a.do === "talk" ? Math.abs(Math.sin(f * 0.55)) * 0.45 : 0;
-  const Hold = a.hold ? HAND[a.hold] : undefined;
+  // a throw by this actor: the prop leaves the hand, the arm follows through
+  const myThrow = throws.find((t) => t.from === a.who || t.from === a.spot);
+  const tf = myThrow ? Math.round((myThrow.at ?? 0.3) * dur) : 1e9;
+  if (myThrow && f >= tf - 5 && f < tf) pose = "shout";
+  if (myThrow && f >= tf && f < tf + 14) pose = "pointFwd";
+  const Hold = a.hold && !(myThrow && f >= tf) ? HAND[a.hold] : undefined;
   const thenAt = a.then ? Math.round((a.then.at ?? 0.5) * dur) : -99;
   const squash = f >= thenAt && f < thenAt + 6 ? 1 + Math.sin((f - thenAt) * 1.1) * 0.06 : 1;
+  // who to look at: the target we face, else whoever is speaking
+  const lookTarget = a.face && others[a.face] ? others[a.face] : speakerAt && a.who !== voice ? speakerAt : undefined;
+  const look: V3 | undefined = lookTarget ? [lookTarget[0], lookTarget[1] + 1.12, lookTarget[2]] : undefined;
   if (climbing || sp.climb) {
-    const ph = (a.do === "descend" ? -1 : 1) * f * 0.3;
-    const sn = Math.sin(ph), lo = 0.9, hi = 1.12;
-    return <Toon3D who={a.who as Who} p={p} s={s} expr={expr} talk={talk} yaw={Math.PI + 0.5} walk={ph} lean={0.12} pose={{ L: [-0.17, lo + (hi - lo) * (0.5 - 0.5 * sn), 0.22], R: [0.17, lo + (hi - lo) * (0.5 + 0.5 * sn), 0.22] }} />;
+    return <Toon3D who={a.who as Who} p={p} s={S_ACT} expr={expr} talk={talk} yaw={Math.PI + 0.45} climb={c ?? 0} />;
   }
   let yaw: number | "camera" = "camera";
-  let walk: number | null = null;
+  let gait: number | undefined;
   if ((a.do === "walk" || a.do === "run") && a.to) {
     const q = resolveSpot(set, a.to).p;
     const k = ease(f, 0, dur, 0, 1, Easing.linear);
     p = [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k];
     yaw = Math.atan2(q[0] - sp.p[0], q[2] - sp.p[2]);
-    walk = f * (a.do === "run" ? 0.45 : 0.3);
+    gait = (Math.hypot(q[0] - sp.p[0], q[2] - sp.p[2]) * k) / S_ACT;
   } else if (a.face && others[a.face]) {
     const o = others[a.face];
     const toO = Math.atan2(o[0] - p[0], o[2] - p[2]);
-    // three-quarter: halfway between the other person and the camera
+    // three-quarter: body halfway between the other person and the camera, head turns the rest
     let d = yb - toO; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
     yaw = toO + d * 0.45;
   }
   const bob = a.do === "cheer" ? Math.abs(Math.sin(f * 0.4)) * 0.07 : 0;
-  return <Toon3D who={a.who as Who} p={p} s={s} expr={expr} talk={talk} pose={a.do === "cheer" && !a.pose ? "cheer" : pose} yaw={yaw} walk={walk} run={a.do === "run"} sit={a.do === "sit"} bob={bob} squash={squash} holdR={Hold ? <Hold /> : undefined} />;
+  return <Toon3D who={a.who as Who} p={p} s={S_ACT} expr={expr} talk={talk} pose={a.do === "cheer" && !a.pose ? "cheer" : pose} yaw={yaw} gait={gait} run={a.do === "run"} sit={a.do === "sit"} bob={bob} squash={squash} lookAt={look} holdR={Hold ? <Hold /> : undefined} />;
 };
+
+/* ------------------------------- extras (figuran) ------------------------------- */
+const CROWDS: Record<string, Record<string, Record<string, unknown>>> = {
+  medieval: {
+    x_m1: { robe: "#6A5A3A", robeDark: "#4A3E28", hat: "cap", hatColor: "#5A4A30", hair: "short", hairColor: "#4A3020", stubble: true, facial: "#4A3020", belt: "#3A2414" },
+    x_m2: { robe: "#3E5A3A", robeDark: "#2A3E28", long: true, hat: "kerchief", hatColor: "#C8B898", hair: "bun", hairColor: "#6A3A1A" },
+    x_m3: { robe: "#8A2A2A", robeDark: "#5A1A1A", hat: "kettle", hatColor: "#9AA2AE", hair: "none", stubble: true, facial: "#3A2A1A", belt: "#2A1A10" },
+    x_m4: { robe: "#5A4A6A", robeDark: "#3E3050", hat: "beanie", hatColor: "#7A3A2A", hair: "none", beard: "full", facial: "#8A6A4A" },
+  },
+  desert: {
+    x_d1: { robe: "#E8D8B8", robeDark: "#C8B890", long: true, hat: "turban", hatColor: "#F4F0E8", skin: "#8A5A3A", hair: "none", beard: "full", facial: "#1A1414" },
+    x_d2: { robe: "#3A4A8A", robeDark: "#26306A", long: true, hat: "wrap", hatColor: "#2A3A6A", skin: "#6A4228", hair: "none" },
+    x_d3: { robe: "#C87A3A", robeDark: "#9A5A28", hat: "kufi", hatColor: "#F4EEDC", skin: "#9A6A44", hair: "none", stache: "thin", facial: "#1A1414" },
+    x_d4: { robe: "#7A2A3A", robeDark: "#5A1A28", long: true, hat: "kerchief", hatColor: "#E8B830", skin: "#7A4A30", hair: "bun", hairColor: "#1A1414" },
+  },
+  sea: {
+    x_s1: { robe: "#F4F4F0", robeDark: "#C8C8C0", stripes: "#2E4E9A", hat: "bandana", hatColor: "#C8282E", hair: "none", stubble: true, facial: "#3A2A1A" },
+    x_s2: { robe: "#2E4E6A", robeDark: "#1E3448", hat: "tricorn", hatColor: "#2A2026", hair: "short", hairColor: "#3A2414", beard: "full", facial: "#3A2414", belt: "#2A1A10" },
+    x_s3: { robe: "#8A6A3A", robeDark: "#6A4E28", hat: "cap", hatColor: "#3A3A3A", hair: "short", hairColor: "#C88A4A", stache: "thin", facial: "#C88A4A" },
+  },
+  tudor: {
+    x_t1: { robe: "#2A2A3A", robeDark: "#1A1A28", collar: "ruff", hat: "tudor", hatColor: "#1A1A24", hair: "short", hairColor: "#4A3020", beard: "goatee", facial: "#4A3020" },
+    x_t2: { robe: "#8A1A24", robeDark: "#5A1018", long: true, collar: "ruff", hat: "bonnet", hatColor: "#F4EEDC", hair: "bun", hairColor: "#8A4A22" },
+    x_t3: { robe: "#B8282E", robeDark: "#8A1A20", trim: "#E8B830", hat: "tudor", hatColor: "#2A1A1A", hair: "none", stache: "handlebar", facial: "#3A2414" },
+  },
+};
+for (const group of Object.values(CROWDS)) for (const [k, v] of Object.entries(group)) (SPECS as Record<string, unknown>)[k] = { ...SPEC_DEFAULT, ...v };
+const Extras: React.FC<{ set: string; f: number; dur: number; focus: V3; beat: string }> = ({ set, f, dur, focus, beat }) => {
+  const m = META[set];
+  if (!m?.crowd || !m.extras) return null;
+  const pool = Object.keys(CROWDS[m.crowd] ?? {});
+  return (
+    <>
+      {m.extras.map((q, i) => {
+        const who = pool[(i * 7 + set.length) % pool.length] as Who;
+        const r = Math.sin(i * 12.9898 + set.length * 78.233) * 43758.5453;
+        const rnd = r - Math.floor(r);
+        const walker = i % 4 === 3;
+        const dx = walker ? (rnd > 0.5 ? 1 : -1) * 1.6 : 0;
+        const k = walker ? ease(f, 0, dur, 0, 1, Easing.linear) : 0;
+        const pp: V3 = [q[0] + dx * (k - 0.5), q[1], q[2]];
+        const cheer = (beat === "action" || beat === "triumph") && i % 2 === 0;
+        const scared = beat === "tension" || beat === "silence" || beat === "hit";
+        const expr: Expr = cheer ? "happy" : scared ? "worried" : beat === "comic" ? "grin" : i % 3 === 0 ? "neutral" : "happy";
+        const talk = !walker && !cheer && i % 3 === 1 ? Math.max(0, Math.sin(f * 0.5 + i)) * 0.4 : 0;
+        return (
+          <Toon3D key={i} who={who} p={pp} s={S_ACT * (0.95 + rnd * 0.1)} expr={expr} talk={talk}
+            pose={cheer ? "cheer" : scared && i % 2 ? "chin" : "idle"} bob={cheer ? Math.abs(Math.sin(f * 0.4 + i)) * 0.06 : 0}
+            yaw={walker ? (dx > 0 ? Math.PI / 2 : -Math.PI / 2) : Math.atan2(focus[0] - q[0], focus[2] - q[2]) + (rnd - 0.5) * 0.6}
+            gait={walker ? (Math.abs(dx) * k) / S_ACT : undefined} lookAt={walker ? undefined : [focus[0], focus[1] + 1.1, focus[2]]} />
+        );
+      })}
+    </>
+  );
+};
+
+/* ------------------------------- physics props ------------------------------- */
+const GRAV = -9.8;
+const Coin3: React.FC = () => <mesh rotation={[Math.PI / 2, 0, 0]} material={mat("#FFB540", { metal: 0.85, rough: 0.25, emissive: "#7A4400", ei: 0.4 })} castShadow><cylinderGeometry args={[0.06, 0.06, 0.012, 16]} /></mesh>;
+const THROWN: Record<string, React.FC> = {
+  rock: Rock3, apple: Apple3, sword: Sword3, pouch: () => <Pouch3 />, scroll: Scroll3, coin: Coin3, coins: Coin3, gold: () => <Nugget3 />,
+  crate: () => <Crate3 p={[0, -0.25, 0]} s={0.5} />, barrel: () => <Barrel p={[0, -0.3, 0]} s={0.6} />, torch: TorchH,
+};
+/** ballistic flight from A to B, then up to three damped bounces and rest */
+const flight = (A: V3, B: V3, t: number, arc = 1) => {
+  const g = GRAV * arc;
+  const dist = Math.hypot(B[0] - A[0], B[2] - A[2], B[1] - A[1]);
+  const T = 0.45 + dist * 0.09;
+  const v = [(B[0] - A[0]) / T, (B[1] - A[1] - 0.5 * g * T * T) / T, (B[2] - A[2]) / T];
+  if (t <= T) return { p: [A[0] + v[0] * t, A[1] + v[1] * t + 0.5 * g * t * t, A[2] + v[2] * t] as V3, spin: t, hit: -1, T };
+  let vy = -(v[1] + g * T) * 0.38, vx = v[0] * 0.45, vz = v[2] * 0.45, tt = t - T;
+  const pos: V3 = [...B];
+  let spin = T;
+  for (let k = 0; k < 3; k++) {
+    const tb = (2 * vy) / -g;
+    if (tt <= tb) return { p: [pos[0] + vx * tt, pos[1] + vy * tt + 0.5 * g * tt * tt, pos[2] + vz * tt] as V3, spin: spin + tt * 0.6, hit: t - T, T };
+    pos[0] += vx * tb; pos[2] += vz * tb; tt -= tb; spin += tb * 0.6; vy *= 0.38; vx *= 0.5; vz *= 0.5;
+  }
+  return { p: pos, spin, hit: t - T, T };
+};
+const Dust: React.FC<{ at: V3; age: number }> = ({ at, age }) => {
+  if (age < 0 || age > 0.7) return null;
+  return <group position={at}>{Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2; const r = 0.12 + age * 0.9; return <sprite key={i} position={[Math.cos(a) * r, 0.08 + age * 0.3, Math.sin(a) * r]} scale={[0.25 + age, 0.25 + age, 1]}><spriteMaterial map={softTex()} color="#A89A88" transparent opacity={(1 - age / 0.7) * 0.6} depthWrite={false} /></sprite>; })}</group>;
+};
+const Throws: React.FC<{ s: StoryShot; f: number; dur: number; where: (k: string | V3, hand: boolean) => V3 }> = ({ s, f, dur, where }) => (
+  <>
+    {(s.throw ?? []).map((t, i) => {
+      const t0 = Math.round((t.at ?? 0.3) * dur);
+      if (f < t0) return null;
+      const A = where(t.from, true), B = where(t.to, false);
+      const C = THROWN[t.kind] ?? Rock3;
+      const n = t.kind === "coins" ? 26 : 1;
+      return (
+        <group key={i}>
+          {Array.from({ length: n }, (_, j) => {
+            const jx = n > 1 ? Math.sin(j * 2.3) * 0.7 : 0, jz = n > 1 ? Math.cos(j * 1.7) * 0.5 : 0;
+            const fl = flight(A, [B[0] + jx, B[1], B[2] + jz], (f - t0 - (n > 1 ? j * 0.4 : 0)) / 30, (t.arc ?? 1) * (n > 1 ? 0.8 + (j % 3) * 0.15 : 1));
+            if (f - t0 - (n > 1 ? j * 0.4 : 0) < 0) return null;
+            return <group key={j} position={[fl.p[0], fl.p[1] + 0.03, fl.p[2]]} rotation={[fl.spin * 7, fl.spin * 4, fl.spin * 5]}><C /></group>;
+          })}
+          <Dust at={B} age={(f - t0) / 30 - flight(A, B, 0, t.arc ?? 1).T} />
+        </group>
+      );
+    })}
+  </>
+);
 
 /* ------------------------------- overlays ------------------------------- */
 const Plaque: React.FC<{ f: number; big: string; small?: string }> = ({ f, big, small }) => (
@@ -292,11 +430,20 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
   const look = s.flashback ? "palace" : meta.look;
   const shake = s.fx === "shake" && f > dur * 0.25 && f < dur * 0.25 + 9 ? 0.04 : 0;
   const voice = STORY.lines[s.line]?.v ?? "";
+  const beat = STORY.lines[s.line]?.beat ?? "calm";
+  const speakerAt = others[voice];
+  const where = (k: string | V3, hand: boolean): V3 => {
+    if (Array.isArray(k)) return k as V3;
+    const q = others[k] ?? resolveSpot(s.set, k).p;
+    return hand ? [q[0] + 0.15, q[1] + 1.25 * S_ACT, q[2] + 0.1] : q;
+  };
   const scene = (SCENES[s.set] ?? SCENES.castleNight)({
     f, dur, T: focus, props: s.setProps ?? {},
     children: <>
-      {actors.map((a, i) => <ActorView key={i} a={a} set={s.set} f={f} dur={dur} g={g} line={s.line} voice={voice} others={others} yb={yb} />)}
+      {actors.map((a, i) => <ActorView key={i} a={a} set={s.set} f={f} dur={dur} g={g} line={s.line} voice={voice} others={others} yb={yb} speakerAt={speakerAt} throws={s.throw ?? []} />)}
       {(s.props ?? []).map((k, i) => <SceneProp key={`p${i}`} set={s.set} k={k} />)}
+      {s.crowd !== false && <Extras set={s.set} f={f} dur={dur} focus={focus} beat={beat} />}
+      <Throws s={s} f={f} dur={dur} where={where} />
     </>,
   });
   return (

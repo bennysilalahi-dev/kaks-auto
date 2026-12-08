@@ -84,8 +84,8 @@ Write years as digits (1314); they are read aloud as years automatically.
 }
 ```
 
-**Shots.** A shot starts at its line, or at the first caption containing `cue` (a few words copied
-exactly from that line; use `nth: 2` for a second occurrence). Give every line at least one shot,
+**Shots.** A shot starts at its line, or at the first occurrence of `cue` in that line. A cue is a phrase of
+1–3 whole words copied exactly from the line, punctuation ignored; use `nth: 2` for the second occurrence. Give every line at least one shot,
 and split long lines with cues so that a new image appears about every 2 s.
 
 **Voices** (Kokoro): narrator `nf` = `am_michael` at 1.17. For quoted characters use
@@ -130,6 +130,26 @@ Give every main character a unique hat plus a unique robe colour, so they read a
 - `sfx`: `whoosh crack clink clang sword unsheathe cheer crowd laugh crowdlaugh gasp steps creak wind waves gull coins boom cannon splash door scratch pop boing thud fire rain owl sigh tweet drums climb heartbeat riser`, as names or `{ "name", "at": 0..1 }`.
 
 Ambient sound, footsteps and climbing scrapes, pops on text, and drone whooshes are added automatically.
+
+**Physics throws and drops:** `"throw": [{ "kind": "rock", "from": "sentry", "to": "B", "at": 0.3, "arc": 1 }]`.
+- `kind`: `rock apple sword pouch scroll coin coins gold crate barrel torch`. `coins` sprays a handful.
+- `from` / `to`: an actor's `who` (it leaves their hand), a spot name, or `[x, y, z]` to drop something from above.
+- The object flies on a real arc, bounces two or three times, settles, and kicks up dust, with whoosh and impact sounds.
+- If the thrower is holding the same item, it leaves their hand and the arm follows through.
+
+**Extras (figuran):** crowd presets (`courtyard`, `townLane`, `castleSiege`, `cliffBase`, `wallWalk`, `bazaar`,
+`royalCourt`, `desert`, `pyramids`, `harbour`, `shipDeck`, `towerLondon`) fill the background with
+era-appropriate extras automatically:
+- they look at the main action, chat, and sometimes walk past;
+- they cheer on `action` and `triumph` beats and look worried on `tension`, `hit` and `silence` beats.
+
+Set `"crowd": false` on a shot when the moment must feel empty or secret (sneaking, a lone guard).
+
+**Automatic animation, nothing to write:**
+- walkers and runners plant their feet (no sliding), and runners lean forward;
+- climbers grip fixed holds hand over hand while the body rises (`climb` / `descend`);
+- listeners turn their heads toward whoever is speaking, and `face` turns the head fully toward the target;
+- everyone breathes, shifts weight and glances around when idle.
 
 ---
 

@@ -53,7 +53,13 @@ shots.forEach((s, i) => {
   if (!(s.line >= 0 && s.line < lines.length)) return E(`${at}: bad line ${s.line}`);
   if (s.line < last) E(`${at}: shots must follow line order`);
   last = s.line; lineHas.add(s.line);
-  if (s.cue && !lines[s.line].text.toLowerCase().includes(s.cue.toLowerCase())) E(`${at}: cue '${s.cue}' is not in line ${s.line}`);
+  if (s.cue) {
+    const nw = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, "");
+    const lw = lines[s.line].text.split(/\s+/).map(nw).filter(Boolean), cw = s.cue.split(/\s+/).map(nw).filter(Boolean);
+    let hits = 0;
+    for (let i = 0; i + cw.length <= lw.length; i++) if (cw.every((x, j) => lw[i + j] === x)) hits++;
+    if (hits < (s.nth ?? 1)) E(`${at}: cue '${s.cue}' (nth ${s.nth ?? 1}) is not a whole-word phrase in line ${s.line}`);
+  }
   const pre = P[s.set];
   if (!pre) return E(`${at}: unknown set '${s.set}'`);
   if (s.cam && !CAMS.includes(s.cam)) E(`${at}: cam must be one of ${CAMS}`);
@@ -77,6 +83,15 @@ shots.forEach((s, i) => {
   }
   for (const k of s.props ?? []) { if (!PROPS.includes(k.kind)) E(`${at}: prop '${k.kind}'`); if (k.spot && !pre.spots[k.spot]) E(`${at}: prop spot '${k.spot}'`); }
   if (s.text && !TEXT.includes(s.text.kind)) E(`${at}: text.kind '${s.text.kind}'`);
+  if (s.crowd !== undefined && typeof s.crowd !== "boolean") E(`${at}: crowd must be true/false`);
+  const THROW = ["rock", "apple", "sword", "pouch", "scroll", "coin", "coins", "gold", "crate", "barrel", "torch"];
+  for (const t of s.throw ?? []) {
+    if (!THROW.includes(t.kind)) E(`${at}: throw.kind must be one of ${THROW}`);
+    for (const k of [t.from, t.to]) {
+      if (Array.isArray(k)) { if (k.length !== 3) E(`${at}: throw position must be [x,y,z]`); continue; }
+      if (!pre.spots[k] && !acts.some((a) => a.who === k)) E(`${at}: throw from/to '${k}' is not a spot or an actor in this shot`);
+    }
+  }
   for (const x of s.sfx ?? []) { const n = typeof x === "string" ? x : x.name; if (!SFX.includes(n)) E(`${at}: sfx '${n}'`); }
 });
 lines.forEach((_, i) => { if (!lineHas.has(i) && i > 0) W(`line ${i} starts no new shot (fine only if the line is very short)`); });

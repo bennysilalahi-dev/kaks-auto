@@ -167,16 +167,31 @@ SFX = {
 }
 
 
+import re
+
+
+def _nw(w):
+    return re.sub(r"[^a-z0-9']", "", w.lower())
+
+
 def shot_start(s):
-    l0 = LN[s["line"]]["startMs"]
-    if not s.get("cue"): return l0 / 1000
-    cs = [c for c in T["captions"] if c["startMs"] >= l0 and s["cue"].lower() in c["text"].lower()]
-    k = s.get("nth", 1) - 1
-    return (cs[k]["startMs"] if k < len(cs) else l0) / 1000
+    """same word-by-word cue matching as the engine"""
+    L = LN[s["line"]]
+    if not s.get("cue"): return L["startMs"] / 1000
+    words = [(_nw(w), c["startMs"]) for c in T["captions"] if L["startMs"] <= c["startMs"] <= L["endMs"] + 1 for w in c["text"].split() if _nw(w)]
+    cw = [_nw(w) for w in s["cue"].split() if _nw(w)]
+    hit = 0
+    for i in range(len(words) - len(cw) + 1):
+        if all(words[i + j][0] == x for j, x in enumerate(cw)):
+            hit += 1
+            if hit == s.get("nth", 1): return words[i][1] / 1000
+    return L["startMs"] / 1000
 
 
 shots = STORY["shots"]
-starts = [0.0] + [shot_start(s) - 2 / 30 for s in shots[1:]]
+starts = [0.0]
+for s_ in shots[1:]:
+    starts.append(max(shot_start(s_) - 2 / 30, starts[-1] + 8 / 30))
 for k, s in enumerate(shots):
     a = starts[k]; b = starts[k + 1] if k + 1 < len(shots) else END
     d = b - a
@@ -189,6 +204,11 @@ for k, s in enumerate(shots):
         it = {"name": it} if isinstance(it, str) else it
         fn = SFX.get(it.get("name"))
         if fn: put(sfx, fn(it.get("gain", 1.0), it.get("dur")), a + d * it.get("at", 0.15))
+    for t in s.get("throw", []):
+        t0 = a + d * t.get("at", 0.3)
+        put(sfx, whoosh(0.45, 0.45), t0)
+        land = t0 + 0.75
+        put(sfx, coins(1.2, 0.6) if t.get("kind") in ("coins", "coin", "gold") else crack(0.7) if t.get("kind") == "rock" else stone_thud(0.6), land)
     # walkers get footsteps, climbers get rock scrapes
     for ac in s.get("actors", []):
         if ac.get("do") in ("walk", "run"): put(sfx, footsteps(d, 2.6 if ac["do"] == "walk" else 4.0, 0.25), a)

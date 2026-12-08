@@ -459,7 +459,32 @@ export type T3Props = {
   lean?: number; tilt?: number; bob?: number; squash?: number; sit?: boolean; bulge?: number; blink?: boolean;
   holdR?: React.ReactNode; holdRRot?: V3; holdL?: React.ReactNode; holdLRot?: V3; fixR?: React.ReactNode;
   lying?: number; // rotate onto the floor (radians around z)
+  /** world point the head turns toward (clamped neck), e.g. the person talking */
+  lookAt?: V3;
+  /** distance walked (in body units): planted-foot gait instead of the swing walk */
+  gait?: number;
+  /** climbing progress in holds (0.4 body units each): hands and feet grip fixed holds while the body moves */
+  climb?: number;
+  /** subtle idle life: weight shift + sway (default on when standing) */
+  idle?: boolean;
 };
+/** two-bone IK with free bone lengths */
+const solve2 = (S: V3, T: V3, hint: V3, a: number, b: number) => {
+  const s0 = v3(S), t = v3(T);
+  const dir = t.clone().sub(s0);
+  const d = Math.min(Math.max(dir.length(), Math.abs(a - b) + 1e-3), a + b - 1e-3);
+  const n = dir.normalize();
+  const h = v3(hint);
+  const pp = h.sub(n.clone().multiplyScalar(h.dot(n))).normalize();
+  const ca = (a * a + d * d - b * b) / (2 * a * d);
+  const sa = Math.sqrt(Math.max(0, 1 - ca * ca));
+  const E = s0.clone().add(n.clone().multiplyScalar(a * ca)).add(pp.multiplyScalar(a * sa));
+  const H = s0.clone().add(n.clone().multiplyScalar(d));
+  return { E: E.toArray() as V3, H: H.toArray() as V3 };
+};
+const ss01 = (x: number) => x * x * (3 - 2 * x);
+/** hold index of a limb that moves on cycles of the given parity (climbing gait) */
+const holdIx = (c: number, parity: number) => { const k = Math.floor(c), fr = c - k; return ((k % 2) + 2) % 2 === parity ? k - 1 + 2 * ss01(fr) : k; };
 const Stick3: React.FC<{ a: V3; b: V3; r?: number }> = ({ a, b, r = LIMB_R }) => {
   const va = v3(a), vb = v3(b);
   const dir = vb.clone().sub(va);
@@ -476,16 +501,35 @@ const Dot: React.FC<{ p: V3; r: number; c?: string; s?: V3 }> = ({ p, r, c = INK
   </mesh>
 );
 
-export const Toon3D: React.FC<T3Props> = ({ who, p, yaw = "camera", yawOffset = 0, s = 1, expr = "neutral", talk = 0, pose = "idle", walk = null, run = false, lean = 0, tilt = 0, bob = 0, squash = 1, sit = false, bulge = 0, blink, holdR, holdRRot, holdL, holdLRot, fixR, lying = 0 }) => {
+export const Toon3D: React.FC<T3Props> = ({ who, p, yaw = "camera", yawOffset = 0, s = 1, expr = "neutral", talk = 0, pose = "idle", walk = null, run = false, lean: lean0 = 0, tilt = 0, bob = 0, squash = 1, sit = false, bulge = 0, blink, holdR, holdRRot, holdL, holdLRot, fixR, lying = 0, lookAt, gait, climb, idle }) => {
   const f = useCurrentFrame();
   const camera = useThree((st) => st.camera);
   const root = useRef<THREE.Group>(null);
+  const headRef = useRef<THREE.Group>(null);
   const spec = SPEC2D[who];
+  const seed = who.length * 1.7 + p[0] * 3.1 + p[2] * 1.3;
   useLayoutEffect(() => {
     if (!root.current) return;
     const camYaw = Math.atan2(camera.position.x - p[0], camera.position.z - p[2]);
-    root.current.rotation.y = (yaw === "camera" ? camYaw : yaw) + yawOffset;
+    const by = (yaw === "camera" ? camYaw : yaw) + yawOffset;
+    root.current.rotation.y = by;
+    if (headRef.current) {
+      let hy = 0, hp = 0;
+      if (lookAt) {
+        let d = Math.atan2(lookAt[0] - p[0], lookAt[2] - p[2]) - by;
+        while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+        hy = Math.max(-0.85, Math.min(0.85, d));
+        const dist = Math.hypot(lookAt[0] - p[0], lookAt[2] - p[2]) || 1;
+        hp = Math.max(-0.35, Math.min(0.35, -Math.atan2(lookAt[1] - (p[1] + HEAD_Y * s), dist) * 0.6));
+      }
+      // small idle glances so nobody looks frozen
+      if (walk === null && climb === undefined) hy += Math.sin(f * 0.035 + seed) * 0.08;
+      headRef.current.rotation.set(hp, hy, tilt);
+    }
   });
+  const moving = walk !== null || gait !== undefined;
+  const standing = !moving && climb === undefined && !sit && lying === 0;
+  const lean = lean0 + (gait !== undefined ? (run ? 0.24 : 0.07) : 0) + (standing && idle !== false ? Math.sin(f * 0.045 + seed) * 0.022 : 0) + (climb !== undefined ? 0.12 : 0);
   const bl = blink ?? (f + who.length * 17) % 97 < 4;
   const face = faceTexture(who, expr, Math.round(Math.min(1, talk) * 4), bl);
   const robe = useMemo(() => new THREE.MeshStandardMaterial({ map: robeTexture(who), roughness: 0.85 }), [who]);
@@ -496,13 +540,18 @@ export const Toon3D: React.FC<T3Props> = ({ who, p, yaw = "camera", yawOffset = 
   const B = Math.round(bulge * 10) / 10;
   const dims = robeDims(spec);
   const hipY = spec.long ? 0.24 : 0.4;
-  const ph = walk ?? 0;
+  const STRIDE = run ? 0.5 : 0.32;
+  const ph = gait !== undefined ? (gait / STRIDE) * Math.PI : climb !== undefined ? climb * Math.PI : walk ?? 0;
   const amp = walk === null ? 0 : run ? 0.75 : 0.42;
-  const stepBob = walk === null ? 0 : Math.abs(Math.cos(ph)) * (run ? 0.05 : 0.025);
-  const breath = Math.sin(f * 0.12 + who.length) * 0.004;
+  const stepBob = gait !== undefined ? Math.abs(Math.cos(ph)) * (run ? 0.05 : 0.022) : walk === null ? 0 : Math.abs(Math.cos(ph)) * (run ? 0.05 : 0.025);
+  const breath = Math.sin(f * 0.13 + seed) * (moving ? 0.004 : 0.009);
   const drop = sit ? (spec.long ? 0.08 : 0.16) : 0;
-  const P0 = typeof pose === "string" ? P3[pose] ?? P3.idle : pose;
-  const sw = walk === null ? 0 : Math.sin(ph) * (run ? 0.22 : 0.12);
+  let P0 = typeof pose === "string" ? P3[pose] ?? P3.idle : pose;
+  if (climb !== undefined) {
+    const hR = 1.1 + 0.4 * (holdIx(climb, 0) - climb), hL = 1.1 + 0.4 * (holdIx(climb, 1) - climb);
+    P0 = { L: [-0.17, hL, 0.22], R: [0.17, hR, 0.22] };
+  }
+  const sw = moving && climb === undefined ? Math.sin(ph) * (run ? 0.22 : 0.12) : 0;
   const tL: V3 = [P0.L[0], P0.L[1], P0.L[2] - sw];
   const tR: V3 = [P0.R[0], P0.R[1], P0.R[2] + sw];
   const L = solve([-SH_X, SH_Y, 0], tL, [-1, -0.4, -0.5]);
@@ -510,6 +559,32 @@ export const Toon3D: React.FC<T3Props> = ({ who, p, yaw = "camera", yawOffset = 
   const rotFrom = (fore: THREE.Vector3) => new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), fore));
 
   const leg = (sd: number, a: number) => {
+    if ((gait !== undefined || climb !== undefined) && !sit) {
+      // planted-foot IK: stance feet stay put on the ground / holds
+      const l1 = hipY * 0.52, l2 = hipY * 0.5;
+      let F: V3;
+      if (climb !== undefined) {
+        const fy = 0.25 + 0.4 * (holdIx(climb, sd > 0 ? 1 : 0) - climb);
+        F = [sd * 0.1, fy, 0.16];
+      } else {
+        const q = ph + (sd > 0 ? 0 : Math.PI);
+        const u = (((q / (2 * Math.PI)) % 1) + 1) % 1;
+        const lift = run ? 0.14 : 0.08;
+        const z = u < 0.5 ? STRIDE * (0.5 - 2 * u) : STRIDE * (-0.5 + 2 * (u - 0.5));
+        const y = u < 0.5 ? 0 : Math.sin((u - 0.5) * 2 * Math.PI) * lift;
+        F = [sd * 0.06, y - stepBob - bob + 0.03, z * 0.5 + 0.02];
+      }
+      const hip: V3 = [sd * 0.055, hipY, 0];
+      const j = solve2(hip, F, [0, 0.2, 1], l1, l2);
+      return (
+        <group key={sd}>
+          <Stick3 a={hip} b={j.E} />
+          <Dot p={j.E} r={LIMB_R * 1.05} />
+          <Stick3 a={j.E} b={j.H} />
+          <Dot p={[j.H[0], j.H[1] - 0.005, j.H[2] + 0.035]} r={0.05} c="#2A1E1A" s={[0.8, 0.5, 1.3]} />
+        </group>
+      );
+    }
     if (sit) {
       const hy = hipY + drop * 0 + 0.0;
       return (
@@ -563,7 +638,7 @@ export const Toon3D: React.FC<T3Props> = ({ who, p, yaw = "camera", yawOffset = 
                 {spec.rope && <mesh position={[0.02, 0.66, 0.04]} rotation={[0.1, 0, -0.5]} material={mat("#8A5A2A", { rough: 0.9 })} castShadow><torusGeometry args={[0.15, 0.022, 8, 28]} /></mesh>}
                 {spec.keys && <group position={[robeR(spec, 0.48) * 0.7, 0.47, robeR(spec, 0.48) * 0.72]}><mesh rotation={[Math.PI / 2, 0, 0]} material={mat("#C8A040", { metal: 0.7, rough: 0.35 })}><torusGeometry args={[0.025, 0.006, 6, 16]} /></mesh>{[-0.4, 0.2, 0.7].map((a) => <mesh key={a} position={[Math.sin(a) * 0.04, -0.04, 0.005]} rotation={[0, 0, a]} material={mat("#C8A040", { metal: 0.7, rough: 0.35 })}><boxGeometry args={[0.008, 0.06, 0.004]} /></mesh>)}</group>}
                 {/* head */}
-                <group position={[0, HEAD_Y, 0]} rotation={[0, 0, tilt]}>
+                <group ref={headRef} position={[0, HEAD_Y + breath * 0.6, 0]} rotation={[0, 0, tilt]}>
                   <mesh material={head} castShadow receiveShadow>
                     <sphereGeometry args={[HEAD_R, 48, 32]} />
                   </mesh>

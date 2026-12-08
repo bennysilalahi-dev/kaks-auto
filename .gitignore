@@ -3,3 +3,4 @@ out/
 kokoro/
 public/story/
 .DS_Store
+node_modules
