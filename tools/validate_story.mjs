@@ -82,7 +82,7 @@ shots.forEach((s, i) => {
     if ((a.do === "walk" || a.do === "run") && !a.to) E(`${at}: walk/run needs 'to'`);
   }
   for (const k of s.props ?? []) { if (!PROPS.includes(k.kind)) E(`${at}: prop '${k.kind}'`); if (k.spot && !pre.spots[k.spot]) E(`${at}: prop spot '${k.spot}'`); }
-  if (s.text && !TEXT.includes(s.text.kind)) E(`${at}: text.kind '${s.text.kind}'`);
+  if (s.text) W(`${at}: on-screen text is disabled for this channel (voice-over + subtitles only); remove 'text'`);
   if (s.crowd !== undefined && typeof s.crowd !== "boolean") E(`${at}: crowd must be true/false`);
   const THROW = ["rock", "apple", "sword", "pouch", "scroll", "coin", "coins", "gold", "crate", "barrel", "torch"];
   for (const t of s.throw ?? []) {

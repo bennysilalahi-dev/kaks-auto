@@ -396,9 +396,11 @@ const Label: React.FC<{ f: number; text: string; color?: string }> = ({ f, text,
     </g>
   );
 };
+/** on-screen titles are switched off channel-wide: the video carries only voice-over + subtitles */
+const SHOW_TEXT = false;
 const Overlay: React.FC<{ s: StoryShot; f: number }> = ({ s, f }) => {
   const t = s.text;
-  if (!t) return null;
+  if (!t || !SHOW_TEXT) return null;
   return (
     <Scene vignette={0}>
       {t.kind === "word" && <Word x={540} y={380} text={t.text} t={(f - 3) / 9} s={t.text.length > 8 ? 0.9 : 1.2} rot={-4} color={t.color ?? "#FFD84A"} />}

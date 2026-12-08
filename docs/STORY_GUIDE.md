@@ -41,7 +41,7 @@ Audience: US, English. Channel style: fast narrator, cartoon round-head characte
 |---|---|
 | `hook` | Line 0. A wild action or claim plus a number or an image plus a clash. It must land within 3 s. |
 | `context` | "You see, …": the setting, why it seemed impossible, one hard number. |
-| `calm` | Introduce people (use name tags). |
+| `calm` | Introduce people by name in the narration. |
 | `comic` | A sarcastic quoted line under 8 words, or a funny reaction. |
 | `tension` | Danger builds: a guard, a storm, a deadline. |
 | `hit` | A sudden event: a shout, a crash, a betrayal. |
@@ -77,7 +77,7 @@ Write years as digits (1314); they are read aloud as years automatically.
   "cast": { "king": { "robe": "#8A1A24", "robeDark": "#5A1018", "long": true, "hat": "crown", "hatColor": "#E8B830", "hair": "short", "hairColor": "#4A3020", "beard": "full", "facial": "#4A3020" } },
   "lines": [ { "v": "nf", "text": "In 1314, thirty soldiers climbed...", "beat": "hook" } ],
   "shots": [
-    { "line": 0, "set": "castleNight", "cam": "drone", "text": { "kind": "word", "text": "1314" } },
+    { "line": 0, "set": "castleNight", "cam": "drone" },
     { "line": 0, "cue": "cliff in the", "set": "cliffClimb", "cam": "low", "focus": "hero",
       "actors": [ { "who": "hero", "spot": "A", "do": "climb", "expr": "determined" } ] }
   ]
@@ -116,8 +116,12 @@ Give every main character a unique hat plus a unique robe colour, so they read a
 - `low` (hero angle from the knees), `high`, `orbit`, `ots` (over the second actor's shoulder onto the first), `topdown` (vertigo).
 - `focus`: who or which spot the camera frames (default: the group).
 
+**On-screen text: none.** The channel shows only the voice-over and the auto subtitles, with no titles,
+name tags, plaques, labels or big words over the picture. Do NOT add `text` to shots (the engine ignores it anyway).
+Carry names, years and numbers in the narration instead (for example "In 1142, Empress Matilda…").
+
 **Extras:**
-- `text` kinds:
+- (disabled) `text` kinds:
   - `word` (big pop word or number),
   - `tag` (name tag; `text` plus `sub`),
   - `plaque` (big fact; `text` plus `sub`),

@@ -198,7 +198,6 @@ for k, s in enumerate(shots):
     for name, g in AMB.get(s["set"], []):
         put(sfx, SFX[name](g / 0.3, d), a)
     if s.get("cam") == "drone": put(sfx, whoosh(0.9, 0.3), a)
-    if s.get("text"): put(sfx, pop(0.4), a + 4 / 30)
     if s.get("fx") == "shake": put(sfx, crack(0.6), a + d * 0.25)
     for it in s.get("sfx", []):
         it = {"name": it} if isinstance(it, str) else it
