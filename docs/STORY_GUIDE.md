@@ -12,6 +12,9 @@ Audience: US, English. Channel style: fast narrator, cartoon round-head characte
 
 ## 1. Daily procedure
 
+0. **Check the queue.** Open `stories/QUEUE.md`. If it has a row for today's date, that is today's story
+   (still verify everything). Swap it only for a clearly bigger trending story, and then move the skipped row
+   to the end of the queue. If there is no row, or the row says "(open)", choose the story yourself as below.
 1. **Read the history.** Open `stories/INDEX.md`. Never repeat a topic or person. Vary era and region:
    do not use the same `mood` three days running, and do not use the same main set two days running.
 2. **Find what is trending** (WebSearch, standard mode, several queries in one turn), for example:
@@ -28,7 +31,7 @@ Audience: US, English. Channel style: fast narrator, cartoon round-head characte
 4. **Write `story.json`** (format below). Script 140–180 words, 12–16 lines, 22–30 shots.
 5. **Validate:** `node tools/validate_story.mjs stories/<slug>/story.json` must print `ok`.
    Fix every ERROR; look at every warn.
-6. **Append one line to `stories/INDEX.md`:** `slug | topic | era/region | presets used`.
+6. **Update the files:** mark the queue row done by deleting it from `stories/QUEUE.md`, and append one line to `stories/INDEX.md`: `slug | topic | era/region | presets used`.
 7. **Commit and push to `main`:** `git add stories && git commit -m "story: <slug>" && git push`.
    The push starts the render. Do not wait for it (it takes 60–90 minutes).
 8. Finish with a 3-line summary: the title, why it is timely, and the facts flagged as dramatized.
