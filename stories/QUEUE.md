@@ -6,7 +6,6 @@ entry to the end of the queue. Benny can edit this list any time.
 
 | date | story | hook / twist | anniversary / trend | presets | mood |
 |---|---|---|---|---|---|
-| 2026-12-10 | Cleopatra smuggled to Julius Caesar in a bed-sack/carpet (48 BC) | a queen locked out of her own palace gets "delivered" as a gift | evergreen; Egypt variety after 3 European episodes | royalCourt, bazaar, desertDusk, pyramids | arabian |
 | 2026-12-11 | James II throws the Great Seal into the Thames while fleeing (11 Dec 1688) | no seal = no laws; twist: the new king just had a new one made / legend it was fished out | 338th anniversary today | towerLondon, jewelRoom, shipDeck (night), harbour | tudor |
 | 2026-12-12 | Anne Bonny & Mary Read, the pirate crew that fought while the men hid below deck (trial 1720) | sentenced to hang, both "plead their bellies" | evergreen pirates | shipDeck, tropicPorch, harbour | pirate |
 | 2026-12-13 | Francis Drake slips out of Plymouth on a "secret" voyage (13 Dec 1577) | told the crew they were going to Egypt; came back with a ship full of Spanish silver | 449th anniversary today | harbour, shipDeck, treasureHold | pirate |

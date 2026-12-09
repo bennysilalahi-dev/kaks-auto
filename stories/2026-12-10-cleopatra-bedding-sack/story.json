@@ -1,0 +1,145 @@
+{
+ "slug": "2026-12-10-cleopatra-bedding-sack",
+ "mood": "arabian",
+ "meta": {
+  "title": "Cleopatra Got Herself Delivered to Caesar in a Sack 😳",
+  "description": "In 48 BC, Cleopatra was about 21 and locked out of her own capital. Her teenage brother Ptolemy XIII had driven her out of Alexandria, and his army blocked her way back.\n\nThen Julius Caesar, the most powerful man in Rome, arrived and moved into the royal palace. Cleopatra needed to reach him before her brother's men caught her.\n\nSo, as Plutarch tells it, she took one trusted companion, Apollodorus, sailed into the harbor in a small boat at dusk, and lay down inside a bedding sack. He tied it with a strap, carried it on his back through the palace doors and set it down in front of Caesar. Plutarch says this bold trick is what first won Caesar over. (The famous carpet? Ancient writers actually describe a sack for bedding.)\n\nThe twist? According to the historian Cassius Dio, when her brother found her in the palace with Caesar, he flew into a rage, shouted that he'd been betrayed, tore the royal diadem off his head and threw it away. 👑\n\nWould you have trusted a servant to carry you past an enemy army? 👇",
+  "hashtags": [
+   "#shorts",
+   "#history",
+   "#cleopatra",
+   "#juliuscaesar",
+   "#ancientegypt"
+  ],
+  "tags": [
+   "cleopatra",
+   "cleopatra and caesar",
+   "cleopatra carpet",
+   "cleopatra rolled in a carpet",
+   "julius caesar",
+   "apollodorus",
+   "ptolemy xiii",
+   "ancient egypt",
+   "alexandria",
+   "48 bc",
+   "roman history",
+   "ancient history",
+   "history shorts",
+   "history facts",
+   "animated history"
+  ],
+  "sources": [
+   "https://internetshakespeare.uvic.ca/doc/Plutarch_Caesar/section/49/",
+   "https://lexundria.com/dio/42.35/cy",
+   "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/42*.html",
+   "https://www.smithsonianmag.com/history/who-was-cleopatra-151356013/",
+   "https://en.wikipedia.org/wiki/Apollodorus_the_Sicilian"
+  ],
+  "dramatized": "The sack episode comes only from Plutarch (Caesar 49), written about 150 years later; some scholars doubt it happened, and later retellings turned the bedding sack into a carpet. Cassius Dio (42.34-35) does not mention the sack, but he is the source for Ptolemy shouting that he was betrayed and tearing off his diadem; 'next morning' and 'throws it on the floor' simplify Dio's account (he threw it away). Ages are approximate (Cleopatra about 21, Ptolemy XIII about 13). The servant is Apollodorus (Plutarch calls him her friend). All quoted dialogue except Ptolemy's 'betrayed' cry is invented; walking past the guards and 'Caesar just stares' are dramatized. The sack is shown with a crate prop.",
+  "trend": "Cleopatra stays one of the most-searched ancient figures, with the hunt for her lost tomb and recent Alexandria finds (her palace area's royal pleasure boat) keeping her in the news; also gives Egypt variety after three European episodes (queued for today)."
+ },
+ "voices": {
+  "nf": ["am_michael", 1.17],
+  "cleopatra": ["bf_isabella", 1.05],
+  "servant": ["am_puck", 1.06],
+  "ptolemy": ["am_eric", 1.1]
+ },
+ "say": {
+  "Alexandria": "Alex-and-ree-uh"
+ },
+ "cast": {
+  "cleopatra": { "robe": "#F2ECDC", "robeDark": "#C9BFA4", "long": true, "trim": "#E8B830", "sash": "#2A6FB8", "hat": "wrap", "hatColor": "#E8B830", "hair": "short", "hairColor": "#1A1210" },
+  "caesar": { "robe": "#F4F2EA", "robeDark": "#CFCAB8", "long": true, "sash": "#8A1A24", "trim": "#8A1A24", "hat": "none", "hair": "short", "hairColor": "#6A5A48" },
+  "servant": { "robe": "#C89A5A", "robeDark": "#9A7038", "belt": "#5A3A1C", "hat": "kufi", "hatColor": "#3E8A4A", "hair": "none", "stubble": true, "facial": "#3A2414", "rope": true },
+  "ptolemy": { "robe": "#7A3AA0", "robeDark": "#55247A", "long": true, "trim": "#E8B830", "hat": "none", "hair": "short", "hairColor": "#2A1A12" },
+  "guard": { "robe": "#B8282E", "robeDark": "#8A1A20", "belt": "#3A2414", "badge": "#E8B830", "hat": "helm", "hatColor": "#C8A040", "hair": "none", "stubble": true, "facial": "#3A2414" }
+ },
+ "lines": [
+  { "v": "nf", "text": "In 48 BC, the queen of Egypt sneaks into her own palace, tied up inside a sack.", "beat": "hook" },
+  { "v": "nf", "text": "You see, Cleopatra is twenty-one, and her thirteen-year-old brother has kicked her out of Alexandria.", "beat": "context" },
+  { "v": "nf", "text": "His army guards every road back. One step into the city, and she is caught.", "beat": "context" },
+  { "v": "nf", "text": "But the most powerful man in Rome, Julius Caesar, has just moved into her palace.", "beat": "calm" },
+  { "v": "nf", "text": "So she grabs one loyal servant.", "beat": "calm" },
+  { "v": "cleopatra", "text": "Roll me up. Carry me in.", "beat": "comic" },
+  { "v": "servant", "text": "Your Majesty wants to be luggage?", "beat": "comic" },
+  { "v": "nf", "text": "At dusk, a tiny boat slips into the harbor with a big bedding sack.", "beat": "tension" },
+  { "v": "nf", "text": "He ties her inside, throws the bundle over his shoulder, and walks right past the guards.", "beat": "tension" },
+  { "v": "nf", "text": "Straight into Caesar's room. He sets it down and pulls the strap.", "beat": "hit" },
+  { "v": "nf", "text": "Out rolls the queen of Egypt. Caesar just stares.", "beat": "silence" },
+  { "v": "nf", "text": "Ancient writers say that bold trick is what first won Caesar over.", "beat": "triumph" },
+  { "v": "nf", "text": "But here's the thing. Next morning, her little brother walks in and finds her next to Caesar.", "beat": "twist" },
+  { "v": "ptolemy", "text": "I've been betrayed!", "beat": "hit" },
+  { "v": "nf", "text": "Then he rips the crown off his head and throws it on the floor.", "beat": "twist" }
+ ],
+ "shots": [
+  { "line": 0, "set": "royalCourt", "cam": "drone" },
+  { "line": 0, "cue": "tied up", "set": "shipDeck", "setProps": { "time": "sunset" }, "cam": "low", "focus": "servant", "crowd": false,
+    "props": [ { "kind": "crate", "spot": "B" } ],
+    "actors": [ { "who": "servant", "spot": "A", "expr": "sneaky", "pose": "sneaky" } ] },
+
+  { "line": 1, "set": "desertDusk", "cam": "medium", "focus": "cleopatra",
+    "actors": [ { "who": "cleopatra", "spot": "A", "expr": "angry", "pose": "hips" }, { "who": "servant", "spot": "B", "expr": "worried" } ], "sfx": ["wind"] },
+  { "line": 1, "cue": "thirteen-year-old brother", "set": "royalCourt", "cam": "low", "focus": "ptolemy",
+    "actors": [ { "who": "ptolemy", "spot": "A", "expr": "smug", "pose": "pointFwd", "hold": "crown" } ] },
+
+  { "line": 2, "set": "bazaar", "cam": "medium",
+    "actors": [ { "who": "guard", "spot": "A", "expr": "angry", "hold": "sword" }, { "who": "guard", "spot": "C", "expr": "sideeye", "hold": "torch" } ] },
+  { "line": 2, "cue": "One step", "set": "bazaar", "cam": "close", "focus": "guard", "crowd": false,
+    "actors": [ { "who": "guard", "spot": "A", "expr": "sideeye", "pose": "point", "hold": "sword" } ], "sfx": ["unsheathe"] },
+
+  { "line": 3, "set": "royalCourt", "cam": "wide",
+    "actors": [ { "who": "caesar", "spot": "A", "expr": "smug", "pose": "hips" }, { "who": "guard", "spot": "B", "expr": "neutral" }, { "who": "guard", "spot": "C", "expr": "neutral" } ] },
+  { "line": 3, "cue": "Julius Caesar", "set": "royalCourt", "cam": "push", "focus": "caesar",
+    "actors": [ { "who": "caesar", "spot": "A", "expr": "smug", "pose": "chin", "hold": "goblet" } ] },
+
+  { "line": 4, "set": "desertDusk", "cam": "medium",
+    "actors": [ { "who": "cleopatra", "spot": "A", "expr": "determined", "pose": "point", "face": "servant" }, { "who": "servant", "spot": "B", "expr": "worried", "face": "cleopatra" } ] },
+
+  { "line": 5, "set": "desertDusk", "cam": "ots", "focus": "cleopatra",
+    "actors": [ { "who": "cleopatra", "spot": "A", "expr": "grin", "pose": "present", "face": "servant" }, { "who": "servant", "spot": "B", "expr": "neutral", "face": "cleopatra" } ] },
+
+  { "line": 6, "set": "desertDusk", "cam": "close", "focus": "servant",
+    "actors": [ { "who": "servant", "spot": "B", "expr": "shocked", "pose": "shrug", "face": "cleopatra" }, { "who": "cleopatra", "spot": "A", "expr": "smug", "face": "servant" } ], "sfx": ["boing"] },
+
+  { "line": 7, "set": "shipDeck", "setProps": { "time": "sunset" }, "cam": "drone", "sfx": ["waves", "gull"] },
+  { "line": 7, "cue": "big bedding sack", "set": "shipDeck", "setProps": { "time": "sunset" }, "cam": "medium", "focus": "servant", "crowd": false,
+    "props": [ { "kind": "crate", "spot": "D" } ],
+    "actors": [ { "who": "servant", "spot": "A", "expr": "sneaky", "pose": "sneaky" }, { "who": "cleopatra", "spot": "C", "expr": "wink", "pose": "hips" } ] },
+
+  { "line": 8, "set": "harbour", "cam": "medium", "focus": "servant", "crowd": false,
+    "actors": [ { "who": "servant", "spot": "A", "do": "walk", "to": "B", "expr": "determined", "pose": "carry" } ], "sfx": ["creak"] },
+  { "line": 8, "cue": "walks right past", "set": "royalCourt", "cam": "wide", "crowd": false,
+    "actors": [ { "who": "servant", "spot": "E", "do": "walk", "to": "D", "expr": "sneaky", "pose": "carry" }, { "who": "guard", "spot": "B", "expr": "sideeye" }, { "who": "guard", "spot": "C", "expr": "neutral", "hold": "torch" } ], "sfx": ["steps"] },
+
+  { "line": 9, "set": "royalCourt", "cam": "medium", "crowd": false,
+    "actors": [ { "who": "caesar", "spot": "A", "expr": "sideeye", "pose": "chin" }, { "who": "servant", "spot": "D", "expr": "grin", "pose": "carry", "face": "caesar" } ], "sfx": ["thud"] },
+  { "line": 9, "cue": "pulls the strap", "set": "royalCourt", "cam": "close", "focus": "servant", "crowd": false,
+    "props": [ { "kind": "crate", "spot": "E" } ],
+    "actors": [ { "who": "servant", "spot": "D", "expr": "grin", "pose": "grab" } ], "sfx": ["creak"] },
+
+  { "line": 10, "set": "royalCourt", "cam": "push", "focus": "cleopatra", "crowd": false,
+    "actors": [ { "who": "cleopatra", "spot": "D", "expr": "grin", "pose": "armsUp", "face": "caesar" }, { "who": "caesar", "spot": "A", "expr": "neutral", "then": { "at": 0.3, "expr": "shocked", "pose": "armsUp" } } ], "sfx": ["pop"] },
+  { "line": 10, "cue": "Caesar just stares", "set": "royalCourt", "cam": "close", "focus": "caesar", "crowd": false,
+    "actors": [ { "who": "caesar", "spot": "A", "expr": "dazed", "hold": "goblet" } ] },
+
+  { "line": 11, "set": "royalCourt", "cam": "orbit", "crowd": false,
+    "actors": [ { "who": "cleopatra", "spot": "D", "expr": "wink", "pose": "wave", "face": "caesar" }, { "who": "caesar", "spot": "B", "expr": "grin", "pose": "chin", "face": "cleopatra" } ] },
+  { "line": 11, "cue": "won Caesar over", "set": "royalCourt", "cam": "close", "focus": "caesar", "crowd": false,
+    "actors": [ { "who": "caesar", "spot": "B", "expr": "love", "pose": "heart" } ], "sfx": ["tweet"] },
+
+  { "line": 12, "set": "royalCourt", "cam": "medium",
+    "actors": [ { "who": "cleopatra", "spot": "A", "expr": "smug", "pose": "hips" }, { "who": "caesar", "spot": "B", "expr": "happy", "hold": "goblet" } ], "sfx": ["scratch"] },
+  { "line": 12, "cue": "little brother walks", "set": "royalCourt", "cam": "wide",
+    "actors": [ { "who": "ptolemy", "spot": "E", "do": "walk", "to": "D", "expr": "happy" }, { "who": "cleopatra", "spot": "A", "expr": "smug" }, { "who": "caesar", "spot": "B", "expr": "happy" } ] },
+  { "line": 12, "cue": "next to Caesar", "set": "royalCourt", "cam": "close", "focus": "ptolemy",
+    "actors": [ { "who": "ptolemy", "spot": "D", "expr": "neutral", "then": { "at": 0.2, "expr": "shocked", "pose": "armsUp" } } ], "sfx": ["gasp"] },
+
+  { "line": 13, "set": "royalCourt", "cam": "low", "focus": "ptolemy", "fx": "shake",
+    "actors": [ { "who": "ptolemy", "spot": "D", "expr": "shout", "pose": "shout" } ], "sfx": ["crowd"] },
+
+  { "line": 14, "set": "royalCourt", "cam": "medium", "focus": "ptolemy",
+    "actors": [ { "who": "ptolemy", "spot": "D", "expr": "angry", "pose": "armsUp", "hold": "crown", "then": { "at": 0.6, "expr": "angry", "pose": "point" } } ], "sfx": [{ "name": "clang", "at": 0.6 }] },
+  { "line": 14, "cue": "on the floor", "set": "royalCourt", "cam": "wide",
+    "actors": [ { "who": "cleopatra", "spot": "A", "expr": "wink", "pose": "hips" }, { "who": "caesar", "spot": "B", "expr": "shocked", "pose": "facepalm" }, { "who": "ptolemy", "spot": "D", "expr": "angry", "pose": "facepalm" } ], "sfx": ["crowdlaugh"] }
+ ]
+}
