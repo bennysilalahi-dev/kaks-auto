@@ -33,7 +33,7 @@ export type Mood = "clear" | "storm" | "dusk" | "summer" | "autumn";
 const MOODS: Record<Mood, { bg: string; fog: [string, number, number]; sun: number; key: string; keyPos: V3; hemi: number; sky: string; ground: string; top: string; hor: string; glow?: string; clouds: number; cloud?: string }> = {
   clear: { bg: "#B8D0E8", fog: ["#BCCDE2", 200, 1700], sun: 2.6, key: "#FFF4E2", keyPos: [40, 50, 30], hemi: 1.0, sky: "#CFE2FF", ground: "#5A5A60", top: "#2E66B8", hor: "#DDE8F4", glow: "#FFF6E0", clouds: 0.35 },
   storm: { bg: "#7E8A96", fog: ["#9AA6B2", 10, 160], sun: 1.1, key: "#DCE4EC", keyPos: [30, 40, 10], hemi: 1.4, sky: "#B8C4D0", ground: "#4A4E54", top: "#4E5A66", hor: "#A8B4C0", clouds: 1, cloud: "#B8C0C8" },
-  dusk: { bg: "#3A3450", fog: ["#5A4A64", 60, 520], sun: 1.6, key: "#FF9A6A", keyPos: [-60, 18, -40], hemi: 0.7, sky: "#8A7AB0", ground: "#2A2630", top: "#1E2448", hor: "#E8906A", glow: "#FFB070", clouds: 0.5, cloud: "#C88A8A" },
+  dusk: { bg: "#3A3450", fog: ["#5A4A64", 180, 1100], sun: 1.6, key: "#FF9A6A", keyPos: [-60, 18, -40], hemi: 0.7, sky: "#8A7AB0", ground: "#2A2630", top: "#1E2448", hor: "#E8906A", glow: "#FFB070", clouds: 0.5, cloud: "#C88A8A" },
   summer: { bg: "#B4CCE6", fog: ["#BCCDE2", 200, 1700], sun: 2.6, key: "#FFF0DA", keyPos: [30, 45, 40], hemi: 1.0, sky: "#CFE2FF", ground: "#5A5A50", top: "#3A72C4", hor: "#E2ECF4", glow: "#FFF6E0", clouds: 0.45 },
   autumn: { bg: "#C2C8D2", fog: ["#C4C8D0", 150, 1300], sun: 2.2, key: "#FFE2B8", keyPos: [-40, 30, 30], hemi: 1.0, sky: "#D4DCE8", ground: "#5A5048", top: "#5A78A8", hor: "#E6E2DA", glow: "#FFE8C0", clouds: 0.7 },
 };

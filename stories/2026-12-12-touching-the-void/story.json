@@ -1,0 +1,792 @@
+{
+ "slug": "2026-12-12-touching-the-void",
+ "mood": "survival",
+ "meta": {
+  "title": "His Best Friend Cut the Rope… and He Survived 😳",
+  "description": "In 1985, Joe Simpson and Simon Yates made the first climb of the West Face of Siula Grande, a 21,000-foot peak in the Peruvian Andes.\n\nOn the way down, Joe fell and broke his leg. Simon lowered him down the mountain one rope length at a time, in a blizzard, until Joe slid over an ice cliff and was left hanging. Simon couldn't hear him, and the snow he sat on was giving way. After about an hour, he cut the rope.\n\nJoe fell into a crevasse, landed on an ice ledge, found a way out, and spent three days hopping and crawling back to camp with no food and almost no water. He arrived just hours before the others planned to leave.\n\nYears later, Joe said that in Simon's place he would have cut the rope too. Would you?",
+  "hashtags": [
+   "#shorts",
+   "#survival",
+   "#truestory",
+   "#mountaineering",
+   "#history"
+  ],
+  "tags": [
+   "touching the void",
+   "joe simpson",
+   "simon yates",
+   "siula grande",
+   "survival story",
+   "true survival story",
+   "mountain survival",
+   "cut the rope",
+   "crevasse",
+   "mountaineering accident",
+   "survival shorts",
+   "animated story",
+   "peru andes"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Touching_the_Void_(book)",
+   "https://www.redbull.com/int-en/theredbulletin/joe-simpson-touching-the-void-interview",
+   "https://vault.si.com/vault/2004/01/19/back-to-the-brink-almost-20-years-after-their-near-death-experience-climbers-joe-simpson-and-simon-yates-returned-to-the-peruvian-andes-with-an-academy-award-winning-director-to-film-the-stunning-new-documentary-touching-the-voi"
+  ],
+  "dramatized": "Joe's shouted line is dramatized (Simon could not hear him). Sources give the crawl as 3-4 days and about 5 miles of glacier and moraine.",
+  "trend": "Sample episode for the new survival format; Touching the Void is one of the most searched mountain survival stories."
+ },
+ "voices": {
+  "nf": [
+   "am_michael",
+   1.17
+  ],
+  "joe": [
+   "bm_lewis",
+   1.05
+  ]
+ },
+ "cast": {
+  "joe": {
+   "robe": "#E8782A",
+   "robeDark": "#B85A1A",
+   "belt": "#2A2A2A",
+   "hat": "beanie",
+   "hatColor": "#C8282E",
+   "hair": "none",
+   "stubble": true,
+   "facial": "#5A3A22"
+  },
+  "simon": {
+   "robe": "#E8C440",
+   "robeDark": "#B89A2A",
+   "belt": "#2A2A2A",
+   "hat": "beanie",
+   "hatColor": "#2E4E9A",
+   "hair": "none",
+   "stache": "thin",
+   "facial": "#6A4A2A"
+  },
+  "richard": {
+   "robe": "#4A6A3A",
+   "robeDark": "#344A28",
+   "hat": "cap",
+   "hatColor": "#3A3A3A",
+   "hair": "short",
+   "hairColor": "#3A2414",
+   "specs": true
+  }
+ },
+ "lines": [
+  {
+   "v": "nf",
+   "text": "In 1985, a climber cut the rope holding his best friend over a cliff.",
+   "beat": "hook"
+  },
+  {
+   "v": "nf",
+   "text": "Joe Simpson and Simon Yates had just climbed a mountain in Peru that nobody had ever climbed that way.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "But on the way down, Joe fell and broke his leg.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "So Simon lowered him down the mountain, one rope length at a time, in a blizzard.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "Then Joe slid over an ice cliff and was left hanging in the air.",
+   "beat": "tension"
+  },
+  {
+   "v": "joe",
+   "text": "Simon! Can you hear me?",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "He couldn't. And the snow Simon sat on was starting to crumble.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "After an hour, Simon pulled out his knife and cut the rope.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "Joe dropped into a crevasse.",
+   "beat": "silence"
+  },
+  {
+   "v": "nf",
+   "text": "Simon walked back to camp, sure his friend was dead.",
+   "beat": "calm"
+  },
+  {
+   "v": "nf",
+   "text": "But Joe had landed on an ice ledge, and he found a way out.",
+   "beat": "twist"
+  },
+  {
+   "v": "nf",
+   "text": "For three days, with no food and almost no water, he crawled five miles back to camp.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "On the last night, Simon heard him shouting in the dark. They were leaving the next morning.",
+   "beat": "warm"
+  },
+  {
+   "v": "nf",
+   "text": "And Joe later said, in Simon's place, he would have cut that rope too.",
+   "beat": "twist"
+  }
+ ],
+ "shots": [
+  {
+   "line": 0,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "drone",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "carry"
+    },
+    {
+     "who": "joe",
+     "spot": "C",
+     "expr": "worried"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 0,
+   "cue": "cut the rope",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "close",
+   "focus": "simon",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "A",
+     "expr": "worried",
+     "hold": "knife"
+    }
+   ],
+   "sfx": [
+    "heartbeat"
+   ],
+   "crowd": false
+  },
+  {
+   "line": 1,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "cheer"
+    },
+    {
+     "who": "simon",
+     "spot": "B",
+     "expr": "happy",
+     "do": "cheer"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 1,
+   "cue": "in Peru",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "drone",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "A",
+     "expr": "happy"
+    },
+    {
+     "who": "simon",
+     "spot": "B",
+     "expr": "happy"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 2,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "medium",
+   "fx": "shake",
+   "focus": "joe",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "A",
+     "expr": "worried",
+     "then": {
+      "at": 0.3,
+      "expr": "shocked",
+      "pose": "armsUp"
+     }
+    },
+    {
+     "who": "simon",
+     "spot": "B",
+     "expr": "worried",
+     "then": {
+      "at": 0.35,
+      "expr": "shocked",
+      "pose": "armsUp"
+     }
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 2,
+   "cue": "broke his",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "close",
+   "focus": "joe",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "A",
+     "expr": "dazed",
+     "do": "sit"
+    }
+   ],
+   "sfx": [
+    "gasp"
+   ],
+   "crowd": false
+  },
+  {
+   "line": 3,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "B",
+     "expr": "determined",
+     "pose": "carry",
+     "hold": "rope",
+     "do": "sit"
+    },
+    {
+     "who": "joe",
+     "spot": "C",
+     "expr": "worried",
+     "do": "sit"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 3,
+   "cue": "one rope length",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "B",
+     "expr": "determined",
+     "pose": "row",
+     "do": "sit"
+    },
+    {
+     "who": "joe",
+     "spot": "D",
+     "expr": "worried",
+     "do": "sit"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 3,
+   "cue": "in a blizzard",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "high",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "B",
+     "expr": "worried",
+     "pose": "hug",
+     "do": "sit"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 4,
+   "set": "cliffClimb",
+   "cam": "medium",
+   "focus": "joe",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "A",
+     "do": "climb",
+     "expr": "shocked"
+    }
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "crowd": false
+  },
+  {
+   "line": 4,
+   "cue": "hanging in",
+   "set": "cliffClimb",
+   "cam": "low",
+   "focus": "joe",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "A",
+     "do": "climb",
+     "expr": "worried"
+    }
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "crowd": false
+  },
+  {
+   "line": 5,
+   "set": "cliffClimb",
+   "cam": "close",
+   "focus": "joe",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "A",
+     "do": "climb",
+     "expr": "shout"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 6,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "close",
+   "focus": "simon",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "hug",
+     "do": "sit"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 6,
+   "cue": "starting to crumble",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "low",
+   "focus": "simon",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "A",
+     "expr": "shocked",
+     "do": "sit"
+    }
+   ],
+   "fx": "shake",
+   "crowd": false
+  },
+  {
+   "line": 7,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "medium",
+   "focus": "simon",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "hold",
+     "hold": "knife",
+     "do": "sit"
+    }
+   ],
+   "sfx": [
+    "heartbeat"
+   ],
+   "crowd": false
+  },
+  {
+   "line": 7,
+   "cue": "cut the",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "close",
+   "focus": "simon",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "pointFwd",
+     "hold": "knife",
+     "do": "sit"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "clink",
+     "at": 0.2
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 8,
+   "set": "cliffLedge",
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "armsUp"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.05
+    },
+    {
+     "name": "thud",
+     "at": 0.6
+    }
+   ],
+   "crowd": false,
+   "fx": "shake"
+  },
+  {
+   "line": 9,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "D",
+     "do": "walk",
+     "to": "C",
+     "expr": "worried"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 9,
+   "cue": "sure his",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "cam": "close",
+   "focus": "simon",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "facepalm"
+    }
+   ],
+   "sfx": [
+    "sigh"
+   ],
+   "crowd": false
+  },
+  {
+   "line": 10,
+   "set": "cliffLedge",
+   "cam": "medium",
+   "focus": "joe",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "A",
+     "expr": "dazed",
+     "then": {
+      "at": 0.5,
+      "expr": "determined"
+     }
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 10,
+   "cue": "found a way",
+   "set": "cliffClimb",
+   "cam": "medium",
+   "focus": "joe",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "B",
+     "do": "climb",
+     "expr": "determined"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 11,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "D",
+     "do": "walk",
+     "to": "A",
+     "expr": "determined",
+     "hold": "stick"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 11,
+   "cue": "almost no water",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "close",
+   "focus": "joe",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "drink"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 11,
+   "cue": "crawled five",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "cam": "orbit",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "C",
+     "do": "walk",
+     "to": "A",
+     "expr": "determined",
+     "hold": "stick"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 12,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "A",
+     "expr": "worried",
+     "then": {
+      "at": 0.45,
+      "expr": "shocked"
+     }
+    },
+    {
+     "who": "richard",
+     "spot": "B",
+     "expr": "worried",
+     "then": {
+      "at": 0.5,
+      "expr": "shocked"
+     }
+    }
+   ],
+   "props": [
+    {
+     "kind": "fire",
+     "spot": "F"
+    },
+    {
+     "kind": "tent",
+     "spot": "D",
+     "s": 0.8
+    }
+   ],
+   "sfx": [
+    "fire"
+   ],
+   "crowd": false
+  },
+  {
+   "line": 12,
+   "cue": "They were leaving",
+   "set": "pineValley",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "simon",
+     "spot": "C",
+     "do": "run",
+     "to": "A",
+     "expr": "shocked",
+     "hold": "torch"
+    },
+    {
+     "who": "joe",
+     "spot": "X",
+     "expr": "dazed",
+     "pose": "reach"
+    }
+   ],
+   "props": [
+    {
+     "kind": "fire",
+     "spot": "F"
+    },
+    {
+     "kind": "tent",
+     "spot": "D",
+     "s": 0.8
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 13,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "A",
+     "expr": "happy",
+     "face": "simon"
+    },
+    {
+     "who": "simon",
+     "spot": "B",
+     "expr": "happy",
+     "pose": "hug",
+     "face": "joe"
+    }
+   ],
+   "props": [
+    {
+     "kind": "fire",
+     "spot": "F"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 13,
+   "cue": "cut that rope",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "push",
+   "focus": "joe",
+   "actors": [
+    {
+     "who": "joe",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "hips"
+    }
+   ],
+   "crowd": false
+  }
+ ]
+}

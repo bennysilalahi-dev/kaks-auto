@@ -7,3 +7,4 @@ One line per episode: slug | topic | era/region | set presets used. The daily ru
 2026-12-09-geneva-soup-escalade | Mère Royaume's soup pot & the Escalade of Geneva (1602) | early modern Switzerland | townLane, castleSiege (siege/day/dawn), wallWalk, courtyard, warTent
 2026-12-10-cleopatra-bedding-sack | Cleopatra smuggled to Julius Caesar in a bedding sack; Ptolemy XIII throws off his diadem (48 BC) | ancient Egypt / Rome | royalCourt, desertDusk, bazaar, shipDeck (sunset), harbour
 2026-12-11-james-great-seal | James II drops the Great Seal in the Thames, caught by Faversham fishermen, Parliament calls it abdication (1688) | Stuart England | towerLondon (dusk), jewelRoom, warTent, townLane, shipDeck (night/fog/sunset)
+2026-12-12-touching-the-void | Joe Simpson & Simon Yates: the cut rope on Siula Grande, Peru (1985) — sample survival episode, rendered locally | Andes, Peru | snowPass (storm/clear/dusk), cliffClimb, cliffLedge, pineValley (dusk)
