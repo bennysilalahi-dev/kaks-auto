@@ -94,6 +94,15 @@ export const POSES: Record<string, Pose> = {
   give: { L: [8, 6], R: [70, -15] },
   facepalm: { L: [8, 6], R: [25, -160] },
   armsUp: { L: [170, 0], R: [170, 0] },
+  pointFwd: { L: [8, 6], R: [95, 5] },
+  heart: { L: [20, -120], R: [20, -120] },
+  shade: { L: [8, 6], R: [140, -150] },
+  hug: { L: [30, -135], R: [30, -135] },
+  row: { L: [60, -60], R: [60, -60] },
+  drink: { L: [8, 6], R: [35, -150] },
+  reach: { L: [8, 6], R: [120, 10] },
+  climbL: { L: [150, 25], R: [115, -35] },
+  climbR: { L: [115, -35], R: [150, 25] },
 };
 
 export type ToonProps = {

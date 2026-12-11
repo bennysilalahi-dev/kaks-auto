@@ -1,6 +1,16 @@
 # Kaks Clips — daily story guide (for the scheduled Claude run)
 
-Every day, one **new true history story** becomes a ~50–60 s vertical 3D YouTube Short.
+**Channel focus (from 2026-12-13): TRUE SURVIVAL STORIES.** A survival Short got the channel's best views, so every
+episode is now a real, verifiable survival story (lost at sea, jungle, desert, mountains, polar, wilderness, castaways),
+told with a strong hook and a twist. Pick ones people are searching for right now; prefer famous-but-surprising cases
+and anniversaries. Keep it advertiser-friendly: no gore, no graphic injuries, no cannibalism details, no suicide; tell
+hardship through the situation and the twist, not shock.
+
+**Look (match the reference):** flat 2D cartoon characters (round white heads, meme faces, stick limbs, colourful
+outfits) standing as cards inside detailed lit 3D sets, voice-over plus lower-case subtitles only. The engine handles
+this automatically.
+
+Every day, one **new true survival story** becomes a ~50–60 s vertical YouTube Short.
 Claude writes **one file**, `stories/<YYYY-MM-DD>-<short-slug>/story.json`, validates it, and pushes.
 GitHub Actions then makes the voice (Kokoro), music and SFX, renders the 3D video, and publishes
 a Release with the MP4 and the YouTube upload kit (title, description, tags, sources).
@@ -15,6 +25,7 @@ Audience: US, English. Channel style: fast narrator, cartoon round-head characte
 0. **Check the queue.** Open `stories/QUEUE.md`. If it has a row for today's date, that is today's story
    (still verify everything). Swap it only for a clearly bigger trending story, and then move the skipped row
    to the end of the queue. If there is no row, or the row says "(open)", choose the story yourself as below.
+   If the row says "SKIP", make no episode today: just reply "skipped" and stop.
 1. **Read the history.** Open `stories/INDEX.md`. Never repeat a topic or person. Vary era and region:
    do not use the same `mood` three days running, and do not use the same main set two days running.
 2. **Find what is trending** (WebSearch, standard mode, several queries in one turn), for example:
@@ -123,6 +134,11 @@ Give every main character a unique hat plus a unique robe colour, so they read a
 name tags, plaques, labels or big words over the picture. Do NOT add `text` to shots (the engine ignores it anyway).
 Carry names, years and numbers in the narration instead (for example "In 1142, Empress Matilda…").
 
+**Survival props** (`props`): `bear` (standing roar), `bearwalk`, `wolf`, `fire` (campfire), `tent`, `iceberg`, `crate`, `barrel`.
+**Survival hand props** (`hold`): `knife stick spear map compass canteen bottle fish rope paddle axe flare binoculars coconut match torch`.
+**Survival poses**: `shade` (hand over eyes, searching), `hug` (cold / scared), `row`, `drink`, `reach`, `pointUp`, `think`.
+**Music**: use `"mood": "survival"` (tense, sparse piano + strings + low drums).
+
 **Extras:**
 - (disabled) `text` kinds:
   - `word` (big pop word or number),
@@ -185,10 +201,18 @@ Set `"crowd": false` on a shot when the moment must feel empty or secret (sneaki
 | `tropicPorch` | an island beach + governor's porch | A–C | |
 | `towerLondon` | a Tudor/Stuart fortress courtyard | A–C | `dusk: true` |
 | `jewelRoom` | a dim treasure room with crown jewels | A–D | |
+| **survival sets** | | | |
+| `jungle` | rainforest clearing on a muddy river bank (R = river edge) | A–D, R, F | `rain: true`, `night: true` |
+| `castaway` | small tropical island, palms, driftwood, wreck (S = beach for SOS) | A–D, F, S | `mood: tropic/sunset/night/fog`, `sos: true`, `wreck: false` |
+| `oceanBoat` | open lifeboat adrift; spots are inside the boat (use `do: "sit"`) | A–D | `mood: atlantic/night/dawn/aegean`, `icebergs: true` |
+| `snowPass` | high mountain pass in snow, blizzard by default (X = behind, for a bear) | A–D, F, X | `mood: storm/clear/dusk` |
+| `pineValley` | pine forest valley under mountains (wilderness, bears) | A–D, F, X | `mood: summer/autumn/dusk/clear` |
+| `desert` / `desertDusk` | Sahara / outback dunes (lost in the desert) | A–D | |
+| `shipDeck` | ship at sea before a wreck | A–D | `time: night/day/sunset/battle/fog` |
 
-Choose stories these sets can tell: castles, sieges, escapes, climbs, kings and queens, pirates,
-explorers, treasure, deserts, pharaohs, merchants, heists and royal scandals. Avoid stories that need
-modern cities, planes or cars: there are no sets for them yet.
+Choose survival stories these sets can tell: lost in the jungle, castaways, adrift at sea, snowbound or lost on a
+mountain, bear attacks in the wilderness, lost in the desert, polar expeditions. A plane crash or shipwreck can be told
+through the narration plus the place they ended up (there is no plane set). Avoid stories that need modern cities.
 
 ---
 

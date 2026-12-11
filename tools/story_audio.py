@@ -38,6 +38,7 @@ def ney(m, dur, gain=1.0):
 
 
 PAL = {
+    "survival": dict(lead=lambda m, d, g=1.0: piano(m, max(d, 0.6), g * 0.8), alt=lambda m, d, g=1.0: strings(m, d, g * 0.7), harm=lambda m, d, g=1.0: pluck(m, d, decay=0.997, bright=0.5, gain=g), drum=lambda g, tip=False: lp(tak(0.5 * g), 1800) if tip else taiko(g * 0.8), drone=lambda m, d, g: strings(m - 12, d, g * 0.55), scale=[62, 64, 65, 67, 69, 70, 72, 74, 76, 77, 79], step=0.2, meter=8, root=50),
     "celtic": dict(lead=fiddle, alt=whistle, harm=harp, drum=lambda g, tip=False: bodhran(g, tip), drone=lambda m, d, g: pipes(m, d, g), scale=[62, 64, 66, 67, 69, 71, 72, 74, 76, 78, 79, 81], step=0.175, meter=6, root=50),
     "arabian": dict(lead=ney, alt=oud, harm=oud, drum=lambda g, tip=False: lp(tak(0.9 * g), 3500) if tip else frame_drum(g), drone=drone, scale=[62, 63, 66, 67, 69, 70, 72, 74, 75, 78, 79, 81], step=0.19, meter=8, root=50),
     "pirate": dict(lead=accordion, alt=fiddle, harm=lambda m, d, g=1.0: pluck(m - 12, d, gain=g), drum=lambda g, tip=False: tak(0.7 * g) if tip else kick(g), drone=lambda m, d, g: bass(m - 12, d, g * 0.6), scale=[62, 64, 65, 67, 69, 71, 72, 74, 76, 77, 79], step=0.17, meter=6, root=50),
@@ -151,7 +152,9 @@ AMB = {
     "cliffLedge": [("wind", 0.3)], "wallWalk": [("wind", 0.2), ("fire", 0.15)], "wallWalkDay": [("wind", 0.15)], "courtyard": [("fire", 0.2)], "townLane": [("crowd", 0.05)],
     "castleSiege": [("crowd", 0.15), ("wind", 0.15)], "warTent": [("wind", 0.12)], "desert": [("wind", 0.15)], "desertDusk": [("wind", 0.15)], "royalCourt": [("crowd", 0.08)],
     "pyramids": [("wind", 0.15)], "bazaar": [("crowd", 0.15), ("steps", 0.2)], "shipDeck": [("waves", 0.35), ("creak", 0.25)], "harbour": [("waves", 0.3), ("gull", 0.3)],
-    "treasureHold": [("creak", 0.25)], "tropicPorch": [("waves", 0.3), ("gull", 0.25)], "towerLondon": [("crowd", 0.06), ("tweet", 0.12)], "jewelRoom": [],
+    "treasureHold": [("creak", 0.25)],
+    "snowPass": [("wind", 0.45)], "pineValley": [("wind", 0.15), ("tweet", 0.15)], "oceanBoat": [("waves", 0.4), ("creak", 0.2)],
+    "jungle": [("tweet", 0.2), ("waves", 0.1), ("wind", 0.08)], "castaway": [("waves", 0.35), ("gull", 0.3)], "tropicPorch": [("waves", 0.3), ("gull", 0.25)], "towerLondon": [("crowd", 0.06), ("tweet", 0.12)], "jewelRoom": [],
 }
 SFX = {
     "whoosh": lambda g, d: whoosh(0.8, 0.5 * g), "crack": lambda g, d: crack(0.9 * g), "clink": lambda g, d: clink(0.8 * g), "clang": lambda g, d: clang(0.5 * g),

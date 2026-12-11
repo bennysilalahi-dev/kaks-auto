@@ -61,7 +61,7 @@ const makeLUT = (look: Look) => {
 };
 
 const THR: Record<Look, number> = { gold: 0.8, night: 0.75, tropic: 0.9, fog: 0.88, battle: 0.82, desert: 0.88, dusk: 0.8, palace: 0.82 };
-export const Grade: React.FC<{ look?: Look; bloom?: number; threshold?: number; vignette?: number; focus?: V3; bokeh?: number; grain?: number; tone?: "aces" | "neutral" }> = ({ look = "gold", bloom = 0.8, threshold: thr, vignette = 0.55, focus, bokeh = 3, grain = 0.06, tone = "aces" }) => {
+export const Grade: React.FC<{ look?: Look; bloom?: number; threshold?: number; vignette?: number; focus?: V3; bokeh?: number; grain?: number; tone?: "aces" | "neutral"; ms?: number; noBloom?: boolean }> = ({ look = "gold", bloom = 0.8, threshold: thr, vignette = 0.55, focus, bokeh = 3, grain = 0.06, tone = "aces", ms = 4, noBloom = false }) => {
   const tm = tone === "neutral" ? ToneMappingMode.NEUTRAL : ToneMappingMode.ACES_FILMIC;
   const threshold = thr ?? THR[look];
   const lut = useMemo(() => makeLUT(look), [look]);
@@ -69,17 +69,17 @@ export const Grade: React.FC<{ look?: Look; bloom?: number; threshold?: number; 
   return (
     <>
       {target ? (
-        <EffectComposer multisampling={4}>
+        <EffectComposer multisampling={ms}>
           <DepthOfField target={target} focalLength={0.02} bokehScale={bokeh} />
-          <Bloom intensity={bloom} luminanceThreshold={threshold} luminanceSmoothing={0.25} mipmapBlur />
+          <Bloom intensity={noBloom ? 0 : bloom} luminanceThreshold={threshold} luminanceSmoothing={0.25} mipmapBlur />
           <ToneMapping mode={tm} />
           <LUT lut={lut} />
           <Vignette offset={0.3} darkness={vignette} />
           <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={grain} />
         </EffectComposer>
       ) : (
-        <EffectComposer multisampling={4}>
-          <Bloom intensity={bloom} luminanceThreshold={threshold} luminanceSmoothing={0.25} mipmapBlur />
+        <EffectComposer multisampling={ms}>
+          <Bloom intensity={noBloom ? 0 : bloom} luminanceThreshold={threshold} luminanceSmoothing={0.25} mipmapBlur />
           <ToneMapping mode={tm} />
           <LUT lut={lut} />
           <Vignette offset={0.3} darkness={vignette} />

@@ -23,7 +23,7 @@ const Chunk: React.FC<{ text: string }> = ({ text }) => {
         scale: interpolate(frame, [0, 2, 4], [1, 1.07, 1], { extrapolateRight: "clamp" }),
       }}
     >
-      {text.trim().toUpperCase()}
+      {text.trim()}
     </div>
   );
 };

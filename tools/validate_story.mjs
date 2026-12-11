@@ -9,14 +9,14 @@ const P = JSON.parse(fs.readFileSync(path.resolve("src/story/presets.json"), "ut
 const errs = [], warns = [];
 const E = (m) => errs.push(m), W = (m) => warns.push(m);
 
-const MOODS = ["celtic", "arabian", "pirate", "epic", "tudor", "mystery", "asian"];
+const MOODS = ["survival", "celtic", "arabian", "pirate", "epic", "tudor", "mystery", "asian"];
 const BEATS = ["hook", "context", "tension", "hit", "silence", "comic", "action", "triumph", "twist", "warm", "calm"];
 const CAMS = ["drone", "wide", "medium", "close", "low", "high", "orbit", "push", "ots", "topdown"];
 const EXPR = ["neutral", "smug", "angry", "shocked", "happy", "sneaky", "worried", "dazed", "determined", "love", "shout", "grin", "sideeye", "wink"];
-const POSES = ["idle", "hips", "wave", "point", "pointFwd", "cheer", "carry", "present", "give", "grab", "shrug", "armsUp", "sneaky", "chin", "shout", "bow", "handshake", "hold", "facepalm", "heart"];
+const POSES = ["idle", "hips", "wave", "point", "pointFwd", "pointUp", "cheer", "carry", "present", "give", "grab", "shrug", "armsUp", "sneaky", "chin", "think", "shout", "bow", "handshake", "hold", "facepalm", "heart", "shade", "hug", "row", "drink", "reach", "run"];
 const DO = ["idle", "talk", "walk", "run", "cheer", "climb", "descend", "sit"];
-const HOLD = ["sword", "apple", "rock", "lantern", "flower", "staff", "gold", "goblet", "pouch", "scroll", "crown", "torch"];
-const PROPS = ["chest", "coins", "goldbars", "camel", "barrel", "cannon", "tent", "parasol", "crate"];
+const HOLD = ["sword", "knife", "apple", "rock", "lantern", "flower", "staff", "stick", "spear", "gold", "goblet", "pouch", "scroll", "map", "crown", "torch", "canteen", "bottle", "fish", "rope", "compass", "paddle", "axe", "flare", "binoculars", "coconut", "match"];
+const PROPS = ["chest", "coins", "goldbars", "camel", "barrel", "cannon", "tent", "parasol", "crate", "bear", "bearwalk", "wolf", "fire", "iceberg"];
 const TEXT = ["word", "tag", "plaque", "label", "flashback"];
 const HATS = ["parson", "crown", "plume", "bandana", "cap", "bonnet", "tudor", "tricorn", "nightcap", "turban", "kufi", "wrap", "beanie", "helm", "kettle", "leather", "kerchief", "none"];
 const HAIR = ["wig", "bald", "bun", "messy", "short", "none"];

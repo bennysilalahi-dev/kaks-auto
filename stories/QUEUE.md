@@ -1,23 +1,24 @@
-# Story queue (planned episodes)
+# Story queue (planned episodes): TRUE SURVIVAL STORIES
 
-The daily run builds the entry for today's date (Asia/Jakarta). It must still verify every fact with 2+ sources
-and flag legends. It may swap an entry only for a clearly bigger trending story; if it does, move the skipped
-entry to the end of the queue. Benny can edit this list any time.
+The daily run builds the entry for today's date (Asia/Jakarta). It must still verify every fact with 2+ sources,
+keep it advertiser-friendly (no gore), and flag legends/disputed details. It may swap an entry only for a clearly
+bigger trending survival story; if it does, move the skipped entry to the end. "SKIP" = make no episode today.
+Benny can edit this list any time.
 
-| date | story | hook / twist | anniversary / trend | presets | mood |
+| date | story | hook / twist | why now | presets | mood |
 |---|---|---|---|---|---|
-| 2026-12-12 | Anne Bonny & Mary Read, the pirate crew that fought while the men hid below deck (trial 1720) | sentenced to hang, both "plead their bellies" | evergreen pirates | shipDeck, tropicPorch, harbour | pirate |
-| 2026-12-13 | Francis Drake slips out of Plymouth on a "secret" voyage (13 Dec 1577) | told the crew they were going to Egypt; came back with a ship full of Spanish silver | 449th anniversary today | harbour, shipDeck, treasureHold | pirate |
-| 2026-12-14 | The pyramid builders weren't slaves: workers' tombs and gang graffiti ("Friends of Khufu") | the evidence was their own bragging graffiti | evergreen; archaeology trend | pyramids, desert, desertDusk | arabian |
-| 2026-12-15 | Colonel Blood steals the Crown Jewels (1671) | flattened the crown with a mallet; the king pardoned him and gave him land | evergreen | jewelRoom, towerLondon | tudor |
-| 2026-12-16 | Boston Tea Party (16 Dec 1773) | 342 chests dumped; one man stuffed tea in his coat lining and got caught | 253rd anniversary today (US audience) | harbour, shipDeck (night), townLane | epic |
-| 2026-12-17 | Saladin sends Richard the Lionheart fresh horses mid-battle (Jaffa 1192) | enemies at war, chivalry wins the day | evergreen; Crusades interest | desert, warTent, royalCourt | arabian |
-| 2026-12-18 | Hugo Grotius escapes prison inside a book chest (1621) | his wife's idea; the guards carried him out themselves | evergreen | courtyard, wallWalk, townLane | mystery |
-| 2026-12-19 | Grace O'Malley, the pirate queen, meets Elizabeth I (1593) | refuses to bow, hidden dagger, walks out with what she came for | evergreen | towerLondon, shipDeck, harbour | celtic |
-| 2026-12-20 | Queen Nzinga sits on a servant when the Portuguese offer her no chair (1622) | the seat insult backfires; she wins the treaty | evergreen; Africa variety | royalCourt, desertDusk, harbour | arabian |
-| 2026-12-21 | Pilgrims land at Plymouth partly because the beer was running out (1620) | "our victuals being much spent, especially our beer" | Forefathers' Day 21 Dec (US) | shipDeck, harbour, tropicPorch | epic |
-| 2026-12-22 | Siege of Breda: 70 soldiers hidden in a peat barge (1590) | a Trojan horse made of turf, one sneeze from failure | evergreen | castleSiege, harbour, courtyard | epic |
-| 2026-12-23 | Mehmed II drags warships over land into the Golden Horn (1453) | the chain across the harbour didn't matter | evergreen | shipDeck, harbour, castleSiege | arabian |
-| 2026-12-24 | (open) pick the strongest Christmas-week trending history story | - | trend | - | - |
-| 2026-12-25 | William the Conqueror's coronation turns into a fire (25 Dec 1066) | the crowd cheered, the guards thought it was a riot and burned the houses | 960th anniversary today | castleSiege, townLane, courtyard | epic |
-| 2026-12-26 | Washington crosses the icy Delaware on Christmas night (25-26 Dec 1776) | the enemy was sleeping off Christmas | 250th anniversary (America 250) | shipDeck (fog/night), castleSiege (winter) | epic |
+| 2026-12-12 | SKIP | - | channel switching to survival | - | - |
+| 2026-12-13 | Mauro Prosperi, lost 9 days in the Sahara during a marathon (1994) | ran into a sandstorm, survived on bats and urine, walked out in another country | evergreen, viral classic | desert, desertDusk | survival |
+| 2026-12-14 | Douglas Mawson's Antarctic trek (crevasse on 14 Dec 1912) | lost his partners and most food, crawled back alone, missed his ship by hours | 114th anniversary today | snowPass (storm), oceanBoat (icebergs) | survival |
+| 2026-12-15 | Hugh Glass mauled by a grizzly, left for dead, crawls ~200 miles (1823) | his friends took his rifle; he went after them | evergreen (The Revenant) | pineValley, snowPass | survival |
+| 2026-12-16 | Poon Lim, 133 days alone on a raft (1942-43) | caught fish with a nail hook; "I hope no one will ever have to break that record" | evergreen | oceanBoat | survival |
+| 2026-12-17 | Alexander Selkirk, the real Robinson Crusoe (1704-09) | he asked to be left on the island; his ship then sank | evergreen | castaway, shipDeck | survival |
+| 2026-12-18 | Yossi Ghinsberg lost in the Bolivian Amazon (1981) | 3 weeks alone; his friend found him by searching the river | evergreen (film Jungle) | jungle | survival |
+| 2026-12-19 | Ada Blackjack, alone on Wrangel Island in the Arctic (1921-23) | the only survivor, taught herself to hunt and was rescued after 2 years | evergreen | snowPass (clear), castaway (night) | survival |
+| 2026-12-20 | Tami Oldham Ashcraft, 41 days adrift after a hurricane (1983) | navigated to Hawaii with a sextant and a watch | evergreen (film Adrift) | oceanBoat (night/dawn) | survival |
+| 2026-12-21 | Beck Weathers, left for dead on Everest (1996) | presumed dead twice, walked into camp on his own | evergreen; Everest interest | snowPass (storm/clear) | survival |
+| 2026-12-22 | Shackleton's James Caird boat journey (1916) | 800 miles in a lifeboat to fetch help; every man survived | evergreen | oceanBoat (icebergs), snowPass | survival |
+| 2026-12-23 | Ricky Megee, 71 days lost in the Australian outback (2006) | survived on leeches and frogs; parts of his story are disputed (flag it) | evergreen | desert, desertDusk | survival |
+| 2026-12-24 | Juliane Koepcke falls 2 miles into the Amazon on Christmas Eve 1971 and survives | a 17-year-old, still strapped in her seat; followed water like her father taught her | 55th anniversary today | jungle | survival |
+| 2026-12-25 | (open) strongest trending survival story this week | - | trend | - | survival |
+| 2026-12-26 | Steven Callahan, 76 days adrift in a life raft (1982) | fixed his raft and fished with a spear gun | evergreen | oceanBoat | survival |
