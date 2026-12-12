@@ -53,7 +53,10 @@
    "hatColor": "#C8282E",
    "hair": "none",
    "stubble": true,
-   "facial": "#5A3A22"
+   "facial": "#5A3A22",
+   "pack": "#3E6A9A",
+   "goggles": true,
+   "frost": true
   },
   "simon": {
    "robe": "#E8C440",
@@ -63,7 +66,9 @@
    "hatColor": "#2E4E9A",
    "hair": "none",
    "stache": "thin",
-   "facial": "#6A4A2A"
+   "facial": "#6A4A2A",
+   "pack": "#C8402E",
+   "scarf": "#2E8A4A"
   },
   "richard": {
    "robe": "#4A6A3A",
@@ -72,13 +77,14 @@
    "hatColor": "#3A3A3A",
    "hair": "short",
    "hairColor": "#3A2414",
-   "specs": true
+   "specs": true,
+   "plaid": "#2A3A1E"
   }
  },
  "lines": [
   {
    "v": "nf",
-   "text": "In 1985, a climber cut the rope holding his best friend over a cliff.",
+   "text": "What if your best friend had to cut the rope you were hanging from?",
    "beat": "hook"
   },
   {
@@ -154,7 +160,7 @@
    "setProps": {
     "mood": "storm"
    },
-   "cam": "drone",
+   "cam": "wide",
    "actors": [
     {
      "who": "simon",
@@ -172,7 +178,6 @@
   },
   {
    "line": 0,
-   "cue": "cut the rope",
    "set": "snowPass",
    "setProps": {
     "mood": "storm"
@@ -190,7 +195,8 @@
    "sfx": [
     "heartbeat"
    ],
-   "crowd": false
+   "crowd": false,
+   "cue": "cut the rope"
   },
   {
    "line": 1,
@@ -283,8 +289,8 @@
     {
      "who": "joe",
      "spot": "A",
-     "expr": "dazed",
-     "do": "sit"
+     "do": "lie",
+     "expr": "dazed"
     }
    ],
    "sfx": [
@@ -504,8 +510,12 @@
   },
   {
    "line": 8,
-   "set": "cliffLedge",
-   "cam": "medium",
+   "set": "shelter",
+   "setProps": {
+    "kind": "ice"
+   },
+   "cam": "low",
+   "fx": "shake",
    "actors": [
     {
      "who": "joe",
@@ -524,8 +534,7 @@
      "at": 0.6
     }
    ],
-   "crowd": false,
-   "fx": "shake"
+   "crowd": false
   },
   {
    "line": 9,
@@ -569,16 +578,19 @@
   },
   {
    "line": 10,
-   "set": "cliffLedge",
+   "set": "shelter",
+   "setProps": {
+    "kind": "ice"
+   },
    "cam": "medium",
-   "focus": "joe",
    "actors": [
     {
      "who": "joe",
      "spot": "A",
+     "do": "lie",
      "expr": "dazed",
      "then": {
-      "at": 0.5,
+      "at": 0.6,
       "expr": "determined"
      }
     }
@@ -607,15 +619,14 @@
    "setProps": {
     "mood": "clear"
    },
-   "cam": "wide",
+   "cam": "medium",
    "actors": [
     {
      "who": "joe",
      "spot": "D",
-     "do": "walk",
+     "do": "crawl",
      "to": "A",
-     "expr": "determined",
-     "hold": "stick"
+     "expr": "determined"
     }
    ],
    "crowd": false
@@ -646,30 +657,31 @@
    "setProps": {
     "mood": "dusk"
    },
-   "cam": "orbit",
+   "cam": "medium",
    "actors": [
     {
      "who": "joe",
      "spot": "C",
-     "do": "walk",
-     "to": "A",
-     "expr": "determined",
-     "hold": "stick"
+     "do": "crawl",
+     "to": "B",
+     "expr": "worried"
     }
    ],
    "crowd": false
   },
   {
    "line": 12,
-   "set": "pineValley",
+   "set": "shelter",
    "setProps": {
-    "mood": "dusk"
+    "kind": "tent",
+    "night": true
    },
    "cam": "medium",
    "actors": [
     {
      "who": "simon",
-     "spot": "A",
+     "spot": "B",
+     "do": "sit",
      "expr": "worried",
      "then": {
       "at": 0.45,
@@ -678,7 +690,8 @@
     },
     {
      "who": "richard",
-     "spot": "B",
+     "spot": "C",
+     "do": "sit",
      "expr": "worried",
      "then": {
       "at": 0.5,
@@ -686,19 +699,8 @@
      }
     }
    ],
-   "props": [
-    {
-     "kind": "fire",
-     "spot": "F"
-    },
-    {
-     "kind": "tent",
-     "spot": "D",
-     "s": 0.8
-    }
-   ],
    "sfx": [
-    "fire"
+    "wind"
    ],
    "crowd": false
   },

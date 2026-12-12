@@ -53,7 +53,7 @@ Audience: US, English. Channel style: fast narrator, cartoon round-head characte
 
 | beat (use as `beat`) | what the line does |
 |---|---|
-| `hook` | Line 0. A wild action or claim plus a number or an image plus a clash. It must land within 3 s. |
+| `hook` | Line 0. **No year.** Open with **"What if…"** (a question that drops the viewer into the danger) OR with the worst, most negative moment of the story (the disaster, the betrayal, the fall). It needs an image or a number plus a clash, and it must land within 3 s. |
 | `context` | "You see, …": the setting, why it seemed impossible, one hard number. |
 | `calm` | Introduce people by name in the narration. |
 | `comic` | A sarcastic quoted line under 8 words, or a funny reaction. |
@@ -68,6 +68,13 @@ Audience: US, English. Channel style: fast narrator, cartoon round-head characte
 Rules: present tense, short sentences, at most two named people, 2–3 quoted lines (each under 8 words,
 spoken by cast voices). The **last line is the twist**, short and concrete, with nothing after it.
 Write years as digits (1314); they are read aloud as years automatically.
+
+**Story shape (from 2026-12-12): negative first, positive after.** The first half stacks the bad news
+(the disaster, the injury, the betrayal, "nobody is coming"), with no year in the first ~5 seconds. If the year
+matters, slip it into the context line later ("This was 1994, in the Sahara."). The turn to the positive
+(the escape, the rescue, the comeback) comes only in the second half, and the last line is the twist.
+Good openings: "What if your best friend had to cut your rope?" / "His plane broke apart two miles above the jungle."
+Bad opening: "In 1985, two climbers…" (the validator rejects a year in line 0).
 
 ---
 
@@ -113,26 +120,33 @@ that key is also a cast member, their mouth lip-syncs.
 - `hair`: one of `wig bald bun messy short none`; `hairColor`.
 - `stache`: `handlebar thin bushy`; `beard`: `goatee full`; `facial` (colour); `stubble`, `specs`, `eyepatch`.
 - Extras: `skin` (`#RRGGBB` for darker skin tones), `belt`, `buttons`, `trim`, `sash`, `apron`, `stripes`, `ermine`, `collar` (`bands ruff lace`), `saltire`, `badge`, `plume`, `rope`.
+- **Survival gear (use it, the reference look is busy and specific):** `pack` (backpack colour), `scarf` (colour),
+  `goggles` (true, snow/desert goggles on the forehead), `plaid` (check pattern colour on the jacket), `frost` (true, ice on the face).
+  Example climber: `{ "robe": "#E8782A", "robeDark": "#B85A1A", "hat": "beanie", "hatColor": "#C8282E", "pack": "#3E6A9A", "goggles": true }`.
 
 Give every main character a unique hat plus a unique robe colour, so they read at thumbnail size.
 
 **Actors** in a shot: `{ "who", "spot", "expr", "pose", "do", "to", "face", "hold", "then" }`
 - `expr`: `neutral smug angry shocked happy sneaky worried dazed determined love shout grin sideeye wink`
 - `pose`: `idle hips wave point pointFwd cheer carry present give grab shrug armsUp sneaky chin shout bow handshake hold facepalm heart`
-- `do`: `idle talk walk run cheer sit climb descend`. `walk` and `run` need `to` (a spot). `climb` and `descend` only work on climb spots.
+- `do`: `idle talk walk run cheer sit climb descend crawl lie`. `walk`, `run` and `crawl` need `to` (a spot); the camera follows the path.
+  `crawl` = dragging forward on the belly (exhausted, injured); `lie` = lying flat (unconscious, asleep, rescued). `climb` and `descend` only work on climb spots.
 - `face`: another actor's `who` or spot, for a three-quarter turn toward them in dialogue.
 - `hold` (right hand): `sword apple rock lantern flower staff gold goblet pouch scroll crown torch`
 - `then`: `{ "at": 0.5, "expr": "shocked", "pose": "armsUp" }` makes a reaction change mid-shot, with a squash pop.
 
 **Camera** `cam`:
 - `drone`: an establishing flight. Some presets have a custom one; otherwise a high swoop.
-- `wide`, `medium` (default), `close` (face), `push` (medium to close).
+- `wide`, `medium` (default), `close` (head and chest), `push` (medium to close).
+- The engine frames like the reference: chest-height lens, characters big in frame, a blurred foreground object in a
+  bottom corner, ground clutter, ink outlines and a soft background. Prefer `medium`, `close`, `ots` and `push`
+  for most shots; use `wide` about once per location and `drone` at most once per video.
 - `low` (hero angle from the knees), `high`, `orbit`, `ots` (over the second actor's shoulder onto the first), `topdown` (vertigo).
 - `focus`: who or which spot the camera frames (default: the group).
 
 **On-screen text: none.** The channel shows only the voice-over and the auto subtitles, with no titles,
 name tags, plaques, labels or big words over the picture. Do NOT add `text` to shots (the engine ignores it anyway).
-Carry names, years and numbers in the narration instead (for example "In 1142, Empress Matilda…").
+Carry names, years and numbers in the narration instead (never a year in the hook line).
 
 **Survival props** (`props`): `bear` (standing roar), `bearwalk`, `wolf`, `fire` (campfire), `tent`, `iceberg`, `crate`, `barrel`.
 **Survival hand props** (`hold`): `knife stick spear map compass canteen bottle fish rope paddle axe flare binoculars coconut match torch`.
@@ -207,7 +221,9 @@ Set `"crowd": false` on a shot when the moment must feel empty or secret (sneaki
 | `oceanBoat` | open lifeboat adrift; spots are inside the boat (use `do: "sit"`) | A–D | `mood: atlantic/night/dawn/aegean`, `icebergs: true` |
 | `snowPass` | high mountain pass in snow, blizzard by default (X = behind, for a bear) | A–D, F, X | `mood: storm/clear/dusk` |
 | `pineValley` | pine forest valley under mountains (wilderness, bears) | A–D, F, X | `mood: summer/autumn/dusk/clear` |
-| `desert` / `desertDusk` | Sahara / outback dunes (lost in the desert) | A–D | |
+| `desert` | Sahara / outback dunes on a flat track (lost in the desert) | A–D | `mood: day/noon/storm/night` (storm = sandstorm) |
+| `desertDusk` | the same dunes at sunset | A–C | |
+| `shelter` | **tight interior, use it often** (packed, cosy, like the reference). F = fire spot in the cave | A–F | `kind: shrine` (mud-brick desert shrine, bright doorway) / `cave` (rock cave, campfire) / `ice` (inside a glacier crevasse) / `tent` (expedition tent, lantern, sleeping bags); `night: true` |
 | `shipDeck` | ship at sea before a wreck | A–D | `time: night/day/sunset/battle/fog` |
 
 Choose survival stories these sets can tell: lost in the jungle, castaways, adrift at sea, snowbound or lost on a
@@ -218,7 +234,7 @@ through the narration plus the place they ended up (there is no plane set). Avoi
 
 ## 5. Quality bar
 
-- The hook lands in under 3 s; there is a new image about every 2 s; the runtime is 45–60 s.
+- The hook has no year, opens with "What if…" or the negative moment, and lands in under 3 s; there is a new image about every 2 s; the runtime is 45–60 s.
 - Every claim matches the sources; legends and invented dialogue are flagged in `meta.dramatized`.
 - Original story telling and characters; never copy another channel's script.
 - The title is 60 characters or less, uses curiosity and a concrete detail, and is not clickbait that the video doesn't deliver.

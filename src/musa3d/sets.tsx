@@ -229,12 +229,14 @@ export const CaravanLine: React.FC<{ path: (t: number) => [number, number, numbe
 /* ======================================================================== */
 /*  Skies & terrain                                                         */
 /* ======================================================================== */
-export type DesertLook = "day" | "noon" | "sunset" | "dusk";
+export type DesertLook = "day" | "noon" | "sunset" | "dusk" | "storm" | "night";
 export const DesertSky: React.FC<{ mood?: DesertLook; shadowAt?: V3; shadowSize?: number; sunDisc?: boolean }> = ({ mood = "day", shadowAt = [0, 0, 0], shadowSize = 20, sunDisc = true }) => {
   const P = {
     day: { bg: "#E8D2AC", fog: ["#E6CDA4", 60, 420], sun: 3.2, key: [40, 30, -30], kc: "#FFF0D0", hemi: 0.95, sky: "#C8DCF8", gr: "#8A5A30", top: "#2E72C8", hor: "#F4DCB0", glow: "#FFF6D8", gx: 0.62, cl: 0.25, cc: "#FFFFFF", sd: [180, 120, -320], sc: "#FFF8E0", ss: 22 },
     noon: { bg: "#EAD6B0", fog: ["#E8D0A8", 70, 450], sun: 3.4, key: [20, 60, 10], kc: "#FFF4DC", hemi: 1.0, sky: "#C8E0FA", gr: "#8A5A30", top: "#2A6EC8", hor: "#F6E2BC", glow: "#FFFBEA", gx: 0.5, cl: 0.2, cc: "#FFFFFF", sd: [80, 300, -260], sc: "#FFFBEA", ss: 20 },
     sunset: { bg: "#E49A68", fog: ["#E0956A", 50, 380], sun: 2.6, key: [-60, 12, -80], kc: "#FFA868", hemi: 0.75, sky: "#B8A0E0", gr: "#4A2A20", top: "#3E4A90", hor: "#FFB07A", glow: "#FFD49A", gx: 0.45, cl: 0.4, cc: "#F2A890", sd: [-300, 50, -400], sc: "#FFD89A", ss: 30 },
+    storm: { bg: "#C8986A", fog: ["#C8966A", 4, 60], sun: 1.5, key: [30, 40, -20], kc: "#FFE0B0", hemi: 1.35, sky: "#E0B890", gr: "#8A5A30", top: "#B07E52", hor: "#D8A878", glow: "#F0D0A0", gx: 0.5, cl: 1, cc: "#C8A07A", sd: [120, 160, -300], sc: "#FFF0D0", ss: 10 },
+    night: { bg: "#141C38", fog: ["#18224A", 30, 280], sun: 1.1, key: [-40, 50, -30], kc: "#A8BCFF", hemi: 0.55, sky: "#3A4A88", gr: "#2A2234", top: "#070C26", hor: "#2E3C70", glow: "#C8D4FF", gx: 0.4, cl: 0.15, cc: "#5A6A9A", sd: [-150, 160, -380], sc: "#F2F4FF", ss: 9 },
     dusk: { bg: "#8A5A6A", fog: ["#8A5868", 40, 320], sun: 1.8, key: [-60, 8, -80], kc: "#FF8A60", hemi: 0.7, sky: "#7A6AB0", gr: "#2A1A20", top: "#2A2A6A", hor: "#E0806A", glow: "#FFB080", gx: 0.45, cl: 0.3, cc: "#C88090", sd: [-300, 20, -400], sc: "#FFB070", ss: 34 },
   }[mood];
   return (

@@ -390,7 +390,7 @@
  },
  "desert": {
   "era": "Africa / Middle East / ancient / survival (Sahara, lost in the desert)",
-  "desc": "Sunny desert dunes and a caravan road (props: camel).",
+  "desc": "Desert dunes on a flat caravan track. setProps.mood: day (default) | noon | storm (sandstorm: flying sand, short visibility) | night (moonlit, cold blue). props: camel, fire, tent.",
   "look": "desert",
   "spots": {
    "A": [
@@ -1014,6 +1014,44 @@
     0.4,
     "isl",
     4.6
+   ]
+  }
+ },
+ "shelter": {
+  "era": "survival (any era)",
+  "desc": "Tight interior, open towards the camera. setProps.kind: shrine (mud-brick desert shrine, bright doorway, drifted sand) | cave (rock cave with a campfire at F) | ice (inside a glacier crevasse: blue ice walls, slit of sky above) | tent (expedition tent: canvas, lantern, sleeping bags). setProps.night: true for night outside. Use medium/close/low/ots/push cameras (no drone/wide).",
+  "look": "gold",
+  "maxDist": 3.8,
+  "spots": {
+   "A": [
+    0,
+    0,
+    0.2
+   ],
+   "B": [
+    -0.6,
+    0,
+    -0.45
+   ],
+   "C": [
+    0.6,
+    0,
+    -0.35
+   ],
+   "D": [
+    0,
+    0,
+    -2.2
+   ],
+   "E": [
+    -0.3,
+    0,
+    1.2
+   ],
+   "F": [
+    0.9,
+    0,
+    -1.1
    ]
   }
  }

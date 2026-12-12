@@ -14,7 +14,7 @@ const BEATS = ["hook", "context", "tension", "hit", "silence", "comic", "action"
 const CAMS = ["drone", "wide", "medium", "close", "low", "high", "orbit", "push", "ots", "topdown"];
 const EXPR = ["neutral", "smug", "angry", "shocked", "happy", "sneaky", "worried", "dazed", "determined", "love", "shout", "grin", "sideeye", "wink"];
 const POSES = ["idle", "hips", "wave", "point", "pointFwd", "pointUp", "cheer", "carry", "present", "give", "grab", "shrug", "armsUp", "sneaky", "chin", "think", "shout", "bow", "handshake", "hold", "facepalm", "heart", "shade", "hug", "row", "drink", "reach", "run"];
-const DO = ["idle", "talk", "walk", "run", "cheer", "climb", "descend", "sit"];
+const DO = ["idle", "talk", "walk", "run", "cheer", "climb", "descend", "sit", "crawl", "lie"];
 const HOLD = ["sword", "knife", "apple", "rock", "lantern", "flower", "staff", "stick", "spear", "gold", "goblet", "pouch", "scroll", "map", "crown", "torch", "canteen", "bottle", "fish", "rope", "compass", "paddle", "axe", "flare", "binoculars", "coconut", "match"];
 const PROPS = ["chest", "coins", "goldbars", "camel", "barrel", "cannon", "tent", "parasol", "crate", "bear", "bearwalk", "wolf", "fire", "iceberg"];
 const TEXT = ["word", "tag", "plaque", "label", "flashback"];
@@ -43,6 +43,13 @@ lines.forEach((l, i) => {
   if (!BEATS.includes(l.beat)) E(`line ${i}: beat must be one of ${BEATS}`);
   words += l.text.split(/\s+/).length;
 });
+// hook rule (from 2026-12-12): no year in the opening; open with "What if…" or the disaster (negative first, positive later)
+if (lines[0] && String(S.slug ?? "") >= "2026-12-12") {
+  const h = lines[0].text;
+  if (/\b(1[0-9]{3}|20[0-9]{2})\b/.test(h) || /\b[0-9]{1,4}\s?(BC|AD|BCE|CE)\b/i.test(h)) E(`line 0 (hook) must not contain a year; open with "What if…" or the worst moment, put the year later if needed`);
+  if ((lines[1]?.text ?? "").match(/\b(1[0-9]{3}|20[0-9]{2})\b/)) W(`line 1 also has a year; keep the year out of the first ~5 s`);
+  if (!/^what if\b/i.test(h) && !["hook", "hit", "tension"].includes(lines[0].beat)) W(`line 0 should start with "What if" or the negative moment`);
+}
 if (words < 120 || words > 200) W(`script has ${words} words (target 140-180 for 45-60 s)`);
 const shots = S.shots ?? [];
 if (shots.length < 18 || shots.length > 34) W(`${shots.length} shots (target 22-30, one every ~2 s)`);

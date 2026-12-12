@@ -41,10 +41,16 @@ export type CardProps = Omit<ToonProps, "x" | "y"> & {
   tint?: string;
   shadow?: boolean;
   shadowO?: number;
+  /** painted light: 0 = flat sticker, 1 = full key/fill shading across the card */
+  shade?: number;
+  /** cool colour of the shadow side */
+  shadeColor?: string;
+  /** roll in the picture plane (radians, + = counter-clockwise): crawling / lying down */
+  roll?: number;
 };
 
-export const Card: React.FC<CardProps> = ({ p, size = 1, res = 768, face = "y", tint = "#FFFFFF", shadow = true, shadowO = 0.4, ...toon }) => {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${res}" height="${res}" viewBox="-300 -560 600 600">${DEFS}${renderToStaticMarkup(<Toon x={0} y={0} {...toon} />)}</svg>`;
+export const Card: React.FC<CardProps> = ({ p, size = 1, res = 768, face = "y", tint = "#FFFFFF", shadow = true, shadowO = 0.4, shade = 0, shadeColor = "#7E8CB8", roll = 0, ...toon }) => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${res}" height="${res}" viewBox="-300 -560 600 600">${DEFS}${renderToStaticMarkup(<Toon x={0} y={0} noGround {...toon} />)}</svg>`;
   const { canvas, tex } = useMemo(() => {
     const c = document.createElement("canvas");
     c.width = c.height = res;
@@ -53,8 +59,26 @@ export const Card: React.FC<CardProps> = ({ p, size = 1, res = 768, face = "y", 
     t.anisotropy = 4;
     return { canvas: c, tex: t };
   }, [res]);
-  const m = useMemo(() => new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, toneMapped: false }), [tex]);
-  useLayoutEffect(() => { m.color.set(tint); }, [m, tint]);
+  const m = useMemo(() => {
+    const mm = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, toneMapped: false });
+    // painted key/fill light: soft light from the top-left of the figure, cool shade bottom-right, darker feet
+    mm.userData.u = { uShade: { value: 0 }, uShadeCol: { value: new THREE.Color("#7E8CB8") } };
+    mm.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, mm.userData.u);
+      sh.fragmentShader = sh.fragmentShader
+        .replace("#include <common>", "#include <common>\nuniform float uShade;\nuniform vec3 uShadeCol;")
+        .replace("#include <map_fragment>", `#include <map_fragment>
+          {
+            vec2 q = vMapUv - vec2(0.36, 0.84);
+            float d = clamp(length(q * vec2(1.25, 1.0)) / 0.95, 0.0, 1.0);
+            float k = smoothstep(0.25, 1.0, d) * 0.55 + smoothstep(0.42, 0.0, vMapUv.y) * 0.25;
+            diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * uShadeCol, k * uShade);
+            diffuseColor.rgb += vec3(1.0, 0.96, 0.88) * (1.0 - smoothstep(0.0, 0.45, d)) * 0.06 * uShade;
+          }`);
+    };
+    return mm;
+  }, [tex]);
+  useLayoutEffect(() => { m.color.set(tint); m.userData.u.uShade.value = shade; m.userData.u.uShadeCol.value.set(shadeColor); }, [m, tint, shade, shadeColor]);
   const { advance } = useThree();
   const { delayRender, continueRender, cancelRender } = useDelayRender();
   const drawn = useRef("");
@@ -85,18 +109,21 @@ export const Card: React.FC<CardProps> = ({ p, size = 1, res = 768, face = "y", 
     else o.rotation.set(0, face, 0);
   });
   const k = size / 300;
+  const hip = 112 * k, thick = 52 * k, sr = Math.abs(Math.sin(roll));
   return (
-    <group position={p}>
+    <group position={[p[0], p[1] - (hip - thick) * sr, p[2]]}>
       {shadow && face !== "full" && (
-        <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={1}>
+        <mesh position={[0, 0.012 + (hip - thick) * sr, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1 + sr * 1.3, 1, 1]} renderOrder={1}>
           <planeGeometry args={[150 * k * 2, 90 * k * 2]} />
           <meshBasicMaterial map={softTex()} color="#000000" transparent opacity={shadowO} depthWrite={false} />
         </mesh>
       )}
       <group ref={g}>
-        <mesh position={[0, 260 * k, 0]} material={m} renderOrder={2}>
-          <planeGeometry args={[600 * k, 600 * k]} />
-        </mesh>
+        <group position={[0, hip, 0]} rotation={[0, 0, roll]}>
+          <mesh position={[0, 260 * k - hip, 0]} material={m} renderOrder={2}>
+            <planeGeometry args={[600 * k, 600 * k]} />
+          </mesh>
+        </group>
       </group>
     </group>
   );

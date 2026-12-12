@@ -79,7 +79,7 @@ const getFlake = () => {
   return flake;
 };
 /** wind-driven snow: flakes stream along `wind` through a box centred on `at`, plus drifting veils */
-export const Blizzard: React.FC<{ at: V3; size?: V3; n?: number; wind?: V3; k?: number }> = ({ at, size = [16, 8, 16], n = 500, wind = [-9, -1.5, 2], k = 1 }) => {
+export const Blizzard: React.FC<{ at: V3; size?: V3; n?: number; wind?: V3; k?: number; color?: string; flake?: number }> = ({ at, size = [16, 8, 16], n = 500, wind = [-9, -1.5, 2], k = 1, color = "#FFFFFF", flake = 0.09 }) => {
   const frame = useCurrentFrame();
   const t = frame / 30;
   const geo = useMemo(() => new THREE.BufferGeometry(), []);
@@ -97,13 +97,13 @@ export const Blizzard: React.FC<{ at: V3; size?: V3; n?: number; wind?: V3; k?: 
   return (
     <>
       <points geometry={geo}>
-        <pointsMaterial map={getFlake()} size={0.09} transparent opacity={0.9 * k} depthWrite={false} color="#FFFFFF" sizeAttenuation />
+        <pointsMaterial map={getFlake()} size={flake} transparent opacity={0.9 * k} depthWrite={false} color={color} sizeAttenuation />
       </points>
       {Array.from({ length: 8 }).map((_, i) => {
         const ph = (t * 0.35 + i / 8) % 1;
         return (
           <sprite key={i} position={[at[0] + size[0] * (0.5 - ph), at[1] - size[1] * 0.3 + (i % 3) * 0.8, at[2] + (i - 4) * 1.6]} scale={[9, 2.2, 1]}>
-            <spriteMaterial map={getFlake()} color="#F4F8FC" transparent opacity={0.22 * k * Math.sin(Math.PI * ph)} depthWrite={false} />
+            <spriteMaterial map={getFlake()} color={color === "#FFFFFF" ? "#F4F8FC" : color} transparent opacity={0.22 * k * Math.sin(Math.PI * ph)} depthWrite={false} />
           </sprite>
         );
       })}

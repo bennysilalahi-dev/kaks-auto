@@ -22,6 +22,7 @@ type Spec = {
   hair?: "wig" | "bald" | "bun" | "messy" | "short" | "none"; hairColor?: string;
   stache?: "handlebar" | "thin" | "bushy" | "none"; beard?: "goatee" | "full" | "none"; facial?: string;
   saltire?: string; badge?: string; plume?: string; rope?: boolean;
+  /** survival gear */ pack?: string; scarf?: string; goggles?: boolean; plaid?: string; frost?: boolean;
   skin?: string; eyepatch?: boolean; stubble?: boolean; specs?: boolean; keys?: boolean; bandage?: boolean; emblem?: boolean;
 };
 export const SPECS: Record<Who, Spec> = {
@@ -109,7 +110,7 @@ export type ToonProps = {
   who: Who; x: number; y: number; s?: number; flip?: boolean;
   expr?: Expr; talk?: number; pose?: Pose | string; walk?: number | null; run?: boolean;
   lean?: number; tilt?: number; bob?: number; blink?: number; squash?: number;
-  holdR?: React.ReactNode; holdL?: React.ReactNode; fixR?: React.ReactNode; fixL?: React.ReactNode; holdRRot?: number; frame?: number; opacity?: number; bulge?: number; sit?: boolean;
+  holdR?: React.ReactNode; holdL?: React.ReactNode; fixR?: React.ReactNode; fixL?: React.ReactNode; holdRRot?: number; frame?: number; opacity?: number; bulge?: number; sit?: boolean; noGround?: boolean;
 };
 
 const HEAD_R = 64, HEAD_Y = -300;
@@ -323,6 +324,35 @@ const Hat: React.FC<{ spec: Spec }> = ({ spec }) => {
 };
 
 /* ---------------------------------- body ---------------------------------- */
+const Pack: React.FC<{ spec: Spec }> = ({ spec }) => {
+  if (!spec.pack) return null;
+  const c = spec.pack, top = -240;
+  return (
+    <g>
+      <rect x={-78} y={top - 4} width={58} height={118} rx={16} fill={c} stroke={INK} strokeWidth={5} />
+      <rect x={-74} y={top + 40} width={26} height={36} rx={7} fill={shadeHex(c, -0.2)} stroke={INK} strokeWidth={3} />
+      <rect x={-88} y={top - 26} width={70} height={26} rx={13} fill="#5A6A3A" stroke={INK} strokeWidth={4} />
+      <path d={`M -82 ${top - 13} L -24 ${top - 13}`} stroke={INK} strokeWidth={2} opacity={0.5} />
+    </g>
+  );
+};
+const Gear: React.FC<{ spec: Spec }> = ({ spec }) => {
+  const top = -240;
+  return (
+    <g>
+      {spec.pack && <path d={`M -22 ${top + 2} Q -6 ${top + 40} 4 ${top + 92}`} fill="none" stroke={INK} strokeWidth={13} strokeLinecap="round" />}
+      {spec.pack && <path d={`M -22 ${top + 2} Q -6 ${top + 40} 4 ${top + 92}`} fill="none" stroke={shadeHex(spec.pack, -0.15)} strokeWidth={7} strokeLinecap="round" />}
+      {spec.scarf && <g><path d={`M -36 ${top - 6} Q 0 ${top + 14} 36 ${top - 6} L 34 ${top + 12} Q 0 ${top + 32} -34 ${top + 12} Z`} fill={spec.scarf} stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d={`M 14 ${top + 18} L 24 ${top + 66} L 6 ${top + 64} L 2 ${top + 20} Z`} fill={spec.scarf} stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d={`M 8 ${top + 52} L 20 ${top + 54}`} stroke={INK} strokeWidth={2} opacity={0.5} /></g>}
+    </g>
+  );
+};
+const Goggles: React.FC<{ spec: Spec }> = ({ spec }) => !spec.goggles ? null : (
+  <g>
+    <path d={`M -64 ${HEAD_Y - 30} Q 0 ${HEAD_Y - 46} 64 ${HEAD_Y - 30}`} fill="none" stroke={INK} strokeWidth={9} />
+    {[-22, 22].map((x) => <g key={x}><ellipse cx={x} cy={HEAD_Y - 40} rx={19} ry={14} fill="#F2A43A" stroke={INK} strokeWidth={5} /><ellipse cx={x - 5} cy={HEAD_Y - 44} rx={6} ry={4} fill="#FFFFFF" opacity={0.7} /></g>)}
+  </g>
+);
+
 const Body: React.FC<{ spec: Spec; bulge: number }> = ({ spec, bulge }) => {
   const top = -240, hem = spec.long ? -62 : -118;
   const wTop = 34, wHem = spec.long ? 62 : 50;
@@ -334,6 +364,7 @@ const Body: React.FC<{ spec: Spec; bulge: number }> = ({ spec, bulge }) => {
       <path d={out} fill={spec.robe} />
       <g clipPath={`url(#${id})`}>
         {spec.stripes && [0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={-80} y={top + 8 + k * 22} width={160} height={11} fill={spec.stripes} />)}
+        {spec.plaid && <g opacity={0.55}>{[-60, -36, -12, 12, 36, 60].map((x) => <rect key={`v${x}`} x={x - 3} y={top - 10} width={6} height={200} fill={spec.plaid} />)}{[0, 1, 2, 3, 4, 5, 6].map((k) => <rect key={`h${k}`} x={-80} y={top + 6 + k * 24} width={160} height={5} fill={spec.plaid} />)}<g opacity={0.5}>{[-48, -24, 0, 24, 48].map((x) => <rect key={`t${x}`} x={x - 1} y={top - 10} width={2} height={200} fill="#FBF6EC" />)}</g></g>}
         {spec.ermine && <g><rect x={-80} y={top - 4} width={160} height={46} fill="#FBF8F0" />{[-40, -18, 6, 28, 46, -30, 16].map((x, i) => <path key={i} d={`M ${x} ${top + 10 + (i % 2) * 16} l 3 8 l -6 0 Z`} fill={INK} />)}<rect x={-8} y={top + 40} width={16} height={hem - top} fill="#FBF8F0" /></g>}
         {spec.apron && <path d={`M -26 ${top + 40} L 26 ${top + 40} L 34 ${hem} L -34 ${hem} Z`} fill={spec.apron} stroke={INK} strokeWidth={3} />}
         {spec.trim && !spec.ermine && <g><rect x={-80} y={hem - 14} width={160} height={8} fill={spec.trim} /><rect x={-4} y={top} width={8} height={hem - top} fill={spec.trim} /></g>}
@@ -364,7 +395,7 @@ const limb = (x0: number, y0: number, a1: number, a2: number, l1: number, l2: nu
 };
 
 /** a held prop is drawn in hand space: origin at the hand, +y along the forearm */
-export const Toon: React.FC<ToonProps> = ({ who, x, y, s = 1, flip = false, expr = "neutral", talk = 0, pose = "idle", walk = null, run = false, lean = 0, tilt = 0, bob = 0, blink, squash = 1, holdR, holdL, fixR, fixL, holdRRot, frame = 0, opacity = 1, bulge = 0, sit = false }) => {
+export const Toon: React.FC<ToonProps> = ({ who, x, y, s = 1, flip = false, expr = "neutral", talk = 0, pose = "idle", walk = null, run = false, lean = 0, tilt = 0, bob = 0, blink, squash = 1, holdR, holdL, fixR, fixL, holdRRot, frame = 0, opacity = 1, bulge = 0, sit = false, noGround = false }) => {
   const spec = SPECS[who];
   const P = typeof pose === "string" ? POSES[pose] ?? POSES.idle : pose;
   const bl = blink ?? ((frame + who.length * 17) % 97 < 4 ? 1 : 0);
@@ -399,7 +430,7 @@ export const Toon: React.FC<ToonProps> = ({ who, x, y, s = 1, flip = false, expr
   };
   return (
     <g transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * s} ${s})`} opacity={opacity}>
-      <ellipse cx={0} cy={4} rx={70} ry={12} fill="#000" opacity={0.18} />
+      {!noGround && <ellipse cx={0} cy={4} rx={70} ry={12} fill="#000" opacity={0.18} />}
       <g transform={`translate(0 ${-stepBob - bob}) scale(${1 / Math.sqrt(squash)} ${squash}) rotate(${lean} 0 ${hipY})`}>
         {leg(legB, -1)}
         {leg(legA, 1)}
@@ -409,7 +440,9 @@ export const Toon: React.FC<ToonProps> = ({ who, x, y, s = 1, flip = false, expr
           <circle cx={L.x2} cy={L.y2} r={9} fill={INK} />
           {fixL && <g transform={`translate(${L.x2} ${L.y2})`}>{fixL}</g>}
           {holdL && <g transform={`translate(${L.x2} ${L.y2}) rotate(${(L.end * 180) / Math.PI}) scale(-1 1)`}>{holdL}</g>}
+          <Pack spec={spec} />
           <Body spec={spec} bulge={bulge} />
+          <Gear spec={spec} />
           <g transform={`rotate(${tilt + breath * 0.4} 0 ${HEAD_Y + 40})`}>
             <HairBack spec={spec} />
             <circle cx={0} cy={HEAD_Y} r={HEAD_R} fill={spec.skin ?? "#FFFFFF"} stroke={INK} strokeWidth={7} />
@@ -419,6 +452,8 @@ export const Toon: React.FC<ToonProps> = ({ who, x, y, s = 1, flip = false, expr
             <Face spec={spec} expr={expr} talk={talk} blink={bl} />
             {spec.bandage && <g><path d={`M -62 ${HEAD_Y - 30} Q 0 ${HEAD_Y - 60} 62 ${HEAD_Y - 30} L 60 ${HEAD_Y - 14} Q 0 ${HEAD_Y - 44} -60 ${HEAD_Y - 14} Z`} fill="#FBF8F0" stroke={INK} strokeWidth={4} /><path d={`M 30 ${HEAD_Y - 48} l 10 12 l -12 4 Z`} fill="#E04040" /></g>}
             <Hat spec={spec} />
+            <Goggles spec={spec} />
+            {spec.frost && <g fill="#FFFFFF" stroke="#9EC4E0" strokeWidth={1.5}>{[[-40, 22], [-30, 34], [36, 26], [26, 36], [-10, 44], [12, 46]].map(([fx, fy], i) => <circle key={i} cx={fx} cy={HEAD_Y + fy} r={3.5} />)}</g>}
           </g>
           {/* front arm */}
           <path d={`M ${SH_X} ${SH_Y} L ${R.x1} ${R.y1} L ${R.x2} ${R.y2}`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
