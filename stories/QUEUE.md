@@ -7,7 +7,7 @@ Benny can edit this list any time.
 
 | date | story | hook / twist | why now | presets | mood |
 |---|---|---|---|---|---|
-| 2026-12-12 | Mauro Prosperi, lost 9 days in the Sahara during a marathon (1994) | ran into a sandstorm, survived on bats and urine, walked out in another country | evergreen, viral classic | desert (storm/night), shelter (shrine), desertDusk | survival |
+| 2026-12-12 | SKIP | - | Mauro Prosperi was produced by hand this afternoon (stories/2026-12-12-mauro-prosperi-sahara) | - | - |
 | 2026-12-13 | Hugh Glass mauled by a grizzly, left for dead, crawls ~200 miles (1823) | his friends took his rifle; he went after them | evergreen (The Revenant) | pineValley, snowPass | survival |
 | 2026-12-14 | Douglas Mawson's Antarctic trek (crevasse on 14 Dec 1912) | lost his partners and most food, crawled back alone, missed his ship by hours | 114th anniversary today | snowPass (storm), oceanBoat (icebergs) | survival |
 | 2026-12-15 | Poon Lim, 133 days alone on a raft (1942-43) | caught fish with a nail hook; "I hope no one will ever have to break that record" | evergreen | oceanBoat | survival |

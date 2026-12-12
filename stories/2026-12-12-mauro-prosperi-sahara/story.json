@@ -1,0 +1,769 @@
+{
+ "slug": "2026-12-12-mauro-prosperi-sahara",
+ "mood": "survival",
+ "meta": {
+  "title": "Lost 9 Days in the Sahara… He Survived on Bats 😳",
+  "description": "In 1994, Italian police officer and former Olympic pentathlete Mauro Prosperi was running the Marathon des Sables, a six-day, roughly 155-mile footrace across the Sahara in Morocco.\n\nOn day four, an eight-hour sandstorm hit. He kept running, and when it finally stopped, the course was gone. He found shelter in an empty Muslim shrine (a marabout), heard the search engines pass and fade, and survived on the bats roosting inside.\n\nRemembering advice from the Tuareg, he walked toward the clouds that form at dawn, travelling in the cooler hours and living on snakes and lizards. After about nine days he found an oasis, goat tracks and a young Tuareg girl. Her family took him in and gave him goat milk.\n\nHe had wandered into Algeria, around 180 miles off course, and lost over 30 pounds. And yes, he went back and ran the race again. Would you?",
+  "hashtags": [
+   "#shorts",
+   "#survival",
+   "#truestory",
+   "#sahara",
+   "#marathon"
+  ],
+  "tags": [
+   "mauro prosperi",
+   "marathon des sables",
+   "lost in the sahara",
+   "sahara survival",
+   "desert survival story",
+   "true survival story",
+   "sandstorm",
+   "survival shorts",
+   "animated story",
+   "ultramarathon",
+   "tuareg",
+   "survived 9 days"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mauro_Prosperi",
+   "https://www.history.com/articles/5-stunning-real-life-survival-stories",
+   "https://www.offgridweb.com/survival/alone-in-the-sahara-the-survival-story-of-mauro-prosperi/",
+   "https://explorersweb.com/?p=16322",
+   "https://vault.si.com/vault/2002/04/29/hot-cold-at-the-marathon-des-sables-billed-as-the-worlds-toughest-footrace-even-the-stoutest-of-competitors-couldnt-avoid-getting-saharan-sand-kicked-and-blown-in-their-faces"
+  ],
+  "dramatized": "Mauro's shouted line is dramatized. Sources differ on the numbers: 9 to 10 days lost, about 180 miles (some say 125) off course, 33 to 40 pounds lost; the script uses 'about 180 miles' and 'over 30 pounds'. The suicide attempt in the shrine is left out on purpose (advertiser rules). 'Six more times' follows Wikipedia (returned to the race six times).",
+  "trend": "First episode of the new survival format; Prosperi is one of the most-searched desert survival stories."
+ },
+ "voices": {
+  "nf": [
+   "am_michael",
+   1.17
+  ],
+  "mauro": [
+   "am_puck",
+   1.08
+  ]
+ },
+ "cast": {
+  "mauro": {
+   "robe": "#2E62C8",
+   "robeDark": "#1E4A9A",
+   "belt": "#2A2A2A",
+   "hat": "cap",
+   "hatColor": "#F4F0E8",
+   "hair": "short",
+   "hairColor": "#3A2414",
+   "stache": "thin",
+   "facial": "#3A2414",
+   "stubble": true,
+   "pack": "#C8402E",
+   "scarf": "#E8C048"
+  },
+  "girl": {
+   "robe": "#C8382E",
+   "robeDark": "#9A2A22",
+   "long": true,
+   "hat": "kerchief",
+   "hatColor": "#3E2A8A",
+   "hair": "none",
+   "skin": "#B87E54"
+  },
+  "nomad": {
+   "robe": "#2E3E7A",
+   "robeDark": "#1E2A5A",
+   "long": true,
+   "hat": "wrap",
+   "hatColor": "#1E2A64",
+   "hair": "none",
+   "beard": "full",
+   "stache": "bushy",
+   "facial": "#2A1C14",
+   "skin": "#A06A44"
+  }
+ },
+ "lines": [
+  {
+   "v": "nf",
+   "text": "What if a sandstorm swallowed you whole, alone in the middle of the Sahara?",
+   "beat": "hook"
+  },
+  {
+   "v": "nf",
+   "text": "Mauro Prosperi, a cop and former Olympian, was running the toughest footrace on Earth.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "It was 1994, day four of the Marathon of the Sands. Then came an eight-hour sandstorm.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "When it stopped, the route was gone. No runners. No markers. Nothing.",
+   "beat": "silence"
+  },
+  {
+   "v": "mauro",
+   "text": "Hello? Can anybody hear me?",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "He climbed a dune and saw only more dunes.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "He found a tiny empty shrine and hid inside.",
+   "beat": "calm"
+  },
+  {
+   "v": "nf",
+   "text": "He heard search engines overhead. Then the sound faded away.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "So he ate the only food in there: the bats sleeping on the ceiling.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "Then he remembered a Tuareg tip: follow the clouds that appear at dawn.",
+   "beat": "twist"
+  },
+  {
+   "v": "nf",
+   "text": "For days he walked at sunrise and sunset, living on snakes and lizards.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "He found an oasis, then goat tracks, then a little girl tending goats.",
+   "beat": "warm"
+  },
+  {
+   "v": "nf",
+   "text": "She ran, but her Tuareg family took him in and gave him goat milk.",
+   "beat": "warm"
+  },
+  {
+   "v": "nf",
+   "text": "He was in Algeria, about 180 miles off course, and over 30 pounds lighter.",
+   "beat": "triumph"
+  },
+  {
+   "v": "nf",
+   "text": "And the race that nearly killed him? He went back. Six more times.",
+   "beat": "twist"
+  }
+ ],
+ "shots": [
+  {
+   "line": 0,
+   "set": "desert",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "armsUp"
+    }
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "crowd": false
+  },
+  {
+   "line": 0,
+   "cue": "middle of the Sahara",
+   "set": "desert",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "close",
+   "focus": "mauro",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 1,
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "C",
+     "do": "run",
+     "to": "B",
+     "expr": "determined"
+    }
+   ],
+   "sfx": [
+    "steps"
+   ],
+   "crowd": false
+  },
+  {
+   "line": 1,
+   "cue": "toughest footrace",
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "hips"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 2,
+   "set": "desert",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "D",
+     "do": "run",
+     "to": "A",
+     "expr": "determined"
+    }
+   ],
+   "sfx": [
+    "wind"
+   ],
+   "crowd": false
+  },
+  {
+   "line": 2,
+   "cue": "eight-hour sandstorm",
+   "set": "desert",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "close",
+   "focus": "mauro",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "hug"
+    }
+   ],
+   "fx": "shake",
+   "crowd": false
+  },
+  {
+   "line": 3,
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "shocked"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 3,
+   "cue": "No markers",
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "low",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "shade"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 4,
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "close",
+   "focus": "mauro",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "shout",
+     "pose": "shout"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 5,
+   "set": "desert",
+   "setProps": {
+    "mood": "noon"
+   },
+   "cam": "high",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "shade"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 6,
+   "set": "shelter",
+   "setProps": {
+    "kind": "shrine"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "E",
+     "do": "walk",
+     "to": "A",
+     "expr": "worried"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 6,
+   "cue": "hid inside",
+   "set": "shelter",
+   "setProps": {
+    "kind": "shrine"
+   },
+   "cam": "close",
+   "focus": "mauro",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "dazed",
+     "do": "sit"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 7,
+   "set": "shelter",
+   "setProps": {
+    "kind": "shrine"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "pointUp",
+     "then": {
+      "at": 0.6,
+      "expr": "worried",
+      "pose": "idle"
+     }
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 7,
+   "cue": "sound faded",
+   "set": "desert",
+   "setProps": {
+    "mood": "noon"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "shout",
+     "pose": "armsUp",
+     "then": {
+      "at": 0.55,
+      "expr": "worried",
+      "pose": "idle"
+     }
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 8,
+   "set": "shelter",
+   "setProps": {
+    "kind": "shrine",
+    "night": true
+   },
+   "cam": "low",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "pointUp"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 8,
+   "cue": "sleeping on",
+   "set": "shelter",
+   "setProps": {
+    "kind": "shrine",
+    "night": true
+   },
+   "cam": "close",
+   "focus": "mauro",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "sideeye",
+     "do": "sit"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 9,
+   "set": "desertDusk",
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "pointFwd",
+     "hold": "compass"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 9,
+   "cue": "clouds that appear",
+   "set": "desertDusk",
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "C",
+     "do": "walk",
+     "to": "B",
+     "expr": "determined",
+     "hold": "compass"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 10,
+   "set": "desert",
+   "setProps": {
+    "mood": "night"
+   },
+   "cam": "close",
+   "focus": "mauro",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 10,
+   "cue": "living on",
+   "set": "desert",
+   "setProps": {
+    "mood": "noon"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "D",
+     "do": "crawl",
+     "to": "A",
+     "expr": "determined"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 10,
+   "cue": "lizards",
+   "set": "desertDusk",
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "C",
+     "do": "walk",
+     "to": "B",
+     "expr": "worried",
+     "hold": "stick"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 11,
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "drink",
+     "hold": "canteen"
+    }
+   ],
+   "sfx": [
+    "splash"
+   ],
+   "crowd": false
+  },
+  {
+   "line": 11,
+   "cue": "little girl",
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "ots",
+   "actors": [
+    {
+     "who": "girl",
+     "spot": "B",
+     "expr": "shocked"
+    },
+    {
+     "who": "mauro",
+     "spot": "C",
+     "expr": "happy",
+     "pose": "wave"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 12,
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "girl",
+     "spot": "B",
+     "do": "run",
+     "to": "D",
+     "expr": "shocked"
+    },
+    {
+     "who": "mauro",
+     "spot": "C",
+     "expr": "worried",
+     "pose": "reach"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 12,
+   "cue": "took him in",
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "nomad",
+     "spot": "B",
+     "expr": "happy",
+     "pose": "give",
+     "face": "mauro"
+    },
+    {
+     "who": "mauro",
+     "spot": "C",
+     "expr": "happy",
+     "do": "sit",
+     "face": "nomad"
+    }
+   ],
+   "props": [
+    {
+     "kind": "tent",
+     "spot": "D",
+     "s": 0.9
+    },
+    {
+     "kind": "camel",
+     "at": [
+      3.6,
+      0,
+      -2.6
+     ],
+     "ry": -0.6
+    }
+   ],
+   "crowd": true
+  },
+  {
+   "line": 12,
+   "cue": "goat milk",
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "close",
+   "focus": "mauro",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "C",
+     "expr": "love",
+     "pose": "drink",
+     "hold": "goblet"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 13,
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "dazed",
+     "do": "sit"
+    },
+    {
+     "who": "girl",
+     "spot": "B",
+     "expr": "happy"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 13,
+   "cue": "30 pounds",
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "close",
+   "focus": "mauro",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "dazed",
+     "do": "sit"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 14,
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "C",
+     "do": "run",
+     "to": "B",
+     "expr": "determined"
+    }
+   ],
+   "sfx": [
+    "steps"
+   ],
+   "crowd": false
+  },
+  {
+   "line": 14,
+   "cue": "Six more",
+   "set": "desert",
+   "setProps": {
+    "mood": "day"
+   },
+   "cam": "push",
+   "focus": "mauro",
+   "actors": [
+    {
+     "who": "mauro",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "hips"
+    }
+   ],
+   "crowd": false
+  }
+ ]
+}
