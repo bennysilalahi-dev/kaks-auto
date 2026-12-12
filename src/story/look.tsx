@@ -273,7 +273,12 @@ const FgPiece: React.FC<{ fam: Family; seed: number }> = ({ fam, seed }) => {
   const wood = useMemo(() => mstd("#7A5A3A", { map: paintTex("wood") }), []);
   switch (fam) {
     case "snow": return <group scale={0.72}><mesh geometry={G.rock2} material={rock} scale={[0.75, 0.5, 0.6]} position={[0, 0.2, 0]} castShadow /><mesh geometry={G.lumpS} material={snow} scale={[0.72, 0.22, 0.58]} position={[0, 0.55, 0]} castShadow /><mesh geometry={G.lumpS} material={snow} scale={[0.5, 0.18, 0.45]} position={[0.5, 0.05, 0.2]} /></group>;
-    case "sand": return <group><mesh geometry={G.rock2} material={rock} scale={[0.7, 0.45, 0.55]} position={[0, 0.15, 0]} castShadow /><mesh geometry={G.shrub} material={dry} scale={0.7} position={[0.45, 0, 0.15]} castShadow /><mesh geometry={G.rock} material={rock} scale={[0.25, 0.15, 0.2]} position={[-0.5, 0.05, 0.3]} /></group>;
+    case "sand": {
+      const v = Math.floor(r() * 3);
+      if (v === 1) return <group>{[0, 1, 2].map((i) => <mesh key={i} geometry={G.shrub} material={dry} scale={0.55 + i * 0.12} position={[(i - 1) * 0.28, 0, (i % 2) * 0.15]} rotation={[0, i * 1.3, 0]} castShadow />)}<mesh geometry={G.rock} material={rock} scale={[0.18, 0.1, 0.15]} position={[0.3, 0.03, 0.25]} /></group>;
+      if (v === 2) return <group>{[0, 1, 2, 3].map((i) => <mesh key={i} geometry={G.rock} material={rock} scale={[0.22 + (i % 2) * 0.12, 0.12 + (i % 3) * 0.05, 0.2]} position={[(i - 1.5) * 0.3, 0.04, (i % 2) * 0.2]} castShadow />)}<mesh geometry={G.tuft} material={dry} scale={0.3} position={[0.1, 0, -0.1]} /></group>;
+      return <group><mesh geometry={G.rock2} material={rock} scale={[0.6, 0.38, 0.5]} position={[0, 0.12, 0]} castShadow /><mesh geometry={G.shrub} material={dry} scale={0.6} position={[0.42, 0, 0.15]} castShadow /><mesh geometry={G.rock} material={rock} scale={[0.22, 0.13, 0.18]} position={[-0.45, 0.04, 0.3]} /></group>;
+    }
     case "forest": return <group><mesh material={wood} position={[0, 0.3, 0]} castShadow><cylinderGeometry args={[0.32, 0.4, 0.6, 9]} /></mesh><mesh geometry={G.tuft} material={green} scale={0.45} position={[0.4, 0, 0.2]} /><mesh geometry={G.leaf} material={green} scale={[0.5, 0.5, 0.5]} rotation={[0.4, 0.5, 0.3]} position={[-0.35, 0.15, 0.2]} /></group>;
     case "jungle": return <group>{Array.from({ length: 6 }, (_, i) => <mesh key={i} geometry={G.leaf} material={green} scale={[0.34, 0.34, 0.34]} position={[(i - 2.5) * 0.07, 0.12 + r() * 0.16, 0]} rotation={[0.9 + r() * 0.5, i * 1.05, 0.5 - r()]} castShadow />)}<mesh geometry={G.tuft} material={green} scale={0.35} position={[0.25, 0, 0.1]} /></group>;
     case "beach": return <group><mesh material={wood} position={[0, 0.12, 0]} rotation={[0, 0.6, Math.PI / 2 - 0.1]} castShadow><cylinderGeometry args={[0.1, 0.14, 1.6, 7]} /></mesh><mesh geometry={G.rock2} material={rock} scale={[0.4, 0.3, 0.35]} position={[0.5, 0.1, 0.2]} /></group>;
@@ -281,12 +286,16 @@ const FgPiece: React.FC<{ fam: Family; seed: number }> = ({ fam, seed }) => {
   }
 };
 /** one framing object near the lens, in a bottom corner of the frame */
-export const Foreground: React.FC<{ fam: Family; cam: { p: V3; l: V3 }; ground: (x: number, z: number) => number; side: number; dist?: number; seed?: number }> = ({ fam, cam, ground, side, dist = 1.7, seed = 1 }) => {
+export const Foreground: React.FC<{ fam: Family; cam: { p: V3; l: V3 }; ground: (x: number, z: number) => number; side: number; dist?: number; seed?: number; fov?: number }> = ({ fam, cam, ground, side, dist = 1.7, seed = 1, fov = 50 }) => {
   const fx = cam.l[0] - cam.p[0], fz = cam.l[2] - cam.p[2], n = Math.hypot(fx, fz) || 1;
   const ux = fx / n, uz = fz / n, rx = -uz, rz = ux;
   const X = cam.p[0] + ux * dist + rx * side * dist * 0.31, Z = cam.p[2] + uz * dist + rz * side * dist * 0.31;
   const y = ground(X, Z);
   // only when the lens is near the ground (not for drones / top-downs)
   if (cam.p[1] - y > 2.6) return null;
+  // keep it a corner accent: its top must sit in the lower ~third of the frame (dunes and slopes can lift it into view)
+  const below = (cam.p[1] - (y + 0.65)) / dist, half = Math.tan(((fov / 2) * Math.PI) / 180);
+  const pitch = (cam.p[1] - cam.l[1]) / Math.max(0.5, n);
+  if (below - pitch < half * 0.35) return null;
   return <group position={[X, y, Z]} rotation={[0, Math.atan2(ux, uz) + side * 0.4, 0]}><FgPiece fam={fam} seed={seed} /></group>;
 };

@@ -540,7 +540,7 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
   const fgKey = kind === "push" ? keys[keys.length - 1] : keys[0];
   const camDist = Math.hypot(fgKey.l[0] - fgKey.p[0], fgKey.l[2] - fgKey.p[2]);
   const fg = ["drone", "topdown", "high", "low"].includes(kind) || actors[fi]?.do === "climb" || (s.set === "shelter" && sk !== "shrine") ? null
-    : { cam: { p: fgKey.p, l: fgKey.l }, side: Math.floor(from / 11) % 2 ? 1 : -1, dist: Math.min(1.8, camDist * 0.5) };
+    : Math.floor(from / 13) % 3 === 2 ? null : { cam: { p: fgKey.p, l: fgKey.l }, side: Math.floor(from / 11) % 2 ? 1 : -1, dist: Math.min(1.8, camDist * 0.5), fov: fgKey.fov ?? 50 };
   const dof = DOF[kind];
   const scene = (SCENES[s.set] ?? SCENES.castleNight)({
     f, dur, T: focus, props: s.setProps ?? {},
@@ -550,7 +550,7 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
       {s.crowd !== false && <Extras set={s.set} f={f} dur={dur} focus={focus} beat={beat} tint={tint} />}
       {dress && dress.paint && <PaintedPatch at={patchAt} ground={dress.ground} kind={dress.paint} tile={dress.tile ?? 2.6} size={36} tint={s.set === "desertDusk" ? "#E8B8A0" : "#FFFFFF"} />}
       {dress && <Clutter fam={dress.fam} at={patchAt} ground={dress.ground} avoid={pts} seed={s.line + 1} />}
-      {dress && fg && <Foreground fam={dress.fam} cam={fg.cam} ground={dress.ground} side={fg.side} dist={fg.dist} seed={from} />}
+      {dress && fg && <Foreground fam={dress.fam} cam={fg.cam} ground={dress.ground} side={fg.side} dist={fg.dist} fov={fg.fov} seed={from} />}
       <Throws s={s} f={f} dur={dur} where={where} />
     </>,
   });
