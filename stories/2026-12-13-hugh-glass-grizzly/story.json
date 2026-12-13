@@ -1,0 +1,846 @@
+{
+ "slug": "2026-12-13-hugh-glass-grizzly",
+ "mood": "survival",
+ "meta": {
+  "title": "Left for Dead by His Friends… He Crawled 200 Miles 🐻",
+  "description": "In 1823 fur trapper Hugh Glass was scouting ahead of his party in what is now northwestern South Dakota when he surprised a mother grizzly with two cubs. His companions killed the bear, but Glass was so badly hurt that nobody expected him to live.\n\nCaptain Andrew Henry offered money to two men to stay until he died and bury him: John Fitzgerald and a young man, very likely the future mountain man Jim Bridger. Instead they took his rifle, knife and gear, left him, and reported that he had died.\n\nGlass set his own broken leg, wrapped himself in the bear hide and crawled south, living on berries and roots. He built a crude raft and floated downriver, and after about six weeks he reached Fort Kiowa on the Missouri, more than 200 miles away.\n\nThen he went after them. He found the young man on the Bighorn River and forgave him because of his age. Fitzgerald had joined the army, and killing a soldier would have meant hanging, so Glass settled for getting his rifle back. Would you have forgiven them?",
+  "hashtags": [
+   "#shorts",
+   "#history",
+   "#survival",
+   "#truestory",
+   "#hughglass"
+  ],
+  "tags": [
+   "hugh glass",
+   "the revenant true story",
+   "grizzly bear attack",
+   "left for dead",
+   "jim bridger",
+   "john fitzgerald",
+   "fort kiowa",
+   "true survival story",
+   "mountain man",
+   "frontier history",
+   "survival shorts",
+   "animated story",
+   "crawled 200 miles"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hugh_Glass",
+   "https://www.history.com/this-day-in-history/august-23/hugh-glass-grizzly-bear-attack"
+  ],
+  "dramatized": "The story comes from secondhand frontier accounts (first printed anonymously in 1825); Glass left no written account, so details are partly legend. Whether the young man was Jim Bridger is debated (the script just says 'a teenage boy'). The six-week duration, the diet and the 'more than 200 miles' figure are approximate and not fully documented. Both quoted lines (Fitzgerald's and Glass's) are invented. The tent, cave and raft visuals are illustrative stagings, not documented locations. The maggot/wound details are left out on purpose (advertiser rules). The $300 Fitzgerald reportedly paid comes from a much later account and is left out. Glass actually got his rifle back via the army captain at Fort Atkinson.",
+  "trend": "Queue pick: evergreen, one of the most-searched survival stories thanks to The Revenant; follows up the channel's best-performing survival format."
+ },
+ "voices": {
+  "nf": [
+   "am_michael",
+   1.17
+  ],
+  "fitz": [
+   "bm_lewis",
+   1.05
+  ],
+  "glass": [
+   "am_onyx",
+   1.0
+  ]
+ },
+ "cast": {
+  "glass": {
+   "robe": "#8A5A30",
+   "robeDark": "#5E3C1E",
+   "hat": "leather",
+   "hatColor": "#4A2E18",
+   "hair": "messy",
+   "hairColor": "#5A3A22",
+   "beard": "full",
+   "facial": "#5A3A22",
+   "pack": "#3E6A3A",
+   "plaid": "#6E4426",
+   "belt": "#2A1C10"
+  },
+  "fitz": {
+   "robe": "#2E5A8A",
+   "robeDark": "#1E3E62",
+   "hat": "cap",
+   "hatColor": "#8A1E24",
+   "hair": "short",
+   "hairColor": "#1E1410",
+   "stache": "handlebar",
+   "facial": "#1E1410",
+   "scarf": "#C8A040"
+  },
+  "boy": {
+   "robe": "#D8782A",
+   "robeDark": "#A85A1A",
+   "hat": "beanie",
+   "hatColor": "#3E7AC8",
+   "hair": "short",
+   "hairColor": "#B8823E",
+   "scarf": "#C8282E"
+  },
+  "captain": {
+   "robe": "#2A3460",
+   "robeDark": "#1A2040",
+   "hat": "tricorn",
+   "hatColor": "#1A1A22",
+   "buttons": true,
+   "belt": "#E8D8A0",
+   "stache": "bushy",
+   "facial": "#6A6A6A",
+   "hair": "short",
+   "hairColor": "#8A8A8A"
+  }
+ },
+ "lines": [
+  {
+   "v": "nf",
+   "text": "A grizzly mauls him. Then his own friends take his rifle and leave him for dead.",
+   "beat": "hook"
+  },
+  {
+   "v": "nf",
+   "text": "You see, this is the wild frontier, now South Dakota.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "It is 1823. Fur trapper Hugh Glass stumbles onto a mother bear with two cubs.",
+   "beat": "calm"
+  },
+  {
+   "v": "nf",
+   "text": "His party kills the bear, but Glass is too broken to move.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "The captain pays two men to wait for him to die: John Fitzgerald and a teenage boy.",
+   "beat": "tension"
+  },
+  {
+   "v": "fitz",
+   "text": "He's done. Let's go.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "They take his rifle, his knife, everything, and tell everyone he is dead.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "But Hugh Glass wakes up. Alone.",
+   "beat": "silence"
+  },
+  {
+   "v": "nf",
+   "text": "He sets his own broken leg, wraps himself in the bear hide, and starts crawling.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "The nearest fort is more than 200 miles away.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "He lives on berries and roots, then builds a raft and floats downriver.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "About six weeks later, he drags himself into Fort Kiowa.",
+   "beat": "triumph"
+  },
+  {
+   "v": "glass",
+   "text": "Now, where are they?",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "He tracks the boy across frozen plains, and forgives him for being so young.",
+   "beat": "warm"
+  },
+  {
+   "v": "nf",
+   "text": "Fitzgerald has joined the army, and killing a soldier means the noose.",
+   "beat": "twist"
+  },
+  {
+   "v": "nf",
+   "text": "His revenge? He just takes his rifle back.",
+   "beat": "twist"
+  }
+ ],
+ "shots": [
+  {
+   "line": 0,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "summer"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "armsUp"
+    }
+   ],
+   "crowd": false,
+   "props": [
+    {
+     "kind": "bear",
+     "spot": "X"
+    }
+   ],
+   "fx": "shake",
+   "sfx": [
+    "crack"
+   ]
+  },
+  {
+   "line": 0,
+   "cue": "own friends",
+   "set": "pineValley",
+   "setProps": {
+    "mood": "summer"
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "dazed",
+     "do": "lie"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 0,
+   "cue": "leave him",
+   "set": "pineValley",
+   "setProps": {
+    "mood": "summer"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "fitz",
+     "spot": "B",
+     "expr": "sneaky",
+     "do": "walk",
+     "to": "D",
+     "hold": "knife"
+    },
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "dazed",
+     "do": "lie"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 1,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "summer"
+   },
+   "cam": "drone",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "shade"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 1,
+   "cue": "South Dakota",
+   "set": "pineValley",
+   "setProps": {
+    "mood": "summer"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "C",
+     "expr": "determined",
+     "do": "walk",
+     "to": "A",
+     "hold": "stick"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "steps"
+   ]
+  },
+  {
+   "line": 2,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "summer"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "idle",
+     "hold": "stick"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 2,
+   "cue": "mother bear",
+   "set": "pineValley",
+   "setProps": {
+    "mood": "summer"
+   },
+   "cam": "low",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "happy",
+     "then": {
+      "at": 0.4,
+      "expr": "shocked",
+      "pose": "armsUp"
+     }
+    }
+   ],
+   "crowd": false,
+   "props": [
+    {
+     "kind": "bear",
+     "spot": "X"
+    }
+   ],
+   "sfx": [
+    "gasp"
+   ]
+  },
+  {
+   "line": 3,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "summer"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "fitz",
+     "spot": "B",
+     "expr": "angry",
+     "pose": "point"
+    },
+    {
+     "who": "boy",
+     "spot": "C",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "boom"
+   ]
+  },
+  {
+   "line": 3,
+   "cue": "too broken",
+   "set": "pineValley",
+   "setProps": {
+    "mood": "summer"
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "dazed",
+     "do": "lie"
+    }
+   ],
+   "crowd": false,
+   "focus": "glass"
+  },
+  {
+   "line": 4,
+   "set": "shelter",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "captain",
+     "spot": "B",
+     "expr": "neutral",
+     "pose": "give",
+     "face": "fitz"
+    },
+    {
+     "who": "fitz",
+     "spot": "C",
+     "expr": "smug",
+     "face": "captain"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 4,
+   "cue": "John Fitzgerald",
+   "set": "shelter",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "cam": "ots",
+   "actors": [
+    {
+     "who": "boy",
+     "spot": "C",
+     "expr": "worried"
+    },
+    {
+     "who": "fitz",
+     "spot": "B",
+     "expr": "smug"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 5,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "summer"
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "fitz",
+     "spot": "B",
+     "expr": "sideeye",
+     "pose": "shrug"
+    },
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "dazed",
+     "do": "lie"
+    }
+   ],
+   "crowd": false,
+   "focus": "fitz"
+  },
+  {
+   "line": 6,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "summer"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "fitz",
+     "spot": "B",
+     "expr": "sneaky",
+     "pose": "grab",
+     "hold": "axe"
+    },
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "dazed",
+     "do": "lie"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 6,
+   "cue": "tell everyone",
+   "set": "pineValley",
+   "setProps": {
+    "mood": "summer"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "fitz",
+     "spot": "A",
+     "expr": "sneaky",
+     "do": "run",
+     "to": "D",
+     "hold": "axe"
+    },
+    {
+     "who": "boy",
+     "spot": "C",
+     "expr": "worried",
+     "do": "run",
+     "to": "B"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "steps"
+   ]
+  },
+  {
+   "line": 7,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "cam": "push",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "dazed",
+     "do": "lie",
+     "then": {
+      "at": 0.6,
+      "expr": "shocked"
+     }
+    }
+   ],
+   "crowd": false,
+   "focus": "glass"
+  },
+  {
+   "line": 7,
+   "cue": "Alone",
+   "set": "pineValley",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 8,
+   "set": "shelter",
+   "setProps": {
+    "kind": "cave",
+    "night": true
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "determined",
+     "do": "sit",
+     "hold": "stick"
+    }
+   ],
+   "crowd": false,
+   "focus": "glass"
+  },
+  {
+   "line": 8,
+   "cue": "bear hide",
+   "set": "shelter",
+   "setProps": {
+    "kind": "cave",
+    "night": true
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "hug"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 8,
+   "cue": "starts crawling",
+   "set": "pineValley",
+   "setProps": {
+    "mood": "autumn"
+   },
+   "cam": "low",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "D",
+     "expr": "determined",
+     "do": "crawl",
+     "to": "A"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 9,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "autumn"
+   },
+   "cam": "high",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "C",
+     "expr": "worried",
+     "do": "crawl",
+     "to": "B"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 10,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "autumn"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "happy",
+     "do": "sit",
+     "hold": "flower"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 10,
+   "cue": "builds a raft",
+   "set": "pineValley",
+   "setProps": {
+    "mood": "autumn"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "determined",
+     "do": "sit",
+     "pose": "row",
+     "hold": "paddle"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "waves"
+   ]
+  },
+  {
+   "line": 11,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "C",
+     "expr": "dazed",
+     "do": "walk",
+     "to": "A",
+     "hold": "stick"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "steps"
+   ]
+  },
+  {
+   "line": 11,
+   "cue": "Fort Kiowa",
+   "set": "pineValley",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "push",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "cheer"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 12,
+   "set": "shelter",
+   "setProps": {
+    "kind": "tent"
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "angry",
+     "pose": "pointFwd",
+     "hold": "torch"
+    }
+   ],
+   "crowd": false,
+   "focus": "glass"
+  },
+  {
+   "line": 13,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "C",
+     "expr": "determined",
+     "do": "walk",
+     "to": "A"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 13,
+   "cue": "forgives him",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "boy",
+     "spot": "B",
+     "expr": "worried",
+     "pose": "hug",
+     "face": "glass"
+    },
+    {
+     "who": "glass",
+     "spot": "C",
+     "expr": "neutral",
+     "pose": "hug",
+     "face": "boy",
+     "then": {
+      "at": 0.5,
+      "expr": "happy",
+      "pose": "handshake"
+     }
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 14,
+   "set": "warTent",
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "fitz",
+     "spot": "B",
+     "expr": "smug",
+     "pose": "hips"
+    },
+    {
+     "who": "captain",
+     "spot": "C",
+     "expr": "neutral",
+     "face": "glass"
+    },
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "angry",
+     "face": "fitz"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 14,
+   "cue": "means the noose",
+   "set": "warTent",
+   "cam": "close",
+   "actors": [
+    {
+     "who": "fitz",
+     "spot": "B",
+     "expr": "worried"
+    }
+   ],
+   "crowd": false,
+   "focus": "fitz"
+  },
+  {
+   "line": 15,
+   "set": "pineValley",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "cam": "push",
+   "actors": [
+    {
+     "who": "glass",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "present",
+     "hold": "stick"
+    }
+   ],
+   "crowd": false,
+   "focus": "glass"
+  }
+ ]
+}
