@@ -1,0 +1,884 @@
+{
+ "slug": "2026-12-14-mawson-antarctic-trek",
+ "mood": "survival",
+ "meta": {
+  "title": "His Partner Fell Into the Ice… He Walked Back Alone ❄️",
+  "description": "On 14 December 1912, deep in East Antarctica, Belgrave Ninnis fell into a hidden crevasse along with his dog team and the sledge that carried most of the food, the tent and the shovels. Douglas Mawson and Xavier Mertz were left with only about a week and a half of food, hundreds of miles from their base at Cape Denison.\n\nThey turned back at once through brutal weather. Mertz grew weaker and died on 8 January 1913, leaving Mawson alone with more than a hundred miles still to go. He cut his sledge in half to lighten it and kept walking.\n\nOn 17 January he fell into a crevasse and hung about 14 feet down on his harness rope. He hauled himself out hand over hand, and that night built a rope ladder in case it happened again.\n\nOn 1 February he reached the ice cave called Aladdin's Cave and found food, including three oranges and a pineapple: the relief ship Aurora had arrived. A week of blizzards pinned him there. When he finally reached the hut on 8 February, the Aurora had left only a few hours earlier. But six men had stayed behind to search for him, and they spent another winter together before the ship returned.\n\nCould you have kept walking alone?",
+  "hashtags": [
+   "#shorts",
+   "#history",
+   "#survival",
+   "#truestory",
+   "#antarctica"
+  ],
+  "tags": [
+   "douglas mawson",
+   "mawson antarctica",
+   "xavier mertz",
+   "belgrave ninnis",
+   "far eastern party",
+   "australasian antarctic expedition",
+   "antarctic survival",
+   "true survival story",
+   "crevasse fall",
+   "aurora ship",
+   "survival shorts",
+   "animated story",
+   "on this day december 14",
+   "polar exploration"
+  ],
+  "sources": [
+   "https://mawsonshuts.antarctica.gov.au/cape-denison/mawsons-fatal-journey/catastrophe/",
+   "https://mawsonshuts.antarctica.gov.au/cape-denison/mawsons-fatal-journey/last-gasp/",
+   "https://www.smithsonianmag.com/legacy_blog/the-most-terrible-polar-exploration-ever-douglas-mawsons-antarctic-journey/",
+   "https://en.wikipedia.org/wiki/Far_Eastern_Party",
+   "https://www.antarctica.gov.au/about-antarctica/history/people/douglas-mawson/"
+  ],
+  "dramatized": "Both quoted lines (Mertz's and Mawson's) are invented. The 'about 300 miles' to base at the time of the accident and 'a hundred miles' left after Mertz died are approximate figures from secondary sources. Mertz's cause of death is debated (Mawson blamed exposure and fever; modern researchers suggest vitamin A poisoning from eating husky liver) so the script just says he grew weaker. The party ate their remaining dogs, which is left out on purpose (advertiser rules), as are Mawson's injuries. They had no tent after the accident and improvised a shelter from a spare tent cover; the tent shots, the ice-cave set for the crevasse and for Aladdin's Cave, and the captain on the ship's deck are illustrative stagings. The rope ladder was built the night after the fall, not immediately. The hut is shown as open snow; there is no dog or sledge model, so the dog teams and sledges are not shown.",
+  "trend": "Today (14 December) is the 114th anniversary of the crevasse accident that began Mawson's solo trek; queue pick, one of the most famous polar survival stories."
+ },
+ "voices": {
+  "nf": [
+   "am_michael",
+   1.17
+  ],
+  "mertz": [
+   "am_eric",
+   1.02
+  ],
+  "mawson": [
+   "bm_george",
+   1.0
+  ]
+ },
+ "say": {
+  "Mertz": "Merts",
+  "Mawson": "Maw-son"
+ },
+ "cast": {
+  "mawson": {
+   "robe": "#E8782A",
+   "robeDark": "#B85A1A",
+   "hat": "beanie",
+   "hatColor": "#2E4A8A",
+   "hair": "short",
+   "hairColor": "#4A3020",
+   "beard": "full",
+   "facial": "#4A3020",
+   "pack": "#3E6A9A",
+   "goggles": true,
+   "scarf": "#C8282E",
+   "frost": true
+  },
+  "mertz": {
+   "robe": "#3E6A9A",
+   "robeDark": "#284A6E",
+   "hat": "cap",
+   "hatColor": "#C8A040",
+   "hair": "short",
+   "hairColor": "#2A1C10",
+   "stache": "thin",
+   "facial": "#2A1C10",
+   "pack": "#8A5A30",
+   "scarf": "#2E7A4A",
+   "goggles": true
+  },
+  "ninnis": {
+   "robe": "#2E7A4A",
+   "robeDark": "#1E5432",
+   "hat": "leather",
+   "hatColor": "#5E3C1E",
+   "hair": "short",
+   "hairColor": "#B8823E",
+   "pack": "#C8282E"
+  },
+  "bage": {
+   "robe": "#8A1A24",
+   "robeDark": "#5A1018",
+   "hat": "kerchief",
+   "hatColor": "#E8D8A0",
+   "hair": "short",
+   "hairColor": "#1E1410",
+   "stache": "bushy",
+   "facial": "#1E1410",
+   "plaid": "#5A1018"
+  },
+  "madigan": {
+   "robe": "#5A3A8A",
+   "robeDark": "#3A2460",
+   "hat": "bandana",
+   "hatColor": "#E8B830",
+   "hair": "short",
+   "hairColor": "#8A5A30",
+   "beard": "goatee",
+   "facial": "#8A5A30"
+  },
+  "captain": {
+   "robe": "#2A3460",
+   "robeDark": "#1A2040",
+   "hat": "tricorn",
+   "hatColor": "#1A1A22",
+   "buttons": true,
+   "belt": "#E8D8A0",
+   "beard": "full",
+   "facial": "#6A6A6A",
+   "hair": "short",
+   "hairColor": "#8A8A8A"
+  }
+ },
+ "lines": [
+  {
+   "v": "nf",
+   "text": "What if your teammate, your tent and most of your food vanished into one crack in the ice?",
+   "beat": "hook"
+  },
+  {
+   "v": "nf",
+   "text": "You see, this is Antarctica, and base camp is about 300 miles away.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "It is 1912. Douglas Mawson and Xavier Mertz stare into the crevasse. Their friend is gone.",
+   "beat": "calm"
+  },
+  {
+   "v": "mertz",
+   "text": "So... what do we eat now?",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "About ten days of food left. And no tent.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "They turn back into the blizzards.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "Then, in January, Mertz grows weak and dies.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "Now Mawson is alone, still a hundred miles from base.",
+   "beat": "silence"
+  },
+  {
+   "v": "nf",
+   "text": "He cuts his sledge in half and keeps walking.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "Then the snow gives way. He drops into a crevasse, dangling on his rope.",
+   "beat": "hit"
+  },
+  {
+   "v": "mawson",
+   "text": "Not today.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "He climbs out hand over hand, then ties a rope ladder for next time.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "In February he finds an ice cave with three oranges and a pineapple. The ship is here!",
+   "beat": "triumph"
+  },
+  {
+   "v": "nf",
+   "text": "He staggers to the hut and sees the ship sailing away. Hours too late.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "But here's the thing: six men stayed behind, just in case he was alive.",
+   "beat": "twist"
+  }
+ ],
+ "shots": [
+  {
+   "line": 0,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "ninnis",
+     "spot": "C",
+     "expr": "shocked",
+     "pose": "armsUp"
+    },
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "reach"
+    }
+   ],
+   "crowd": false,
+   "fx": "shake",
+   "sfx": [
+    "crack"
+   ]
+  },
+  {
+   "line": 0,
+   "cue": "crack in",
+   "set": "shelter",
+   "setProps": {
+    "kind": "ice"
+   },
+   "cam": "low",
+   "actors": [
+    {
+     "who": "ninnis",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "armsUp"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "thud"
+   ]
+  },
+  {
+   "line": 1,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "drone",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 1,
+   "cue": "base camp",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "C",
+     "expr": "determined",
+     "do": "walk",
+     "to": "A"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 2,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "shade"
+    },
+    {
+     "who": "mertz",
+     "spot": "B",
+     "expr": "worried",
+     "pose": "hug",
+     "face": "mawson"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 2,
+   "cue": "friend is gone",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "mertz",
+     "spot": "B",
+     "expr": "dazed"
+    }
+   ],
+   "crowd": false,
+   "focus": "mertz"
+  },
+  {
+   "line": 3,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "mertz",
+     "spot": "B",
+     "expr": "worried",
+     "pose": "shrug",
+     "face": "mawson"
+    },
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "sideeye"
+    }
+   ],
+   "crowd": false,
+   "focus": "mertz"
+  },
+  {
+   "line": 4,
+   "set": "shelter",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "worried",
+     "do": "sit",
+     "hold": "canteen"
+    },
+    {
+     "who": "mertz",
+     "spot": "B",
+     "expr": "worried",
+     "do": "sit",
+     "pose": "hug"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 4,
+   "cue": "no tent",
+   "set": "shelter",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "think"
+    }
+   ],
+   "crowd": false,
+   "focus": "mawson",
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 5,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "C",
+     "expr": "determined",
+     "do": "walk",
+     "to": "A",
+     "hold": "rope"
+    },
+    {
+     "who": "mertz",
+     "spot": "D",
+     "expr": "worried",
+     "do": "walk",
+     "to": "B"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "steps",
+    "wind"
+   ]
+  },
+  {
+   "line": 5,
+   "cue": "the blizzards",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "storm"
+   },
+   "cam": "low",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "pointFwd"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 6,
+   "set": "shelter",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mertz",
+     "spot": "B",
+     "expr": "dazed",
+     "do": "lie"
+    },
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "worried",
+     "do": "sit",
+     "face": "mertz"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 6,
+   "cue": "dies",
+   "set": "shelter",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ],
+   "crowd": false,
+   "focus": "mawson",
+   "sfx": [
+    "sigh"
+   ]
+  },
+  {
+   "line": 7,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 7,
+   "cue": "hundred miles",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "cam": "push",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "determined"
+    }
+   ],
+   "crowd": false,
+   "focus": "mawson"
+  },
+  {
+   "line": 8,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "grab",
+     "hold": "knife"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "scratch"
+   ]
+  },
+  {
+   "line": 8,
+   "cue": "keeps walking",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "C",
+     "expr": "determined",
+     "do": "walk",
+     "to": "A",
+     "hold": "rope"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "steps"
+   ]
+  },
+  {
+   "line": 9,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "happy",
+     "then": {
+      "at": 0.4,
+      "expr": "shocked",
+      "pose": "armsUp"
+     }
+    }
+   ],
+   "crowd": false,
+   "fx": "shake",
+   "sfx": [
+    "crack"
+   ]
+  },
+  {
+   "line": 9,
+   "cue": "dangling",
+   "set": "shelter",
+   "setProps": {
+    "kind": "ice"
+   },
+   "cam": "low",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "reach",
+     "hold": "rope"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "heartbeat"
+   ]
+  },
+  {
+   "line": 10,
+   "set": "shelter",
+   "setProps": {
+    "kind": "ice"
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "reach",
+     "hold": "rope"
+    }
+   ],
+   "crowd": false,
+   "focus": "mawson"
+  },
+  {
+   "line": 11,
+   "set": "shelter",
+   "setProps": {
+    "kind": "ice"
+   },
+   "cam": "push",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "pointUp",
+     "hold": "rope"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "climb"
+   ]
+  },
+  {
+   "line": 11,
+   "cue": "rope ladder",
+   "set": "shelter",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "determined",
+     "do": "sit",
+     "hold": "rope"
+    }
+   ],
+   "crowd": false,
+   "focus": "mawson"
+  },
+  {
+   "line": 12,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "C",
+     "expr": "dazed",
+     "do": "walk",
+     "to": "A"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "steps"
+   ]
+  },
+  {
+   "line": 12,
+   "cue": "three oranges",
+   "set": "shelter",
+   "setProps": {
+    "kind": "ice"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "present",
+     "hold": "apple"
+    }
+   ],
+   "crowd": false
+  },
+  {
+   "line": 12,
+   "cue": "ship is here",
+   "set": "shelter",
+   "setProps": {
+    "kind": "ice"
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "cheer"
+    }
+   ],
+   "crowd": false,
+   "focus": "mawson"
+  },
+  {
+   "line": 13,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "C",
+     "expr": "dazed",
+     "do": "walk",
+     "to": "A",
+     "hold": "stick"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "steps"
+   ]
+  },
+  {
+   "line": 13,
+   "cue": "sailing away",
+   "set": "shipDeck",
+   "setProps": {
+    "time": "day"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "captain",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "shade"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "waves",
+    "gull"
+   ]
+  },
+  {
+   "line": 13,
+   "cue": "Hours too late",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "close",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "facepalm"
+    }
+   ],
+   "crowd": false,
+   "focus": "mawson"
+  },
+  {
+   "line": 14,
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "bage",
+     "spot": "B",
+     "expr": "shocked",
+     "do": "run",
+     "to": "C"
+    },
+    {
+     "who": "madigan",
+     "spot": "D",
+     "expr": "happy",
+     "do": "run",
+     "to": "F"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "steps"
+   ]
+  },
+  {
+   "line": 14,
+   "cue": "alive",
+   "set": "snowPass",
+   "setProps": {
+    "mood": "clear"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "mawson",
+     "spot": "A",
+     "expr": "dazed",
+     "then": {
+      "at": 0.4,
+      "expr": "happy",
+      "pose": "cheer"
+     }
+    },
+    {
+     "who": "bage",
+     "spot": "C",
+     "expr": "happy",
+     "pose": "wave",
+     "face": "mawson"
+    },
+    {
+     "who": "madigan",
+     "spot": "B",
+     "expr": "grin",
+     "pose": "cheer"
+    }
+   ],
+   "crowd": false,
+   "sfx": [
+    "cheer"
+   ]
+  }
+ ]
+}

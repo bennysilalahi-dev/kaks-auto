@@ -7,7 +7,6 @@ Benny can edit this list any time.
 
 | date | story | hook / twist | why now | presets | mood |
 |---|---|---|---|---|---|
-| 2026-12-14 | Douglas Mawson's Antarctic trek (crevasse on 14 Dec 1912) | lost his partners and most food, crawled back alone, missed his ship by hours | 114th anniversary today | snowPass (storm), oceanBoat (icebergs) | survival |
 | 2026-12-15 | Poon Lim, 133 days alone on a raft (1942-43) | caught fish with a nail hook; "I hope no one will ever have to break that record" | evergreen | oceanBoat | survival |
 | 2026-12-16 | Alexander Selkirk, the real Robinson Crusoe (1704-09) | he asked to be left on the island; his ship then sank | evergreen | castaway, shipDeck | survival |
 | 2026-12-17 | Yossi Ghinsberg lost in the Bolivian Amazon (1981) | 3 weeks alone; his friend found him by searching the river | evergreen (film Jungle) | jungle | survival |
