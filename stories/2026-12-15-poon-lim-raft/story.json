@@ -1,0 +1,795 @@
+{
+ "slug": "2026-12-15-poon-lim-raft",
+ "mood": "survival",
+ "meta": {
+  "title": "133 Days Alone on a Raft… and He Could Barely Swim 🌊",
+  "description": "On 23 November 1942, the British cargo ship SS Benlomond was torpedoed by a German U-boat in the Atlantic, hundreds of miles off Brazil. She sank in about two minutes. Of the crew, only one man survived: the 24-year-old Chinese steward Poon Lim.\n\nAfter about two hours in the water he reached an eight-foot wooden life raft stocked with water, hardtack, chocolate and a few flares. He rationed it carefully, but after about 55 days the food was gone, and the water ran out soon after. He collected rain in the canvas cover of his life jacket.\n\nA passing freighter saw him and sailed on. US patrol planes spotted him, but a storm carried him away again. So he pulled a nail from the raft, bent it into a fish hook, used rope fibres as a line, and caught fish, seabirds and even a small shark.\n\nOn 5 April 1943, when the sea had turned lighter near the coast, three Brazilian fishermen pulled him aboard near the mouth of the Amazon. After 133 days he had lost about 20 pounds, but he was alive. King George VI awarded him the British Empire Medal. Told nobody had survived longer alone on a raft, he said: \"I hope no one will ever have to break that record.\"\n\nWhat would you have done first on that raft?",
+  "hashtags": [
+   "#shorts",
+   "#history",
+   "#survival",
+   "#truestory",
+   "#lostatsea"
+  ],
+  "tags": [
+   "poon lim",
+   "poon lim 133 days",
+   "lost at sea",
+   "ss benlomond",
+   "raft survival",
+   "true survival story",
+   "survived at sea",
+   "world war 2 survival",
+   "castaway true story",
+   "adrift at sea",
+   "survival shorts",
+   "animated story",
+   "longest time adrift",
+   "atlantic ocean survival"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Poon_Lim",
+   "https://www.todayifoundout.com/?p=38039",
+   "https://www.guinnessworldrecords.com/world-records/longest-time-adrift-at-sea-alone",
+   "https://en.wikipedia.org/wiki/SS_Benlomond_(1922)",
+   "https://www.warhistoryonline.com/world-war-ii/poon-lim-survived-133-days-lost-at-sea.html"
+  ],
+  "dramatized": "Much of the detail comes from Poon Lim's own later account, and sources differ on small points: the hook is described as made from a raft nail in some accounts and from the flashlight spring or biscuit-tin metal in others; the raft is called eight feet long or eight feet square. 'Could barely swim' rests on his own account. Both of his quoted lines are invented; his real reply about the record was 'I hope no one will ever have to break that record', paraphrased in the script. Whether the freighter crew ignored him because he was Chinese is his own belief and is left out. The U-boat crew that also passed him is left out. How he killed the shark and drank blood is left out on purpose (advertiser rules). The raft is shown as the lifeboat set, and the freighter as a sailing-ship deck; both are illustrative stagings. 'Record' refers to the 1943 claim; Guinness lists it for a solo raft survivor, though later castaways such as José Alvarenga drifted longer in a boat.",
+  "trend": "Queue pick for today: one of the most-shared 'lost at sea' survival stories online, and it falls in the weeks between the Benlomond sinking anniversary (23 November) and the holiday season of survival-story viewing."
+ },
+ "voices": {
+  "nf": [
+   "am_michael",
+   1.17
+  ],
+  "poon": [
+   "am_puck",
+   1.04
+  ]
+ },
+ "say": {
+  "Benlomond": "Ben-loh-mond"
+ },
+ "cast": {
+  "poon": {
+   "robe": "#F2EEE2",
+   "robeDark": "#C8C2B0",
+   "hat": "cap",
+   "hatColor": "#2E4A8A",
+   "hair": "short",
+   "hairColor": "#1A1410",
+   "skin": "#F0D2A8",
+   "scarf": "#C8282E",
+   "belt": "#5E3C1E",
+   "buttons": true
+  },
+  "sailor": {
+   "robe": "#2A3460",
+   "robeDark": "#1A2040",
+   "hat": "kerchief",
+   "hatColor": "#E8D8A0",
+   "hair": "short",
+   "hairColor": "#6A4A2A",
+   "beard": "full",
+   "facial": "#6A4A2A",
+   "stripes": true
+  },
+  "fisher": {
+   "robe": "#E8B830",
+   "robeDark": "#B88A18",
+   "hat": "wrap",
+   "hatColor": "#C8282E",
+   "hair": "short",
+   "hairColor": "#1E1410",
+   "skin": "#A86E44",
+   "stache": "bushy",
+   "facial": "#1E1410"
+  },
+  "fisher2": {
+   "robe": "#2E7A4A",
+   "robeDark": "#1E5432",
+   "hat": "bandana",
+   "hatColor": "#3E6A9A",
+   "hair": "short",
+   "hairColor": "#1E1410",
+   "skin": "#8A5A34"
+  }
+ },
+ "lines": [
+  {
+   "v": "nf",
+   "text": "What if your ship sank in two minutes, and you were the only one left alive?",
+   "beat": "hook"
+  },
+  {
+   "v": "nf",
+   "text": "You see, a torpedo just hit the Benlomond, far out in the Atlantic.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "It is 1942. Steward Poon Lim floats for two hours, then finds a tiny wooden raft.",
+   "beat": "calm"
+  },
+  {
+   "v": "poon",
+   "text": "Well. At least it's quiet.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "He has food for about 55 days. After that, nothing.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "Then a ship passes close. The crew sees him, and sails away.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "Patrol planes spot him too. Then a storm hides him again.",
+   "beat": "silence"
+  },
+  {
+   "v": "nf",
+   "text": "So Poon gets clever. He pulls a nail from the raft and bends it into a hook.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "He catches rain in his life jacket, then fish, then birds, then even a shark.",
+   "beat": "action"
+  },
+  {
+   "v": "poon",
+   "text": "Dinner is served!",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "Weeks become months. A hundred days. Then more.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "Finally the water turns lighter. Land is close! Brazilian fishermen pull him aboard.",
+   "beat": "triumph"
+  },
+  {
+   "v": "nf",
+   "text": "Day 133. Twenty pounds lighter, but alive. Told it's a record, he says:",
+   "beat": "warm"
+  },
+  {
+   "v": "poon",
+   "text": "Nobody should ever have to break it.",
+   "beat": "warm"
+  },
+  {
+   "v": "nf",
+   "text": "But here's the thing: Poon Lim could barely swim.",
+   "beat": "twist"
+  }
+ ],
+ "shots": [
+  {
+   "line": 0,
+   "set": "shipDeck",
+   "setProps": {
+    "time": "night"
+   },
+   "cam": "medium",
+   "crowd": false,
+   "fx": "shake",
+   "sfx": [
+    "boom"
+   ],
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "armsUp"
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "cue": "only one",
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "night"
+   },
+   "cam": "push",
+   "focus": "poon",
+   "sfx": [
+    "waves"
+   ],
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "set": "shipDeck",
+   "setProps": {
+    "time": "night"
+   },
+   "cam": "low",
+   "crowd": false,
+   "sfx": [
+    "splash"
+   ],
+   "actors": [
+    {
+     "who": "sailor",
+     "spot": "B",
+     "expr": "shout",
+     "pose": "pointFwd"
+    },
+    {
+     "who": "poon",
+     "spot": "A",
+     "expr": "shocked",
+     "do": "run",
+     "to": "D"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "cue": "far out",
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "atlantic"
+   },
+   "cam": "drone",
+   "sfx": [
+    "wind"
+   ],
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "dazed"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "dawn"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "dazed",
+     "pose": "shade"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "cue": "wooden raft",
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "dawn"
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "B",
+     "do": "sit",
+     "expr": "happy",
+     "pose": "reach"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "dawn"
+   },
+   "cam": "close",
+   "focus": "poon",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "sideeye",
+     "pose": "shrug"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "aegean"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "neutral",
+     "hold": "canteen",
+     "pose": "drink"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "atlantic"
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "wave",
+     "hold": "flare"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "cue": "The crew",
+   "set": "shipDeck",
+   "setProps": {
+    "time": "day"
+   },
+   "cam": "medium",
+   "crowd": false,
+   "sfx": [
+    "waves"
+   ],
+   "actors": [
+    {
+     "who": "sailor",
+     "spot": "A",
+     "expr": "sideeye",
+     "pose": "shade",
+     "hold": "binoculars"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "cue": "sails away",
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "atlantic"
+   },
+   "cam": "close",
+   "focus": "poon",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "shocked",
+     "pose": "facepalm"
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "atlantic"
+   },
+   "cam": "low",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "pointUp"
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "cue": "a storm",
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "night"
+   },
+   "cam": "medium",
+   "fx": "shake",
+   "sfx": [
+    "rain",
+    "crack"
+   ],
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "dawn"
+   },
+   "cam": "close",
+   "focus": "poon",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "determined",
+     "pose": "think"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "cue": "pulls a nail",
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "dawn"
+   },
+   "cam": "push",
+   "sfx": [
+    "creak"
+   ],
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "determined",
+     "pose": "grab",
+     "hold": "knife"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "cue": "a hook",
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "dawn"
+   },
+   "cam": "close",
+   "focus": "poon",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "grin",
+     "pose": "present",
+     "hold": "rope"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "night"
+   },
+   "cam": "medium",
+   "sfx": [
+    "rain"
+   ],
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "happy",
+     "pose": "drink"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "cue": "then fish",
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "aegean"
+   },
+   "cam": "medium",
+   "sfx": [
+    "splash"
+   ],
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "cheer",
+     "hold": "fish"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "cue": "even a shark",
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "aegean"
+   },
+   "cam": "low",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "armsUp",
+     "hold": "rope",
+     "then": {
+      "at": 0.5,
+      "expr": "determined",
+      "pose": "grab"
+     }
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "dawn"
+   },
+   "cam": "close",
+   "focus": "poon",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "grin",
+     "pose": "present",
+     "hold": "fish"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "night"
+   },
+   "cam": "wide",
+   "sfx": [
+    "waves"
+   ],
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "lie",
+     "expr": "dazed"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "cue": "A hundred days",
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "aegean"
+   },
+   "cam": "push",
+   "focus": "poon",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "sit",
+     "expr": "dazed",
+     "pose": "hug"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "aegean"
+   },
+   "cam": "medium",
+   "sfx": [
+    "gull"
+   ],
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "shade"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "cue": "Land is close",
+   "set": "castaway",
+   "setProps": {
+    "mood": "tropic",
+    "wreck": false
+   },
+   "cam": "wide",
+   "actors": [
+    {
+     "who": "fisher",
+     "spot": "B",
+     "expr": "shocked",
+     "pose": "point",
+     "hold": "paddle"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "cue": "Brazilian fishermen",
+   "set": "oceanBoat",
+   "setProps": {
+    "mood": "aegean"
+   },
+   "cam": "medium",
+   "sfx": [
+    "cheer"
+   ],
+   "actors": [
+    {
+     "who": "fisher",
+     "spot": "B",
+     "expr": "happy",
+     "pose": "reach",
+     "face": "poon"
+    },
+    {
+     "who": "fisher2",
+     "spot": "C",
+     "expr": "grin",
+     "pose": "wave",
+     "hold": "paddle"
+    },
+    {
+     "who": "poon",
+     "spot": "A",
+     "do": "lie",
+     "expr": "dazed"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "set": "castaway",
+   "setProps": {
+    "mood": "sunset",
+    "wreck": false
+   },
+   "cam": "medium",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "hug"
+    },
+    {
+     "who": "fisher",
+     "spot": "B",
+     "expr": "happy",
+     "pose": "give",
+     "hold": "canteen",
+     "face": "poon"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "cue": "Told it's",
+   "set": "castaway",
+   "setProps": {
+    "mood": "sunset",
+    "wreck": false
+   },
+   "cam": "ots",
+   "focus": "poon",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "expr": "shocked"
+    },
+    {
+     "who": "fisher2",
+     "spot": "C",
+     "expr": "grin",
+     "pose": "cheer"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "set": "castaway",
+   "setProps": {
+    "mood": "sunset",
+    "wreck": false
+   },
+   "cam": "close",
+   "focus": "poon",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "expr": "neutral",
+     "pose": "heart"
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "set": "castaway",
+   "setProps": {
+    "mood": "sunset",
+    "wreck": false
+   },
+   "cam": "medium",
+   "flashback": true,
+   "sfx": [
+    "splash"
+   ],
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "armsUp"
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "cue": "barely swim",
+   "set": "castaway",
+   "setProps": {
+    "mood": "sunset",
+    "wreck": false
+   },
+   "cam": "close",
+   "focus": "poon",
+   "actors": [
+    {
+     "who": "poon",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "shrug"
+    }
+   ]
+  }
+ ]
+}
