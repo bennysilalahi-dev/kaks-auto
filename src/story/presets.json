@@ -895,12 +895,12 @@
  },
  "oceanBoat": {
   "era": "survival / sea",
-  "desc": "A small open lifeboat adrift on the ocean. setProps.mood: atlantic (day, default) | night | dawn | aegean (calm, sunny); icebergs: true. Spots are inside the boat (use do: sit for rowing/waiting).",
+  "desc": "A small open lifeboat floating on the ocean swell (it rides the waves; no water inside). setProps.mood: atlantic (day, default) | night | dawn | aegean (calm, sunny); icebergs: true. Spots are inside the boat on the floor boards (use do: sit for rowing/waiting).",
   "look": "fog",
   "xform": {
    "p": [
     0,
-    -0.3,
+    -0.2,
     0
    ],
    "ry": -0.2
@@ -909,22 +909,22 @@
   "spots": {
    "A": [
     0.4,
-    0.05,
+    0.26,
     0.25
    ],
    "B": [
     -0.9,
-    0.05,
+    0.26,
     -0.35
    ],
    "C": [
     1.7,
-    0.05,
+    0.26,
     -0.4
    ],
    "D": [
     -2.2,
-    0.05,
+    0.26,
     0.3
    ]
   }

@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { Lights, rng, useCanvasTexture, V3 } from "../three/common";
-import { Ocean, Sky } from "../three/sea";
+import { Ocean, Sky, type SeaHole } from "../three/sea";
 import { Beam, GlossFloor, useMarble, usePanels, useRepeat } from "../mail/look";
 import { Box } from "../mail/props";
 import { Chandelier } from "../eiffel/sets";
@@ -39,14 +39,14 @@ export const Stars: React.FC<{ count?: number; r?: number }> = ({ count = 900, r
 
 export type Mood = "night" | "atlantic" | "dawn" | "aegean";
 /** Sky, light and water for each part of the story. */
-export const SeaMood: React.FC<{ mood: Mood; shadowAt?: V3; shadowSize?: number; rough?: number; k?: number }> = ({ mood, shadowAt, shadowSize = 40, rough, k = 1 }) => {
+export const SeaMood: React.FC<{ mood: Mood; shadowAt?: V3; shadowSize?: number; rough?: number; k?: number; hole?: SeaHole }> = ({ mood, shadowAt, shadowSize = 40, rough, k = 1, hole }) => {
   if (mood === "night")
     return (
       <>
         <Lights bg="#05070F" fog={["#0A0E1A", 80, 700]} sun={1.2} keyPos={[-30, 40, -20]} keyColor="#9FB4FF" hemi={0.55} sky="#3A4A7A" ground="#05060A" shadowAt={shadowAt} shadowSize={shadowSize} />
         <Sky top="#03050C" horizon="#101830" radius={800} clouds={0.05} cloudColor="#1A2238" />
         <Stars />
-        <Ocean deep="#03060C" crest="#1A2840" foam="#C8D4E8" rough={rough ?? 0.15} size={420} seg={200} gloss={0.95} speed={0.5} />
+        <Ocean hole={hole} deep="#03060C" crest="#1A2840" foam="#C8D4E8" rough={rough ?? 0.15} size={420} seg={200} gloss={0.95} speed={0.5} />
       </>
     );
   if (mood === "dawn")
@@ -54,7 +54,7 @@ export const SeaMood: React.FC<{ mood: Mood; shadowAt?: V3; shadowSize?: number;
       <>
         <Lights bg="#F0A88A" fog={["#E8B0A0", 90, 600]} sun={2.4} keyPos={[-40, 8, -60]} keyColor="#FFB890" hemi={0.85} sky="#C8B8FF" ground="#3A3048" shadowAt={shadowAt} shadowSize={shadowSize} />
         <Sky top="#5A6AA8" horizon="#FFC0A0" glow="#FFE0C0" glowX={0.42} radius={800} clouds={0.4} cloudColor="#F8C0B0" />
-        <Ocean deep="#2A3050" crest="#7A6A90" foam="#FFE8E0" rough={rough ?? 0.35} size={420} seg={200} gloss={0.9} />
+        <Ocean hole={hole} deep="#2A3050" crest="#7A6A90" foam="#FFE8E0" rough={rough ?? 0.35} size={420} seg={200} gloss={0.9} />
       </>
     );
   if (mood === "aegean")
@@ -62,7 +62,7 @@ export const SeaMood: React.FC<{ mood: Mood; shadowAt?: V3; shadowSize?: number;
       <>
         <Lights bg="#BFE0F4" fog={["#C8E2F2", 120, 800]} sun={3.2 * k} keyPos={[30, 50, 30]} keyColor="#FFF4E0" hemi={1.0 * k} sky="#BFE0FF" ground="#2A6A7A" shadowAt={shadowAt} shadowSize={shadowSize} />
         <Sky top="#2A70C8" horizon="#D0ECF8" glow="#FFFBEA" glowX={0.6} radius={800} clouds={0.25} cloudColor="#FFFFFF" />
-        <Ocean deep="#0B3A56" crest="#2A7A92" foam="#F2F8FA" rough={rough ?? 0.6} size={420} seg={240} gloss={0.9} />
+        <Ocean hole={hole} deep="#0B3A56" crest="#2A7A92" foam="#F2F8FA" rough={rough ?? 0.6} size={420} seg={240} gloss={0.9} />
         <Islands />
       </>
     );
@@ -70,7 +70,7 @@ export const SeaMood: React.FC<{ mood: Mood; shadowAt?: V3; shadowSize?: number;
     <>
       <Lights bg="#BFD4E8" fog={["#C4D4E4", 110, 700]} sun={3.0} keyPos={[30, 40, 40]} keyColor="#FFF0D8" hemi={0.95} sky="#BFD4FF" ground="#2A3A4A" shadowAt={shadowAt} shadowSize={shadowSize} />
       <Sky top="#4A7AB8" horizon="#D4E2EE" glow="#FFFBEA" glowX={0.55} radius={800} clouds={0.55} cloudColor="#FFFFFF" />
-      <Ocean deep="#0E2A40" crest="#2E5A72" foam="#EEF4F8" rough={rough ?? 0.75} size={420} seg={240} gloss={0.88} />
+      <Ocean hole={hole} deep="#0E2A40" crest="#2E5A72" foam="#EEF4F8" rough={rough ?? 0.75} size={420} seg={240} gloss={0.88} />
     </>
   );
 };

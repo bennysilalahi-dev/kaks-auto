@@ -26,7 +26,8 @@ import { Island3, islY, Jungle3, jungleY } from "./survival";
 import { AlpsMood, Blizzard, ValleyPines } from "../alps/sets";
 import { Boulders, Mountains, passY } from "../alps/terrain";
 import { Bear, Wolf } from "../alps/animals";
-import { Iceberg, Lifeboat, SeaMood as VioletSea } from "../violet/sets";
+import { Iceberg } from "../violet/sets";
+import { OceanBoat } from "./boat";
 import { Fire } from "../blood3d/kit3d";
 import { POSES } from "../toon/Toon";
 import { Stage } from "../three/Stage";
@@ -69,8 +70,8 @@ export type Story = {
   cast?: Record<string, Record<string, unknown>>; lines: { v: string; text: string; beat?: string }[]; shots: StoryShot[];
 };
 const STORY = storyData as unknown as Story;
-/** render-speed knobs (SwiftShader on 2 CPUs is the bottleneck) */
-export const PERF = { ms: 0, cardRes: 768 };
+/** render-speed knobs (SwiftShader on 2 CPUs is the bottleneck). ms = MSAA samples on the post-processing target: 4 smooths every edge (~+25% render time) */
+export const PERF = { ms: 4, cardRes: 768 };
 type PresetMeta = { look: Look; face?: number; deck?: boolean; maxDist?: number; spots: Record<string, unknown>; crowd?: string; extras?: V3[]; xform?: { p: V3; ry: number } };
 /** local (inside a moving group, e.g. a lifeboat) -> world, for the camera */
 const toWorld = (m: PresetMeta, q: V3): V3 => {
@@ -202,7 +203,7 @@ const SCENES: Record<string, (c: Ctx) => React.ReactNode> = {
   shelter: (c) => <><Shelter kind={(c.props.kind as ShelterKind) ?? "cave"} night={c.props.night === true} at={[0, 0, 0]} />{c.children}</>,
   snowPass: (c) => <><AlpsMood mood={(c.props.mood as "storm") ?? "storm"} shadowAt={c.T} shadowSize={8} /><Mountains snow={1} /><Boulders n={50} />{(c.props.mood ?? "storm") === "storm" && <Blizzard at={[c.T[0], c.T[1] + 1.4, c.T[2]]} size={[12, 5, 10]} n={900} wind={[-10, -1.2, 2.5]} />}{c.children}</>,
   pineValley: (c) => <><AlpsMood mood={(c.props.mood as "summer") ?? "summer"} shadowAt={c.T} shadowSize={10} /><Mountains snow={c.props.mood === "clear" ? 1 : 0.35} /><ValleyPines />{c.children}</>,
-  oceanBoat: (c) => <><VioletSea mood={(c.props.mood as "atlantic") ?? "atlantic"} shadowAt={[0, 0, 0]} shadowSize={8} />{c.props.icebergs === true && <><Iceberg p={[60, -1, -150]} s={10} seed={5} /><Iceberg p={[-50, -1, -110]} s={6} seed={8} /></>}<Lifeboat p={[0, -0.3, 0]} ry={-0.2} lantern={c.props.mood === "night"}>{c.children}</Lifeboat></>,
+  oceanBoat: (c) => <OceanBoat mood={(c.props.mood as "atlantic") ?? "atlantic"} icebergs={c.props.icebergs === true}>{c.children}</OceanBoat>,
   jungle: (c) => <><Jungle3 rain={c.props.rain === true} night={c.props.night === true} />{c.children}</>,
   castaway: (c) => <><SeaMood mood={(c.props.mood as "tropic") ?? "tropic"} shadowAt={c.T} shadowSize={14} /><Island3 sos={c.props.sos === true} wreck={c.props.wreck !== false} />{c.children}</>,
   jewelRoom: (c) => <><Lights bg="#000000" sun={0.35} keyPos={[3, 6, 4]} keyColor="#FFE0B8" shadowAt={[0, 0, 0]} shadowSize={6} hemi={0.45} /><pointLight position={[0.5, 2.2, 1.6]} intensity={2.5} color="#FFE0C0" distance={8} /><JewelHouse3 grille={1} />{c.children}</>,
@@ -516,7 +517,9 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
   const framePts: V3[] = [...pts];
   actors.forEach((a, i) => { if (a.do === "lie") framePts.push([pts[i][0] - 1.0, pts[i][1], pts[i][2]], [pts[i][0] + 1.0, pts[i][1], pts[i][2]]); });
   moving.forEach((m, i) => { if (!m) return; const a0 = pts[i], k = actors[i].do === "crawl" ? 0.6 : 1; framePts.push([a0[0] + (m[0] - a0[0]) * k, a0[1] + (m[1] - a0[1]) * k, a0[2] + (m[2] - a0[2]) * k]); });
-  const keys = cameraFor(s, dur, framePts.map(W), yb, W(focus), meta.maxDist);
+  const keys0 = cameraFor(s, dur, framePts.map(W), yb, W(focus), meta.maxDist);
+  // at sea the lens stays clear of the swell (no water splashing over the camera)
+  const keys = s.set === "oceanBoat" ? keys0.map((k) => ({ ...k, p: [k.p[0], Math.max(k.p[1], 0.8), k.p[2]] as V3 })) : keys0;
   const look = s.flashback ? "palace" : sk === "ice" ? "fog" : sk && s.setProps?.night === true ? "night" : meta.look;
   const shake = s.fx === "shake" && f > dur * 0.25 && f < dur * 0.25 + 9 ? 0.04 : 0;
   const k0 = keys[0];

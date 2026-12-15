@@ -218,7 +218,7 @@ Set `"crowd": false` on a shot when the moment must feel empty or secret (sneaki
 | **survival sets** | | | |
 | `jungle` | rainforest clearing on a muddy river bank (R = river edge) | A–D, R, F | `rain: true`, `night: true` |
 | `castaway` | small tropical island, palms, driftwood, wreck (S = beach for SOS) | A–D, F, S | `mood: tropic/sunset/night/fog`, `sos: true`, `wreck: false` |
-| `oceanBoat` | open lifeboat adrift; spots are inside the boat (use `do: "sit"`) | A–D | `mood: atlantic/night/dawn/aegean`, `icebergs: true` |
+| `oceanBoat` | open wooden lifeboat that floats on the swell (no water inside, gunwale at knee height so the cast reads from the chest up); spots are on the floor boards (use `do: "sit"`) | A–D | `mood: atlantic/night/dawn/aegean` (no `sunset`), `icebergs: true` |
 | `snowPass` | high mountain pass in snow, blizzard by default (X = behind, for a bear) | A–D, F, X | `mood: storm/clear/dusk` |
 | `pineValley` | pine forest valley under mountains (wilderness, bears) | A–D, F, X | `mood: summer/autumn/dusk/clear` |
 | `desert` | Sahara / outback dunes on a flat track (lost in the desert) | A–D | `mood: day/noon/storm/night` (storm = sandstorm) |

@@ -109,6 +109,7 @@ const getRipples = () => {
   return rippleTex;
 };
 
+export type SeaHole = { x: number; z: number; ry: number; len: number; beam: number };
 export const Ocean: React.FC<{
   size?: number;
   seg?: number;
@@ -120,7 +121,9 @@ export const Ocean: React.FC<{
   center?: V3;
   speed?: number;
   gloss?: number; // 0..1, higher = sharper sky reflections and sun glints
-}> = ({ size = 160, seg = 240, rough = 1, wall, deep, crest, foam = "#E9EEF0", center = [0, 0, 0], speed = 1, gloss = 0.8 }) => {
+  /** cut the water out inside a floating hull (so the sea never shows inside a boat): centre x/z, heading, length, half-beam at the waterline */
+  hole?: SeaHole;
+}> = ({ size = 160, seg = 240, rough = 1, wall, deep, crest, foam = "#E9EEF0", center = [0, 0, 0], speed = 1, gloss = 0.8, hole }) => {
   const frame = useCurrentFrame();
   // Grid is denser near the centre (|u|^2 warp), so near water has fine chop and far water is cheap.
   const { geo, base } = useMemo(() => {
@@ -178,6 +181,35 @@ export const Ocean: React.FC<{
       }),
     [ripples, fine, gloss],
   );
+  // optional hull cut-out: fragments inside the boat's waterline footprint are discarded
+  const holeU = useMemo(() => ({ uHole: { value: new THREE.Vector4(0, 0, 0, 0) }, uHoleR: { value: new THREE.Vector2(1, 0) } }), []);
+  useMemo(() => {
+    mat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, holeU);
+      sh.vertexShader = sh.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying vec3 vHoleW;")
+        .replace("#include <project_vertex>", "#include <project_vertex>\nvHoleW = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+      sh.fragmentShader = sh.fragmentShader
+        .replace("#include <common>", "#include <common>\nvarying vec3 vHoleW;\nuniform vec4 uHole;\nuniform vec2 uHoleR;")
+        .replace(
+          "void main() {",
+          `void main() {
+  if (uHole.z > 0.0) {
+    vec2 hd = vHoleW.xz - uHole.xy;
+    float lx = hd.x * uHoleR.x - hd.y * uHoleR.y;
+    float lz = hd.x * uHoleR.y + hd.y * uHoleR.x;
+    float hu = lx / uHole.z + 0.5;
+    if (hu > 0.0 && hu < 1.0 && abs(lz) < uHole.w * pow(sin(3.14159265 * hu), 0.55)) discard;
+  }`,
+        );
+    };
+    mat.customProgramCacheKey = () => "ocean-hole";
+    mat.needsUpdate = true;
+  }, [mat, holeU]);
+  useLayoutEffect(() => {
+    if (hole) { holeU.uHole.value.set(hole.x, hole.z, hole.len, hole.beam); holeU.uHoleR.value.set(Math.cos(hole.ry), Math.sin(hole.ry)); }
+    else holeU.uHole.value.set(0, 0, 0, 0);
+  }, [hole, holeU]);
 
   useLayoutEffect(() => {
     const t = (frame / 30) * speed;

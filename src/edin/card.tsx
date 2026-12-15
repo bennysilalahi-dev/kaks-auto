@@ -101,11 +101,17 @@ export const Card: React.FC<CardProps> = ({ p, size = 1, res = 768, face = "y", 
 
   const g = useRef<THREE.Group>(null);
   const { camera } = useThree();
+  const camLocal = useMemo(() => new THREE.Vector3(), []);
   useFrame(() => {
     const o = g.current;
     if (!o) return;
     if (face === "full") o.quaternion.copy(camera.quaternion);
-    else if (face === "y") o.rotation.set(0, Math.atan2(camera.position.x - p[0], camera.position.z - p[2]), 0);
+    else if (face === "y") {
+      // turn towards the camera in the card's own frame, so cards inside a rotated/rocking group (a boat) still face the lens
+      const host = o.parent;
+      if (host) { host.updateWorldMatrix(true, false); camLocal.copy(camera.position); host.worldToLocal(camLocal); o.rotation.set(0, Math.atan2(camLocal.x, camLocal.z), 0); }
+      else o.rotation.set(0, Math.atan2(camera.position.x - p[0], camera.position.z - p[2]), 0);
+    }
     else o.rotation.set(0, face, 0);
   });
   const k = size / 300;
