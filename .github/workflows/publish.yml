@@ -1,0 +1,37 @@
+name: Publish a rendered Short
+
+# Re-publish the MP4 of an earlier render run as the story's Release (no re-render).
+# Use it when a render finished but its "Publish" step failed.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Render run id whose artifact holds the MP4"
+        required: true
+      slug:
+        description: "Story folder (also the artifact and release name)"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ github.event.inputs.slug }}
+          path: out
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Publish as a GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ github.event.inputs.slug }}
+        run: bash tools/publish_release.sh "$SLUG"

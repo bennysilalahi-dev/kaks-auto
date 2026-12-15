@@ -85,12 +85,7 @@ jobs:
       - name: Publish as a GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          SLUG="${{ steps.pick.outputs.slug }}"
-          node tools/release_notes.mjs "stories/$SLUG/story.json" > out/notes.md
-          TITLE=$(node -e "console.log(JSON.parse(require('fs').readFileSync('stories/$SLUG/story.json')).meta.title)")
-          gh release delete "$SLUG" -y --cleanup-tag 2>/dev/null || true
-          gh release create "$SLUG" "out/$SLUG.mp4" "out/$SLUG-frame.jpg" --title "$SLUG — $TITLE" --notes-file out/notes.md
+        run: bash tools/publish_release.sh "${{ steps.pick.outputs.slug }}"
 
       - uses: actions/upload-artifact@v4
         if: always()
