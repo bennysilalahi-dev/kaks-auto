@@ -1,0 +1,915 @@
+{
+  "slug": "2026-12-17-ghinsberg-amazon",
+  "mood": "survival",
+  "meta": {
+    "title": "Swept Over a Waterfall, Lost 3 Weeks in the Amazon 🌿",
+    "description": "In 1981, a young Israeli backpacker named Yossi Ghinsberg went into the Bolivian Amazon with two travellers he had met, Kevin Gale and Marcus Stamm, and a guide named Karl Ruprechter, who promised gold and hidden villages deep in the rainforest.\n\nFood ran short and the group split. Marcus and the guide went off on foot, while Yossi and Kevin built a raft and went down the Tuichi River. Near the rapids of San Pedro Canyon the raft lost control: Kevin reached the shore, and Yossi was swept over a waterfall.\n\nFor about three weeks he was alone. He ate fruit and raw eggs, survived a flood, sank into a bog twice, and one night drove off a jaguar by setting fire to his can of insect repellent. His feet rotted from the wet, and he began to hallucinate.\n\nMeanwhile Kevin made it out and refused to give up. With local Bolivians led by boatman Tico Tudela, he searched the river by boat, and they found Yossi on a remote riverbank. The twist: the man who saved him was the friend the river had torn away. Marcus and the guide were never seen again. The story became the book and the 2017 film Jungle.\n\nWhat would you have done after the waterfall: stay by the river or walk out?",
+    "hashtags": [
+      "#shorts",
+      "#history",
+      "#survival",
+      "#truestory",
+      "#amazon"
+    ],
+    "tags": [
+      "yossi ghinsberg",
+      "jungle true story",
+      "lost in the amazon",
+      "amazon survival story",
+      "bolivia jungle survival",
+      "kevin gale",
+      "jungle movie true story",
+      "daniel radcliffe jungle",
+      "true survival story",
+      "lost in the jungle",
+      "survival shorts",
+      "jaguar encounter",
+      "animated history",
+      "rainforest survival"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Yossi_Ghinsberg",
+      "https://iflscience.com/in-1981-yossi-ghinsberg-entered-the-bolivian-amazon-with-three-companions-weeks-later-only-two-of-them-walked-out-83750",
+      "https://www.thejc.com/i-was-lost-in-the-amazon-jungle-1.3956",
+      "https://theculturetrip.com/south-america/bolivia/articles/the-true-story-behind-the-jungle-thriller-2017"
+    ],
+    "dramatized": "Both quoted lines are invented. Sources give his time alone as about three weeks (some say 19 days). The jaguar and the insect-repellent 'flamethrower', the flood, the bog and the hallucinations come from Ghinsberg's own account (book 'Jungle') and cannot be independently checked. Accounts differ on exactly how the search boat reached him (some say it was forced to land where he lay, others that he was spotted on the bank); the search was organised with local Bolivians led by Tico Tudela, who is not named in the video. The guide's background (claims he was a geologist, later rumours about his past) is left out. Staging: the raft and the rescue boat use the lifeboat set; the waterfall is shown with the jungle river bank set.",
+    "trend": "Queue pick for today: an evergreen jungle survival story kept in search by the Daniel Radcliffe film 'Jungle', and it gives variety after yesterday's island castaway."
+  },
+  "voices": {
+    "nf": [
+      "am_michael",
+      1.17
+    ],
+    "yossi": [
+      "am_puck",
+      1.08
+    ],
+    "kevin": [
+      "am_eric",
+      1.04
+    ]
+  },
+  "say": {
+    "Ghinsberg": "Ginns-berg",
+    "Yossi": "Yo-see"
+  },
+  "cast": {
+    "yossi": {
+      "robe": "#E8782A",
+      "robeDark": "#B85A1A",
+      "hat": "bandana",
+      "hatColor": "#C8282E",
+      "hair": "messy",
+      "hairColor": "#2A1A10",
+      "stubble": true,
+      "facial": "#2A1A10",
+      "pack": "#3E6A9A",
+      "belt": "#3A2414"
+    },
+    "kevin": {
+      "robe": "#3E7A4A",
+      "robeDark": "#2A5634",
+      "hat": "cap",
+      "hatColor": "#E8B830",
+      "hair": "short",
+      "hairColor": "#8A5A2A",
+      "beard": "full",
+      "facial": "#8A5A2A",
+      "pack": "#8A3A2A",
+      "plaid": "#2A4A30"
+    },
+    "marcus": {
+      "robe": "#6A8AD0",
+      "robeDark": "#4A68B0",
+      "hat": "beanie",
+      "hatColor": "#F2EEE2",
+      "hair": "short",
+      "hairColor": "#C8A060",
+      "specs": true,
+      "pack": "#5A5A5A"
+    },
+    "guide": {
+      "robe": "#B8A070",
+      "robeDark": "#8A7650",
+      "hat": "leather",
+      "hatColor": "#6A4426",
+      "hair": "short",
+      "hairColor": "#4A3020",
+      "stache": "bushy",
+      "facial": "#4A3020",
+      "belt": "#3A2414"
+    },
+    "boatman": {
+      "robe": "#F2EEE2",
+      "robeDark": "#C8C2B0",
+      "hat": "wrap",
+      "hatColor": "#2E8A8A",
+      "hair": "short",
+      "hairColor": "#1E1410",
+      "skin": "#B07A50"
+    }
+  },
+  "lines": [
+    {
+      "v": "nf",
+      "text": "What if a river smashed your raft, and the jungle swallowed you for three weeks?",
+      "beat": "hook"
+    },
+    {
+      "v": "nf",
+      "text": "You see, this is the Bolivian Amazon. No roads. No maps. No help.",
+      "beat": "context"
+    },
+    {
+      "v": "nf",
+      "text": "It is 1981. Yossi Ghinsberg, a young backpacker, follows a guide who promises gold.",
+      "beat": "calm"
+    },
+    {
+      "v": "nf",
+      "text": "Food runs out, the group splits, and Yossi and his friend Kevin take a raft.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "Then the rapids hit. Kevin swims to shore. Yossi is swept over a waterfall.",
+      "beat": "hit"
+    },
+    {
+      "v": "yossi",
+      "text": "Kevin! Where are you?",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "Nobody answers. He is completely alone.",
+      "beat": "silence"
+    },
+    {
+      "v": "nf",
+      "text": "He eats fruit and raw eggs. A flood nearly drowns him.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "One night, a jaguar creeps toward him in the dark.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "He grabs his bug spray, lights it, and blasts a wall of flame.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "Days become weeks. His feet are rotting. He starts seeing things.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "Meanwhile, Kevin makes it out and convinces local boatmen to search the river.",
+      "beat": "action"
+    },
+    {
+      "v": "kevin",
+      "text": "I'm not leaving without him.",
+      "beat": "warm"
+    },
+    {
+      "v": "nf",
+      "text": "Three weeks in, a boat pulls in right where Yossi lies.",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "But here's the thing: the man in that boat is Kevin, the friend the river tore away.",
+      "beat": "twist"
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "set": "jungle",
+      "setProps": {
+        "rain": true
+      },
+      "cam": "medium",
+      "crowd": false,
+      "fx": "shake",
+      "sfx": [
+        "splash"
+      ],
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "R",
+          "do": "crawl",
+          "to": "A",
+          "expr": "shocked"
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "cue": "the jungle swallowed",
+      "set": "jungle",
+      "setProps": {
+        "night": true,
+        "rain": true
+      },
+      "cam": "push",
+      "focus": "yossi",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "set": "jungle",
+      "cam": "drone",
+      "crowd": false,
+      "sfx": [
+        "tweet"
+      ]
+    },
+    {
+      "line": 1,
+      "cue": "No help",
+      "set": "jungle",
+      "cam": "close",
+      "focus": "yossi",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "set": "jungle",
+      "cam": "medium",
+      "focus": "yossi",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "wave"
+        },
+        {
+          "who": "kevin",
+          "spot": "B",
+          "expr": "grin"
+        },
+        {
+          "who": "marcus",
+          "spot": "C",
+          "expr": "neutral"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "cue": "follows a guide",
+      "set": "jungle",
+      "cam": "low",
+      "focus": "guide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "guide",
+          "spot": "A",
+          "do": "walk",
+          "to": "D",
+          "expr": "smug",
+          "hold": "stick"
+        },
+        {
+          "who": "yossi",
+          "spot": "B",
+          "do": "walk",
+          "to": "R",
+          "expr": "happy"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "cue": "promises gold",
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent"
+      },
+      "cam": "close",
+      "focus": "guide",
+      "actors": [
+        {
+          "who": "guide",
+          "spot": "A",
+          "expr": "sneaky",
+          "pose": "present",
+          "hold": "gold"
+        },
+        {
+          "who": "yossi",
+          "spot": "C",
+          "expr": "grin",
+          "face": "guide"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent",
+        "night": true
+      },
+      "cam": "medium",
+      "actors": [
+        {
+          "who": "marcus",
+          "spot": "B",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hug"
+        },
+        {
+          "who": "yossi",
+          "spot": "C",
+          "do": "sit",
+          "expr": "worried"
+        },
+        {
+          "who": "kevin",
+          "spot": "A",
+          "do": "sit",
+          "expr": "worried"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "cue": "the group splits",
+      "set": "jungle",
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "guide",
+          "spot": "A",
+          "do": "walk",
+          "to": "D",
+          "expr": "sideeye"
+        },
+        {
+          "who": "marcus",
+          "spot": "B",
+          "do": "walk",
+          "to": "D",
+          "expr": "worried"
+        },
+        {
+          "who": "yossi",
+          "spot": "C",
+          "expr": "worried",
+          "pose": "wave"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "cue": "take a raft",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "dawn"
+      },
+      "cam": "medium",
+      "sfx": [
+        "waves"
+      ],
+      "actors": [
+        {
+          "who": "kevin",
+          "spot": "A",
+          "do": "sit",
+          "expr": "determined",
+          "pose": "row",
+          "hold": "paddle"
+        },
+        {
+          "who": "yossi",
+          "spot": "B",
+          "do": "sit",
+          "expr": "grin",
+          "pose": "row",
+          "hold": "paddle"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "atlantic"
+      },
+      "cam": "close",
+      "focus": "yossi",
+      "fx": "shake",
+      "sfx": [
+        "splash",
+        "crack"
+      ],
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "B",
+          "do": "sit",
+          "expr": "shocked",
+          "pose": "armsUp"
+        },
+        {
+          "who": "kevin",
+          "spot": "A",
+          "do": "sit",
+          "expr": "shocked"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "cue": "Kevin swims",
+      "set": "jungle",
+      "setProps": {
+        "rain": true
+      },
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "kevin",
+          "spot": "R",
+          "do": "crawl",
+          "to": "B",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "cue": "over a waterfall",
+      "set": "jungle",
+      "setProps": {
+        "rain": true
+      },
+      "cam": "topdown",
+      "crowd": false,
+      "fx": "shake",
+      "sfx": [
+        "splash"
+      ],
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "R",
+          "expr": "shocked",
+          "pose": "armsUp"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "set": "jungle",
+      "setProps": {
+        "rain": true
+      },
+      "cam": "low",
+      "focus": "yossi",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "R",
+          "expr": "shout",
+          "pose": "shout"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "set": "jungle",
+      "setProps": {
+        "rain": true
+      },
+      "cam": "wide",
+      "crowd": false,
+      "sfx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "expr": "dazed",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "cue": "completely alone",
+      "set": "jungle",
+      "setProps": {
+        "rain": true
+      },
+      "cam": "close",
+      "focus": "yossi",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "set": "jungle",
+      "cam": "medium",
+      "focus": "yossi",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "do": "sit",
+          "expr": "grin",
+          "pose": "reach",
+          "hold": "coconut"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "cue": "A flood",
+      "set": "jungle",
+      "setProps": {
+        "rain": true
+      },
+      "cam": "medium",
+      "crowd": false,
+      "fx": "shake",
+      "sfx": [
+        "splash",
+        "rain"
+      ],
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "R",
+          "do": "crawl",
+          "to": "A",
+          "expr": "shocked"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "set": "jungle",
+      "setProps": {
+        "night": true
+      },
+      "cam": "medium",
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "sfx": [
+        "heartbeat"
+      ],
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "do": "lie",
+          "expr": "neutral"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "cue": "in the dark",
+      "set": "jungle",
+      "setProps": {
+        "night": true
+      },
+      "cam": "close",
+      "focus": "yossi",
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "do": "sit",
+          "expr": "shocked",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "set": "jungle",
+      "setProps": {
+        "night": true
+      },
+      "cam": "push",
+      "focus": "yossi",
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "pointFwd",
+          "hold": "bottle"
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "cue": "a wall of",
+      "set": "jungle",
+      "setProps": {
+        "night": true
+      },
+      "cam": "low",
+      "focus": "yossi",
+      "crowd": false,
+      "fx": "shake",
+      "sfx": [
+        "fire",
+        "whoosh"
+      ],
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "B"
+        }
+      ],
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "expr": "shout",
+          "pose": "pointFwd",
+          "hold": "torch"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "cam": "medium",
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "cue": "He starts seeing",
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "cam": "close",
+      "focus": "yossi",
+      "flashback": true,
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "think"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "set": "jungle",
+      "cam": "medium",
+      "focus": "kevin",
+      "actors": [
+        {
+          "who": "kevin",
+          "spot": "B",
+          "do": "walk",
+          "to": "A",
+          "expr": "determined",
+          "pose": "point"
+        },
+        {
+          "who": "boatman",
+          "spot": "C",
+          "expr": "sideeye",
+          "hold": "paddle"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "cue": "search the river",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "dawn"
+      },
+      "cam": "medium",
+      "actors": [
+        {
+          "who": "boatman",
+          "spot": "A",
+          "do": "sit",
+          "expr": "determined",
+          "pose": "row",
+          "hold": "paddle"
+        },
+        {
+          "who": "kevin",
+          "spot": "B",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "dawn"
+      },
+      "cam": "close",
+      "focus": "kevin",
+      "actors": [
+        {
+          "who": "kevin",
+          "spot": "B",
+          "do": "sit",
+          "expr": "determined",
+          "pose": "pointFwd"
+        },
+        {
+          "who": "boatman",
+          "spot": "A",
+          "do": "sit",
+          "expr": "worried",
+          "face": "kevin"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "set": "jungle",
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "R",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "cue": "pulls in",
+      "set": "jungle",
+      "cam": "low",
+      "focus": "kevin",
+      "crowd": false,
+      "sfx": [
+        "gasp"
+      ],
+      "actors": [
+        {
+          "who": "kevin",
+          "spot": "R",
+          "do": "run",
+          "to": "A",
+          "expr": "shocked",
+          "then": {
+            "at": 0.6,
+            "expr": "happy",
+            "pose": "cheer"
+          }
+        },
+        {
+          "who": "yossi",
+          "spot": "B",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "set": "jungle",
+      "cam": "ots",
+      "focus": "yossi",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "yossi",
+          "spot": "A",
+          "do": "sit",
+          "expr": "shocked",
+          "face": "kevin",
+          "then": {
+            "at": 0.5,
+            "expr": "happy",
+            "pose": "hug"
+          }
+        },
+        {
+          "who": "kevin",
+          "spot": "B",
+          "expr": "happy",
+          "face": "yossi"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "cue": "the friend the",
+      "set": "jungle",
+      "cam": "push",
+      "focus": "kevin",
+      "crowd": false,
+      "sfx": [
+        "cheer"
+      ],
+      "actors": [
+        {
+          "who": "kevin",
+          "spot": "B",
+          "expr": "happy",
+          "pose": "hug"
+        },
+        {
+          "who": "yossi",
+          "spot": "A",
+          "expr": "love",
+          "pose": "hug"
+        }
+      ]
+    }
+  ]
+}
