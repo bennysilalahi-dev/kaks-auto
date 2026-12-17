@@ -1,4 +1,4 @@
-import { Bloom, DepthOfField, EffectComposer, LUT, Noise, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { Bloom, DepthOfField, EffectComposer, LUT, N8AO, Noise, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { BlendFunction, LookupTexture, ToneMappingMode } from "postprocessing";
 import React, { useMemo } from "react";
 import * as THREE from "three";
@@ -23,11 +23,14 @@ const LOOKS: Record<Look, { shadow: V3; high: V3; sat: number; contrast: number;
   dusk: { shadow: [0.0, 0.0, 0.09], high: [0.1, 0.03, -0.04], sat: 1.15, contrast: 1.16, lift: 0.015 },
   palace: { shadow: [-0.03, 0.02, 0.06], high: [0.06, 0.035, -0.04], sat: 1.15, contrast: 1.12, lift: 0.012 },
 };
-const cache = new Map<Look, LookupTexture>();
-const makeLUT = (look: Look) => {
-  const hit = cache.get(look);
+const cache = new Map<string, LookupTexture>();
+/** ref = the reference Short's palette: calmer saturation, warm sunlit highlights, warm-brown shadows */
+const makeLUT = (look: Look, ref = false) => {
+  const ck = `${look}|${ref ? 1 : 0}`;
+  const hit = cache.get(ck);
   if (hit) return hit;
-  const L = LOOKS[look];
+  const L0 = LOOKS[look];
+  const L = ref ? { ...L0, sat: Math.min(1.02, L0.sat * 0.8), contrast: L0.contrast + 0.05, high: [L0.high[0] + 0.035, L0.high[1] + 0.018, L0.high[2] - 0.025] as V3, shadow: [L0.shadow[0] + 0.012, L0.shadow[1] + 0.004, L0.shadow[2] - 0.01] as V3 } : L0;
   const N = 32;
   const data = new Float32Array(N * N * N * 4);
   const curve = (x: number) => {
@@ -57,20 +60,21 @@ const makeLUT = (look: Look) => {
       }
   const t = new LookupTexture(data, N);
   t.needsUpdate = true;
-  cache.set(look, t);
+  cache.set(ck, t);
   return t;
 };
 
 const THR: Record<Look, number> = { gold: 0.8, night: 0.75, tropic: 0.9, fog: 0.88, battle: 0.82, desert: 0.88, dusk: 0.8, palace: 0.82 };
-export const Grade: React.FC<{ look?: Look; bloom?: number; threshold?: number; vignette?: number; focus?: V3; bokeh?: number; grain?: number; tone?: "aces" | "neutral"; ms?: number; noBloom?: boolean; ink?: number; inkFar?: number; range?: number }> = ({ look = "gold", bloom = 0.8, threshold: thr, vignette = 0.55, focus, bokeh = 3, grain = 0.06, tone = "aces", ms = 4, noBloom = false, ink = 0, inkFar = 70, range = 0.02 }) => {
+export const Grade: React.FC<{ look?: Look; bloom?: number; threshold?: number; vignette?: number; focus?: V3; bokeh?: number; grain?: number; tone?: "aces" | "neutral"; ms?: number; noBloom?: boolean; ink?: number; inkFar?: number; range?: number; ao?: number; refLook?: boolean }> = ({ look = "gold", bloom = 0.8, threshold: thr, vignette = 0.55, focus, bokeh = 3, grain = 0.06, tone = "aces", ms = 4, noBloom = false, ink = 0, inkFar = 70, range = 0.02, ao = 0, refLook = false }) => {
   const tm = tone === "neutral" ? ToneMappingMode.NEUTRAL : ToneMappingMode.ACES_FILMIC;
   const threshold = thr ?? THR[look];
-  const lut = useMemo(() => makeLUT(look), [look]);
+  const lut = useMemo(() => makeLUT(look, refLook), [look, refLook]);
   const target = useMemo(() => (focus ? new THREE.Vector3(...focus) : null), [focus]);
   return (
     <>
       {target ? (
         <EffectComposer multisampling={ms}>
+          {ao > 0 && <N8AO halfRes quality="low" aoRadius={1.3} distanceFalloff={1.2} intensity={ao} color="#2A1A10" />}
           <DepthOfField target={target} focalLength={range} bokehScale={bokeh} />
           <InkEdges strength={ink} far={inkFar} near={inkFar * 0.2} />
           <Bloom intensity={noBloom ? 0 : bloom} luminanceThreshold={threshold} luminanceSmoothing={0.25} mipmapBlur />
@@ -81,6 +85,7 @@ export const Grade: React.FC<{ look?: Look; bloom?: number; threshold?: number; 
         </EffectComposer>
       ) : (
         <EffectComposer multisampling={ms}>
+          {ao > 0 && <N8AO halfRes quality="low" aoRadius={1.3} distanceFalloff={1.2} intensity={ao} color="#2A1A10" />}
           <InkEdges strength={ink} far={inkFar} near={inkFar * 0.2} />
           <Bloom intensity={noBloom ? 0 : bloom} luminanceThreshold={threshold} luminanceSmoothing={0.25} mipmapBlur />
           <ToneMapping mode={tm} />

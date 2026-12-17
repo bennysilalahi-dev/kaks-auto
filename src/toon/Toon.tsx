@@ -10,6 +10,8 @@ import React from "react";
  * ======================================================================== */
 
 export const INK = "#171314";
+/** reference-look switches (story engine): warm off-white heads with a soft shade, 3/4 faces, slimmer cel-shaded costumes, thinner limbs, meme extras (vein, sweat, lidded eyes) */
+export const TOON_V2 = { on: false };
 export type Expr = "neutral" | "smug" | "angry" | "shocked" | "happy" | "sneaky" | "worried" | "dazed" | "determined" | "love" | "shout" | "grin" | "sideeye" | "wink";
 export type Who = "blood" | "bloodrogue" | "edwards" | "edwardsbandage" | "lizzie" | "son" | "hunt" | "perrot" | "wythe" | "guard" | "king" | "every" | "everysailor" | "gibson" | "pirate1" | "pirate2" | "mughal" | "gov" | "navy" | "musa" | "maliherald" | "malisoldier" | "sultan" | "emir" | "merchant" | "cairene1" | "cairene2" | "francis" | "randolph" | "sentry" | "scot" | "constable" | "sweetheart";
 
@@ -111,6 +113,7 @@ export type ToonProps = {
   expr?: Expr; talk?: number; pose?: Pose | string; walk?: number | null; run?: boolean;
   lean?: number; tilt?: number; bob?: number; blink?: number; squash?: number;
   holdR?: React.ReactNode; holdL?: React.ReactNode; fixR?: React.ReactNode; fixL?: React.ReactNode; holdRRot?: number; frame?: number; opacity?: number; bulge?: number; sit?: boolean; noGround?: boolean;
+  /** 3/4 head turn toward the facing side (0 = to camera, 1 = strong three-quarter) */ turn?: number;
 };
 
 const HEAD_R = 64, HEAD_Y = -300;
@@ -138,6 +141,18 @@ const Face: React.FC<{ spec: Spec; expr: Expr; talk: number; blink: number }> = 
     if (expr === "happy" || expr === "love") return <path key={sx} d={`M ${sx * ex - 9} ${ey + 3} Q ${sx * ex} ${ey - 9} ${sx * ex + 9} ${ey + 3}`} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />;
     if (expr === "shocked") return <g key={sx}><ellipse cx={sx * ex} cy={ey} rx={12} ry={14} fill="#FFF" stroke={INK} strokeWidth={4} /><circle cx={sx * ex} cy={ey + 1} r={4.5} fill={INK} /></g>;
     if (blink > 0.5) return <line key={sx} x1={sx * ex - 8} y1={ey} x2={sx * ex + 8} y2={ey} stroke={INK} strokeWidth={4.5} strokeLinecap="round" />;
+    if (TOON_V2.on && (expr === "sneaky" || expr === "smug")) {
+      // half-lidded meme eye: white, low pupil, heavy upper lid
+      const cx = sx * ex;
+      return (
+        <g key={sx}>
+          <ellipse cx={cx} cy={ey + 1} rx={13} ry={10} fill="#FFFFFF" stroke={INK} strokeWidth={3.5} />
+          <circle cx={cx + 3} cy={ey + 5} r={4.4} fill={INK} />
+          <path d={`M ${cx - 15} ${ey + 1} Q ${cx} ${ey - 13} ${cx + 15} ${ey + 1} Q ${cx} ${ey - 2} ${cx - 15} ${ey + 1} Z`} fill={spec.skin ?? "#F4EFE6"} stroke={INK} strokeWidth={3} />
+          <path d={`M ${cx - 15} ${ey + 1} Q ${cx} ${ey - 3} ${cx + 15} ${ey + 1}`} fill="none" stroke={INK} strokeWidth={5.5} strokeLinecap="round" />
+        </g>
+      );
+    }
     const ry = expr === "sneaky" || expr === "smug" ? 5 : 9;
     return <g key={sx}>{spec.skin && <ellipse cx={sx * ex} cy={ey} rx={11} ry={ry + 4} fill="#FFFFFF" stroke={INK} strokeWidth={2} />}<ellipse cx={sx * ex} cy={ey} rx={7} ry={ry} fill={INK} /><circle cx={sx * ex - 2} cy={ey - ry * 0.4} r={2} fill="#FFF" /></g>;
   };
@@ -183,6 +198,8 @@ const Face: React.FC<{ spec: Spec; expr: Expr; talk: number; blink: number }> = 
       {spec.beard === "goatee" && <path d={`M -10 ${HEAD_Y + 44} Q 0 ${HEAD_Y + 70} 10 ${HEAD_Y + 44} Z`} fill={fc} stroke={INK} strokeWidth={3} />}
       {spec.stubble && <g fill={fc} opacity={0.35}>{Array.from({ length: 26 }, (_, i) => <circle key={i} cx={-34 + (i % 9) * 8.5} cy={HEAD_Y + 26 + Math.floor(i / 9) * 9 + (i % 2) * 3} r={1.8} />)}</g>}
       {mouth}
+      {TOON_V2.on && (expr === "angry" || expr === "shout") && <g transform={`translate(34 ${HEAD_Y - 40})`} stroke="#D8202E" strokeWidth={4.5} strokeLinecap="round" fill="none"><path d="M -9 -3 Q -3 -3 -3 -9 M 3 -9 Q 3 -3 9 -3 M 9 3 Q 3 3 3 9 M -3 9 Q -3 3 -9 3" /></g>}
+      {TOON_V2.on && (expr === "worried" || expr === "shocked") && <path d={`M -50 ${HEAD_Y - 30} q -9 14 0 20 q 9 -6 0 -20 Z`} fill="#BFE4FF" stroke={INK} strokeWidth={3} />}
       {spec.eyepatch && <g><path d={`M -58 ${ey - 40} L 52 ${ey + 18}`} stroke={INK} strokeWidth={4} /><ellipse cx={-ex} cy={ey} rx={16} ry={14} fill={INK} /></g>}
       {spec.specs && expr !== "dazed" && <g fill="none" stroke={INK} strokeWidth={3.5}><circle cx={-ex} cy={ey} r={15} fill="#DDEEF8" fillOpacity={0.35} /><circle cx={ex} cy={ey} r={15} fill="#DDEEF8" fillOpacity={0.35} /><path d={`M ${-ex + 15} ${ey} Q 0 ${ey - 6} ${ex - 15} ${ey} M ${-ex - 15} ${ey - 2} L -60 ${ey - 8} M ${ex + 15} ${ey - 2} L 60 ${ey - 8}`} /></g>}
       {spec.stache === "handlebar" && <path d={`M 0 ${my - 10} C -12 ${my - 18} -26 ${my - 10} -30 ${my - 2} C -34 ${my + 4} -40 ${my - 2} -38 ${my - 10} M 0 ${my - 10} C 12 ${my - 18} 26 ${my - 10} 30 ${my - 2} C 34 ${my + 4} 40 ${my - 2} 38 ${my - 10}`} fill="none" stroke={fc} strokeWidth={7} strokeLinecap="round" />}
@@ -355,7 +372,7 @@ const Goggles: React.FC<{ spec: Spec }> = ({ spec }) => !spec.goggles ? null : (
 
 const Body: React.FC<{ spec: Spec; bulge: number }> = ({ spec, bulge }) => {
   const top = -240, hem = spec.long ? -62 : -118;
-  const wTop = 34, wHem = spec.long ? 62 : 50;
+  const wTop = TOON_V2.on ? 31 : 34, wHem = spec.long ? (TOON_V2.on ? 56 : 62) : TOON_V2.on ? 43 : 50;
   const out = `M ${-wTop} ${top} Q ${-wTop - 10} ${top + 60} ${-wHem - bulge * 18} ${hem} L ${wHem + bulge * 18} ${hem} Q ${wTop + 10} ${top + 60} ${wTop} ${top} Z`;
   const id = `clip-${spec.robe.slice(1)}-${spec.long ? 1 : 0}`;
   return (
@@ -372,10 +389,23 @@ const Body: React.FC<{ spec: Spec; bulge: number }> = ({ spec, bulge }) => {
         {spec.badge && <g transform={`translate(0 ${top + 54})`}><circle r={19} fill={spec.badge} stroke={INK} strokeWidth={4} /><path d="M -9 6 L -9 -4 L -4 -9 L 2 -4 L 8 -9 L 8 6 Z" fill="#B8282E" /></g>}
         {spec.rope && <g transform={`translate(10 ${top + 46}) rotate(-28)`}><ellipse rx={40} ry={52} fill="none" stroke={INK} strokeWidth={15} /><ellipse rx={40} ry={52} fill="none" stroke="#8A5A2A" strokeWidth={9} /><ellipse rx={33} ry={45} fill="none" stroke="#A88040" strokeWidth={3} /></g>}
         {spec.emblem && <text x={0} y={top + 78} textAnchor="middle" fontFamily="Georgia" fontWeight="bold" fontSize={34} fill="#E8C048" stroke={INK} strokeWidth={1.5}>CR</text>}
-        <path d={`M 6 ${top - 10} Q 60 ${top + 60} 70 ${hem + 10} L 90 ${hem + 10} L 90 ${top - 10} Z`} fill={spec.robeDark} opacity={0.55} />
-        <path d={`M -22 ${top + 6} Q -30 ${top + 60} -30 ${hem - 10}`} stroke="#FFFFFF" strokeOpacity={0.12} strokeWidth={10} fill="none" />
+        {TOON_V2.on ? (
+          <g>
+            {/* cel shade: crisp dark side away from the key, a fold shadow, a warm rim on the lit edge */}
+            <path d={`M 4 ${top - 10} Q 26 ${top + 50} 18 ${hem + 10} L 90 ${hem + 10} L 90 ${top - 10} Z`} fill={spec.robeDark} opacity={0.82} />
+            <path d={`M -6 ${top + 70} Q -2 ${top + 96} -10 ${hem + 4}`} stroke={spec.robeDark} strokeOpacity={0.6} strokeWidth={5} fill="none" strokeLinecap="round" />
+            <path d={`M ${-wTop + 4} ${top + 8} Q ${-wTop - 4} ${top + 60} ${-wHem + 6} ${hem - 6}`} stroke="#FFF4DC" strokeOpacity={0.28} strokeWidth={7} fill="none" strokeLinecap="round" />
+            <rect x={-80} y={hem - 9} width={160} height={9} fill={spec.robeDark} opacity={0.55} />
+          </g>
+        ) : (
+          <g>
+            <path d={`M 6 ${top - 10} Q 60 ${top + 60} 70 ${hem + 10} L 90 ${hem + 10} L 90 ${top - 10} Z`} fill={spec.robeDark} opacity={0.55} />
+            <path d={`M -22 ${top + 6} Q -30 ${top + 60} -30 ${hem - 10}`} stroke="#FFFFFF" strokeOpacity={0.12} strokeWidth={10} fill="none" />
+          </g>
+        )}
         {spec.sash && <path d={`M -40 ${top + 20} L 40 ${top + 90} L 40 ${top + 106} L -40 ${top + 36} Z`} fill={spec.sash} stroke={INK} strokeWidth={3} />}
         {spec.belt && <rect x={-80} y={hem - (spec.long ? 100 : 40)} width={160} height={11} fill={spec.belt} stroke={INK} strokeWidth={2.5} />}
+        {spec.belt && TOON_V2.on && <rect x={-9} y={hem - (spec.long ? 102 : 42)} width={18} height={15} rx={2} fill="none" stroke="#D8B048" strokeWidth={3.5} />}
         {spec.buttons && [0, 1, 2, 3].map((k) => <circle key={k} cx={0} cy={top + 22 + k * 24} r={4.5} fill={spec.buttons} stroke={INK} strokeWidth={1.5} />)}
       </g>
       <path d={out} fill="none" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
@@ -395,8 +425,9 @@ const limb = (x0: number, y0: number, a1: number, a2: number, l1: number, l2: nu
 };
 
 /** a held prop is drawn in hand space: origin at the hand, +y along the forearm */
-export const Toon: React.FC<ToonProps> = ({ who, x, y, s = 1, flip = false, expr = "neutral", talk = 0, pose = "idle", walk = null, run = false, lean = 0, tilt = 0, bob = 0, blink, squash = 1, holdR, holdL, fixR, fixL, holdRRot, frame = 0, opacity = 1, bulge = 0, sit = false, noGround = false }) => {
+export const Toon: React.FC<ToonProps> = ({ who, x, y, s = 1, flip = false, expr = "neutral", talk = 0, pose = "idle", walk = null, run = false, lean = 0, tilt = 0, bob = 0, blink, squash = 1, holdR, holdL, fixR, fixL, holdRRot, frame = 0, opacity = 1, bulge = 0, sit = false, noGround = false, turn = 0 }) => {
   const spec = SPECS[who];
+  const V2 = TOON_V2.on;
   const P = typeof pose === "string" ? POSES[pose] ?? POSES.idle : pose;
   const bl = blink ?? ((frame + who.length * 17) % 97 < 4 ? 1 : 0);
   const ph = walk ?? 0;
@@ -414,7 +445,7 @@ export const Toon: React.FC<ToonProps> = ({ who, x, y, s = 1, flip = false, expr
       const hy = hipY + drop;
       return (
         <g key={sx}>
-          <path d={`M ${sx * 14} ${hy} L ${sx * 30} ${hy + 22} L ${sx * 32} -4`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+          <path d={`M ${sx * 14} ${hy} L ${sx * 30} ${hy + 22} L ${sx * 32} -4`} fill="none" stroke={INK} strokeWidth={V2 ? 6.5 : 8} strokeLinecap="round" strokeLinejoin="round" />
           <ellipse cx={sx * 32 + sx * 6} cy={-2} rx={17} ry={8} fill="#2A1E1A" stroke={INK} strokeWidth={3} />
         </g>
       );
@@ -423,7 +454,7 @@ export const Toon: React.FC<ToonProps> = ({ who, x, y, s = 1, flip = false, expr
     const k = limb(sx * 14, hipY, a, knee * (a < 0 ? 1 : 0.3), legLen * 0.52, legLen * 0.5, 1);
     return (
       <g key={sx}>
-        <path d={`M ${sx * 14} ${hipY} L ${k.x1} ${k.y1} L ${k.x2} ${k.y2}`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={`M ${sx * 14} ${hipY} L ${k.x1} ${k.y1} L ${k.x2} ${k.y2}`} fill="none" stroke={INK} strokeWidth={V2 ? 6.5 : 8} strokeLinecap="round" strokeLinejoin="round" />
         <ellipse cx={k.x2 + 9} cy={k.y2 + 2} rx={17} ry={8} fill="#2A1E1A" stroke={INK} strokeWidth={3} />
       </g>
     );
@@ -436,8 +467,8 @@ export const Toon: React.FC<ToonProps> = ({ who, x, y, s = 1, flip = false, expr
         {leg(legA, 1)}
         <g transform={`translate(0 ${breath * 0.3 + drop})`}>
           {/* back arm */}
-          <path d={`M ${-SH_X} ${SH_Y} L ${L.x1} ${L.y1} L ${L.x2} ${L.y2}`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx={L.x2} cy={L.y2} r={9} fill={INK} />
+          <path d={`M ${-SH_X} ${SH_Y} L ${L.x1} ${L.y1} L ${L.x2} ${L.y2}`} fill="none" stroke={INK} strokeWidth={V2 ? 6.5 : 8} strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx={L.x2} cy={L.y2} r={V2 ? 8 : 9} fill={INK} />
           {fixL && <g transform={`translate(${L.x2} ${L.y2})`}>{fixL}</g>}
           {holdL && <g transform={`translate(${L.x2} ${L.y2}) rotate(${(L.end * 180) / Math.PI}) scale(-1 1)`}>{holdL}</g>}
           <Pack spec={spec} />
@@ -445,19 +476,25 @@ export const Toon: React.FC<ToonProps> = ({ who, x, y, s = 1, flip = false, expr
           <Gear spec={spec} />
           <g transform={`rotate(${tilt + breath * 0.4} 0 ${HEAD_Y + 40})`}>
             <HairBack spec={spec} />
-            <circle cx={0} cy={HEAD_Y} r={HEAD_R} fill={spec.skin ?? "#FFFFFF"} stroke={INK} strokeWidth={7} />
-            <path d={`M 30 ${HEAD_Y - 50} A ${HEAD_R} ${HEAD_R} 0 0 1 30 ${HEAD_Y + 52} A 74 74 0 0 0 30 ${HEAD_Y - 50} Z`} fill={spec.skin ? "#3A1A08" : "#C8D4E4"} opacity={spec.skin ? 0.22 : 0.35} />
+            <circle cx={0} cy={HEAD_Y} r={HEAD_R} fill={spec.skin ?? (V2 ? "#F6F2EA" : "#FFFFFF")} stroke={INK} strokeWidth={7} />
+            {V2 ? (
+              <g>
+                {/* soft form shade low on the head, away from the key light (top-left) */}
+                <path d={`M ${-HEAD_R + 6} ${HEAD_Y + 18} A ${HEAD_R - 3} ${HEAD_R - 3} 0 0 0 ${HEAD_R - 3} ${HEAD_Y - 8} Q ${HEAD_R * 0.35} ${HEAD_Y + 44} ${-HEAD_R + 6} ${HEAD_Y + 18} Z`} fill={spec.skin ? "#3A1A08" : "#B8AC9E"} opacity={spec.skin ? 0.2 : 0.42} />
+                <ellipse cx={-24} cy={HEAD_Y - 34} rx={18} ry={10} fill="#FFFFFF" opacity={0.35} transform={`rotate(-30 -24 ${HEAD_Y - 34})`} />
+              </g>
+            ) : <path d={`M 30 ${HEAD_Y - 50} A ${HEAD_R} ${HEAD_R} 0 0 1 30 ${HEAD_Y + 52} A 74 74 0 0 0 30 ${HEAD_Y - 50} Z`} fill={spec.skin ? "#3A1A08" : "#C8D4E4"} opacity={spec.skin ? 0.22 : 0.35} />}
             {spec.skin && <ellipse cx={-26} cy={HEAD_Y - 34} rx={16} ry={9} fill="#FFFFFF" opacity={0.18} transform={`rotate(-30 -26 ${HEAD_Y - 34})`} />}
             <HairFront spec={spec} />
-            <Face spec={spec} expr={expr} talk={talk} blink={bl} />
+            <g transform={V2 && turn ? `translate(${turn * 19} 0) scale(${1 - 0.16 * Math.abs(turn)} 1)` : undefined}><Face spec={spec} expr={expr} talk={talk} blink={bl} /></g>
             {spec.bandage && <g><path d={`M -62 ${HEAD_Y - 30} Q 0 ${HEAD_Y - 60} 62 ${HEAD_Y - 30} L 60 ${HEAD_Y - 14} Q 0 ${HEAD_Y - 44} -60 ${HEAD_Y - 14} Z`} fill="#FBF8F0" stroke={INK} strokeWidth={4} /><path d={`M 30 ${HEAD_Y - 48} l 10 12 l -12 4 Z`} fill="#E04040" /></g>}
             <Hat spec={spec} />
             <Goggles spec={spec} />
             {spec.frost && <g fill="#FFFFFF" stroke="#9EC4E0" strokeWidth={1.5}>{[[-40, 22], [-30, 34], [36, 26], [26, 36], [-10, 44], [12, 46]].map(([fx, fy], i) => <circle key={i} cx={fx} cy={HEAD_Y + fy} r={3.5} />)}</g>}
           </g>
           {/* front arm */}
-          <path d={`M ${SH_X} ${SH_Y} L ${R.x1} ${R.y1} L ${R.x2} ${R.y2}`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx={R.x2} cy={R.y2} r={9} fill={INK} />
+          <path d={`M ${SH_X} ${SH_Y} L ${R.x1} ${R.y1} L ${R.x2} ${R.y2}`} fill="none" stroke={INK} strokeWidth={V2 ? 6.5 : 8} strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx={R.x2} cy={R.y2} r={V2 ? 8 : 9} fill={INK} />
           {fixR && <g transform={`translate(${R.x2} ${R.y2})`}>{fixR}</g>}
           {holdR && <g transform={`translate(${R.x2} ${R.y2}) rotate(${holdRRot ?? (-R.end * 180) / Math.PI})`}>{holdR}</g>}
         </g>

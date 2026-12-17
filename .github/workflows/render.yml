@@ -1,5 +1,9 @@
 name: Render daily Short
 
+# Three stages so the heavier reference-look render still lands well before 19:00 WIB:
+#   prep   - voice, music, sound effects, mix, timeline (once)
+#   render - the frames split into CHUNKS ranges, rendered in parallel jobs (free on a public repo)
+#   final  - chunks joined losslessly, mix laid under, thumbnail, GitHub Release
 on:
   push:
     branches: [main]
@@ -9,18 +13,27 @@ on:
       slug:
         description: "Story folder to render (empty = newest)"
         required: false
+      tag:
+        description: "Release tag (empty = the slug; a different tag publishes a preview and keeps the original release)"
+        required: false
 
 permissions:
   contents: write
 
 concurrency:
-  group: render
+  group: render-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  CHUNKS: 12
+
 jobs:
-  render:
+  prep:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 30
+    outputs:
+      slug: ${{ steps.pick.outputs.slug }}
+      frames: ${{ steps.frames.outputs.frames }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +51,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - uses: actions/setup-python@v5
         with:
@@ -46,7 +58,6 @@ jobs:
 
       - name: Install
         run: |
-          npm ci
           pip install kokoro-onnx soundfile numpy scipy
           sudo apt-get update -y && sudo apt-get install -y ffmpeg
 
@@ -73,23 +84,109 @@ jobs:
           python3 tools/story_audio.py
           bash tools/story_mix.sh
 
-      - name: Render (3D, ~60-80 min on 2 CPUs)
+      - name: Frame count
+        id: frames
         run: |
-          mkdir -p out
-          npx remotion render src/story/index.ts StoryShort "out/${{ steps.pick.outputs.slug }}.mp4" \
-            --gl=swangle --browser-executable="$(which google-chrome)" --concurrency=2 --crf 20 --timeout=120000
+          N=$(node -e "const t=require('./src/data/story_timeline.json'); console.log(Math.round(t.durationMs/1000*30)+20)")
+          echo "frames=$N" >> "$GITHUB_OUTPUT"
+          echo "$N frames"
 
-      - name: Thumbnail frame
-        run: ffmpeg -y -loglevel error -ss 1.5 -i "out/${{ steps.pick.outputs.slug }}.mp4" -frames:v 1 "out/${{ steps.pick.outputs.slug }}-frame.jpg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prep
+          path: |
+            src/data/story.json
+            src/data/story_timeline.json
+            src/data/story_env.json
+            public/story/mix.wav
+          retention-days: 3
+
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: .
+
+      - name: Render this chunk's frames
+        run: |
+          N=${{ needs.prep.outputs.frames }}; I=${{ matrix.chunk }}
+          A=$(( I * N / CHUNKS )); B=$(( (I + 1) * N / CHUNKS - 1 ))
+          echo "frames $A-$B of $N"
+          mkdir -p out
+          npx remotion render src/story/index.ts StoryShort "out/chunk-$(printf %02d $I).mp4" --frames=$A-$B --muted \
+            --gl=swangle --browser-executable="$(which google-chrome)" --concurrency=4 --crf 18 --timeout=180000
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: out/
+          retention-days: 3
+
+  final:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: .
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Join chunks and lay the mix under
+        run: |
+          SLUG="${{ needs.prep.outputs.slug }}"
+          mkdir -p out
+          ls chunks/chunk-*.mp4 | sort | sed "s/^/file '/; s/$/'/" | sed "s|file '|file '$PWD/|" > chunks/list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i chunks/list.txt -c copy out/video.mp4
+          ffmpeg -y -loglevel error -i out/video.mp4 -i public/story/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "out/$SLUG.mp4"
+          rm out/video.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$SLUG.mp4"
+          ffmpeg -y -loglevel error -ss 1.5 -i "out/$SLUG.mp4" -frames:v 1 "out/$SLUG-frame.jpg"
 
       - name: Publish as a GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tools/publish_release.sh "${{ steps.pick.outputs.slug }}"
+        run: |
+          SLUG="${{ needs.prep.outputs.slug }}"
+          TAG="${{ github.event.inputs.tag }}"
+          bash tools/publish_release.sh "$SLUG" "${TAG:-$SLUG}"
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ${{ steps.pick.outputs.slug }}
+          name: ${{ needs.prep.outputs.slug }}
           path: out/
           retention-days: 14
