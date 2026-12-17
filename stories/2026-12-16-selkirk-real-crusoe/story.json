@@ -521,7 +521,8 @@
       "props": [
         {
           "kind": "fire",
-          "spot": "F"
+          "spot": "F",
+          "s": 1.6
         }
       ],
       "actors": [
@@ -729,13 +730,13 @@
         "wreck": false,
         "tree": true
       },
-      "cam": "low",
+      "cam": "medium",
       "focus": "spaniard",
       "crowd": false,
       "actors": [
         {
           "who": "spaniard",
-          "spot": "S",
+          "spot": "W",
           "do": "walk",
           "to": "U",
           "expr": "angry",
@@ -885,12 +886,12 @@
         "camp": true,
         "tally": 40
       },
-      "cam": "low",
+      "cam": "medium",
       "focus": "rogers",
       "actors": [
         {
           "who": "rogers",
-          "spot": "S",
+          "spot": "W",
           "do": "walk",
           "to": "B",
           "expr": "neutral"
@@ -913,7 +914,7 @@
         "camp": true,
         "tally": 40
       },
-      "cam": "ots",
+      "cam": "medium",
       "focus": "rogers",
       "actors": [
         {
@@ -935,20 +936,20 @@
         {
           "kind": "goat",
           "from": [
-            -2.6,
+            -2.3,
             "isl",
             -1.4
           ],
           "n": 2,
           "mood": "graze",
-          "spread": 0.9
+          "spread": 0.7
         },
         {
           "kind": "goatBrown",
           "from": [
-            2.6,
+            2.0,
             "isl",
-            -0.9
+            -1.2
           ],
           "n": 1,
           "mood": "graze"
@@ -1021,9 +1022,10 @@
       "line": 14,
       "set": "shipDeck",
       "setProps": {
-        "time": "fog"
+        "time": "fog",
+        "sink": true
       },
-      "cam": "low",
+      "cam": "drone",
       "crowd": false,
       "fx": "shake",
       "sfx": [
@@ -1034,6 +1036,12 @@
         {
           "who": "captain",
           "spot": "B",
+          "expr": "shocked",
+          "pose": "armsUp"
+        },
+        {
+          "who": "sailor",
+          "spot": "C",
           "expr": "shocked",
           "pose": "armsUp"
         }

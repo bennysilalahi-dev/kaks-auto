@@ -14,6 +14,8 @@ import { SPECS as SPEC2D, type Expr, type Who } from "../toon/Toon";
 
 export type V3 = [number, number, number];
 export const INK3 = "#141012";
+/** story-engine switches: heads and costumes take the scene light (less self-glow), survival gear, meme face extras */
+export const RIG_FX = { lit: false };
 const HEAD_R = 0.24, HEAD_Y = 1.08;
 const SH_Y = 0.815, SH_X = 0.11, UPPER = 0.2, LOWER = 0.19;
 const LIMB_R = 0.015;
@@ -50,6 +52,18 @@ export const P3: Record<string, Pose3> = {
   heart: { L: [-0.17, 0.47, 0.03], R: [-0.02, 0.74, 0.17] },
   stamp: { L: [-0.1, 0.6, 0.3], R: [0.12, 1.2, 0.3] },
   stampDown: { L: [-0.1, 0.6, 0.3], R: [0.12, 0.72, 0.42] },
+  // survival / acting poses (names match the 2D rig)
+  shade: { L: [-0.17, 0.47, 0.03], R: [0.06, 1.16, 0.24] },
+  hug: { L: [0.1, 0.72, 0.16], R: [-0.1, 0.74, 0.17] },
+  reach: { L: [-0.17, 0.5, 0.03], R: [0.2, 1.02, 0.44] },
+  think: { L: [0.02, 0.68, 0.17], R: [0.04, 0.96, 0.21] },
+  row: { L: [-0.13, 0.64, 0.4], R: [0.13, 0.64, 0.4] },
+  drink: { L: [-0.17, 0.47, 0.03], R: [0.03, 1.0, 0.22] },
+  pointUp: { L: [-0.17, 0.47, 0.03], R: [0.2, 1.32, 0.1] },
+  hammer: { L: [-0.06, 0.66, 0.22], R: [0.06, 1.28, -0.06] },
+  climbL: { L: [-0.17, 1.2, 0.22], R: [0.17, 0.95, 0.22] },
+  climbR: { L: [-0.17, 0.95, 0.22], R: [0.17, 1.2, 0.22] },
+  run: { L: [-0.15, 0.6, 0.12], R: [0.15, 0.6, 0.12] },
 };
 export const lerpP3 = (a: Pose3 | string, b: Pose3 | string, k: number): Pose3 => {
   const A = typeof a === "string" ? P3[a] : a, B = typeof b === "string" ? P3[b] : b;
@@ -81,6 +95,18 @@ export const mat = (color: string, o: { rough?: number; metal?: number; emissive
   if (!m) {
     m = new THREE.MeshStandardMaterial({ color, roughness: o.rough ?? 0.7, metalness: o.metal ?? 0, emissive: o.emissive ?? "#000000", emissiveIntensity: o.ei ?? 0 });
     matCache.set(key, m);
+  }
+  return m;
+};
+/** same as mat() but for the cast: its own cache, flagged so the set's procedural surface never touches characters */
+const castCache = new Map<string, THREE.MeshStandardMaterial>();
+export const matCast = (color: string, o: { rough?: number; metal?: number; emissive?: string; ei?: number } = {}) => {
+  const key = `${color}|${o.rough ?? 0.7}|${o.metal ?? 0}|${o.emissive ?? ""}|${o.ei ?? 0}`;
+  let m = castCache.get(key);
+  if (!m) {
+    m = new THREE.MeshStandardMaterial({ color, roughness: o.rough ?? 0.7, metalness: o.metal ?? 0, emissive: o.emissive ?? "#000000", emissiveIntensity: o.ei ?? 0 });
+    m.userData.noSurface = true;
+    castCache.set(key, m);
   }
   return m;
 };
@@ -120,6 +146,12 @@ export const faceTexture = (who: Who, expr: Expr, mouthLvl: number, blink: boole
     else if (expr === "shocked") { ell(ctx, x, ey, 12, 14, "#FFFFFF", INK, 4); ell(ctx, x, ey + 1, 4.5, 4.5, INK); }
     else if (blink || (expr === "wink" && sx < 0)) P(ctx, expr === "wink" ? `M ${x - 9} ${ey + 2} Q ${x} ${ey - 7} ${x + 9} ${ey + 2}` : `M ${x - 8} ${ey} L ${x + 8} ${ey}`, null, INK, expr === "wink" ? 5 : 4.5);
     else if (expr === "sideeye") { ell(ctx, x, ey, 12, 9, "#FFFFFF", INK, 3); ell(ctx, x + 5, ey + 1, 4.5, 4.5, INK); P(ctx, `M ${x - 12} ${ey - 3} L ${x + 12} ${ey - 3}`, null, INK, 5); }
+    else if (RIG_FX.lit && (expr === "sneaky" || expr === "smug")) {
+      // half-lidded meme eye: white, low pupil, heavy upper lid
+      ell(ctx, x, ey + 1, 13, 10, "#FFFFFF", INK, 3.5); ell(ctx, x + 3, ey + 5, 4.4, 4.4, INK);
+      P(ctx, `M ${x - 15} ${ey + 1} Q ${x} ${ey - 13} ${x + 15} ${ey + 1} Q ${x} ${ey - 2} ${x - 15} ${ey + 1} Z`, spec.skin ?? "#F4EFE6", INK, 3);
+      P(ctx, `M ${x - 15} ${ey + 1} Q ${x} ${ey - 3} ${x + 15} ${ey + 1}`, null, INK, 5.5);
+    }
     else { const ry = expr === "sneaky" || expr === "smug" ? 5 : 9; if (spec.skin) ell(ctx, x, ey, 11, ry + 4, "#FFFFFF", INK, 2); ell(ctx, x, ey, 7, ry, INK); ell(ctx, x - 2, ey - ry * 0.4, 2, 2, "#FFFFFF"); }
     // brow
     const inner = sx * 8, outer = sx * 32;
@@ -136,6 +168,8 @@ export const faceTexture = (who: Who, expr: Expr, mouthLvl: number, blink: boole
     P(ctx, `M ${outer} ${yo} Q ${(inner + outer) / 2} ${Math.min(yi, yo) - 4} ${inner} ${yi}`, null, bc === "#EDEAE4" ? "#9A948C" : INK, 8);
   }
   const fc = spec.facial ?? INK;
+  if (RIG_FX.lit && (expr === "angry" || expr === "shout")) { ctx.save(); ctx.translate(34, HY - 40); P(ctx, "M -9 -3 Q -3 -3 -3 -9 M 3 -9 Q 3 -3 9 -3 M 9 3 Q 3 3 3 9 M -3 9 Q -3 3 -9 3", null, "#D8202E", 4.5); ctx.restore(); }
+  if (RIG_FX.lit && (expr === "worried" || expr === "shocked")) P(ctx, `M -50 ${HY - 30} q -9 14 0 20 q 9 -6 0 -20 Z`, "#BFE4FF", INK, 3);
   if (spec.beard === "full") P(ctx, `M -44 ${HY + 10} Q -46 ${HY + 62} 0 ${HY + 74} Q 46 ${HY + 62} 44 ${HY + 10} Q 30 ${HY + 44} 0 ${HY + 46} Q -30 ${HY + 44} -44 ${HY + 10} Z`, fc, INK, 4);
   if (spec.beard === "goatee") P(ctx, `M -10 ${HY + 44} Q 0 ${HY + 70} 10 ${HY + 44} Z`, fc, INK, 3);
   const my = HY + 32;
@@ -243,7 +277,7 @@ const robeTexture = (who: Who) => {
 /* ------------------------------- hats, hair ------------------------------- */
 const Sph: React.FC<{ p?: V3; r: number; s?: V3; c: string; phi?: [number, number]; theta?: [number, number]; rough?: number; metal?: number; outline?: boolean; side?: THREE.Side }> = ({ p = [0, 0, 0], r, s = [1, 1, 1], c, phi = [0, Math.PI * 2], theta = [0, Math.PI], rough, metal, outline, side }) => (
   <group position={p} scale={s}>
-    <mesh castShadow material={side ? new THREE.MeshStandardMaterial({ color: c, roughness: rough ?? 0.8, side }) : mat(c, { rough, metal })}>
+    <mesh castShadow material={side ? Object.assign(new THREE.MeshStandardMaterial({ color: c, roughness: rough ?? 0.8, side }), { userData: { noSurface: true } }) : matCast(c, { rough, metal })}>
       <sphereGeometry args={[r, 32, 20, phi[0], phi[1], theta[0], theta[1]]} />
     </mesh>
     {outline && (
@@ -255,7 +289,7 @@ const Sph: React.FC<{ p?: V3; r: number; s?: V3; c: string; phi?: [number, numbe
 );
 const Cyl: React.FC<{ p?: V3; r: number; r2?: number; h: number; c: string; rot?: V3; open?: boolean; outline?: boolean; rough?: number; metal?: number; seg?: number }> = ({ p = [0, 0, 0], r, r2, h, c, rot = [0, 0, 0], open, outline, rough, metal, seg = 32 }) => (
   <group position={p} rotation={rot}>
-    <mesh castShadow material={mat(c, { rough, metal })}>
+    <mesh castShadow material={matCast(c, { rough, metal })}>
       <cylinderGeometry args={[r, r2 ?? r, h, seg, 1, open]} />
     </mesh>
     {outline && (
@@ -291,18 +325,18 @@ const Hat3D: React.FC<{ spec: Spec; f: number }> = ({ spec, f }) => {
         <group position={[0, R * 0.62, 0]}>
           <Sph p={[0, 0.03, 0]} r={R * 0.68} s={[1, 0.7, 1]} c="#A8141E" theta={[0, Math.PI / 2]} />
           <Cyl p={[0, 0.04, 0]} r={R * 0.74} h={0.08} c="#E8B830" open metal={0.8} rough={0.3} outline />
-          {Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2; return <group key={i} position={[Math.sin(a) * R * 0.74, 0.1, Math.cos(a) * R * 0.74]}><mesh material={mat("#E8B830", { metal: 0.8, rough: 0.3 })} castShadow><coneGeometry args={[0.03, i % 2 ? 0.06 : 0.1, 8]} /></mesh><mesh position={[0, i % 2 ? 0.035 : 0.058, 0]} material={mat("#FBF6EC", { rough: 0.3 })}><sphereGeometry args={[0.013, 10, 8]} /></mesh></group>; })}
-          {[0, 1, 2, 3].map((i) => { const a = (i / 4) * Math.PI * 2; return <mesh key={i} position={[Math.sin(a) * R * 0.75, 0.04, Math.cos(a) * R * 0.75]} material={mat(["#D8202E", "#2E62C8", "#2E9A52", "#D8202E"][i], { rough: 0.15, emissive: ["#5A0010", "#081A5A", "#04300E", "#5A0010"][i], ei: 0.6 })}><sphereGeometry args={[0.017, 10, 8]} /></mesh>; })}
-          <group position={[0, 0.16, 0]}><mesh material={mat("#E8B830", { metal: 0.8, rough: 0.3 })}><boxGeometry args={[0.014, 0.06, 0.014]} /></mesh><mesh position={[0, 0.01, 0]} material={mat("#E8B830", { metal: 0.8, rough: 0.3 })}><boxGeometry args={[0.04, 0.014, 0.014]} /></mesh></group>
+          {Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2; return <group key={i} position={[Math.sin(a) * R * 0.74, 0.1, Math.cos(a) * R * 0.74]}><mesh material={matCast("#E8B830", { metal: 0.8, rough: 0.3 })} castShadow><coneGeometry args={[0.03, i % 2 ? 0.06 : 0.1, 8]} /></mesh><mesh position={[0, i % 2 ? 0.035 : 0.058, 0]} material={matCast("#FBF6EC", { rough: 0.3 })}><sphereGeometry args={[0.013, 10, 8]} /></mesh></group>; })}
+          {[0, 1, 2, 3].map((i) => { const a = (i / 4) * Math.PI * 2; return <mesh key={i} position={[Math.sin(a) * R * 0.75, 0.04, Math.cos(a) * R * 0.75]} material={matCast(["#D8202E", "#2E62C8", "#2E9A52", "#D8202E"][i], { rough: 0.15, emissive: ["#5A0010", "#081A5A", "#04300E", "#5A0010"][i], ei: 0.6 })}><sphereGeometry args={[0.017, 10, 8]} /></mesh>; })}
+          <group position={[0, 0.16, 0]}><mesh material={matCast("#E8B830", { metal: 0.8, rough: 0.3 })}><boxGeometry args={[0.014, 0.06, 0.014]} /></mesh><mesh position={[0, 0.01, 0]} material={matCast("#E8B830", { metal: 0.8, rough: 0.3 })}><boxGeometry args={[0.04, 0.014, 0.014]} /></mesh></group>
         </group>
       );
     case "bandana":
       return (
         <group>
-          <Sph r={R * 1.03} c={c} theta={[0, Math.PI * 0.4]} outline />
-          {Array.from({ length: 14 }, (_, i) => { const a = i * 2.4, t = 0.25 + (i % 4) * 0.08; return <mesh key={i} position={[Math.sin(a) * Math.sin(t) * R * 1.05, Math.cos(t) * R * 1.05, Math.cos(a) * Math.sin(t) * R * 1.05]} material={mat("#FBF6EC")}><sphereGeometry args={[0.013, 8, 6]} /></mesh>; })}
+          <Sph r={R * 1.045} c={c} theta={[0, Math.PI * 0.42]} outline />
+          {Array.from({ length: 14 }, (_, i) => { const a = i * 2.4, t = 0.25 + (i % 4) * 0.08; return <mesh key={i} position={[Math.sin(a) * Math.sin(t) * R * 1.065, Math.cos(t) * R * 1.065, Math.cos(a) * Math.sin(t) * R * 1.065]} material={matCast("#FBF6EC")}><sphereGeometry args={[0.013, 8, 6]} /></mesh>; })}
           <group position={[0.06, R * 0.55, -R * 0.92]} rotation={[0.3, 0, 0]}>
-            {[-1, 1].map((s) => <mesh key={s} position={[s * 0.05, -0.04, -0.03]} rotation={[0.5, 0, s * 0.8]} material={mat(c)}><coneGeometry args={[0.035, 0.12, 4]} /></mesh>)}
+            {[-1, 1].map((s) => <mesh key={s} position={[s * 0.05, -0.04, -0.03]} rotation={[0.5, 0, s * 0.8]} material={matCast(c)}><coneGeometry args={[0.035, 0.12, 4]} /></mesh>)}
           </group>
         </group>
       );
@@ -310,7 +344,7 @@ const Hat3D: React.FC<{ spec: Spec; f: number }> = ({ spec, f }) => {
       return (
         <group rotation={[-0.12, 0, 0]}>
           <Sph r={R * 1.04} c={c} theta={[0, Math.PI * 0.38]} outline />
-          <mesh position={[0, R * 0.62, R * 0.72]} rotation={[0.45, 0, 0]} scale={[1, 0.12, 0.6]} material={mat(c)} castShadow><cylinderGeometry args={[R * 0.7, R * 0.7, 0.1, 24, 1, false, -Math.PI / 2, Math.PI]} /></mesh>
+          <mesh position={[0, R * 0.62, R * 0.72]} rotation={[0.45, 0, 0]} scale={[1, 0.12, 0.6]} material={matCast(c)} castShadow><cylinderGeometry args={[R * 0.7, R * 0.7, 0.1, 24, 1, false, -Math.PI / 2, Math.PI]} /></mesh>
         </group>
       );
     case "bonnet":
@@ -318,7 +352,7 @@ const Hat3D: React.FC<{ spec: Spec; f: number }> = ({ spec, f }) => {
         <group>
           <Sph r={R * 1.12} c={c} phi={[Math.PI * 0.95, Math.PI * 1.1]} theta={[0, Math.PI * 0.62]} side={THREE.DoubleSide} />
           <Sph r={R * 1.13} c={c} theta={[0, Math.PI * 0.3]} outline />
-          <mesh position={[0, -R * 0.2, R * 0.0]} rotation={[0, 0, 0]} material={mat("#F0C4D4")}><torusGeometry args={[R * 1.1, 0.012, 8, 40, Math.PI]} /></mesh>
+          <mesh position={[0, -R * 0.2, R * 0.0]} rotation={[0, 0, 0]} material={matCast("#F0C4D4")}><torusGeometry args={[R * 1.1, 0.012, 8, 40, Math.PI]} /></mesh>
         </group>
       );
     case "tricorn":
@@ -326,47 +360,47 @@ const Hat3D: React.FC<{ spec: Spec; f: number }> = ({ spec, f }) => {
         <group position={[0, R * 0.66, 0]} rotation={[-0.08, 0, 0]}>
           {[0, 1, 2].map((k) => (
             <group key={k} rotation={[0, (k * Math.PI * 2) / 3 + Math.PI, 0]}>
-              <mesh position={[0, 0.07, R * 0.95]} rotation={[-0.5, 0, 0]} material={mat(c, { rough: 0.85 })} castShadow><boxGeometry args={[R * 1.55, 0.15, 0.03]} /></mesh>
+              <mesh position={[0, 0.07, R * 0.95]} rotation={[-0.5, 0, 0]} material={matCast(c, { rough: 0.85 })} castShadow><boxGeometry args={[R * 1.55, 0.15, 0.03]} /></mesh>
               <mesh position={[0, 0.07, R * 0.95]} rotation={[-0.5, 0, 0]} material={inkBack} scale={[1.04, 1.12, 1.6]}><boxGeometry args={[R * 1.55, 0.15, 0.03]} /></mesh>
-              <mesh position={[0, 0.145, R * 1.02]} rotation={[-0.5, 0, 0]} material={mat("#E0B040", { metal: 0.6, rough: 0.35 })}><boxGeometry args={[R * 1.5, 0.018, 0.035]} /></mesh>
+              <mesh position={[0, 0.145, R * 1.02]} rotation={[-0.5, 0, 0]} material={matCast("#E0B040", { metal: 0.6, rough: 0.35 })}><boxGeometry args={[R * 1.5, 0.018, 0.035]} /></mesh>
             </group>
           ))}
           <Sph p={[0, 0.02, 0]} r={R * 0.84} s={[1, 0.62, 1]} c={c} theta={[0, Math.PI / 2]} outline />
-          <mesh position={[R * 0.55, 0.12, R * 0.62]} material={mat("#E0B040", { metal: 0.6, rough: 0.35 })}><sphereGeometry args={[0.025, 10, 8]} /></mesh>
+          <mesh position={[R * 0.55, 0.12, R * 0.62]} material={matCast("#E0B040", { metal: 0.6, rough: 0.35 })}><sphereGeometry args={[0.025, 10, 8]} /></mesh>
         </group>
       );
     case "nightcap":
       return (
         <group rotation={[-0.15, 0, -0.25]}>
           <Sph r={R * 1.05} c={c} theta={[0, Math.PI * 0.36]} outline />
-          <mesh position={[0.1, R * 1.1, -0.02]} rotation={[0, 0, -1.0]} material={mat(c)} castShadow><coneGeometry args={[R * 0.62, R * 1.3, 18]} /></mesh>
+          <mesh position={[0.1, R * 1.1, -0.02]} rotation={[0, 0, -1.0]} material={matCast(c)} castShadow><coneGeometry args={[R * 0.62, R * 1.3, 18]} /></mesh>
           <Sph p={[0.42, R * 1.05, -0.02]} r={0.05} c="#FBF6EC" />
-          <mesh position={[0, R * 0.62, 0]} rotation={[Math.PI / 2, 0, 0]} material={mat("#FBF6EC")}><torusGeometry args={[R * 0.82, 0.03, 8, 28]} /></mesh>
+          <mesh position={[0, R * 0.62, 0]} rotation={[Math.PI / 2, 0, 0]} material={matCast("#FBF6EC")}><torusGeometry args={[R * 0.82, 0.03, 8, 28]} /></mesh>
         </group>
       );
     case "turban":
       return (
         <group position={[0, R * 0.32, 0]}>
-          {[0, 1, 2].map((k) => <mesh key={k} position={[0, k * 0.07, 0]} rotation={[Math.PI / 2 + (k - 1) * 0.15, 0, 0]} material={mat(c, { rough: 0.9 })} castShadow><torusGeometry args={[R * (0.95 - k * 0.12), 0.06, 10, 28]} /></mesh>)}
+          {[0, 1, 2].map((k) => <mesh key={k} position={[0, k * 0.07, 0]} rotation={[Math.PI / 2 + (k - 1) * 0.15, 0, 0]} material={matCast(c, { rough: 0.9 })} castShadow><torusGeometry args={[R * (0.95 - k * 0.12), 0.06, 10, 28]} /></mesh>)}
           <Sph p={[0, 0.1, 0]} r={R * 0.85} s={[1, 0.75, 1]} c={c} theta={[0, Math.PI / 2]} outline />
-          <mesh position={[0, 0.13, R * 0.92]} material={mat("#D8202E", { rough: 0.15, emissive: "#5A0010", ei: 0.5 })}><sphereGeometry args={[0.035, 12, 10]} /></mesh>
-          <mesh position={[0, 0.24, R * 0.86]} rotation={[0.3, 0, 0]} scale={[0.35, 1, 0.2]} material={mat("#FBF6EC")}><sphereGeometry args={[0.08, 10, 8]} /></mesh>
+          <mesh position={[0, 0.13, R * 0.92]} material={matCast("#D8202E", { rough: 0.15, emissive: "#5A0010", ei: 0.5 })}><sphereGeometry args={[0.035, 12, 10]} /></mesh>
+          <mesh position={[0, 0.24, R * 0.86]} rotation={[0.3, 0, 0]} scale={[0.35, 1, 0.2]} material={matCast("#FBF6EC")}><sphereGeometry args={[0.08, 10, 8]} /></mesh>
         </group>
       );
     case "beanie":
       return (
         <group position={[0, R * 0.28, 0]}>
           <Sph r={R * 1.04} s={[1, 0.95, 1]} c={c} theta={[0, Math.PI * 0.5]} outline />
-          <mesh position={[0, 0.0, 0]} rotation={[Math.PI / 2, 0, 0]} material={mat(c, { rough: 0.95 })} castShadow><torusGeometry args={[R * 1.0, 0.035, 10, 32]} /></mesh>
+          <mesh position={[0, 0.0, 0]} rotation={[Math.PI / 2, 0, 0]} material={matCast(c, { rough: 0.95 })} castShadow><torusGeometry args={[R * 1.0, 0.035, 10, 32]} /></mesh>
         </group>
       );
     case "helm":
       return (
         <group position={[0, R * 0.12, 0]}>
           <Sph r={R * 1.08} c={c} theta={[0, Math.PI * 0.5]} metal={0.75} rough={0.3} outline />
-          <mesh position={[0, 0.0, 0]} rotation={[Math.PI / 2, 0, 0]} material={mat("#7A828E", { metal: 0.7, rough: 0.35 })}><torusGeometry args={[R * 1.07, 0.022, 8, 32]} /></mesh>
-          <mesh position={[0, -R * 0.42, R * 1.02]} material={mat("#8A929E", { metal: 0.7, rough: 0.35 })} castShadow><boxGeometry args={[0.035, R * 0.9, 0.03]} /></mesh>
-          {spec.plume && <group position={[0, R * 1.0, -0.02]} rotation={[-0.5, 0, 0]}>{[0, 1, 2].map((k) => <mesh key={k} position={[0, k * 0.06, -k * 0.05]} rotation={[-0.4 * k, 0, 0]} scale={[0.5, 1.4, 0.7]} material={mat(spec.plume!, { rough: 0.8 })} castShadow><sphereGeometry args={[0.06, 10, 8]} /></mesh>)}</group>}
+          <mesh position={[0, 0.0, 0]} rotation={[Math.PI / 2, 0, 0]} material={matCast("#7A828E", { metal: 0.7, rough: 0.35 })}><torusGeometry args={[R * 1.07, 0.022, 8, 32]} /></mesh>
+          <mesh position={[0, -R * 0.42, R * 1.02]} material={matCast("#8A929E", { metal: 0.7, rough: 0.35 })} castShadow><boxGeometry args={[0.035, R * 0.9, 0.03]} /></mesh>
+          {spec.plume && <group position={[0, R * 1.0, -0.02]} rotation={[-0.5, 0, 0]}>{[0, 1, 2].map((k) => <mesh key={k} position={[0, k * 0.06, -k * 0.05]} rotation={[-0.4 * k, 0, 0]} scale={[0.5, 1.4, 0.7]} material={matCast(spec.plume!, { rough: 0.8 })} castShadow><sphereGeometry args={[0.06, 10, 8]} /></mesh>)}</group>}
         </group>
       );
     case "kettle":
@@ -380,14 +414,14 @@ const Hat3D: React.FC<{ spec: Spec; f: number }> = ({ spec, f }) => {
       return (
         <group position={[0, R * 0.3, 0]}>
           <Sph r={R * 1.0} s={[1, 0.85, 1]} c={c} theta={[0, Math.PI * 0.5]} outline />
-          {[-1, 1].map((sd) => <mesh key={sd} position={[sd * R * 0.92, -R * 0.35, 0]} scale={[0.3, 1, 0.8]} material={mat(c)}><sphereGeometry args={[0.07, 10, 8]} /></mesh>)}
+          {[-1, 1].map((sd) => <mesh key={sd} position={[sd * R * 0.92, -R * 0.35, 0]} scale={[0.3, 1, 0.8]} material={matCast(c)}><sphereGeometry args={[0.07, 10, 8]} /></mesh>)}
         </group>
       );
     case "kerchief":
       return (
         <group position={[0, R * 0.25, -0.01]} rotation={[-0.15, 0, 0]}>
           <Sph r={R * 1.03} c={c} theta={[0, Math.PI * 0.55]} outline />
-          <mesh position={[0, -R * 0.2, -R * 0.95]} rotation={[0.5, 0, Math.PI / 4]} material={mat(c)} castShadow><boxGeometry args={[0.08, 0.08, 0.02]} /></mesh>
+          <mesh position={[0, -R * 0.2, -R * 0.95]} rotation={[0.5, 0, Math.PI / 4]} material={matCast(c)} castShadow><boxGeometry args={[0.08, 0.08, 0.02]} /></mesh>
         </group>
       );
     case "kufi":
@@ -400,9 +434,9 @@ const Hat3D: React.FC<{ spec: Spec; f: number }> = ({ spec, f }) => {
     case "wrap":
       return (
         <group position={[0, R * 0.32, 0]}>
-          {[0, 1, 2].map((k) => <mesh key={k} position={[0, k * 0.065, 0]} rotation={[Math.PI / 2 + (k - 1) * 0.15, 0, 0]} material={mat(c, { rough: 0.9 })} castShadow><torusGeometry args={[R * (0.95 - k * 0.12), 0.06, 10, 28]} /></mesh>)}
+          {[0, 1, 2].map((k) => <mesh key={k} position={[0, k * 0.065, 0]} rotation={[Math.PI / 2 + (k - 1) * 0.15, 0, 0]} material={matCast(c, { rough: 0.9 })} castShadow><torusGeometry args={[R * (0.95 - k * 0.12), 0.06, 10, 28]} /></mesh>)}
           <Sph p={[0, 0.09, 0]} r={R * 0.84} s={[1, 0.7, 1]} c={c} theta={[0, Math.PI / 2]} outline />
-          <mesh position={[R * 0.7, -0.08, -R * 0.55]} rotation={[0.3, 0, -0.4]} scale={[0.5, 1.3, 0.25]} material={mat(c, { rough: 0.9 })}><sphereGeometry args={[0.09, 10, 8]} /></mesh>
+          <mesh position={[R * 0.7, -0.08, -R * 0.55]} rotation={[0.3, 0, -0.4]} scale={[0.5, 1.3, 0.25]} material={matCast(c, { rough: 0.9 })}><sphereGeometry args={[0.09, 10, 8]} /></mesh>
         </group>
       );
     case "tudor":
@@ -418,8 +452,11 @@ const Hat3D: React.FC<{ spec: Spec; f: number }> = ({ spec, f }) => {
       return null;
   }
 };
+const COVER = new Set(["bandana", "kerchief", "beanie", "helm", "wrap", "turban", "kufi", "leather", "nightcap", "bonnet"]);
 const Hair3D: React.FC<{ spec: Spec }> = ({ spec }) => {
   const R = HEAD_R, c = spec.hairColor ?? INK3;
+  // a cap-like hat sits over the hair: messy/short tufts would poke through it
+  if (RIG_FX.lit && COVER.has(spec.hat) && (spec.hair === "messy" || spec.hair === "short")) return null;
   switch (spec.hair) {
     case "wig":
       return (
@@ -435,7 +472,7 @@ const Hair3D: React.FC<{ spec: Spec }> = ({ spec }) => {
       return (
         <group>
           <Sph r={R * 1.04} c={c} theta={[0, Math.PI * 0.38]} outline />
-          {[[-0.08, 0.2], [0.02, 0.27], [0.1, 0.22], [-0.02, 0.24]].map(([xx, yy], i) => <mesh key={i} position={[xx, yy + 0.02, 0.06]} rotation={[0.4, 0, xx * 4]} material={mat(c)}><coneGeometry args={[0.035, 0.09, 6]} /></mesh>)}
+          {[[-0.08, 0.2], [0.02, 0.27], [0.1, 0.22], [-0.02, 0.24]].map(([xx, yy], i) => <mesh key={i} position={[xx, yy + 0.02, 0.06]} rotation={[0.4, 0, xx * 4]} material={matCast(c)}><coneGeometry args={[0.035, 0.09, 6]} /></mesh>)}
         </group>
       );
     case "bun":
@@ -490,13 +527,13 @@ const Stick3: React.FC<{ a: V3; b: V3; r?: number }> = ({ a, b, r = LIMB_R }) =>
   const dir = vb.clone().sub(va);
   const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
   return (
-    <mesh position={va.add(vb).multiplyScalar(0.5)} quaternion={q} castShadow material={mat(INK3, { rough: 0.5 })}>
+    <mesh position={va.add(vb).multiplyScalar(0.5)} quaternion={q} castShadow material={matCast(INK3, { rough: 0.5 })}>
       <cylinderGeometry args={[r, r, dir.length(), 8]} />
     </mesh>
   );
 };
 const Dot: React.FC<{ p: V3; r: number; c?: string; s?: V3 }> = ({ p, r, c = INK3, s = [1, 1, 1] }) => (
-  <mesh position={p} scale={s} castShadow material={mat(c, { rough: 0.5 })}>
+  <mesh position={p} scale={s} castShadow material={matCast(c, { rough: 0.5 })}>
     <sphereGeometry args={[r, 14, 10]} />
   </mesh>
 );
@@ -532,10 +569,12 @@ export const Toon3D: React.FC<T3Props> = ({ who, p, yaw = "camera", yawOffset = 
   const lean = lean0 + (gait !== undefined ? (run ? 0.24 : 0.07) : 0) + (standing && idle !== false ? Math.sin(f * 0.045 + seed) * 0.022 : 0) + (climb !== undefined ? 0.12 : 0);
   const bl = blink ?? (f + who.length * 17) % 97 < 4;
   const face = faceTexture(who, expr, Math.round(Math.min(1, talk) * 4), bl);
-  const robe = useMemo(() => new THREE.MeshStandardMaterial({ map: robeTexture(who), roughness: 0.85 }), [who]);
-  const head = useMemo(() => spec.skin
-    ? new THREE.MeshStandardMaterial({ color: spec.skin, roughness: 0.6, emissive: spec.skin, emissiveIntensity: 0.32 })
-    : new THREE.MeshStandardMaterial({ color: "#FFFFFF", roughness: 0.55, emissive: "#B8B0A8", emissiveIntensity: 0.5 }), [spec.skin]);
+  const robe = useMemo(() => Object.assign(new THREE.MeshStandardMaterial({ map: robeTexture(who), roughness: 0.85 }), { userData: { noSurface: true } }), [who]);
+  const head = useMemo(() => Object.assign(spec.skin
+    ? new THREE.MeshStandardMaterial({ color: spec.skin, roughness: 0.6, emissive: spec.skin, emissiveIntensity: RIG_FX.lit ? 0.12 : 0.32 })
+    : RIG_FX.lit
+      ? new THREE.MeshStandardMaterial({ color: "#F7F3EC", roughness: 0.62, emissive: "#B8ACA0", emissiveIntensity: 0.16 })
+      : new THREE.MeshStandardMaterial({ color: "#FFFFFF", roughness: 0.55, emissive: "#B8B0A8", emissiveIntensity: 0.5 }), { userData: { noSurface: true } }), [spec.skin]);
 
   const B = Math.round(bulge * 10) / 10;
   const dims = robeDims(spec);
@@ -609,7 +648,7 @@ export const Toon3D: React.FC<T3Props> = ({ who, p, yaw = "camera", yawOffset = 
     );
   };
   return (
-    <group position={p} scale={s} rotation={[0, 0, 0]}>
+    <group position={p} scale={s} rotation={[0, 0, 0]} userData={{ noOcclude: true, noSurface: true }}>
       {lying === 0 && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]} scale={[0.3, 0.24, 1]}>
           <circleGeometry args={[1, 24]} />
@@ -629,14 +668,30 @@ export const Toon3D: React.FC<T3Props> = ({ who, p, yaw = "camera", yawOffset = 
                 {spec.ermine && (
                   <group position={[0, dims.top - 0.025, 0]}>
                     <Cyl r={0.075} r2={0.17} h={0.12} c="#FBF8F0" outline seg={48} />
-                    {Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; return <mesh key={i} position={[Math.sin(a) * 0.14, -0.02, Math.cos(a) * 0.14]} material={mat(INK3)}><sphereGeometry args={[0.009, 6, 4]} /></mesh>; })}
+                    {Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; return <mesh key={i} position={[Math.sin(a) * 0.14, -0.02, Math.cos(a) * 0.14]} material={matCast(INK3)}><sphereGeometry args={[0.009, 6, 4]} /></mesh>; })}
                   </group>
                 )}
-                {spec.collar === "bands" && <group position={[0, dims.top - 0.04, robeR(spec, dims.top - 0.04) + 0.004]}><mesh material={mat("#FBFBF8")}><boxGeometry args={[0.06, 0.08, 0.01]} /></mesh></group>}
-                {spec.collar === "ruff" && <mesh position={[0, dims.top + 0.005, 0]} rotation={[Math.PI / 2, 0, 0]} material={mat("#FBFBF8")} castShadow><torusGeometry args={[0.085, 0.032, 10, 28]} /></mesh>}
+                {spec.collar === "bands" && <group position={[0, dims.top - 0.04, robeR(spec, dims.top - 0.04) + 0.004]}><mesh material={matCast("#FBFBF8")}><boxGeometry args={[0.06, 0.08, 0.01]} /></mesh></group>}
+                {spec.collar === "ruff" && <mesh position={[0, dims.top + 0.005, 0]} rotation={[Math.PI / 2, 0, 0]} material={matCast("#FBFBF8")} castShadow><torusGeometry args={[0.085, 0.032, 10, 28]} /></mesh>}
                 {spec.collar === "lace" && <Cyl p={[0, dims.top - 0.005, 0]} r={0.06} r2={0.13} h={0.05} c="#FBFBF8" open />}
-                {spec.rope && <mesh position={[0.02, 0.66, 0.04]} rotation={[0.1, 0, -0.5]} material={mat("#8A5A2A", { rough: 0.9 })} castShadow><torusGeometry args={[0.15, 0.022, 8, 28]} /></mesh>}
-                {spec.keys && <group position={[robeR(spec, 0.48) * 0.7, 0.47, robeR(spec, 0.48) * 0.72]}><mesh rotation={[Math.PI / 2, 0, 0]} material={mat("#C8A040", { metal: 0.7, rough: 0.35 })}><torusGeometry args={[0.025, 0.006, 6, 16]} /></mesh>{[-0.4, 0.2, 0.7].map((a) => <mesh key={a} position={[Math.sin(a) * 0.04, -0.04, 0.005]} rotation={[0, 0, a]} material={mat("#C8A040", { metal: 0.7, rough: 0.35 })}><boxGeometry args={[0.008, 0.06, 0.004]} /></mesh>)}</group>}
+                {spec.rope && <mesh position={[0.02, 0.66, 0.04]} rotation={[0.1, 0, -0.5]} material={matCast("#8A5A2A", { rough: 0.9 })} castShadow><torusGeometry args={[0.15, 0.022, 8, 28]} /></mesh>}
+                {spec.keys && <group position={[robeR(spec, 0.48) * 0.7, 0.47, robeR(spec, 0.48) * 0.72]}><mesh rotation={[Math.PI / 2, 0, 0]} material={matCast("#C8A040", { metal: 0.7, rough: 0.35 })}><torusGeometry args={[0.025, 0.006, 6, 16]} /></mesh>{[-0.4, 0.2, 0.7].map((a) => <mesh key={a} position={[Math.sin(a) * 0.04, -0.04, 0.005]} rotation={[0, 0, a]} material={matCast("#C8A040", { metal: 0.7, rough: 0.35 })}><boxGeometry args={[0.008, 0.06, 0.004]} /></mesh>)}</group>}
+                {/* survival gear: backpack with bedroll, scarf */}
+                {spec.pack && (
+                  <group position={[0, 0.62, -robeR(spec, 0.62) - 0.055]}>
+                    <mesh material={matCast(spec.pack, { rough: 0.9 })} castShadow><boxGeometry args={[0.2, 0.3, 0.11]} /></mesh>
+                    <mesh material={inkBack} scale={[1.07, 1.05, 1.12]}><boxGeometry args={[0.2, 0.3, 0.11]} /></mesh>
+                    <mesh position={[0, -0.04, -0.062]} material={matCast(spec.pack, { rough: 0.9 })} castShadow><boxGeometry args={[0.14, 0.12, 0.03]} /></mesh>
+                    <mesh position={[0, 0.17, -0.005]} rotation={[0, 0, Math.PI / 2]} material={matCast("#5A6A3A", { rough: 0.95 })} castShadow><cylinderGeometry args={[0.045, 0.045, 0.26, 12]} /></mesh>
+                    {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.07, 0.04, 0.075]} rotation={[0.15, 0, 0]} material={matCast("#2A2A22")}><boxGeometry args={[0.022, 0.3, 0.012]} /></mesh>)}
+                  </group>
+                )}
+                {spec.scarf && (
+                  <group position={[0, dims.top - 0.01, 0]}>
+                    <mesh rotation={[Math.PI / 2, 0, 0]} material={matCast(spec.scarf, { rough: 0.95 })} castShadow><torusGeometry args={[0.095, 0.032, 10, 24]} /></mesh>
+                    <mesh position={[0.05, -0.09, robeR(spec, dims.top - 0.1) + 0.01]} rotation={[0.1, 0, -0.12]} material={matCast(spec.scarf, { rough: 0.95 })} castShadow><boxGeometry args={[0.05, 0.16, 0.02]} /></mesh>
+                  </group>
+                )}
                 {/* head */}
                 <group ref={headRef} position={[0, HEAD_Y + breath * 0.6, 0]} rotation={[0, 0, tilt]}>
                   <mesh material={head} castShadow receiveShadow>
@@ -646,11 +701,13 @@ export const Toon3D: React.FC<T3Props> = ({ who, p, yaw = "camera", yawOffset = 
                     <sphereGeometry args={[HEAD_R, 32, 24]} />
                   </mesh>
                   <mesh geometry={faceGeo()}>
-                    <meshBasicMaterial map={face} transparent alphaTest={0.4} toneMapped={false} />
+                    {RIG_FX.lit
+                      ? <meshStandardMaterial map={face} transparent alphaTest={0.4} roughness={0.62} emissive="#B8ACA0" emissiveMap={face} emissiveIntensity={0.16} polygonOffset polygonOffsetFactor={-2} />
+                      : <meshBasicMaterial map={face} transparent alphaTest={0.4} toneMapped={false} />}
                   </mesh>
                   <Hair3D spec={spec} />
                   {spec.beard === "full" && <Sph p={[0, -HEAD_R * 0.62, HEAD_R * 0.58]} r={HEAD_R * 0.62} s={[1, 0.62, 0.45]} c={spec.facial ?? "#EDEAE4"} outline />}
-                  {spec.bandage && <group rotation={[0.35, 0, 0.15]}><mesh position={[0, HEAD_R * 0.5, 0]} rotation={[Math.PI / 2, 0, 0]} material={mat("#FBF8F0")} castShadow><torusGeometry args={[HEAD_R * 0.86, 0.035, 10, 32]} /></mesh><mesh position={[0.1, HEAD_R * 0.62, HEAD_R * 0.62]} material={mat("#D83838")}><sphereGeometry args={[0.022, 8, 6]} /></mesh></group>}
+                  {spec.bandage && <group rotation={[0.35, 0, 0.15]}><mesh position={[0, HEAD_R * 0.5, 0]} rotation={[Math.PI / 2, 0, 0]} material={matCast("#FBF8F0")} castShadow><torusGeometry args={[HEAD_R * 0.86, 0.035, 10, 32]} /></mesh><mesh position={[0.1, HEAD_R * 0.62, HEAD_R * 0.62]} material={matCast("#D83838")}><sphereGeometry args={[0.022, 8, 6]} /></mesh></group>}
                   <Hat3D spec={spec} f={f} />
                 </group>
                 {/* arms */}

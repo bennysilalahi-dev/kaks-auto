@@ -20,8 +20,6 @@ import { Grade } from "../every3d/grade";
 import { Cannon3, Deck3, DECK_Y, Harbour3, Hold3, Nassau3, sandY, SeaMood } from "../every3d/sets";
 import { Cairo3, Camel3, DesertSky, Dunes3, Giza3, MaliCourt3, Nugget3, Parasol3, Tent3 } from "../musa3d/sets";
 import { FONT, Lights, V3 } from "../three/common";
-import { Card } from "../edin/card";
-import { PROPS2D } from "./props2d";
 import { Island3, islY, Jungle3, jungleY } from "./survival";
 import { AlpsMood, Blizzard, ValleyPines } from "../alps/sets";
 import { Boulders, Mountains, passY } from "../alps/terrain";
@@ -29,7 +27,6 @@ import { Bear, Wolf } from "../alps/animals";
 import { Iceberg } from "../violet/sets";
 import { OceanBoat } from "./boat";
 import { Fire } from "../blood3d/kit3d";
-import { POSES } from "../toon/Toon";
 import { Stage } from "../three/Stage";
 import { boing, clamp01, ease, Scene, Word } from "../toon/lib";
 import { NameTag } from "../toon/shots";
@@ -42,7 +39,9 @@ import { Clutter, Foreground, PaintedPatch, type Family, type Paint } from "./lo
 import { duneY } from "../musa3d/sets";
 import { Shelter, type ShelterKind } from "./shelter";
 import { Atmos, LightRig, SurfaceDetail } from "./surface";
-import { CritterCard, type CritterKind } from "./critters";
+import { Critter3D, type CritterKind } from "./critters";
+import { HAND3 } from "./hold3d";
+import { P3, RIG_FX, Toon3D, type Pose3 } from "../blood3d/rig";
 import { CARD_FX } from "../edin/card";
 import { TOON_V2 } from "../toon/Toon";
 
@@ -50,6 +49,8 @@ import { TOON_V2 } from "../toon/Toon";
 TOON_V2.on = true;
 CARD_FX.castShadow = true;
 CARD_FX.blob = 0.55;
+/* the cast is now fully 3D (toon-lit bodies, ink hulls, lit faces) */
+RIG_FX.lit = true;
 /** reference-look grade knobs */
 const REF = { ink: 0.12, ao: 0 };
 const AIR: Record<string, string> = { night: "#AFC4FF", dusk: "#FFD2A8", fog: "#E6ECF2", tropic: "#FFF0C4", gold: "#FFE2A8", desert: "#FFE4B8", palace: "#FFE2B8", battle: "#FFE0C0" };
@@ -187,7 +188,7 @@ const SceneProp: React.FC<{ set: string; k: { kind: string; spot?: string; at?: 
     case "bear": return <Bear p={p} ry={ry} s={s} pose="roar" />;
     case "bearwalk": return <Bear p={p} ry={ry} s={s} pose="walk" />;
     case "wolf": return <Wolf p={p} ry={ry} s={s} pose="howl" />;
-    case "fire": return <Fire p={p} s={0.7 * s} light={5} />;
+    case "fire": return <Fire p={p} s={0.7 * s} light={5 * s} />;
     case "iceberg": return <Iceberg p={p} s={s} seed={5} />;
     default: return null;
   }
@@ -213,7 +214,11 @@ const SCENES: Record<string, (c: Ctx) => React.ReactNode> = {
   royalCourt: (c) => <><MaliCourt3 /><Parasol3 p={[1.25, 0.4, -5.4]} s={0.9} />{c.children}</>,
   pyramids: (c) => <><Giza3 mood="sunset" />{c.children}</>,
   bazaar: (c) => <><Cairo3 />{c.children}</>,
-  shipDeck: (c) => <><SeaMood mood={(c.props.time as "night") ?? "night"} shadowAt={[c.T[0], DECK_Y, c.T[2]]} shadowSize={10} /><Deck3 lanterns={4}>{c.children}<pointLight position={[c.T[0] + 1.2, 2.2, c.T[2] + 1.6]} color="#FFB070" intensity={5} distance={7} decay={1.4} /></Deck3></>,
+  shipDeck: (c) => {
+    // setProps.sink: the ship lists, rolls and goes down over the shot (the deck, its people and props with it)
+    const k = c.props.sink === true ? ease(c.f, 0, c.dur, 0, 1, Easing.in(Easing.quad)) : 0;
+    return <><SeaMood mood={(c.props.time as "night") ?? "night"} shadowAt={[c.T[0], DECK_Y, c.T[2]]} shadowSize={10} /><group position={[0, -2.2 * k, 0]} rotation={[-0.12 * k, 0, 0.34 * k]}><Deck3 lanterns={4}>{c.children}<pointLight position={[c.T[0] + 1.2, 2.2, c.T[2] + 1.6]} color="#FFB070" intensity={5} distance={7} decay={1.4} /></Deck3></group></>;
+  },
   harbour: (c) => <><Harbour3 mood="day" />{c.children}</>,
   treasureHold: (c) => <><Hold3 /><CoinPile p={[0, 0, -0.4]} r={1.4} h={0.8} n={1400} seed={11} bars={10} gems={30} /><BarStack p={[-1.7, 0, 0.6]} ry={-0.5} /><TreasureChest p={[1.7, 0, 0.6]} ry={-0.6} open={1} />{c.children}</>,
   tropicPorch: (c) => <><Nassau3 porch />{c.children}</>,
@@ -283,74 +288,73 @@ const cameraFor = (s: StoryShot, dur: number, pts: V3[], yb: number, focus: V3, 
 
 /* ------------------------------- actors (flat 2D cards, reference style) ------------------------------- */
 const S_ACT = 1.15 / 1.08; // kept for spacing maths (3D-era)
-const SIZE2D = 1.15; // card size: head centre ~1.15 m
 const CLIMB_RATE = 1 / 18;
 type ThrowT = NonNullable<StoryShot["throw"]>[number];
 /** card tint per look so the unlit 2D characters sit in the light of the set */
 const TINTS: Record<string, string> = { night: "#C9D3F0", dusk: "#FFE3CF", palace: "#FFE6C6", fog: "#E6EAF0", battle: "#F4E4D4", gold: "#FFF6E8", tropic: "#FFFFFF", desert: "#FFF4E4" };
-/** cool/warm shade side of the painted card light, per look */
-const SHADE: Record<string, string> = { night: "#5E6CA8", dusk: "#8A6A9A", palace: "#9A8070", fog: "#8290B4", battle: "#8A7A80", gold: "#9A8A9A", tropic: "#7A9A8A", desert: "#B08A78" };
-const pose2 = (p?: string): string => (p && POSES[p] ? p : p === "run" ? "run" : "idle");
 /** which side of the screen a point is on, seen from camera p0 looking at l0 (true = left) */
 const leftOf = (cam: { p: V3; l: V3 }, from: V3, to: V3) => {
   const dx = cam.l[0] - cam.p[0], dz = cam.l[2] - cam.p[2];
   const rx = -dz, rz = dx; // camera right vector (y up)
   return (to[0] - from[0]) * rx + (to[2] - from[2]) * rz > 0;
 };
-const ActorView: React.FC<{ a: StoryActor; set: string; f: number; dur: number; g: number; line: number; voice: string; others: Record<string, V3>; yb: number; speakerAt?: V3; throws: ThrowT[]; cam: { p: V3; l: V3 }; tint: string; look: string }> = ({ a, set, f, dur, g, line, voice, others, speakerAt, throws, cam, tint, look }) => {
+const poseOf = (p?: string): Pose3 | string => (p && P3[p] ? p : "idle");
+const ActorView: React.FC<{ a: StoryActor; set: string; f: number; dur: number; g: number; line: number; voice: string; others: Record<string, V3>; yb: number; speakerAt?: V3; throws: ThrowT[]; cam: { p: V3; l: V3 }; tint: string; look: string; sd: number }> = ({ a, set, f, dur, g, line, voice, others, yb, speakerAt, throws, cam, sd }) => {
   const climbing = a.do === "climb" || a.do === "descend";
-  const c = climbing ? (a.do === "descend" ? -1 : 1) * f * CLIMB_RATE : 0;
-  const sp = resolveSpot(set, a.spot, climbing ? 0.4 * c : 0);
+  const sp0 = resolveSpot(set, a.spot);
+  const c = climbing ? (a.do === "descend" ? -1 : 1) * f * CLIMB_RATE : undefined;
+  const sp = climbing ? resolveSpot(set, a.spot, 0.4 * S_ACT * (c ?? 0)) : sp0;
   let p = sp.p;
   const late = a.then && f >= (a.then.at ?? 0.5) * dur;
   const expr = (late ? a.then!.expr : undefined) ?? a.expr ?? "neutral";
-  let pose: string = pose2((late ? a.then!.pose : undefined) ?? a.pose);
+  let pose: Pose3 | string = poseOf((late ? a.then!.pose : undefined) ?? a.pose);
   const talk = a.who === voice ? speak(g, line) : a.do === "talk" ? Math.abs(Math.sin(f * 0.55)) * 0.45 : 0;
   const myThrow = throws.find((t) => t.from === a.who || t.from === a.spot);
   const tf = myThrow ? Math.round((myThrow.at ?? 0.3) * dur) : 1e9;
   if (myThrow && f >= tf - 5 && f < tf) pose = "shout";
   if (myThrow && f >= tf && f < tf + 14) pose = "pointFwd";
-  const Hold = a.hold && !(myThrow && f >= tf) ? PROPS2D[a.hold] : undefined;
+  const Hold = a.hold && !(myThrow && f >= tf) ? HAND3[a.hold] : undefined;
   const thenAt = a.then ? Math.round((a.then.at ?? 0.5) * dur) : -99;
   const squash = f >= thenAt && f < thenAt + 6 ? 1 + Math.sin((f - thenAt) * 1.1) * 0.06 : 1;
   const lookTarget = a.face && others[a.face] ? others[a.face] : speakerAt && a.who !== voice ? speakerAt : undefined;
-  let flip = lookTarget ? leftOf(cam, p, lookTarget) : false;
-  let walk: number | null = null;
-  // 3/4 faces like the reference: strong turn toward whoever they face or where they walk, a slight one when playing to camera
-  const turn = (a.do === "walk" || a.do === "run") && a.to ? 0.85 : lookTarget ? 0.7 : 0.2;
-  if (climbing || sp.climb) {
-    // hand over hand: arms alternate, the card hugs the rock
-    pose = Math.sin(c * Math.PI) > 0 ? "climbL" : "climbR";
-    return <Card who={a.who as Who} p={p} size={SIZE2D} expr={expr} talk={talk} pose={pose} walk={Math.sin(c * Math.PI) * 0.6} tint={tint} shade={0.9} shadeColor={SHADE[look] ?? "#8A96C0"} frame={f} res={768} shadow={false} />;
-  }
-  const shadeColor = SHADE[look] ?? "#8A96C0";
-  if (a.do === "crawl" || a.do === "lie") {
-    // crawling on the belly (slowly towards `to`) or lying flat: the card rolls in the picture plane
+  const lookAt: V3 | undefined = lookTarget ? [lookTarget[0], lookTarget[1] + 1.12, lookTarget[2]] : undefined;
+  const hold = Hold ? <Hold /> : undefined;
+  if (climbing || sp.climb) return <Toon3D who={a.who as Who} p={p} s={S_ACT} expr={expr} talk={talk} yaw={Math.PI + 0.45} climb={c ?? 0} />;
+  const camYaw = Math.atan2(cam.p[0] - p[0], cam.p[2] - p[2]);
+  if (a.do === "lie") return <Toon3D who={a.who as Who} p={p} s={S_ACT} expr={expr} talk={talk} pose={a.pose ? pose : "idle"} yaw={camYaw - 0.25} lying={1.5} idle={false} lookAt={lookAt} />;
+  if (a.do === "crawl") {
     let q = p;
-    if (a.do === "crawl" && a.to) {
+    let dirYaw = camYaw;
+    if (a.to) {
       const to = resolveSpot(set, a.to).p;
       const k = ease(f, 0, dur, 0, 1, Easing.linear) * 0.6;
       q = [p[0] + (to[0] - p[0]) * k, p[1] + (to[1] - p[1]) * k, p[2] + (to[2] - p[2]) * k];
-      flip = !leftOf(cam, sp.p, to) ? false : true;
+      dirYaw = Math.atan2(to[0] - p[0], to[2] - p[2]);
     }
-    const crawl = a.do === "crawl";
-    const roll = (flip ? 1 : -1) * (crawl ? 1.22 + Math.sin(f * 0.22) * 0.04 : 1.5);
-    return <Card who={a.who as Who} p={q} size={SIZE2D} expr={expr} talk={talk} pose={crawl ? (Math.sin(f * 0.22) > 0 ? "climbL" : "climbR") : a.pose ? pose : "idle"} walk={crawl ? f * 0.22 : null}
-      flip={flip} roll={roll} holdR={Hold ? <Hold /> : undefined} tint={tint} shade={0.9} shadeColor={shadeColor} frame={f} res={1024} turn={a.do === "crawl" ? 0.8 : 0.3} />;
+    // belly down, head toward the destination: yaw sideways to the path so the z-roll lays him along it
+    return <Toon3D who={a.who as Who} p={q} s={S_ACT} expr={expr} talk={talk} pose={Math.sin(f * 0.22) > 0 ? "climbL" : "climbR"} yaw={dirYaw - Math.PI / 2} lying={-1.3} idle={false} holdR={hold} />;
   }
+  let yaw: number | "camera" = "camera";
+  let yawOffset = 0;
+  let gait: number | undefined;
   if ((a.do === "walk" || a.do === "run") && a.to) {
     const q = resolveSpot(set, a.to).p;
     const k = ease(f, 0, dur, 0, 1, Easing.linear);
     p = [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k];
-    walk = f * (a.do === "run" ? 0.5 : 0.32);
-    flip = leftOf(cam, sp.p, q);
-    if (a.do === "run" && !a.pose) pose = "run";
+    yaw = Math.atan2(q[0] - sp.p[0], q[2] - sp.p[2]);
+    gait = (Math.hypot(q[0] - sp.p[0], q[2] - sp.p[2]) * k) / S_ACT;
+  } else if (a.face && others[a.face]) {
+    const o = others[a.face];
+    const toO = Math.atan2(o[0] - p[0], o[2] - p[2]);
+    // three-quarter: body halfway between the other person and the camera, head turns the rest
+    let d = camYaw - toO; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    yaw = toO + d * 0.45;
+  } else {
+    // playing to camera, but turned a little like the reference's three-quarter stance
+    yawOffset = 0.32 * sd;
   }
-  const bob = a.do === "cheer" ? Math.abs(Math.sin(f * 0.4)) * 8 : Math.sin(f * 0.13 + a.who.length) * 1.2;
-  return (
-    <Card who={a.who as Who} p={p} size={SIZE2D} expr={expr} talk={talk} pose={a.do === "cheer" && !a.pose ? "cheer" : pose} walk={walk} run={a.do === "run"}
-      sit={a.do === "sit"} bob={bob} squash={squash} flip={flip} holdR={Hold ? <Hold /> : undefined} tint={tint} shade={0.9} shadeColor={shadeColor} frame={f} res={1024} turn={turn} />
-  );
+  const bob = a.do === "cheer" ? Math.abs(Math.sin(f * 0.4)) * 0.07 : 0;
+  return <Toon3D who={a.who as Who} p={p} s={S_ACT} expr={expr} talk={talk} pose={a.do === "cheer" && !a.pose ? "cheer" : pose} yaw={yaw} yawOffset={yawOffset} gait={gait} run={a.do === "run"} sit={a.do === "sit"} bob={bob} squash={squash} lookAt={lookAt} holdR={hold} />;
 };
 
 /* ------------------------------- extras (figuran) ------------------------------- */
@@ -405,8 +409,8 @@ const Extras: React.FC<{ set: string; f: number; dur: number; focus: V3; beat: s
         const expr: Expr = cheer ? "happy" : scared ? "worried" : beat === "comic" ? "grin" : i % 3 === 0 ? "neutral" : "happy";
         const talk = !walker && !cheer && i % 3 === 1 ? Math.max(0, Math.sin(f * 0.5 + i)) * 0.4 : 0;
         return (
-          <Card key={i} who={who} p={pp} size={SIZE2D * (0.95 + rnd * 0.1)} expr={expr} talk={talk} pose={cheer ? "cheer" : scared && i % 2 ? "chin" : "idle"}
-            bob={cheer ? Math.abs(Math.sin(f * 0.4 + i)) * 8 : 0} walk={walker ? f * 0.3 : null} flip={walker ? dx < 0 : rnd > 0.5} tint={tint} frame={f + i * 7} res={512} shadowO={0.3} turn={0.6} />
+          <Toon3D key={i} who={who} p={pp} s={S_ACT * (0.95 + rnd * 0.1)} expr={expr} talk={talk} pose={cheer ? "cheer" : scared && i % 2 ? "chin" : "idle"}
+            bob={cheer ? Math.abs(Math.sin(f * 0.4 + i)) * 0.07 : 0} yaw={walker ? (dx > 0 ? Math.PI / 2 : -Math.PI / 2) : "camera"} yawOffset={walker ? 0 : (rnd - 0.5) * 0.9} gait={walker ? (Math.abs(dx) * k) / S_ACT : undefined} />
         );
       })}
     </>
@@ -577,7 +581,7 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
   const scene = (SCENES[s.set] ?? SCENES.castleNight)({
     f, dur, T: focus, props: s.setProps ?? {},
     children: <>
-      {actors.map((a, i) => <ActorView key={i} a={a} set={s.set} f={f} dur={dur} g={g} line={s.line} voice={voice} others={others} yb={yb} speakerAt={speakerAt} throws={s.throw ?? []} cam={camLocal} tint={tint} look={look} />)}
+      {actors.map((a, i) => <ActorView key={i} a={a} set={s.set} f={f} dur={dur} g={g} line={s.line} voice={voice} others={others} yb={yb} speakerAt={speakerAt} throws={s.throw ?? []} cam={camLocal} tint={tint} look={look} sd={s.side ?? (s.line % 2 ? 1 : -1)} />)}
       {(s.props ?? []).map((k, i) => <SceneProp key={`p${i}`} set={s.set} k={k} />)}
       {s.crowd !== false && <Extras set={s.set} f={f} dur={dur} focus={focus} beat={beat} tint={tint} />}
       {dress && dress.paint && <PaintedPatch at={patchAt} ground={dress.ground} kind={dress.paint} tile={dress.tile ?? 2.6} size={36} tint={s.set === "desertDusk" ? "#E8B8A0" : "#FFFFFF"} />}
@@ -601,17 +605,20 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
           const dist = Math.hypot(B[0] - A[0], B[2] - A[2]) * uj;
           const stride = c.kind === "rat" ? 0.07 : c.kind === "cat" ? 0.22 : 0.45;
           const ph = moving ? (dist / stride) * Math.PI + jr(5) * 6 : Math.sin(f * 0.05 + j) * 0.15;
-          return <CritterCard key={`c${ci}-${j}`} kind={c.kind} p={q} ph={ph} run={c.run ? 1 : 0} flip={c.to ? fl : jr(6) > 0.5} mood={moving ? "" : c.mood ?? ""} tint={tint} res={c.kind === "rat" ? 256 : 384} />;
+          const yawC = c.to ? Math.atan2(B[0] - A[0], B[2] - A[2]) : (jr(6) - 0.5) * 3.2 + (fl ? 0.4 : -0.4);
+          return <Critter3D key={`c${ci}-${j}`} kind={c.kind} p={q} yaw={yawC} ph={ph} run={c.run ? 1 : 0} mood={moving ? "" : c.mood ?? ""} />;
         });
       })}
       <LightRig keyMul={look === "night" ? 1.15 : 1.35} fill={sk && look === "night" ? 1.3 : look === "night" ? 0.85 : 0.66} />
+      {/* animation-style character fill from the lens side (soft, no shadows) so faces read in night and backlit shots */}
+      <pointLight position={[keys[0].p[0] - 0.4, keys[0].p[1] + 0.9, keys[0].p[2]]} intensity={look === "night" || sk ? 1.6 : 0.7} decay={0} distance={0} color={look === "night" ? "#C8D4FF" : "#FFE6CC"} />
       <SurfaceDetail />
     </>,
   });
   return (
     <AbsoluteFill>
       <Stage>
-        <CamPath keys={keys} shake={shake} />
+        <CamPath keys={keys} shake={shake} avoid />
         {scene}
         <Grade ms={PERF.ms} look={look} bloom={0.6} grain={s.flashback ? 0.16 : 0.06} vignette={s.flashback ? 0.85 : 0.55} focus={dof && pts.length ? W([focus[0], focus[1] + 1.05, focus[2]]) : undefined} bokeh={dof?.[0] ?? 2.5} range={dof?.[1] ?? 0.02} ink={REF.ink} inkFar={kind === "wide" || kind === "drone" ? 140 : 60} ao={REF.ao} refLook />
       </Stage>

@@ -16,7 +16,6 @@ import type { V3 } from "../three/common";
 const NOISE = /* glsl */ `
 varying vec3 vSurfW;
 uniform float uSurf;
-uniform float uBump;
 float sHash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float sNoise(vec3 x) {
   vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
@@ -25,9 +24,9 @@ float sNoise(vec3 x) {
 }
 `;
 
-type Mat = THREE.MeshStandardMaterial & { userData: { surf?: boolean } };
+type Mat = THREE.MeshStandardMaterial & { userData: { surf?: boolean; noSurface?: boolean } };
 const patch = (m: Mat) => {
-  if (m.userData.surf || !(m as THREE.MeshStandardMaterial).isMeshStandardMaterial) return;
+  if (m.userData.surf || m.userData.noSurface || !(m as THREE.MeshStandardMaterial).isMeshStandardMaterial) return;
   m.userData.surf = true;
   // water, glass, polished metal stay clean; rough natural materials get the most grain
   if (m.roughness < 0.3 || m.transparent) return;
@@ -37,7 +36,6 @@ const patch = (m: Mat) => {
   m.onBeforeCompile = (sh, r) => {
     prev(sh, r);
     sh.uniforms.uSurf = { value: k };
-    sh.uniforms.uBump = { value: 1.6 * k };
     sh.vertexShader = sh.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vSurfW;")
       .replace("#include <project_vertex>", `#include <project_vertex>
@@ -49,19 +47,14 @@ const patch = (m: Mat) => {
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", "#include <common>\n" + NOISE)
       .replace("#include <color_fragment>", `#include <color_fragment>
-        float sBig = sNoise(vSurfW * 0.42);
-        float sMid = sNoise(vSurfW * 2.3);
-        float sFine = sNoise(vSurfW * 9.0);
-        float sH = sMid * 0.65 + sFine * 0.35;
-        diffuseColor.rgb *= 1.0 + uSurf * ((sBig - 0.5) * 0.26 + (sMid - 0.5) * 0.16 + (sFine - 0.5) * 0.1);`)
-      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
         {
-          vec3 sx = normalize(dFdx(-vViewPosition)), sy = normalize(dFdy(-vViewPosition));
-          vec2 dh = vec2(dFdx(sH), dFdy(sH)) * uBump;
-          vec3 r1 = cross(sy, normal), r2 = cross(normal, sx);
-          float det = dot(sx, r1);
-          vec3 grad = sign(det) * (dh.x * r1 + dh.y * r2);
-          normal = normalize(abs(det) * normal - grad);
+          // smooth albedo variation only (no bump: a value-noise bump draws a lattice of lines on flat planks);
+          // the mid octave fades with distance so far floors never shimmer into stripes
+          float sDist = length(vViewPosition);
+          float sBig = sNoise(vSurfW * 0.42 + vec3(0.37, 0.11, 0.73));
+          float sMid = sNoise(mat3(0.8, 0.36, -0.48, -0.6, 0.48, -0.64, 0.0, 0.8, 0.6) * vSurfW * 1.7 + vec3(5.2, 1.3, 2.8));
+          float midK = 1.0 - smoothstep(6.0, 16.0, sDist);
+          diffuseColor.rgb *= 1.0 + uSurf * ((sBig - 0.5) * 0.24 + (sMid - 0.5) * 0.12 * midK);
         }`);
   };
   m.customProgramCacheKey = () => prevKey() + "|surf";

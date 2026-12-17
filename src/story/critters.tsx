@@ -3,6 +3,7 @@ import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { useDelayRender } from "remotion";
 import * as THREE from "three";
 import { softTex } from "../alps/fx";
+import { inkBack, matCast } from "../blood3d/rig";
 import type { V3 } from "../three/common";
 import { INK } from "../toon/Toon";
 
@@ -136,6 +137,89 @@ export const CritterCard: React.FC<{ kind: CritterKind; p: V3; ph: number; run: 
         <mesh position={[0, side / 2 - base, 0]} material={m} castShadow customDepthMaterial={dm} renderOrder={2}>
           <planeGeometry args={[side, side]} />
         </mesh>
+      </group>
+    </group>
+  );
+};
+
+/* ======================================================================== *
+ *  3D critters for the 3D cast: toon-lit bodies with ink hulls and the     *
+ *  same black stick legs as the characters, a trot/gallop cycle.           *
+ * ======================================================================== */
+const INK3C = "#141012";
+const Blob: React.FC<{ p: V3; s: V3; c: string; r?: number; rough?: number; ink?: boolean; rot?: V3 }> = ({ p, s, c, r = 1, rough = 0.85, ink = true, rot = [0, 0, 0] }) => (
+  <group position={p} rotation={rot} scale={s}>
+    <mesh material={matCast(c, { rough })} castShadow receiveShadow><sphereGeometry args={[r, 20, 14]} /></mesh>
+    {ink && <mesh material={inkBack} scale={1.07}><sphereGeometry args={[r, 16, 10]} /></mesh>}
+  </group>
+);
+const LegS: React.FC<{ hip: V3; len: number; a: number; r: number; hoof?: string }> = ({ hip, len, a, r, hoof = "#2A2420" }) => (
+  <group position={hip} rotation={[a, 0, 0]}>
+    <mesh position={[0, -len / 2, 0]} material={matCast(INK3C, { rough: 0.5 })} castShadow><cylinderGeometry args={[r, r, len, 6]} /></mesh>
+    <mesh position={[0, -len, 0.012]} scale={[1, 0.6, 1.4]} material={matCast(hoof, { rough: 0.6 })} castShadow><sphereGeometry args={[r * 2.1, 8, 6]} /></mesh>
+  </group>
+);
+/** kind, position on the ground, facing yaw, gait phase, run 0/1, mood (graze lowers the head) */
+export const Critter3D: React.FC<{ kind: CritterKind; p: V3; yaw: number; ph: number; run: number; mood?: string }> = ({ kind, p, yaw, ph, run, mood = "" }) => {
+  const A = (0.25 + run * 0.4), s1 = Math.sin(ph) * A, s2 = Math.sin(ph + Math.PI) * A;
+  const bob = Math.abs(Math.cos(ph)) * (0.008 + run * 0.02);
+  if (kind === "goat" || kind === "goatBrown") {
+    const c = kind === "goatBrown" ? "#9C6A3E" : "#EFE8DC", d = kind === "goatBrown" ? "#6E4626" : "#CFC4B2";
+    const head = mood === "graze" ? -0.5 : 0;
+    return (
+      <group position={p} rotation={[0, yaw, 0]} userData={{ noOcclude: true, noSurface: true }}>
+        <group position={[0, bob, 0]}>
+          {[[-0.07, 0.17], [0.07, -0.17]].map(([x, z], i) => <LegS key={i} hip={[x, 0.36, z]} len={0.34} a={i ? s1 : s2} r={0.012} />)}
+          {[[0.07, 0.17], [-0.07, -0.17]].map(([x, z], i) => <LegS key={`b${i}`} hip={[x, 0.36, z]} len={0.34} a={i ? s2 : s1} r={0.012} />)}
+          <Blob p={[0, 0.43, 0]} s={[0.15, 0.13, 0.28]} c={c} />
+          <Blob p={[0, 0.38, 0.02]} s={[0.12, 0.07, 0.22]} c={d} ink={false} />
+          <Blob p={[0, 0.5, -0.27]} s={[0.025, 0.05, 0.03]} c={c} rot={[-0.6, 0, 0]} />
+          <group position={[0, 0.52, 0.24]} rotation={[head, 0, 0]}>
+            <Blob p={[0, 0.06, 0.04]} s={[0.055, 0.08, 0.06]} c={c} rot={[0.5, 0, 0]} />
+            <Blob p={[0, 0.12, 0.11]} s={[0.06, 0.055, 0.09]} c={c} rot={[0.35, 0, 0]} />
+            <Blob p={[0, 0.09, 0.19]} s={[0.04, 0.035, 0.04]} c={d} />
+            {[-1, 1].map((sd) => (
+              <group key={sd}>
+                <mesh position={[sd * 0.032, 0.2, 0.07]} rotation={[-0.9, 0, sd * 0.25]} material={matCast("#7A7064", { rough: 0.7 })} castShadow><coneGeometry args={[0.014, 0.11, 6]} /></mesh>
+                <mesh position={[sd * 0.065, 0.15, 0.08]} rotation={[0, 0, sd * 1.2]} scale={[1, 1, 0.4]} material={matCast(d)} castShadow><coneGeometry args={[0.02, 0.07, 6]} /></mesh>
+                <mesh position={[sd * 0.04, 0.15, 0.17]} material={matCast(INK3C)}><sphereGeometry args={[0.009, 8, 6]} /></mesh>
+              </group>
+            ))}
+            <mesh position={[0, 0.03, 0.16]} rotation={[0.3, 0, 0]} material={matCast(d)} castShadow><coneGeometry args={[0.016, 0.07, 6]} /></mesh>
+          </group>
+        </group>
+      </group>
+    );
+  }
+  if (kind === "cat") {
+    return (
+      <group position={p} rotation={[0, yaw, 0]} userData={{ noOcclude: true, noSurface: true }}>
+        <group position={[0, bob, 0]}>
+          {[[-0.035, 0.09, s2], [0.035, 0.09, s1], [0.035, -0.09, s2], [-0.035, -0.09, s1]].map(([x, z, a], i) => <LegS key={i} hip={[x, 0.15, z]} len={0.14} a={a} r={0.007} />)}
+          <Blob p={[0, 0.18, 0]} s={[0.065, 0.06, 0.14]} c="#E08A3A" />
+          {[-0.05, 0, 0.05].map((z) => <mesh key={z} position={[0, 0.235, z]} rotation={[0, 0, Math.PI / 2]} scale={[1, 1, 0.5]} material={matCast("#A85A1E")}><torusGeometry args={[0.05, 0.007, 4, 12, Math.PI]} /></mesh>)}
+          <group position={[0, 0.25, 0.13]}>
+            <Blob p={[0, 0, 0]} s={[0.06, 0.055, 0.055]} c="#E08A3A" />
+            {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.035, 0.055, 0]} rotation={[0, 0, -sd * 0.3]} material={matCast("#E08A3A")} castShadow><coneGeometry args={[0.018, 0.04, 4]} /></mesh>)}
+            {[-1, 1].map((sd) => <mesh key={`e${sd}`} position={[sd * 0.022, 0.01, 0.05]} scale={[0.8, 1.2, 0.6]} material={matCast("#1A3A1A")}><sphereGeometry args={[0.01, 8, 6]} /></mesh>)}
+          </group>
+          <group position={[0, 0.2, -0.13]} rotation={[0.9 + Math.sin(ph * 0.5) * 0.15, 0, 0]}>
+            <mesh position={[0, 0.08, 0]} material={matCast("#E08A3A")} castShadow><cylinderGeometry args={[0.012, 0.016, 0.17, 6]} /></mesh>
+          </group>
+        </group>
+      </group>
+    );
+  }
+  // rat
+  return (
+    <group position={p} rotation={[0, yaw, 0]} userData={{ noOcclude: true, noSurface: true }}>
+      <group position={[0, bob * 0.5, 0]}>
+        {[[-0.02, 0.04, s2], [0.02, 0.04, s1], [0.02, -0.04, s2], [-0.02, -0.04, s1]].map(([x, z, a], i) => <LegS key={i} hip={[x, 0.03, z]} len={0.028} a={a} r={0.004} hoof="#C8848A" />)}
+        <Blob p={[0, 0.045, 0]} s={[0.035, 0.032, 0.065]} c="#8A827A" />
+        <Blob p={[0, 0.05, 0.07]} s={[0.022, 0.022, 0.035]} c="#8A827A" rot={[0.2, 0, 0]} />
+        {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.018, 0.075, 0.06]} material={matCast("#E8A0A8")}><sphereGeometry args={[0.011, 8, 6]} /></mesh>)}
+        <mesh position={[0, 0.05, 0.105]} material={matCast("#E07A84")}><sphereGeometry args={[0.005, 6, 4]} /></mesh>
+        <mesh position={[0, 0.03, -0.12]} rotation={[Math.PI / 2 - 0.15, Math.sin(ph * 0.5) * 0.3, 0]} material={matCast("#C8848A")} castShadow><cylinderGeometry args={[0.002, 0.005, 0.13, 5]} /></mesh>
       </group>
     </group>
   );

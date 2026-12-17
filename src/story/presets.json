@@ -602,7 +602,7 @@
   },
   "shipDeck": {
     "era": "age of sail / pirates / explorers",
-    "desc": "Wooden ship deck at sea (setProps.time: night | day | sunset | battle | fog), lanterns, cannons.",
+    "desc": "Wooden ship deck at sea (setProps.time: night | day | sunset | battle | fog), lanterns, cannons. setProps.sink: true = the ship lists and sinks during the shot.",
     "look": "night",
     "spots": {
       "A": [
@@ -982,7 +982,7 @@
   },
   "castaway": {
     "era": "survival / desert island",
-    "desc": "Small tropical castaway island with palms, driftwood and a wreck. setProps.mood: tropic (default) | sunset | night | fog; sos: true (SOS in stones); wreck: false. props: fire, crate. setProps.camp: true (castaway camp: hut, goatskin rack, day-tally post, fire ring; spots H = hut door, K = tally post); tree: true (leafy hide tree; spot T = up on its branch, U = under it).",
+    "desc": "Small tropical castaway island with palms, driftwood and a wreck. setProps.mood: tropic (default) | sunset | night | fog; sos: true (SOS in stones); wreck: false. props: fire, crate. setProps.camp: true (castaway camp: hut, goatskin rack, day-tally post, fire ring; spots H = hut door, K = tally post); tree: true (leafy hide tree; spot T = up on its branch, U = under it). W / E = east / west shore (walk-ins from the sea side).",
     "look": "tropic",
     "spots": {
       "A": [
@@ -1034,6 +1034,16 @@
         1.45,
         "isl",
         -0.05
+      ],
+      "W": [
+        3.6,
+        "isl",
+        2.2
+      ],
+      "E": [
+        -3.6,
+        "isl",
+        2.0
       ]
     }
   },

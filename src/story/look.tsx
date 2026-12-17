@@ -297,5 +297,5 @@ export const Foreground: React.FC<{ fam: Family; cam: { p: V3; l: V3 }; ground: 
   const below = (cam.p[1] - (y + 0.65)) / dist, half = Math.tan(((fov / 2) * Math.PI) / 180);
   const pitch = (cam.p[1] - cam.l[1]) / Math.max(0.5, n);
   if (below - pitch < half * 0.35) return null;
-  return <group position={[X, y, Z]} rotation={[0, Math.atan2(ux, uz) + side * 0.4, 0]}><FgPiece fam={fam} seed={seed} /></group>;
+  return <group position={[X, y, Z]} rotation={[0, Math.atan2(ux, uz) + side * 0.4, 0]} userData={{ noOcclude: true }}><FgPiece fam={fam} seed={seed} /></group>;
 };
