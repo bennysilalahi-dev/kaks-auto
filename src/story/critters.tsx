@@ -210,9 +210,9 @@ export const Critter3D: React.FC<{ kind: CritterKind; p: V3; yaw: number; ph: nu
       </group>
     );
   }
-  // rat
+  // rat (cartoon-sized so it reads on screen)
   return (
-    <group position={p} rotation={[0, yaw, 0]} userData={{ noOcclude: true, noSurface: true }}>
+    <group position={p} rotation={[0, yaw, 0]} scale={1.9} userData={{ noOcclude: true, noSurface: true }}>
       <group position={[0, bob * 0.5, 0]}>
         {[[-0.02, 0.04, s2], [0.02, 0.04, s1], [0.02, -0.04, s2], [-0.02, -0.04, s1]].map(([x, z, a], i) => <LegS key={i} hip={[x, 0.03, z]} len={0.028} a={a} r={0.004} hoof="#C8848A" />)}
         <Blob p={[0, 0.045, 0]} s={[0.035, 0.032, 0.065]} c="#8A827A" />

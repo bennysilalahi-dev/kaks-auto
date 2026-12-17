@@ -333,7 +333,7 @@ const Hat3D: React.FC<{ spec: Spec; f: number }> = ({ spec, f }) => {
     case "bandana":
       return (
         <group>
-          <Sph r={R * 1.045} c={c} theta={[0, Math.PI * 0.42]} outline />
+          <Sph r={R * 1.045} c={c} theta={[0, Math.PI * (RIG_FX.lit ? 0.33 : 0.42)]} outline />
           {Array.from({ length: 14 }, (_, i) => { const a = i * 2.4, t = 0.25 + (i % 4) * 0.08; return <mesh key={i} position={[Math.sin(a) * Math.sin(t) * R * 1.065, Math.cos(t) * R * 1.065, Math.cos(a) * Math.sin(t) * R * 1.065]} material={matCast("#FBF6EC")}><sphereGeometry args={[0.013, 8, 6]} /></mesh>; })}
           <group position={[0.06, R * 0.55, -R * 0.92]} rotation={[0.3, 0, 0]}>
             {[-1, 1].map((s) => <mesh key={s} position={[s * 0.05, -0.04, -0.03]} rotation={[0.5, 0, s * 0.8]} material={matCast(c)}><coneGeometry args={[0.035, 0.12, 4]} /></mesh>)}
@@ -573,7 +573,7 @@ export const Toon3D: React.FC<T3Props> = ({ who, p, yaw = "camera", yawOffset = 
   const head = useMemo(() => Object.assign(spec.skin
     ? new THREE.MeshStandardMaterial({ color: spec.skin, roughness: 0.6, emissive: spec.skin, emissiveIntensity: RIG_FX.lit ? 0.12 : 0.32 })
     : RIG_FX.lit
-      ? new THREE.MeshStandardMaterial({ color: "#F7F3EC", roughness: 0.62, emissive: "#B8ACA0", emissiveIntensity: 0.16 })
+      ? new THREE.MeshStandardMaterial({ color: "#EFE9E0", roughness: 0.66, emissive: "#B8ACA0", emissiveIntensity: 0.08 })
       : new THREE.MeshStandardMaterial({ color: "#FFFFFF", roughness: 0.55, emissive: "#B8B0A8", emissiveIntensity: 0.5 }), { userData: { noSurface: true } }), [spec.skin]);
 
   const B = Math.round(bulge * 10) / 10;
@@ -702,11 +702,11 @@ export const Toon3D: React.FC<T3Props> = ({ who, p, yaw = "camera", yawOffset = 
                   </mesh>
                   <mesh geometry={faceGeo()}>
                     {RIG_FX.lit
-                      ? <meshStandardMaterial map={face} transparent alphaTest={0.4} roughness={0.62} emissive="#B8ACA0" emissiveMap={face} emissiveIntensity={0.16} polygonOffset polygonOffsetFactor={-2} />
+                      ? <meshStandardMaterial map={face} transparent alphaTest={0.4} roughness={0.62} emissive="#B8ACA0" emissiveMap={face} emissiveIntensity={0.08} polygonOffset polygonOffsetFactor={-2} />
                       : <meshBasicMaterial map={face} transparent alphaTest={0.4} toneMapped={false} />}
                   </mesh>
                   <Hair3D spec={spec} />
-                  {spec.beard === "full" && <Sph p={[0, -HEAD_R * 0.62, HEAD_R * 0.58]} r={HEAD_R * 0.62} s={[1, 0.62, 0.45]} c={spec.facial ?? "#EDEAE4"} outline />}
+                  {spec.beard === "full" && !RIG_FX.lit && <Sph p={[0, -HEAD_R * 0.62, HEAD_R * 0.58]} r={HEAD_R * 0.62} s={[1, 0.62, 0.45]} c={spec.facial ?? "#EDEAE4"} outline />}
                   {spec.bandage && <group rotation={[0.35, 0, 0.15]}><mesh position={[0, HEAD_R * 0.5, 0]} rotation={[Math.PI / 2, 0, 0]} material={matCast("#FBF8F0")} castShadow><torusGeometry args={[HEAD_R * 0.86, 0.035, 10, 32]} /></mesh><mesh position={[0.1, HEAD_R * 0.62, HEAD_R * 0.62]} material={matCast("#D83838")}><sphereGeometry args={[0.022, 8, 6]} /></mesh></group>}
                   <Hat3D spec={spec} f={f} />
                 </group>

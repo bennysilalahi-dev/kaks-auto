@@ -217,7 +217,7 @@ const SCENES: Record<string, (c: Ctx) => React.ReactNode> = {
   shipDeck: (c) => {
     // setProps.sink: the ship lists, rolls and goes down over the shot (the deck, its people and props with it)
     const k = c.props.sink === true ? ease(c.f, 0, c.dur, 0, 1, Easing.in(Easing.quad)) : 0;
-    return <><SeaMood mood={(c.props.time as "night") ?? "night"} shadowAt={[c.T[0], DECK_Y, c.T[2]]} shadowSize={10} /><group position={[0, -2.2 * k, 0]} rotation={[-0.12 * k, 0, 0.34 * k]}><Deck3 lanterns={4}>{c.children}<pointLight position={[c.T[0] + 1.2, 2.2, c.T[2] + 1.6]} color="#FFB070" intensity={5} distance={7} decay={1.4} /></Deck3></group></>;
+    return <><SeaMood mood={(c.props.time as "night") ?? "night"} shadowAt={[c.T[0], DECK_Y, c.T[2]]} shadowSize={10} /><group position={[0, -3.6 * k, 0]} rotation={[-0.1 * k, 0, 0.3 * k]}><Deck3 lanterns={4}>{c.children}<pointLight position={[c.T[0] + 1.2, 2.2, c.T[2] + 1.6]} color="#FFB070" intensity={5} distance={7} decay={1.4} /></Deck3></group></>;
   },
   harbour: (c) => <><Harbour3 mood="day" />{c.children}</>,
   treasureHold: (c) => <><Hold3 /><CoinPile p={[0, 0, -0.4]} r={1.4} h={0.8} n={1400} seed={11} bars={10} gems={30} /><BarStack p={[-1.7, 0, 0.6]} ry={-0.5} /><TreasureChest p={[1.7, 0, 0.6]} ry={-0.6} open={1} />{c.children}</>,
@@ -299,7 +299,7 @@ const leftOf = (cam: { p: V3; l: V3 }, from: V3, to: V3) => {
   return (to[0] - from[0]) * rx + (to[2] - from[2]) * rz > 0;
 };
 const poseOf = (p?: string): Pose3 | string => (p && P3[p] ? p : "idle");
-const ActorView: React.FC<{ a: StoryActor; set: string; f: number; dur: number; g: number; line: number; voice: string; others: Record<string, V3>; yb: number; speakerAt?: V3; throws: ThrowT[]; cam: { p: V3; l: V3 }; tint: string; look: string; sd: number }> = ({ a, set, f, dur, g, line, voice, others, yb, speakerAt, throws, cam, sd }) => {
+const ActorView: React.FC<{ a: StoryActor; set: string; f: number; dur: number; g: number; line: number; voice: string; others: Record<string, V3>; yb: number; speakerAt?: V3; throws: ThrowT[]; cam: { p: V3; l: V3 }; tint: string; look: string; sd: number; kind: string; focus: boolean }> = ({ a, set, f, dur, g, line, voice, others, yb, speakerAt, throws, cam, sd, kind, focus }) => {
   const climbing = a.do === "climb" || a.do === "descend";
   const sp0 = resolveSpot(set, a.spot);
   const c = climbing ? (a.do === "descend" ? -1 : 1) * f * CLIMB_RATE : undefined;
@@ -317,11 +317,13 @@ const ActorView: React.FC<{ a: StoryActor; set: string; f: number; dur: number; 
   const thenAt = a.then ? Math.round((a.then.at ?? 0.5) * dur) : -99;
   const squash = f >= thenAt && f < thenAt + 6 ? 1 + Math.sin((f - thenAt) * 1.1) * 0.06 : 1;
   const lookTarget = a.face && others[a.face] ? others[a.face] : speakerAt && a.who !== voice ? speakerAt : undefined;
-  const lookAt: V3 | undefined = lookTarget ? [lookTarget[0], lookTarget[1] + 1.12, lookTarget[2]] : undefined;
+  // in a close-up the framed face stays on the lens: the head only turns halfway to whoever it addresses
+  const closeUp = focus && (kind === "close" || kind === "push");
+  const lookAt: V3 | undefined = lookTarget ? (closeUp ? [(lookTarget[0] + cam.p[0]) / 2, (lookTarget[1] + 1.12 + cam.p[1]) / 2, (lookTarget[2] + cam.p[2]) / 2] : [lookTarget[0], lookTarget[1] + 1.12, lookTarget[2]]) : undefined;
   const hold = Hold ? <Hold /> : undefined;
   if (climbing || sp.climb) return <Toon3D who={a.who as Who} p={p} s={S_ACT} expr={expr} talk={talk} yaw={Math.PI + 0.45} climb={c ?? 0} />;
   const camYaw = Math.atan2(cam.p[0] - p[0], cam.p[2] - p[2]);
-  if (a.do === "lie") return <Toon3D who={a.who as Who} p={p} s={S_ACT} expr={expr} talk={talk} pose={a.pose ? pose : "idle"} yaw={camYaw - 0.25} lying={1.5} idle={false} lookAt={lookAt} />;
+  if (a.do === "lie") return <Toon3D who={a.who as Who} p={p} s={S_ACT} expr={expr} talk={talk} pose={a.pose ? pose : "idle"} yaw={camYaw - 0.25} lying={1.5} idle={false} lookAt={lookAt} blink={expr === "neutral" || expr === "dazed" ? true : undefined} />;
   if (a.do === "crawl") {
     let q = p;
     let dirYaw = camYaw;
@@ -348,7 +350,7 @@ const ActorView: React.FC<{ a: StoryActor; set: string; f: number; dur: number; 
     const toO = Math.atan2(o[0] - p[0], o[2] - p[2]);
     // three-quarter: body halfway between the other person and the camera, head turns the rest
     let d = camYaw - toO; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
-    yaw = toO + d * 0.45;
+    yaw = toO + d * (closeUp ? 0.75 : 0.45);
   } else {
     // playing to camera, but turned a little like the reference's three-quarter stance
     yawOffset = 0.32 * sd;
@@ -581,7 +583,7 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
   const scene = (SCENES[s.set] ?? SCENES.castleNight)({
     f, dur, T: focus, props: s.setProps ?? {},
     children: <>
-      {actors.map((a, i) => <ActorView key={i} a={a} set={s.set} f={f} dur={dur} g={g} line={s.line} voice={voice} others={others} yb={yb} speakerAt={speakerAt} throws={s.throw ?? []} cam={camLocal} tint={tint} look={look} sd={s.side ?? (s.line % 2 ? 1 : -1)} />)}
+      {actors.map((a, i) => <ActorView key={i} a={a} set={s.set} f={f} dur={dur} g={g} line={s.line} voice={voice} others={others} yb={yb} speakerAt={speakerAt} throws={s.throw ?? []} cam={camLocal} tint={tint} look={look} sd={s.side ?? (s.line % 2 ? 1 : -1)} kind={kind} focus={i === Math.max(0, fi)} />)}
       {(s.props ?? []).map((k, i) => <SceneProp key={`p${i}`} set={s.set} k={k} />)}
       {s.crowd !== false && <Extras set={s.set} f={f} dur={dur} focus={focus} beat={beat} tint={tint} />}
       {dress && dress.paint && <PaintedPatch at={patchAt} ground={dress.ground} kind={dress.paint} tile={dress.tile ?? 2.6} size={36} tint={s.set === "desertDusk" ? "#E8B8A0" : "#FFFFFF"} />}
@@ -611,14 +613,14 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
       })}
       <LightRig keyMul={look === "night" ? 1.15 : 1.35} fill={sk && look === "night" ? 1.3 : look === "night" ? 0.85 : 0.66} />
       {/* animation-style character fill from the lens side (soft, no shadows) so faces read in night and backlit shots */}
-      <pointLight position={[keys[0].p[0] - 0.4, keys[0].p[1] + 0.9, keys[0].p[2]]} intensity={look === "night" || sk ? 1.6 : 0.7} decay={0} distance={0} color={look === "night" ? "#C8D4FF" : "#FFE6CC"} />
+      <pointLight position={[keys[0].p[0] - 0.4, keys[0].p[1] + 0.9, keys[0].p[2]]} intensity={look === "night" || sk ? 1.3 : 0.45} decay={0} distance={0} color={look === "night" ? "#C8D4FF" : "#FFE6CC"} />
       <SurfaceDetail />
     </>,
   });
   return (
     <AbsoluteFill>
       <Stage>
-        <CamPath keys={keys} shake={shake} avoid />
+        <CamPath keys={keys} shake={shake} avoid={!s.camPath} />
         {scene}
         <Grade ms={PERF.ms} look={look} bloom={0.6} grain={s.flashback ? 0.16 : 0.06} vignette={s.flashback ? 0.85 : 0.55} focus={dof && pts.length ? W([focus[0], focus[1] + 1.05, focus[2]]) : undefined} bokeh={dof?.[0] ?? 2.5} range={dof?.[1] ?? 0.02} ink={REF.ink} inkFar={kind === "wide" || kind === "drone" ? 140 : 60} ao={REF.ao} refLook />
       </Stage>
