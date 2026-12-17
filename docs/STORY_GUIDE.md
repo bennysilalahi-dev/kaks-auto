@@ -138,11 +138,29 @@ Give every main character a unique hat plus a unique robe colour, so they read a
 **Camera** `cam`:
 - `drone`: an establishing flight. Some presets have a custom one; otherwise a high swoop.
 - `wide`, `medium` (default), `close` (head and chest), `push` (medium to close).
-- The engine frames like the reference: chest-height lens, characters big in frame, a blurred foreground object in a
-  bottom corner, ground clutter, ink outlines and a soft background. Prefer `medium`, `close`, `ots` and `push`
+- The engine frames like the reference: lens a little below the eye line looking slightly up, the subject on a third,
+  textured sets in warm contrast light, dust in the air, real character shadows, a blurred foreground object in a
+  bottom corner and a soft background. Prefer `medium`, `close`, `ots` and `push`
   for most shots; use `wide` about once per location and `drone` at most once per video.
 - `low` (hero angle from the knees), `high`, `orbit`, `ots` (over the second actor's shoulder onto the first), `topdown` (vertigo).
 - `focus`: who or which spot the camera frames (default: the group).
+
+**Reference look v2 (Ricks Clips castle Short) — write every shot list to it:**
+- **One action per shot.** Every shot shows a character *doing* something (run, walk, crawl, hammer, hide, point,
+  hold an item, react with `then`), never a row of people standing and talking to camera. Two consecutive shots
+  must not use the same `cam`.
+- **Framing rhythm per line:** an establishing or `low` shot, then `medium` or `ots`, then a `close`/`push` on the
+  reaction. Use `high` for loneliness, `low` for threat or triumph. `side: 1 | -1` picks which side the camera
+  swings to when a mast, tree or post blocks the default side.
+- **Animals** (2D cartoon, same ink style): `"critters": [{ "kind": "goat|goatBrown|cat|rat", "from": "A" | [x, "isl", z],
+  "to": "C", "n": 3, "at": 0.1, "until": 0.9, "run": true, "spread": 0.7, "mood": "graze" }]`. Without `to` they
+  stand (or graze). Use them whenever the narration names an animal (hunting, pests, pets, herds).
+- **Motif props:** repeat one object across the video (the reference repeats the stair step). The castaway preset
+  has `setProps.camp: true` (hut, goatskin rack, a day-tally post with `tally: N` marks, fire ring) and `tree: true`
+  (a hide tree; spot `T` = up on its branch, `U` = under it). Spots `H` (hut door) and `K` (tally post).
+- **Hand-framed shots:** `"camPath": { "p": [x,y,z], "l": [x,y,z], "p1": [..], "l1": [..], "fov": 52 }` for a shot the
+  presets cannot frame (looking up into a tree, a macro on an object). World coordinates; `p1`/`l1` = end of the move.
+- Work poses: `hammer` then `hammerDown` (building), `saw1`/`saw2`.
 
 **On-screen text: none.** The channel shows only the voice-over and the auto subtitles, with no titles,
 name tags, plaques, labels or big words over the picture. Do NOT add `text` to shots (the engine ignores it anyway).
