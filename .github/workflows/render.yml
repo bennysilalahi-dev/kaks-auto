@@ -106,7 +106,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
@@ -131,8 +131,12 @@ jobs:
           A=$(( I * N / CHUNKS )); B=$(( (I + 1) * N / CHUNKS - 1 ))
           echo "frames $A-$B of $N"
           mkdir -p out
-          npx remotion render src/story/index.ts StoryShort "out/chunk-$(printf %02d $I).mp4" --frames=$A-$B --muted \
-            --gl=swangle --browser-executable="$(which google-chrome)" --concurrency=4 --crf 18 --timeout=180000
+          # Chrome sometimes fails to start on a fresh runner: retry the chunk up to three times
+          for TRY in 1 2 3; do
+            npx remotion render src/story/index.ts StoryShort "out/chunk-$(printf %02d $I).mp4" --frames=$A-$B --muted \
+              --gl=swangle --browser-executable="$(which google-chrome)" --concurrency=4 --crf 18 --timeout=180000 && break
+            echo "render attempt $TRY failed"; [ "$TRY" = 3 ] && exit 1; sleep 10
+          done
 
       - uses: actions/upload-artifact@v4
         with:
