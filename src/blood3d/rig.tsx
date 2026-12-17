@@ -706,6 +706,7 @@ export const Toon3D: React.FC<T3Props> = ({ who, p, yaw = "camera", yawOffset = 
                       : <meshBasicMaterial map={face} transparent alphaTest={0.4} toneMapped={false} />}
                   </mesh>
                   <Hair3D spec={spec} />
+                  {spec.beard === "full" && RIG_FX.lit && <Sph p={[0, -HEAD_R * 0.8, HEAD_R * 0.45]} r={HEAD_R * 0.5} s={[1.08, 0.64, 0.56]} c={spec.facial ?? "#EDEAE4"} outline />}
                   {spec.beard === "full" && !RIG_FX.lit && <Sph p={[0, -HEAD_R * 0.62, HEAD_R * 0.58]} r={HEAD_R * 0.62} s={[1, 0.62, 0.45]} c={spec.facial ?? "#EDEAE4"} outline />}
                   {spec.bandage && <group rotation={[0.35, 0, 0.15]}><mesh position={[0, HEAD_R * 0.5, 0]} rotation={[Math.PI / 2, 0, 0]} material={matCast("#FBF8F0")} castShadow><torusGeometry args={[HEAD_R * 0.86, 0.035, 10, 32]} /></mesh><mesh position={[0.1, HEAD_R * 0.62, HEAD_R * 0.62]} material={matCast("#D83838")}><sphereGeometry args={[0.022, 8, 6]} /></mesh></group>}
                   <Hat3D spec={spec} f={f} />
