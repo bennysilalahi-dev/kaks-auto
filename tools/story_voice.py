@@ -32,8 +32,8 @@ for text, _ in LINES:  # 4-digit years 1000-1999 read as years
     for m in re.findall(r"\b(1[0-9]{3})\b", text):
         SAY[m] = year_words(int(m))
 SAY.update(STORY.get("say", {}))
-GAP_MS = 80
-SENTENCE_END_MS = 90
+GAP_MS = int(STORY.get("gapMs", 80))  # a slower story leaves more air between lines
+SENTENCE_END_MS = int(STORY.get("sentenceMs", 90))
 
 k = Kokoro(os.path.join(MODEL_DIR, "kokoro.int8.onnx"), os.path.join(MODEL_DIR, "voices.bin"))
 rate = 24000

@@ -41,8 +41,18 @@ const Flare3: React.FC = () => <group><C y={0.08} r={0.016} h={0.2} c="#C8282E" 
 const Binos3: React.FC = () => <group position={[0, 0.05, 0.04]}>{[-1, 1].map((s) => <C key={s} x={s * 0.03} y={0} r={0.022} h={0.1} c="#2A2A2A" rot={[Math.PI / 2, 0, 0]} />)}</group>;
 const Match3: React.FC = () => <group><C y={0.03} r={0.003} h={0.05} c="#E8D8B0" ink={false} /><mesh position={[0, 0.065, 0]} material={mat("#FFB040", { emissive: "#FF8A20", ei: 3 })}><sphereGeometry args={[0.008, 6, 4]} /></mesh></group>;
 const Torch3: React.FC = () => <group><C y={0.15} r={0.02} r2={0.025} h={0.45} c="#5A3A1C" /><mesh position={[0, 0.42, 0]} material={mat("#FFB040", { emissive: "#FF8A20", ei: 3 })}><sphereGeometry args={[0.06, 10, 8]} /></mesh><pointLight position={[0, 0.5, 0]} color="#FFA050" intensity={3} distance={5} decay={1.6} /></group>;
+/** a brass sextant: a 60-degree arc, the index arm and a small telescope */
+const Sextant3: React.FC = () => (
+  <group position={[0, 0.08, 0.03]} rotation={[0, 0, 0]}>
+    <mesh rotation={[0, 0, -Math.PI / 2 - Math.PI / 6]} material={mat("#C8A040", { metal: 0.7, rough: 0.3 })}><torusGeometry args={[0.1, 0.008, 6, 20, Math.PI / 3]} /></mesh>
+    {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.025, -0.045, 0]} rotation={[0, 0, sd * 0.52]} material={mat("#C8A040", { metal: 0.7, rough: 0.3 })}><boxGeometry args={[0.008, 0.1, 0.006]} /></mesh>)}
+    <mesh position={[0.01, -0.04, 0]} rotation={[0, 0, -0.15]} material={mat("#8A8A90", { metal: 0.6, rough: 0.35 })}><boxGeometry args={[0.01, 0.11, 0.008]} /></mesh>
+    <C x={0} y={0.0} r={0.012} h={0.08} c="#2A2A2A" rot={[0, 0, Math.PI / 2]} />
+  </group>
+);
 
 export const HAND3: Record<string, React.FC> = {
+  sextant: Sextant3,
   knife: Knife3, spear: Spear3, axe: Axe3, paddle: Paddle3, stick: Stick3, scroll: Scroll3D, map: Map3, coconut: Coconut3,
   fish: Fish3, rope: Rope3, canteen: Canteen3, bottle: Bottle3, compass: Compass3, flare: Flare3, binoculars: Binos3, match: Match3, torch: Torch3,
   sword: Sword3, apple: Apple3, rock: Rock3, lantern: Lantern3, flower: Flower3, staff: () => <Staff3 />, gold: () => <Nugget3 />,

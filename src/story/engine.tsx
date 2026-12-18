@@ -40,6 +40,7 @@ import { duneY } from "../musa3d/sets";
 import { Shelter, type ShelterKind } from "./shelter";
 import { Atmos, LightRig, SurfaceDetail } from "./surface";
 import { Handoff, LIT, useBlenderLight } from "./handoff";
+import { Yacht, YachtCabin, yachtLift, type YachtMood, type YachtRig } from "./yacht";
 import { Critter3D, type CritterKind } from "./critters";
 import { HAND3 } from "./hold3d";
 import { P3, RIG_FX, Toon3D, type Pose3 } from "../blood3d/rig";
@@ -227,6 +228,8 @@ const SCENES: Record<string, (c: Ctx) => React.ReactNode> = {
   shelter: (c) => <><Shelter kind={(c.props.kind as ShelterKind) ?? "cave"} night={c.props.night === true} at={[0, 0, 0]} />{c.children}</>,
   snowPass: (c) => <><AlpsMood mood={(c.props.mood as "storm") ?? "storm"} shadowAt={c.T} shadowSize={8} /><Mountains snow={1} /><Boulders n={50} />{(c.props.mood ?? "storm") === "storm" && <Blizzard at={[c.T[0], c.T[1] + 1.4, c.T[2]]} size={[12, 5, 10]} n={900} wind={[-10, -1.2, 2.5]} />}{c.children}</>,
   pineValley: (c) => <><AlpsMood mood={(c.props.mood as "summer") ?? "summer"} shadowAt={c.T} shadowSize={10} /><Mountains snow={c.props.mood === "clear" ? 1 : 0.35} /><ValleyPines />{c.children}</>,
+  yacht: (c) => <Yacht mood={(c.props.mood as YachtMood) ?? "day"} rig={(c.props.rig as YachtRig) ?? "full"} tether={c.props.tether === true} wave={c.props.wave === true} island={c.props.island === true} ship={c.props.ship === true} f={c.f} dur={c.dur}>{c.children}</Yacht>,
+  yachtCabin: (c) => <YachtCabin flooded={c.props.flooded === true} storm={c.props.storm === true}>{c.children}</YachtCabin>,
   oceanBoat: (c) => <OceanBoat mood={(c.props.mood as "atlantic") ?? "atlantic"} icebergs={c.props.icebergs === true}>{c.children}</OceanBoat>,
   jungle: (c) => <><Jungle3 rain={c.props.rain === true} night={c.props.night === true} />{c.children}</>,
   castaway: (c) => <><SeaMood mood={(c.props.mood as "tropic") ?? "tropic"} shadowAt={c.T} shadowSize={14} /><Island3 sos={c.props.sos === true} wreck={c.props.wreck !== false} camp={c.props.camp === true} tree={c.props.tree === true} tally={num(c.props.tally, 23)} />{c.children}</>,
@@ -556,8 +559,9 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
   moving.forEach((m, i) => { if (!m) return; const a0 = pts[i], k = actors[i].do === "crawl" ? 0.6 : 1; framePts.push([a0[0] + (m[0] - a0[0]) * k, a0[1] + (m[1] - a0[1]) * k, a0[2] + (m[2] - a0[2]) * k]); });
   const keys0 = cameraFor(s, dur, framePts.map(W), yb, W(focus), meta.maxDist);
   // at sea the lens stays clear of the swell (no water splashing over the camera)
-  const keys = s.set === "oceanBoat" ? keys0.map((k) => ({ ...k, p: [k.p[0], Math.max(k.p[1], 0.8), k.p[2]] as V3 })) : keys0;
-  const look = s.flashback ? "palace" : sk === "ice" ? "fog" : sk && s.setProps?.night === true ? "night" : meta.look;
+  const keys = s.set === "oceanBoat" || s.set === "yacht" ? keys0.map((k) => ({ ...k, p: [k.p[0], Math.max(k.p[1], 0.8), k.p[2]] as V3 })) : keys0;
+  const ym = s.set === "yacht" ? ((s.setProps?.mood as string) ?? "day") : "";
+  const look = s.flashback ? "palace" : sk === "ice" ? "fog" : sk && s.setProps?.night === true ? "night" : ym ? ({ storm: "fog", night: "night", sunset: "dusk", dawn: "dusk", day: "tropic" } as Record<string, Look>)[ym] ?? meta.look : s.set === "yachtCabin" && s.setProps?.storm === true ? "fog" : meta.look;
   const shake = s.fx === "shake" && f > dur * 0.25 && f < dur * 0.25 + 9 ? 0.04 : 0;
   const k0 = keys[0];
   const camLocal = { p: [k0.p[0], k0.p[1] - yOff, k0.p[2]] as V3, l: [k0.l[0], k0.l[1] - yOff, k0.l[2]] as V3 };
@@ -579,7 +583,7 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
   const kind = s.cam ?? (pts.length ? "medium" : "drone");
   const fgKey = kind === "push" ? keys[keys.length - 1] : keys[0];
   const camDist = Math.hypot(fgKey.l[0] - fgKey.p[0], fgKey.l[2] - fgKey.p[2]);
-  const fg = ["drone", "topdown", "high", "low"].includes(kind) || actors[fi]?.do === "climb" || (s.set === "shelter" && sk !== "shrine") ? null
+  const fg = ["drone", "topdown", "high", "low"].includes(kind) || actors[fi]?.do === "climb" || s.set === "yacht" || (s.set === "shelter" && sk !== "shrine") ? null
     : Math.floor(from / 13) % 3 === 2 ? null : { cam: { p: fgKey.p, l: fgKey.l }, side: Math.floor(from / 11) % 2 ? 1 : -1, dist: Math.min(1.8, camDist * 0.5), fov: fgKey.fov ?? 50 };
   const dof = DOF[kind];
   const scene = (SCENES[s.set] ?? SCENES.castleNight)({
@@ -622,7 +626,7 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
   return (
     <AbsoluteFill>
       <Stage>
-        <CamPath keys={keys} shake={shake} avoid={!s.camPath} />
+        <CamPath keys={keys} shake={shake} avoid={!s.camPath} lift={s.set === "yacht" ? yachtLift(f, ((s.setProps?.mood as YachtMood) ?? "day"), s.setProps?.wave === true, f, dur) * (s.setProps?.wave === true ? 0.35 : 0.85) : 0} />
         {scene}
         <Handoff frame={g} />
         <Grade light={blenderLight} ms={PERF.ms} look={look} bloom={0.6} grain={s.flashback ? 0.16 : 0.06} vignette={s.flashback ? 0.85 : 0.55} focus={dof && pts.length ? W([focus[0], focus[1] + 1.05, focus[2]]) : undefined} bokeh={dof?.[0] ?? 2.5} range={dof?.[1] ?? 0.02} ink={LIT ? 0.85 : REF.ink} inkFar={kind === "wide" || kind === "drone" ? 140 : 60} ao={REF.ao} refLook />

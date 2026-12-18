@@ -1084,5 +1084,71 @@
         -1.1
       ]
     }
+  },
+  "yacht": {
+    "era": "modern",
+    "desc": "A 44-ft sailing yacht floating on the open ocean (bow towards +x); the cast stands on its deck and rides the swell. setProps.mood: day | sunset | night | dawn | storm (dark sky, rain, lightning, big seas); rig: full | reefed | broken (mast snapped, wreckage over the side) | jury (stub mast + small yellow storm sail); tether: true (a harness line trailing over the side); wave: true (a rogue wave rolls in and knocks the boat flat by the end of the shot); island: true (Hawaii on the horizon); ship: true (a research ship standing by). Spots: A/B cockpit benches, H helm (wheel), D companionway hatch, M by the mast, C on the foredeck.",
+    "look": "tropic",
+    "maxDist": 15,
+    "spots": {
+      "A": [
+        -3.1,
+        1.05,
+        0.62
+      ],
+      "B": [
+        -3.3,
+        1.05,
+        -0.62
+      ],
+      "H": [
+        -6.0,
+        1.05,
+        0
+      ],
+      "D": [
+        -2.0,
+        1.05,
+        0
+      ],
+      "M": [
+        2.6,
+        1.05,
+        0.75
+      ],
+      "C": [
+        4.6,
+        1.05,
+        0
+      ]
+    }
+  },
+  "yachtCabin": {
+    "era": "modern",
+    "desc": "The yacht's saloon below deck: wood panels, blue settee berths, portholes, a table on a steel post, the companionway ladder up to the hatch. Open towards the camera. setProps.flooded: true (knee-deep water and floating debris); storm: true (grey storm light, the cabin sways). Spots: A centre, B by the table, L at the foot of the ladder, E near the lens. Use medium/close/low/push cameras.",
+    "look": "gold",
+    "maxDist": 4.5,
+    "spots": {
+      "A": [
+        0,
+        0,
+        0.3
+      ],
+      "B": [
+        0.45,
+        0,
+        -1.2
+      ],
+      "L": [
+        0,
+        0,
+        -2.7
+      ],
+      "E": [
+        -0.4,
+        0,
+        1.2
+      ]
+    }
   }
 }

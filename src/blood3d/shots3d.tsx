@@ -69,7 +69,7 @@ const swing = (p: THREE.Vector3, l: THREE.Vector3, a: number, up: number) => {
   return l.clone().add(d).add(new THREE.Vector3(0, up, 0));
 };
 
-export const CamPath: React.FC<{ keys: Key[]; shake?: number; far?: number; linear?: boolean; near?: number; avoid?: boolean }> = ({ keys, shake = 0, far = 4000, linear = false, near = 0.05, avoid = false }) => {
+export const CamPath: React.FC<{ keys: Key[]; shake?: number; far?: number; linear?: boolean; near?: number; avoid?: boolean; lift?: number }> = ({ keys, shake = 0, far = 4000, linear = false, near = 0.05, avoid = false, lift = 0 }) => {
   const frame = useCurrentFrame();
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const scene = useThree((s) => s.scene);
@@ -92,8 +92,8 @@ export const CamPath: React.FC<{ keys: Key[]; shake?: number; far?: number; line
       return { p: curves.p.getPoint(u), l: curves.l.getPoint(u), fov: (keys[i].fov ?? 40) + ((keys[i + 1].fov ?? keys[i].fov ?? 40) - (keys[i].fov ?? 40)) * s, roll: (keys[i].roll ?? 0) + ((keys[i + 1].roll ?? 0) - (keys[i].roll ?? 0)) * s };
     };
     const cur = sample(frame);
-    let p = cur.p;
-    const l = cur.l, fov = cur.fov, roll = cur.roll;
+    let p = cur.p.clone().add(new THREE.Vector3(0, lift, 0));
+    const l = cur.l.clone().add(new THREE.Vector3(0, lift * 0.9, 0)), fov = cur.fov, roll = cur.roll;
     if (avoid) {
       scene.updateMatrixWorld(true);
       const occ = occluders(scene);
@@ -122,7 +122,7 @@ export const CamPath: React.FC<{ keys: Key[]; shake?: number; far?: number; line
     if (roll) camera.rotateZ(roll);
     camera.fov = fov; camera.near = near; camera.far = far;
     camera.updateProjectionMatrix();
-  }, [frame, camera, keys, curves, shake, far, linear, near, avoid, scene]);
+  }, [frame, camera, keys, curves, shake, far, linear, near, avoid, scene, lift]);
   return null;
 };
 

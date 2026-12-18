@@ -272,7 +272,7 @@ export const Ocean: React.FC<{
     fine.offset.set(-t * 0.05, -t * 0.08);
   }, [frame, geo, base, rough, wall, center, speed, cDeep, cCrest, cFoam, ripples]);
 
-  return <mesh geometry={geo} material={mat} position={[center[0], center[1], center[2]]} />;
+  return <mesh geometry={geo} material={mat} position={[center[0], center[1], center[2]]} frustumCulled={false} />;
 };
 
 /** Spray blown off a breaking crest (the rogue wall's lip, or around a hull). */
