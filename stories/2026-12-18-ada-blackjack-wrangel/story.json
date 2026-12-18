@@ -1,0 +1,919 @@
+{
+ "slug": "2026-12-18-ada-blackjack-wrangel",
+ "mood": "survival",
+ "meta": {
+  "title": "Last One Alive on an Arctic Island (She Couldn't Hunt) 🐻‍❄️",
+  "description": "In 1921, Ada Blackjack, a 23-year-old Iñupiaq seamstress from Nome, Alaska, joined four young men on an expedition to Wrangel Island in the Arctic Ocean. She took the job for $50 a month so she could pay to care for her sick son, Bennett.\n\nThe plan was one year. But in 1922 the relief ship could not get through the sea ice. In January 1923, Allan Crawford, Fred Maurer and Milton Galle set out across the frozen sea toward Siberia to get help. They were never seen again.\n\nAda stayed with Lorne Knight, who was too sick with scurvy to stand. She hauled wood, trapped foxes and cared for him until he died in June 1923. Then she was alone with the expedition cat, Vic. She taught herself to shoot birds, gathered eggs, built a boat, and built a lookout on her tent to watch for polar bears.\n\nOn August 20, 1923, the ship Donaldson broke through the fog with Harold Noice aboard. The twist: of the whole expedition, the only survivors were the seamstress who had never hunted, and her cat. The press later called her the 'female Robinson Crusoe.'\n\nWould you have stayed at camp like Ada, or tried to walk across the ice?",
+  "hashtags": [
+   "#shorts",
+   "#history",
+   "#survival",
+   "#truestory",
+   "#arctic"
+  ],
+  "tags": [
+   "ada blackjack",
+   "wrangel island",
+   "arctic survival",
+   "true survival story",
+   "female robinson crusoe",
+   "survival story",
+   "polar survival",
+   "inupiaq history",
+   "alaska history",
+   "stefansson expedition",
+   "lorne knight",
+   "survival shorts",
+   "history shorts",
+   "animated history"
+  ],
+  "sources": [
+   "https://www.nps.gov/articles/000/ada-blackjack-stranded-on-Wrangel-island.htm",
+   "https://www.history.com/articles/ada-blackjack-inuit-wrangel-island",
+   "https://en.wikipedia.org/wiki/Ada_Blackjack",
+   "https://www.library.dartmouth.edu/digital/digital-collections/ada-blackjack-diary"
+  ],
+  "dramatized": "All quoted lines are invented (Crawford's 'walk to Siberia' line, Ada's 'I will learn to hunt', Noice's 'Where are the men?'); the real moment was mutual surprise: Noice expected the men to be at camp, Ada expected them to be on the ship. Exactly how she scared off bears (sources say she used a rifle and built a lookout) is simplified; no gun is shown. Harsh treatment by the men and her darkest moments are left out for the platform. Characters and appearances are cartoon reconstructions; the expedition cat Vic is mentioned but not shown.",
+  "trend": "Queue pick for 2026-12-18: evergreen 'female Robinson Crusoe' Arctic survival story; follows the channel's best-performing castaway/survival run (Poon Lim, Selkirk, Ghinsberg)."
+ },
+ "voices": {
+  "nf": [
+   "am_michael",
+   1.17
+  ],
+  "ada": [
+   "af_bella",
+   1.0
+  ],
+  "crawford": [
+   "am_eric",
+   1.05
+  ],
+  "noice": [
+   "bm_lewis",
+   1.05
+  ]
+ },
+ "say": {
+  "Wrangel": "Rang-gul"
+ },
+ "cast": {
+  "ada": {
+   "robe": "#2E7A8A",
+   "robeDark": "#1E5A66",
+   "long": true,
+   "trim": "#F2EEE2",
+   "hat": "wrap",
+   "hatColor": "#8A5A34",
+   "hair": "short",
+   "hairColor": "#1A1210",
+   "skin": "#C08A60",
+   "scarf": "#C8282E",
+   "belt": "#3A2414",
+   "frost": true
+  },
+  "crawford": {
+   "robe": "#C8282E",
+   "robeDark": "#8A1A20",
+   "hat": "beanie",
+   "hatColor": "#F2EEE2",
+   "hair": "short",
+   "hairColor": "#6A4426",
+   "pack": "#3E6A9A",
+   "goggles": true,
+   "plaid": "#6A1A1A"
+  },
+  "knight": {
+   "robe": "#3E6A9A",
+   "robeDark": "#2A4A70",
+   "hat": "leather",
+   "hatColor": "#6A4426",
+   "hair": "short",
+   "hairColor": "#A8582A",
+   "beard": "full",
+   "facial": "#A8582A",
+   "scarf": "#E8B830",
+   "frost": true
+  },
+  "maurer": {
+   "robe": "#3E7A4A",
+   "robeDark": "#2A5634",
+   "hat": "bandana",
+   "hatColor": "#E8782A",
+   "hair": "short",
+   "hairColor": "#2A1A10",
+   "stache": "bushy",
+   "facial": "#2A1A10",
+   "pack": "#8A3A2A"
+  },
+  "galle": {
+   "robe": "#E8B830",
+   "robeDark": "#B88A1A",
+   "hat": "cap",
+   "hatColor": "#2E4E9A",
+   "hair": "messy",
+   "hairColor": "#C8A060",
+   "pack": "#5A5A5A",
+   "scarf": "#3E7A4A"
+  },
+  "noice": {
+   "robe": "#22305A",
+   "robeDark": "#141E3C",
+   "hat": "parson",
+   "hatColor": "#1A1A1A",
+   "hair": "short",
+   "hairColor": "#3A2414",
+   "stache": "thin",
+   "facial": "#3A2414",
+   "buttons": "#E8B830"
+  }
+ },
+ "lines": [
+  {
+   "v": "nf",
+   "text": "She was the last person alive on an Arctic island, and she had never learned to hunt.",
+   "beat": "hook"
+  },
+  {
+   "v": "nf",
+   "text": "You see, this is Wrangel Island. No trees, no people, just ice and polar bears.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "Ada Blackjack joins four young explorers as their seamstress, to pay for her sick son's care.",
+   "beat": "calm"
+  },
+  {
+   "v": "nf",
+   "text": "The plan is one year. But the supply ship can't break through the ice.",
+   "beat": "tension"
+  },
+  {
+   "v": "crawford",
+   "text": "We'll walk to Siberia for help.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "In January, three men head out across the frozen sea. Never seen again.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "Only Ada and Lorne Knight remain, and Knight is too sick to stand.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "She hauls wood, sets fox traps, and nurses him. In June, Knight dies.",
+   "beat": "silence"
+  },
+  {
+   "v": "nf",
+   "text": "Now it's just Ada and the expedition cat, Vic.",
+   "beat": "silence"
+  },
+  {
+   "v": "ada",
+   "text": "Then I will learn to hunt.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "She teaches herself to shoot birds, gathers eggs, and builds a lookout to watch for bears.",
+   "beat": "action"
+  },
+  {
+   "v": "nf",
+   "text": "When the bears come close, she scares them off.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "Then, in August 1923, a ship breaks through the fog.",
+   "beat": "triumph"
+  },
+  {
+   "v": "noice",
+   "text": "Where are the men?",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "So who survived the Arctic?",
+   "beat": "twist"
+  },
+  {
+   "v": "nf",
+   "text": "Not the four explorers. Just the seamstress who couldn't hunt, and her cat.",
+   "beat": "twist"
+  }
+ ],
+ "shots": [
+  {
+   "line": 0,
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "sfx": [
+    "wind"
+   ],
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "do": "walk",
+     "to": "B",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ]
+  },
+  {
+   "line": 0,
+   "set": "snowPass",
+   "cam": "close",
+   "cue": "never learned",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "B",
+     "expr": "shocked",
+     "pose": "shade"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "set": "snowPass",
+   "cam": "drone",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false
+  },
+  {
+   "line": 1,
+   "set": "snowPass",
+   "cam": "wide",
+   "cue": "No trees",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "props": [
+    {
+     "kind": "bearwalk",
+     "spot": "X"
+    }
+   ],
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "C",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "set": "shipDeck",
+   "cam": "medium",
+   "setProps": {
+    "time": "day"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "expr": "neutral",
+     "pose": "hug"
+    },
+    {
+     "who": "crawford",
+     "spot": "B",
+     "expr": "grin",
+     "pose": "hips"
+    },
+    {
+     "who": "knight",
+     "spot": "C",
+     "expr": "happy",
+     "pose": "wave"
+    },
+    {
+     "who": "maurer",
+     "spot": "D",
+     "expr": "neutral"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "set": "shelter",
+   "cam": "close",
+   "cue": "their seamstress",
+   "setProps": {
+    "kind": "tent"
+   },
+   "focus": "ada",
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "do": "sit",
+     "expr": "determined"
+    },
+    {
+     "who": "knight",
+     "spot": "C",
+     "do": "sit",
+     "expr": "happy",
+     "face": "ada"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "set": "shelter",
+   "cam": "push",
+   "cue": "her sick son's",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "flashback": true,
+   "focus": "ada",
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "do": "sit",
+     "expr": "love",
+     "pose": "heart"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "focus": "crawford",
+   "actors": [
+    {
+     "who": "crawford",
+     "spot": "A",
+     "expr": "smug",
+     "pose": "pointFwd",
+     "hold": "map"
+    },
+    {
+     "who": "galle",
+     "spot": "B",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "set": "snowPass",
+   "cam": "close",
+   "cue": "supply ship",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "crowd": false,
+   "focus": "knight",
+   "sfx": [
+    "wind"
+   ],
+   "actors": [
+    {
+     "who": "knight",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "shade",
+     "hold": "binoculars"
+    },
+    {
+     "who": "ada",
+     "spot": "B",
+     "expr": "worried"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "set": "shelter",
+   "cam": "low",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "focus": "crawford",
+   "actors": [
+    {
+     "who": "crawford",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "point",
+     "hold": "map"
+    },
+    {
+     "who": "maurer",
+     "spot": "B",
+     "expr": "worried",
+     "face": "crawford"
+    },
+    {
+     "who": "galle",
+     "spot": "C",
+     "expr": "worried",
+     "face": "crawford"
+    },
+    {
+     "who": "ada",
+     "spot": "D",
+     "do": "sit",
+     "expr": "sideeye"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "set": "snowPass",
+   "cam": "wide",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "sfx": [
+    "wind"
+   ],
+   "actors": [
+    {
+     "who": "crawford",
+     "spot": "A",
+     "do": "walk",
+     "to": "D",
+     "expr": "determined"
+    },
+    {
+     "who": "maurer",
+     "spot": "B",
+     "do": "walk",
+     "to": "D",
+     "expr": "worried"
+    },
+    {
+     "who": "galle",
+     "spot": "C",
+     "do": "walk",
+     "to": "D",
+     "expr": "worried"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "set": "snowPass",
+   "cam": "close",
+   "cue": "Never seen",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "sfx": [
+    "heartbeat"
+   ],
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "shade"
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "set": "shelter",
+   "cam": "medium",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "focus": "knight",
+   "actors": [
+    {
+     "who": "knight",
+     "spot": "B",
+     "do": "lie",
+     "expr": "dazed"
+    },
+    {
+     "who": "ada",
+     "spot": "A",
+     "do": "sit",
+     "expr": "worried",
+     "face": "knight"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "do": "walk",
+     "to": "C",
+     "expr": "determined",
+     "hold": "axe"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "set": "shelter",
+   "cam": "close",
+   "cue": "nurses him",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "focus": "ada",
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "do": "sit",
+     "expr": "worried",
+     "hold": "canteen",
+     "face": "knight"
+    },
+    {
+     "who": "knight",
+     "spot": "B",
+     "do": "lie",
+     "expr": "dazed"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "set": "shelter",
+   "cam": "push",
+   "cue": "In June",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "focus": "ada",
+   "sfx": [
+    "sigh"
+   ],
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "do": "sit",
+     "expr": "dazed",
+     "pose": "hug"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "set": "snowPass",
+   "cam": "wide",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "sfx": [
+    "wind"
+   ],
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "B",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "set": "shelter",
+   "cam": "close",
+   "setProps": {
+    "kind": "tent"
+   },
+   "focus": "ada",
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "hips"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "set": "snowPass",
+   "cam": "low",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "sfx": [
+    "boom"
+   ],
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "shade",
+     "hold": "stick"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "set": "snowPass",
+   "cam": "medium",
+   "cue": "gathers eggs",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "B",
+     "expr": "happy",
+     "pose": "present",
+     "hold": "fish"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "set": "snowPass",
+   "cam": "push",
+   "cue": "builds a lookout",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "props": [
+    {
+     "kind": "tent",
+     "spot": "C"
+    }
+   ],
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "shade",
+     "hold": "binoculars"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "props": [
+    {
+     "kind": "bear",
+     "spot": "X"
+    }
+   ],
+   "fx": "shake",
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "armsUp"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "set": "snowPass",
+   "cam": "close",
+   "cue": "scares them",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "props": [
+    {
+     "kind": "bearwalk",
+     "spot": "X"
+    }
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "expr": "shout",
+     "pose": "shout",
+     "hold": "flare"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "set": "shipDeck",
+   "cam": "wide",
+   "setProps": {
+    "time": "fog"
+   },
+   "crowd": false,
+   "focus": "noice",
+   "actors": [
+    {
+     "who": "noice",
+     "spot": "A",
+     "expr": "neutral",
+     "pose": "shade",
+     "hold": "binoculars"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "set": "snowPass",
+   "cam": "medium",
+   "cue": "breaks through",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "sfx": [
+    "cheer"
+   ],
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "do": "run",
+     "to": "C",
+     "expr": "happy",
+     "pose": "wave"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "set": "snowPass",
+   "cam": "close",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "focus": "noice",
+   "actors": [
+    {
+     "who": "noice",
+     "spot": "B",
+     "expr": "shocked",
+     "face": "ada"
+    },
+    {
+     "who": "ada",
+     "spot": "A",
+     "expr": "worried",
+     "face": "noice"
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "set": "shipDeck",
+   "cam": "medium",
+   "setProps": {
+    "time": "fog"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "sfx": [
+    "scratch"
+   ],
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "expr": "dazed",
+     "pose": "hug"
+    },
+    {
+     "who": "noice",
+     "spot": "B",
+     "expr": "worried",
+     "face": "ada"
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "set": "shelter",
+   "cam": "medium",
+   "setProps": {
+    "kind": "tent"
+   },
+   "flashback": true,
+   "actors": [
+    {
+     "who": "crawford",
+     "spot": "A",
+     "expr": "smug",
+     "pose": "hips"
+    },
+    {
+     "who": "knight",
+     "spot": "B",
+     "expr": "grin"
+    },
+    {
+     "who": "maurer",
+     "spot": "C",
+     "expr": "grin"
+    },
+    {
+     "who": "galle",
+     "spot": "D",
+     "expr": "grin"
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "set": "shipDeck",
+   "cam": "push",
+   "cue": "Just the seamstress",
+   "setProps": {
+    "time": "day"
+   },
+   "crowd": false,
+   "focus": "ada",
+   "sfx": [
+    "gull"
+   ],
+   "actors": [
+    {
+     "who": "ada",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "hug"
+    }
+   ]
+  }
+ ]
+}
