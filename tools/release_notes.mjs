@@ -12,7 +12,7 @@ ${m.title}
 \`\`\`
 ${m.description}
 
-${m.dramatized ? "📜 " + m.dramatized + "\n\n" : ""}${hashtags}
+${m.lesson ? "🧭 Survival lesson: " + m.lesson + "\n\n" : ""}${m.dramatized ? "📜 " + m.dramatized + "\n\n" : ""}${hashtags}
 \`\`\`
 ## Tags
 \`\`\`
@@ -21,6 +21,7 @@ ${tags}
 ## Fact check
 ${(m.sources ?? []).map((s) => "- " + s).join("\n")}
 ${m.dramatized ? "\n**Dramatized / legend:** " + m.dramatized : ""}
+${m.lesson ? "\n**Survival lesson:** " + m.lesson + "\n" + (m.lessonSources ?? []).map((s) => "- " + s).join("\n") : ""}
 
 ## Why this topic
 ${m.trend ?? "-"}

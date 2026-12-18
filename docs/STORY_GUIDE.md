@@ -64,10 +64,25 @@ Audience: US, English. Channel style: fast narrator, cartoon round-head characte
 | `triumph` | The win, the reveal of scale. |
 | `twist` | "So how did…?" / "But here's the thing…" |
 | `warm` | Emotional or romantic payoff, often a flashback. |
+| `lesson` | The survival lesson, spoken to the viewer ("If you're ever lost in a jungle, follow water downhill."). |
 
 Rules: present tense, short sentences, at most two named people, 2–3 quoted lines (each under 8 words,
 spoken by cast voices). The **last line is the twist**, short and concrete, with nothing after it.
 Write years as digits (1314); they are read aloud as years automatically.
+
+**Make it useful and relatable (from 2026-12-19).** Every survival episode teaches the viewer **one real survival
+lesson they could use themselves**, tied to the moment in the story that proves it (Juliane followed a stream
+downhill → "Lost in a jungle? Follow water downhill."). Rules:
+- Pick stories that *have* a usable lesson; on "(open)" days prefer them over pure-luck stories.
+- Make the viewer the hero: one line in the second half speaks to them directly ("If you're ever lost…",
+  "Here's what saved her, and it could save you:"). Keep the story itself in charge; the lesson is 1–2 lines
+  (beat `lesson`), placed right after the moment that proves it or just before the twist. The twist stays last.
+- The tip must be **standard, safe advice** confirmed by an authority (Red Cross, US Coast Guard, NOAA, National
+  Park Service, CDC, a national rescue or survival service) — never a risky trick or a medical procedure, and never
+  something the story only got away with by luck. Put that source URL first in `meta.lessonSources`.
+- Write it in `meta.lesson` (one sentence, plain English). The upload kit puts it in the description, and the
+  description ends with a relatable question ("What would you have done?", "Would you have stayed with the car?").
+- Relatable framing beats trivia: everyday stakes (a hike, a road trip, a boat day, getting lost, bad weather).
 
 **Story shape (from 2026-12-12): negative first, positive after.** The first half stacks the bad news
 (the disaster, the injury, the betrayal, "nobody is coming"), with no year in the first ~5 seconds. If the year
@@ -91,6 +106,8 @@ Bad opening: "In 1985, two climbers…" (the validator rejects a year in line 0)
     "tags": ["10–15 search tags"],
     "sources": ["https://...", "https://..."],
     "dramatized": "what is legend / dramatized",
+    "lesson": "the one survival lesson the viewer can use (survival episodes)",
+    "lessonSources": ["https://authority that gives this advice"],
     "trend": "why this is timely today"
   },
   "voices": { "nf": ["am_michael", 1.17], "king": ["bm_george", 1.0] },
@@ -236,6 +253,7 @@ through the narration plus the place they ended up (there is no plane set). Avoi
 
 - The hook has no year, opens with "What if…" or the negative moment, and lands in under 3 s; there is a new image about every 2 s; the runtime is 45–60 s.
 - Every claim matches the sources; legends and invented dialogue are flagged in `meta.dramatized`.
+- Survival episodes: a `lesson` line plus `meta.lesson` and an authority link in `meta.lessonSources`; the tip is standard, safe advice.
 - Original story telling and characters; never copy another channel's script.
 - The title is 60 characters or less, uses curiosity and a concrete detail, and is not clickbait that the video doesn't deliver.
 - The description retells the story in 3–5 short paragraphs and ends with a question.

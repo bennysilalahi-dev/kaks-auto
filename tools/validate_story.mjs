@@ -10,7 +10,7 @@ const errs = [], warns = [];
 const E = (m) => errs.push(m), W = (m) => warns.push(m);
 
 const MOODS = ["survival", "celtic", "arabian", "pirate", "epic", "tudor", "mystery", "asian"];
-const BEATS = ["hook", "context", "tension", "hit", "silence", "comic", "action", "triumph", "twist", "warm", "calm"];
+const BEATS = ["hook", "context", "tension", "hit", "silence", "comic", "action", "triumph", "twist", "warm", "calm", "lesson"];
 const CAMS = ["drone", "wide", "medium", "close", "low", "high", "orbit", "push", "ots", "topdown"];
 const EXPR = ["neutral", "smug", "angry", "shocked", "happy", "sneaky", "worried", "dazed", "determined", "love", "shout", "grin", "sideeye", "wink"];
 const POSES = ["idle", "hips", "wave", "point", "pointFwd", "pointUp", "cheer", "carry", "present", "give", "grab", "shrug", "armsUp", "sneaky", "chin", "think", "shout", "bow", "handshake", "hold", "facepalm", "heart", "shade", "hug", "row", "drink", "reach", "run"];
@@ -28,6 +28,13 @@ if (!/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(S.slug ?? "") && S.slug !== "_test") 
 if (!MOODS.includes(S.mood)) E(`mood must be one of ${MOODS}`);
 for (const k of ["title", "description", "tags", "sources"]) if (!S.meta?.[k]) E(`meta.${k} missing`);
 if (S.meta?.title && S.meta.title.length > 70) W("title longer than 70 chars");
+// survival episodes teach one usable lesson, backed by an authority link (from 2026-12-19)
+const survival = /survival/i.test(S.mood ?? "") || (S.meta?.tags ?? []).some((t) => /surviv/i.test(t));
+if (survival && (S.slug ?? "") >= "2026-12-19") {
+  if (!S.meta?.lesson) E("meta.lesson missing (survival episodes teach one usable lesson)");
+  if (!(S.meta?.lessonSources ?? []).length) E("meta.lessonSources missing (an authority that gives this advice)");
+  if (!(S.lines ?? []).some((l) => l.beat === "lesson")) E("no line with beat \"lesson\"");
+}
 const voices = { nf: ["am_michael", 1.17], ...(S.voices ?? {}) };
 for (const [k, v] of Object.entries(voices)) if (!VOICES.includes(v[0]) || typeof v[1] !== "number") E(`voice ${k}: unknown kokoro voice ${v[0]}`);
 const cast = S.cast ?? {};
