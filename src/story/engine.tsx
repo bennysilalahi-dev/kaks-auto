@@ -39,6 +39,7 @@ import { Clutter, Foreground, PaintedPatch, type Family, type Paint } from "./lo
 import { duneY } from "../musa3d/sets";
 import { Shelter, type ShelterKind } from "./shelter";
 import { Atmos, LightRig, SurfaceDetail } from "./surface";
+import { Handoff, LIT, useBlenderLight } from "./handoff";
 import { Critter3D, type CritterKind } from "./critters";
 import { HAND3 } from "./hold3d";
 import { P3, RIG_FX, Toon3D, type Pose3 } from "../blood3d/rig";
@@ -530,6 +531,7 @@ const DOF: Record<string, [number, number]> = { close: [2.4, 1.4], ots: [2.2, 2.
 const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, dur, from }) => {
   const f = useCurrentFrame();
   const g = from + f;
+  const blenderLight = useBlenderLight(g);
   const meta = META[s.set] ?? META.castleNight;
   const yb = meta.face ?? 0;
   const actors = s.actors ?? [];
@@ -622,7 +624,8 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
       <Stage>
         <CamPath keys={keys} shake={shake} avoid={!s.camPath} />
         {scene}
-        <Grade ms={PERF.ms} look={look} bloom={0.6} grain={s.flashback ? 0.16 : 0.06} vignette={s.flashback ? 0.85 : 0.55} focus={dof && pts.length ? W([focus[0], focus[1] + 1.05, focus[2]]) : undefined} bokeh={dof?.[0] ?? 2.5} range={dof?.[1] ?? 0.02} ink={REF.ink} inkFar={kind === "wide" || kind === "drone" ? 140 : 60} ao={REF.ao} refLook />
+        <Handoff frame={g} />
+        <Grade light={blenderLight} ms={PERF.ms} look={look} bloom={0.6} grain={s.flashback ? 0.16 : 0.06} vignette={s.flashback ? 0.85 : 0.55} focus={dof && pts.length ? W([focus[0], focus[1] + 1.05, focus[2]]) : undefined} bokeh={dof?.[0] ?? 2.5} range={dof?.[1] ?? 0.02} ink={LIT ? 0.85 : REF.ink} inkFar={kind === "wide" || kind === "drone" ? 140 : 60} ao={REF.ao} refLook />
       </Stage>
       <Overlay s={s} f={f} />
     </AbsoluteFill>

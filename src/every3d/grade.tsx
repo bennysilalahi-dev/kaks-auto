@@ -5,6 +5,7 @@ import * as THREE from "three";
 import type { V3 } from "../blood3d/rig";
 import { Kick } from "../mail/look";
 import { InkEdges } from "../story/look";
+import { LightSwap } from "../story/handoff";
 
 /* ======================================================================== *
  *  Cinematic colour grade for the Henry Every Short: a procedural 3D LUT   *
@@ -65,7 +66,7 @@ const makeLUT = (look: Look, ref = false) => {
 };
 
 const THR: Record<Look, number> = { gold: 0.8, night: 0.75, tropic: 0.9, fog: 0.88, battle: 0.82, desert: 0.88, dusk: 0.8, palace: 0.82 };
-export const Grade: React.FC<{ look?: Look; bloom?: number; threshold?: number; vignette?: number; focus?: V3; bokeh?: number; grain?: number; tone?: "aces" | "neutral"; ms?: number; noBloom?: boolean; ink?: number; inkFar?: number; range?: number; ao?: number; refLook?: boolean }> = ({ look = "gold", bloom = 0.8, threshold: thr, vignette = 0.55, focus, bokeh = 3, grain = 0.06, tone = "aces", ms = 4, noBloom = false, ink = 0, inkFar = 70, range = 0.02, ao = 0, refLook = false }) => {
+export const Grade: React.FC<{ look?: Look; bloom?: number; threshold?: number; vignette?: number; focus?: V3; bokeh?: number; grain?: number; tone?: "aces" | "neutral"; ms?: number; noBloom?: boolean; ink?: number; inkFar?: number; range?: number; ao?: number; refLook?: boolean; light?: THREE.Texture | null }> = ({ look = "gold", bloom = 0.8, threshold: thr, vignette = 0.55, focus, bokeh = 3, grain = 0.06, tone = "aces", ms = 4, noBloom = false, ink = 0, inkFar = 70, range = 0.02, ao = 0, refLook = false, light = null }) => {
   const tm = tone === "neutral" ? ToneMappingMode.NEUTRAL : ToneMappingMode.ACES_FILMIC;
   const threshold = thr ?? THR[look];
   const lut = useMemo(() => makeLUT(look, refLook), [look, refLook]);
@@ -74,6 +75,7 @@ export const Grade: React.FC<{ look?: Look; bloom?: number; threshold?: number; 
     <>
       {target ? (
         <EffectComposer multisampling={ms}>
+          {light && <LightSwap tex={light} />}
           {ao > 0 && <N8AO halfRes quality="low" aoRadius={1.3} distanceFalloff={1.2} intensity={ao} color="#2A1A10" />}
           <DepthOfField target={target} focalLength={range} bokehScale={bokeh} />
           <InkEdges strength={ink} far={inkFar} near={inkFar * 0.2} />
@@ -85,6 +87,7 @@ export const Grade: React.FC<{ look?: Look; bloom?: number; threshold?: number; 
         </EffectComposer>
       ) : (
         <EffectComposer multisampling={ms}>
+          {light && <LightSwap tex={light} />}
           {ao > 0 && <N8AO halfRes quality="low" aoRadius={1.3} distanceFalloff={1.2} intensity={ao} color="#2A1A10" />}
           <InkEdges strength={ink} far={inkFar} near={inkFar * 0.2} />
           <Bloom intensity={noBloom ? 0 : bloom} luminanceThreshold={threshold} luminanceSmoothing={0.25} mipmapBlur />
