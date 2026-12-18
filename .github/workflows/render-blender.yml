@@ -8,6 +8,9 @@ name: Render Short with Blender light
 # Sen Yapardin 2.5D cartoon kit: each chunk hands its frames to Blender, takes the light back, and composites
 # it under the engine's ink, haze, depth blur, bloom, grade and captions.
 on:
+  # a dispatch needs the workflow on main; until then, pushing .github/render-blender.txt ("<slug> [tag]") on a branch starts it
+  push:
+    paths: [".github/render-blender.txt"]
   workflow_dispatch:
     inputs:
       slug:
@@ -47,6 +50,7 @@ jobs:
         id: pick
         run: |
           SLUG="${{ github.event.inputs.slug }}"
+          if [ -z "$SLUG" ] && [ -f .github/render-blender.txt ]; then SLUG=$(awk '{print $1}' .github/render-blender.txt); fi
           if [ -z "$SLUG" ]; then SLUG=$(git diff --name-only HEAD~1 HEAD -- 'stories/*/story.json' | head -1 | cut -d/ -f2); fi
           if [ -z "$SLUG" ]; then SLUG=$(ls stories | grep -E '^[0-9]{4}-' | sort | tail -1); fi
           echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
@@ -200,6 +204,7 @@ jobs:
         run: |
           SLUG="${{ needs.prep.outputs.slug }}"
           TAG="${{ github.event.inputs.tag }}"
+          if [ -z "$TAG" ] && [ -f .github/render-blender.txt ]; then TAG=$(awk '{print $2}' .github/render-blender.txt); fi
           bash tools/publish_release.sh "$SLUG" "${TAG:-$SLUG-blender}"
 
       - uses: actions/upload-artifact@v4
