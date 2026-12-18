@@ -7,7 +7,6 @@ Benny can edit this list any time.
 
 | date | story | hook / twist | why now | presets | mood |
 |---|---|---|---|---|---|
-| 2026-12-18 | Ada Blackjack, alone on Wrangel Island in the Arctic (1921-23) | the only survivor, taught herself to hunt and was rescued after 2 years | evergreen | snowPass (clear), castaway (night) | survival |
 | 2026-12-19 | Tami Oldham Ashcraft, 41 days adrift after a hurricane (1983) | navigated to Hawaii with a sextant and a watch | evergreen (film Adrift) | oceanBoat (night/dawn) | survival |
 | 2026-12-20 | Beck Weathers, left for dead on Everest (1996) | presumed dead twice, walked into camp on his own | evergreen; Everest interest | snowPass (storm/clear) | survival |
 | 2026-12-21 | Shackleton's James Caird boat journey (1916) | 800 miles in a lifeboat to fetch help; every man survived | evergreen | oceanBoat (icebergs), snowPass | survival |
