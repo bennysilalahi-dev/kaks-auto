@@ -12,13 +12,14 @@ const E = (m) => errs.push(m), W = (m) => warns.push(m);
 const MOODS = ["survival", "celtic", "arabian", "pirate", "epic", "tudor", "mystery", "asian"];
 const BEATS = ["hook", "context", "tension", "hit", "silence", "comic", "action", "triumph", "twist", "warm", "calm", "lesson"];
 const CAMS = ["drone", "wide", "medium", "close", "low", "high", "orbit", "push", "ots", "topdown"];
+const CRITTERS = ["goat", "goatBrown", "cat", "rat"];
 const EXPR = ["neutral", "smug", "angry", "shocked", "happy", "sneaky", "worried", "dazed", "determined", "love", "shout", "grin", "sideeye", "wink"];
-const POSES = ["idle", "hips", "wave", "point", "pointFwd", "pointUp", "cheer", "carry", "present", "give", "grab", "shrug", "armsUp", "sneaky", "chin", "think", "shout", "bow", "handshake", "hold", "facepalm", "heart", "shade", "hug", "row", "drink", "reach", "run"];
+const POSES = ["idle", "hips", "wave", "point", "pointFwd", "pointUp", "cheer", "carry", "present", "give", "grab", "shrug", "armsUp", "sneaky", "chin", "think", "shout", "bow", "handshake", "hold", "facepalm", "heart", "shade", "hug", "row", "drink", "reach", "run", "hammer", "hammerDown", "saw1", "saw2", "climbL", "climbR"];
 const DO = ["idle", "talk", "walk", "run", "cheer", "climb", "descend", "sit", "crawl", "lie"];
-const HOLD = ["sword", "knife", "apple", "rock", "lantern", "flower", "staff", "stick", "spear", "gold", "goblet", "pouch", "scroll", "map", "crown", "torch", "canteen", "bottle", "fish", "rope", "compass", "paddle", "axe", "flare", "binoculars", "coconut", "match"];
+const HOLD = ["sword", "knife", "apple", "rock", "lantern", "flower", "staff", "stick", "spear", "gold", "goblet", "pouch", "scroll", "map", "crown", "torch", "canteen", "bottle", "fish", "rope", "compass", "paddle", "axe", "flare", "binoculars", "coconut", "match", "sextant"];
 const PROPS = ["chest", "coins", "goldbars", "camel", "barrel", "cannon", "tent", "parasol", "crate", "bear", "bearwalk", "wolf", "fire", "iceberg"];
 const TEXT = ["word", "tag", "plaque", "label", "flashback"];
-const HATS = ["parson", "crown", "plume", "bandana", "cap", "bonnet", "tudor", "tricorn", "nightcap", "turban", "kufi", "wrap", "beanie", "helm", "kettle", "leather", "kerchief", "none"];
+const HATS = ["parson", "crown", "plume", "bandana", "cap", "bonnet", "tudor", "tricorn", "nightcap", "turban", "kufi", "wrap", "beanie", "helm", "kettle", "leather", "kerchief", "aviator", "pith", "none"];
 const HAIR = ["wig", "bald", "bun", "messy", "short", "none"];
 const VOICES = ["af_heart", "af_bella", "af_nicole", "af_sarah", "af_sky", "am_adam", "am_echo", "am_eric", "am_fenrir", "am_liam", "am_michael", "am_onyx", "am_puck", "bf_alice", "bf_emma", "bf_isabella", "bf_lily", "bm_daniel", "bm_fable", "bm_george", "bm_lewis"];
 const SFX = ["whoosh", "crack", "clink", "clang", "sword", "unsheathe", "cheer", "crowd", "laugh", "crowdlaugh", "gasp", "steps", "creak", "wind", "waves", "gull", "coins", "boom", "cannon", "splash", "door", "scratch", "pop", "boing", "thud", "fire", "rain", "owl", "sigh", "tweet", "drums", "climb", "heartbeat", "riser"];
@@ -63,10 +64,19 @@ if (shots.length < 18 || shots.length > 34) W(`${shots.length} shots (target 22-
 let last = -1;
 const lineHas = new Set();
 shots.forEach((s, i) => {
+  if (s.ai !== undefined) {
+    const f = path.join(path.dirname(file), "ai", String(s.ai));
+    if (!/^[\w.-]+\.mp4$/.test(String(s.ai))) E(`shot ${i}: ai must be a file name like hook.mp4`);
+    else if (!fs.existsSync(f)) E(`shot ${i}: ai clip ${f} not found`);
+    if (s.aiSec !== undefined && !(s.aiSec > 0)) E(`shot ${i}: aiSec must be the clip length in seconds`);
+  }
   const at = `shot ${i}`;
   if (!(s.line >= 0 && s.line < lines.length)) return E(`${at}: bad line ${s.line}`);
   if (s.line < last) E(`${at}: shots must follow line order`);
   last = s.line; lineHas.add(s.line);
+  (s.critters ?? []).forEach((c, k) => { if (!CRITTERS.includes(c.kind)) E(`${at}: critter ${k} kind '${c.kind}'`); if (!c.from) E(`${at}: critter ${k} needs from`); });
+  if (s.side !== undefined && s.side !== 1 && s.side !== -1) E(`${at}: side must be 1 or -1`);
+  if (s.camPath && !(Array.isArray(s.camPath.p) && Array.isArray(s.camPath.l))) E(`${at}: camPath needs p and l`);
   if (s.cue) {
     const nw = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, "");
     const lw = lines[s.line].text.split(/\s+/).map(nw).filter(Boolean), cw = s.cue.split(/\s+/).map(nw).filter(Boolean);

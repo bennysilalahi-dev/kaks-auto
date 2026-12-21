@@ -4,7 +4,13 @@
   "meta": {
     "title": "He Begged to Be Left on an Island… Then His Ship Sank 🏝️",
     "description": "In 1704 the privateer ship Cinque Ports stopped at Más a Tierra, an empty island in the Juan Fernández group, about 400 miles off Chile. Her Scottish sailing master, Alexander Selkirk, was sure the worm-eaten ship would not survive much longer, and after a quarrel with Captain Thomas Stradling he asked to be left ashore. When he changed his mind, it was too late: the boat did not come back for him.\n\nHe had a musket, gunpowder, a knife, carpentry tools, some clothes and a Bible. At first he stayed on the shore, watching for ships. Rats gnawed at his feet and clothes while he slept, so he tamed the island's feral cats to keep them away. He hunted goats, built two huts from pimento wood, and when his clothes wore out he dressed in goatskins. When a Spanish ship landed, he hid up a tree while the sailors searched below.\n\nIn February 1709, after four years and four months alone, two English privateer ships under Woodes Rogers anchored at the island. Rogers wrote that they found a man clothed in goatskins who looked wilder than their first owners, and who had almost forgotten how to speak.\n\nHis story is widely believed to have helped inspire Daniel Defoe's novel Robinson Crusoe (1719), and the island is now called Robinson Crusoe Island. And the Cinque Ports? She really did sink soon after leaving him, and most of her surviving crew ended up in Spanish prisons.\n\nWould you have stayed on the ship or on the island?",
-    "hashtags": ["#shorts", "#history", "#survival", "#truestory", "#castaway"],
+    "hashtags": [
+      "#shorts",
+      "#history",
+      "#survival",
+      "#truestory",
+      "#castaway"
+    ],
     "tags": [
       "alexander selkirk",
       "real robinson crusoe",
@@ -28,114 +34,1105 @@
       "https://www.rmg.co.uk/stories/maritime-history/curatorial/dealing-self-isolation-desert-island-guide-real-robinson-crusoe",
       "https://en.wikipedia.org/wiki/Cinque_Ports_(1703_ship)"
     ],
-    "dramatized": "All quoted lines are invented; Rogers' line paraphrases his written description ('a man clothed in goat-skins, who look'd wilder than the first owners of them'). Accounts differ on whether Selkirk asked to be left or was effectively marooned after a quarrel with Stradling; most say he asked and then regretted it, and that he called after the boat is from later retellings. The rats biting his feet, taming cats and hiding in a tree from Spanish sailors come from Selkirk's own account as told to Rogers and Richard Steele. That he 'can barely speak' follows Rogers' note that he had nearly forgotten his language. The Crusoe link is widely accepted but Defoe never confirmed it. The goats and cats are carried by narration only (no animal models); the huts are staged as the cave shelter set and the ship's boat as the lifeboat set.",
+    "dramatized": "All quoted lines are invented; Rogers' line paraphrases his written description ('a man clothed in goat-skins, who look'd wilder than the first owners of them'). Accounts differ on whether Selkirk asked to be left or was effectively marooned after a quarrel with Stradling; most say he asked and then regretted it, and that he called after the boat is from later retellings. The rats biting his feet, taming cats and hiding in a tree from Spanish sailors come from Selkirk's own account as told to Rogers and Richard Steele. That he 'can barely speak' follows Rogers' note that he had nearly forgotten his language. The Crusoe link is widely accepted but Defoe never confirmed it. Goats, cats and rats are drawn as cartoon animals; the hut, tally post and hide tree are staged sets, and the ship's boat is the lifeboat set.",
     "trend": "Queue pick for today: the 'real Robinson Crusoe' is one of the most-searched castaway stories, and it fits the channel's run of lost-at-sea survival episodes."
   },
   "voices": {
-    "nf": ["am_michael", 1.17],
-    "selkirk": ["bm_lewis", 1.05],
-    "captain": ["bm_george", 1.0],
-    "rogers": ["bm_daniel", 1.02]
+    "nf": [
+      "am_michael",
+      1.17
+    ],
+    "selkirk": [
+      "bm_lewis",
+      1.05
+    ],
+    "captain": [
+      "bm_george",
+      1.0
+    ],
+    "rogers": [
+      "bm_daniel",
+      1.02
+    ]
   },
-  "say": { "Stradling": "Strad-ling", "Selkirk": "Sell-kirk" },
+  "say": {
+    "Stradling": "Strad-ling",
+    "Selkirk": "Sell-kirk"
+  },
   "cast": {
     "selkirk": {
-      "robe": "#9A6A3A", "robeDark": "#6A4422", "hat": "bandana", "hatColor": "#C8282E",
-      "hair": "messy", "hairColor": "#5A3A1E", "beard": "full", "facial": "#5A3A1E",
-      "belt": "#3A2414", "scarf": "#E8D8A0", "pack": "#4A5A3A"
+      "robe": "#9A6A3A",
+      "robeDark": "#6A4422",
+      "hat": "bandana",
+      "hatColor": "#C8282E",
+      "hair": "messy",
+      "hairColor": "#5A3A1E",
+      "beard": "full",
+      "facial": "#5A3A1E",
+      "belt": "#3A2414",
+      "scarf": "#E8D8A0",
+      "pack": "#4A5A3A"
     },
     "captain": {
-      "robe": "#2A3460", "robeDark": "#1A2040", "long": true, "hat": "tricorn", "hatColor": "#1A1A1A",
-      "hair": "wig", "hairColor": "#E8E4DA", "stache": "thin", "facial": "#4A3020", "buttons": true, "trim": "#E8B830"
+      "robe": "#2A3460",
+      "robeDark": "#1A2040",
+      "long": true,
+      "hat": "tricorn",
+      "hatColor": "#1A1A1A",
+      "hair": "wig",
+      "hairColor": "#E8E4DA",
+      "stache": "thin",
+      "facial": "#4A3020",
+      "buttons": true,
+      "trim": "#E8B830"
     },
     "rogers": {
-      "robe": "#8A1A24", "robeDark": "#5A1018", "long": true, "hat": "plume", "hatColor": "#2E2E2E",
-      "hair": "wig", "hairColor": "#6A4A2A", "buttons": true, "sash": "#E8B830"
+      "robe": "#8A1A24",
+      "robeDark": "#5A1018",
+      "long": true,
+      "hat": "plume",
+      "hatColor": "#2E2E2E",
+      "hair": "wig",
+      "hairColor": "#6A4A2A",
+      "buttons": true,
+      "sash": "#E8B830"
     },
     "spaniard": {
-      "robe": "#E8B830", "robeDark": "#B88A18", "hat": "helm", "hatColor": "#A8A8B0",
-      "hair": "short", "hairColor": "#1E1410", "stache": "handlebar", "facial": "#1E1410", "skin": "#D8A878"
+      "robe": "#E8B830",
+      "robeDark": "#B88A18",
+      "hat": "helm",
+      "hatColor": "#A8A8B0",
+      "hair": "short",
+      "hairColor": "#1E1410",
+      "stache": "handlebar",
+      "facial": "#1E1410",
+      "skin": "#D8A878"
     },
     "sailor": {
-      "robe": "#F2EEE2", "robeDark": "#C8C2B0", "hat": "kerchief", "hatColor": "#3E6A9A",
-      "hair": "short", "hairColor": "#6A4A2A", "stripes": true
+      "robe": "#F2EEE2",
+      "robeDark": "#C8C2B0",
+      "hat": "kerchief",
+      "hatColor": "#3E6A9A",
+      "hair": "short",
+      "hairColor": "#6A4A2A",
+      "stripes": true
     }
   },
   "lines": [
-    { "v": "nf", "text": "What if you begged to be left alone on an island, and nobody came back for four years?", "beat": "hook" },
-    { "v": "nf", "text": "You see, sailing master Alexander Selkirk thinks his ship is so rotten with worms it will sink.", "beat": "context" },
-    { "v": "nf", "text": "It is 1704, off the coast of Chile. He argues with Captain Stradling.", "beat": "calm" },
-    { "v": "selkirk", "text": "This ship will sink. Leave me here!", "beat": "comic" },
-    { "v": "captain", "text": "Fine. Enjoy your island.", "beat": "comic" },
-    { "v": "nf", "text": "The boat rows away. Selkirk changes his mind and shouts. Nobody turns back.", "beat": "hit" },
-    { "v": "nf", "text": "He has a musket, a knife, some tools and a Bible. Nothing else.", "beat": "silence" },
-    { "v": "nf", "text": "At night, rats chew his feet while he sleeps.", "beat": "tension" },
-    { "v": "nf", "text": "So he tames wild cats to chase the rats, and hunts goats for food.", "beat": "action" },
-    { "v": "nf", "text": "He builds two huts and wears goatskins. When Spanish sailors land, he hides up a tree.", "beat": "action" },
-    { "v": "nf", "text": "Months become years. He almost forgets how to talk.", "beat": "tension" },
-    { "v": "nf", "text": "Then, four years and four months later, two English ships drop anchor. Captain Woodes Rogers steps ashore.", "beat": "triumph" },
-    { "v": "rogers", "text": "He looks wilder than the goats!", "beat": "comic" },
-    { "v": "nf", "text": "His story later inspires the novel Robinson Crusoe.", "beat": "warm" },
-    { "v": "nf", "text": "But here's the thing: the ship he left really did sink.", "beat": "twist" }
+    {
+      "v": "nf",
+      "text": "What if you begged to be left alone on an island, and nobody came back for four years?",
+      "beat": "hook"
+    },
+    {
+      "v": "nf",
+      "text": "You see, sailing master Alexander Selkirk thinks his ship is so rotten with worms it will sink.",
+      "beat": "context"
+    },
+    {
+      "v": "nf",
+      "text": "It is 1704, off the coast of Chile. He argues with Captain Stradling.",
+      "beat": "calm"
+    },
+    {
+      "v": "selkirk",
+      "text": "This ship will sink. Leave me here!",
+      "beat": "comic"
+    },
+    {
+      "v": "captain",
+      "text": "Fine. Enjoy your island.",
+      "beat": "comic"
+    },
+    {
+      "v": "nf",
+      "text": "The boat rows away. Selkirk changes his mind and shouts. Nobody turns back.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "He has a musket, a knife, some tools and a Bible. Nothing else.",
+      "beat": "silence"
+    },
+    {
+      "v": "nf",
+      "text": "At night, rats chew his feet while he sleeps.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "So he tames wild cats to chase the rats, and hunts goats for food.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "He builds two huts and wears goatskins. When Spanish sailors land, he hides up a tree.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "Months become years. He almost forgets how to talk.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "Then, four years and four months later, two English ships drop anchor. Captain Woodes Rogers steps ashore.",
+      "beat": "triumph"
+    },
+    {
+      "v": "rogers",
+      "text": "He looks wilder than the goats!",
+      "beat": "comic"
+    },
+    {
+      "v": "nf",
+      "text": "His story later inspires the novel Robinson Crusoe.",
+      "beat": "warm"
+    },
+    {
+      "v": "nf",
+      "text": "But here's the thing: the ship he left really did sink.",
+      "beat": "twist"
+    }
   ],
   "shots": [
-    { "line": 0, "set": "castaway", "setProps": { "mood": "fog", "wreck": false }, "cam": "medium", "sfx": ["waves"],
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "worried", "pose": "shade" } ] },
-    { "line": 0, "cue": "nobody came", "set": "castaway", "setProps": { "mood": "sunset", "wreck": false }, "cam": "push", "focus": "selkirk",
-      "actors": [ { "who": "selkirk", "spot": "A", "do": "sit", "expr": "dazed", "pose": "hug" } ] },
-    { "line": 1, "set": "shipDeck", "setProps": { "time": "fog" }, "cam": "medium", "sfx": ["creak"],
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "worried", "pose": "point" }, { "who": "sailor", "spot": "B", "expr": "sideeye", "pose": "shrug" } ] },
-    { "line": 1, "cue": "rotten with", "set": "shipDeck", "setProps": { "time": "fog" }, "cam": "close", "focus": "selkirk",
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "shocked", "pose": "facepalm" } ] },
-    { "line": 2, "set": "shipDeck", "setProps": { "time": "day" }, "cam": "drone", "sfx": ["gull"],
-      "actors": [ { "who": "captain", "spot": "B", "expr": "smug", "pose": "hips" }, { "who": "selkirk", "spot": "A", "expr": "angry", "pose": "point", "face": "captain" } ] },
-    { "line": 2, "cue": "He argues", "set": "shipDeck", "setProps": { "time": "day" }, "cam": "ots", "focus": "selkirk",
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "angry", "pose": "shout", "face": "captain" }, { "who": "captain", "spot": "B", "expr": "smug", "pose": "chin" } ] },
-    { "line": 3, "set": "shipDeck", "setProps": { "time": "day" }, "cam": "close", "focus": "selkirk",
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "shout", "pose": "pointFwd", "face": "captain" }, { "who": "captain", "spot": "B", "expr": "sideeye" } ] },
-    { "line": 4, "set": "shipDeck", "setProps": { "time": "day" }, "cam": "close", "focus": "captain",
-      "actors": [ { "who": "captain", "spot": "B", "expr": "smug", "pose": "wave", "face": "selkirk" }, { "who": "selkirk", "spot": "A", "expr": "grin" } ] },
-    { "line": 5, "set": "castaway", "setProps": { "mood": "tropic", "wreck": false }, "cam": "wide", "props": [ { "kind": "crate", "spot": "B" } ],
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "happy", "pose": "wave" } ] },
-    { "line": 5, "cue": "changes his mind", "set": "castaway", "setProps": { "mood": "tropic", "wreck": false }, "cam": "medium", "sfx": ["gasp"],
-      "actors": [ { "who": "selkirk", "spot": "A", "do": "run", "to": "S", "expr": "shout", "then": { "at": 0.6, "pose": "armsUp", "expr": "shout" } } ] },
-    { "line": 5, "cue": "Nobody turns", "set": "oceanBoat", "setProps": { "mood": "atlantic" }, "cam": "medium",
-      "actors": [ { "who": "sailor", "spot": "A", "do": "sit", "expr": "sideeye", "pose": "row", "hold": "paddle" }, { "who": "captain", "spot": "B", "do": "sit", "expr": "smug" } ] },
-    { "line": 6, "set": "castaway", "setProps": { "mood": "fog", "wreck": false }, "cam": "medium", "props": [ { "kind": "crate", "spot": "B" } ],
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "worried", "hold": "knife", "pose": "present" } ] },
-    { "line": 6, "cue": "Nothing else", "set": "castaway", "setProps": { "mood": "fog", "wreck": false }, "cam": "close", "focus": "selkirk", "sfx": ["wind"],
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "dazed", "pose": "shrug" } ] },
-    { "line": 7, "set": "shelter", "setProps": { "kind": "cave", "night": true }, "cam": "medium", "props": [ { "kind": "fire", "spot": "F" } ],
-      "actors": [ { "who": "selkirk", "spot": "A", "do": "lie", "expr": "neutral" } ] },
-    { "line": 7, "cue": "while he sleeps", "set": "shelter", "setProps": { "kind": "cave", "night": true }, "cam": "close", "focus": "selkirk", "fx": "shake", "sfx": ["scratch"],
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "shocked", "pose": "armsUp" } ] },
-    { "line": 8, "set": "shelter", "setProps": { "kind": "cave" }, "cam": "push", "focus": "selkirk", "props": [ { "kind": "fire", "spot": "F" } ],
-      "actors": [ { "who": "selkirk", "spot": "A", "do": "sit", "expr": "grin", "pose": "reach" } ] },
-    { "line": 8, "cue": "hunts goats", "set": "pineValley", "setProps": { "mood": "summer" }, "cam": "medium",
-      "actors": [ { "who": "selkirk", "spot": "A", "do": "run", "to": "C", "expr": "determined", "hold": "spear" } ] },
-    { "line": 9, "set": "castaway", "setProps": { "mood": "tropic", "wreck": false }, "cam": "medium", "sfx": ["thud"], "props": [ { "kind": "tent", "spot": "B" } ],
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "happy", "pose": "present", "hold": "axe" } ] },
-    { "line": 9, "cue": "Spanish sailors", "set": "castaway", "setProps": { "mood": "tropic", "wreck": false }, "cam": "low", "crowd": false,
-      "actors": [ { "who": "spaniard", "spot": "B", "expr": "angry", "pose": "shade" } ] },
-    { "line": 9, "cue": "up a tree", "set": "cliffClimb", "cam": "low", "focus": "selkirk", "sfx": ["climb"],
-      "actors": [ { "who": "selkirk", "spot": "B", "do": "climb", "expr": "worried" } ] },
-    { "line": 10, "set": "castaway", "setProps": { "mood": "sunset", "wreck": false, "sos": true }, "cam": "wide", "props": [ { "kind": "fire", "spot": "F" } ],
-      "actors": [ { "who": "selkirk", "spot": "A", "do": "sit", "expr": "dazed", "pose": "think" } ] },
-    { "line": 10, "cue": "how to talk", "set": "castaway", "setProps": { "mood": "night", "wreck": false }, "cam": "close", "focus": "selkirk",
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "dazed", "pose": "shrug" } ] },
-    { "line": 11, "set": "castaway", "setProps": { "mood": "tropic", "wreck": false }, "cam": "medium", "sfx": ["gull"],
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "shocked", "pose": "shade", "then": { "at": 0.6, "expr": "happy", "pose": "cheer" } } ] },
-    { "line": 11, "cue": "Woodes Rogers", "set": "castaway", "setProps": { "mood": "tropic", "wreck": false }, "cam": "low", "focus": "rogers",
-      "actors": [ { "who": "rogers", "spot": "S", "do": "walk", "to": "B", "expr": "neutral" }, { "who": "selkirk", "spot": "A", "expr": "happy", "pose": "wave" } ] },
-    { "line": 12, "set": "castaway", "setProps": { "mood": "tropic", "wreck": false }, "cam": "ots", "focus": "rogers",
-      "actors": [ { "who": "rogers", "spot": "B", "expr": "shocked", "pose": "point", "face": "selkirk" }, { "who": "selkirk", "spot": "A", "expr": "grin", "pose": "shrug" } ] },
-    { "line": 13, "set": "shelter", "setProps": { "kind": "tent" }, "cam": "medium", "flashback": true,
-      "actors": [ { "who": "selkirk", "spot": "A", "do": "sit", "expr": "happy", "pose": "present", "hold": "scroll" } ] },
-    { "line": 13, "cue": "Robinson Crusoe", "set": "castaway", "setProps": { "mood": "sunset", "wreck": false }, "cam": "medium",
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "smug", "pose": "hips" } ] },
-    { "line": 14, "set": "shipDeck", "setProps": { "time": "fog" }, "cam": "medium", "crowd": false, "fx": "shake", "sfx": ["crack", "splash"],
-      "actors": [ { "who": "captain", "spot": "B", "expr": "shocked", "pose": "armsUp" } ] },
-    { "line": 14, "cue": "really did sink", "set": "castaway", "setProps": { "mood": "sunset", "wreck": false }, "cam": "close", "focus": "selkirk",
-      "actors": [ { "who": "selkirk", "spot": "A", "expr": "wink", "pose": "shrug" } ] }
+    {
+      "line": 0,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false
+      },
+      "cam": "low",
+      "sfx": [
+        "waves"
+      ],
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "cue": "nobody came",
+      "set": "castaway",
+      "setProps": {
+        "mood": "sunset",
+        "wreck": false,
+        "camp": true,
+        "tally": 40
+      },
+      "cam": "push",
+      "focus": "selkirk",
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "K",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "set": "shipDeck",
+      "setProps": {
+        "time": "fog"
+      },
+      "cam": "medium",
+      "sfx": [
+        "creak"
+      ],
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "point",
+          "face": "sailor"
+        },
+        {
+          "who": "sailor",
+          "spot": "B",
+          "expr": "sideeye",
+          "pose": "shrug"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "cue": "rotten with",
+      "set": "shipDeck",
+      "setProps": {
+        "time": "fog"
+      },
+      "cam": "push",
+      "focus": "selkirk",
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "shocked",
+          "pose": "armsUp"
+        }
+      ],
+      "side": -1
+    },
+    {
+      "line": 2,
+      "set": "shipDeck",
+      "setProps": {
+        "time": "day"
+      },
+      "cam": "drone",
+      "sfx": [
+        "gull"
+      ],
+      "actors": [
+        {
+          "who": "captain",
+          "spot": "B",
+          "expr": "smug",
+          "pose": "hips"
+        },
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "angry",
+          "pose": "point",
+          "face": "captain"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "cue": "He argues",
+      "set": "shipDeck",
+      "setProps": {
+        "time": "day"
+      },
+      "cam": "ots",
+      "focus": "selkirk",
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "angry",
+          "pose": "shout",
+          "face": "captain"
+        },
+        {
+          "who": "captain",
+          "spot": "B",
+          "expr": "smug",
+          "pose": "chin",
+          "face": "selkirk"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "set": "shipDeck",
+      "setProps": {
+        "time": "day"
+      },
+      "cam": "ots",
+      "focus": "selkirk",
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "shout",
+          "pose": "pointFwd",
+          "face": "captain"
+        },
+        {
+          "who": "captain",
+          "spot": "B",
+          "expr": "sideeye",
+          "face": "selkirk"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "set": "shipDeck",
+      "setProps": {
+        "time": "day"
+      },
+      "cam": "close",
+      "focus": "captain",
+      "actors": [
+        {
+          "who": "captain",
+          "spot": "B",
+          "expr": "smug",
+          "pose": "wave",
+          "face": "selkirk"
+        },
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "grin",
+          "face": "captain"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "aegean"
+      },
+      "cam": "medium",
+      "sfx": [
+        "waves"
+      ],
+      "actors": [
+        {
+          "who": "sailor",
+          "spot": "A",
+          "do": "sit",
+          "expr": "sideeye",
+          "pose": "row",
+          "hold": "paddle"
+        },
+        {
+          "who": "captain",
+          "spot": "B",
+          "do": "sit",
+          "expr": "smug",
+          "pose": "wave"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "cue": "changes his mind",
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false
+      },
+      "cam": "medium",
+      "sfx": [
+        "gasp"
+      ],
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "do": "run",
+          "to": "S",
+          "expr": "shout",
+          "then": {
+            "at": 0.6,
+            "pose": "armsUp",
+            "expr": "shout"
+          }
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "cue": "Nobody turns",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "aegean"
+      },
+      "cam": "close",
+      "focus": "captain",
+      "actors": [
+        {
+          "who": "captain",
+          "spot": "B",
+          "do": "sit",
+          "expr": "smug",
+          "pose": "chin"
+        },
+        {
+          "who": "sailor",
+          "spot": "A",
+          "do": "sit",
+          "expr": "sideeye",
+          "pose": "row",
+          "hold": "paddle"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "set": "castaway",
+      "setProps": {
+        "mood": "fog",
+        "wreck": false
+      },
+      "cam": "medium",
+      "props": [
+        {
+          "kind": "crate",
+          "spot": "B"
+        }
+      ],
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "worried",
+          "hold": "knife",
+          "pose": "present"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "cue": "Nothing else",
+      "set": "castaway",
+      "setProps": {
+        "mood": "fog",
+        "wreck": false
+      },
+      "cam": "high",
+      "sfx": [
+        "wind"
+      ],
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "dazed",
+          "pose": "shrug"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "cam": "medium",
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F",
+          "s": 1.6
+        }
+      ],
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "do": "lie",
+          "expr": "neutral"
+        }
+      ],
+      "critters": [
+        {
+          "kind": "rat",
+          "from": [
+            1.9,
+            0,
+            1.0
+          ],
+          "to": [
+            0.75,
+            0,
+            0.55
+          ],
+          "n": 3,
+          "at": 0.0,
+          "until": 0.75,
+          "run": true,
+          "spread": 0.3
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "cue": "while he sleeps",
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "cam": "close",
+      "focus": "selkirk",
+      "fx": "shake",
+      "sfx": [
+        "scratch"
+      ],
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "shocked",
+          "pose": "armsUp"
+        }
+      ],
+      "critters": [
+        {
+          "kind": "rat",
+          "from": [
+            0.5,
+            0,
+            0.5
+          ],
+          "to": [
+            1.6,
+            0,
+            -0.6
+          ],
+          "n": 2,
+          "at": 0.25,
+          "until": 0.8,
+          "run": true,
+          "spread": 0.25
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave"
+      },
+      "cam": "medium",
+      "focus": "selkirk",
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "do": "sit",
+          "expr": "grin",
+          "pose": "reach"
+        }
+      ],
+      "critters": [
+        {
+          "kind": "cat",
+          "from": [
+            -0.5,
+            0,
+            -0.2
+          ],
+          "to": [
+            1.7,
+            0,
+            0.4
+          ],
+          "n": 2,
+          "at": 0.1,
+          "until": 0.9,
+          "run": true,
+          "spread": 0.4
+        },
+        {
+          "kind": "rat",
+          "from": [
+            0.2,
+            0,
+            0.1
+          ],
+          "to": [
+            2.2,
+            0,
+            0.6
+          ],
+          "n": 2,
+          "at": 0.0,
+          "until": 0.6,
+          "run": true,
+          "spread": 0.3
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "cue": "hunts goats",
+      "set": "jungle",
+      "setProps": {},
+      "cam": "medium",
+      "focus": "selkirk",
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "B",
+          "do": "run",
+          "to": "C",
+          "expr": "determined",
+          "hold": "spear"
+        }
+      ],
+      "critters": [
+        {
+          "kind": "goat",
+          "from": "A",
+          "to": [
+            3.2,
+            "jungle",
+            -0.6
+          ],
+          "n": 3,
+          "at": 0.0,
+          "until": 1.0,
+          "run": true,
+          "spread": 0.7
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "camp": true,
+        "tally": 40
+      },
+      "cam": "medium",
+      "sfx": [
+        "thud"
+      ],
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "H",
+          "expr": "determined",
+          "pose": "hammer",
+          "hold": "axe",
+          "then": {
+            "at": 0.5,
+            "pose": "hammerDown",
+            "expr": "grin"
+          }
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "cue": "Spanish sailors",
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true
+      },
+      "focus": "spaniard",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "spaniard",
+          "spot": "W",
+          "do": "walk",
+          "to": "U",
+          "expr": "angry",
+          "pose": "shade"
+        }
+      ],
+      "camPath": {
+        "p": [
+          -0.4,
+          1.47,
+          4.6
+        ],
+        "l": [
+          1.4,
+          1.67,
+          1.3
+        ],
+        "p1": [
+          -0.9,
+          1.56,
+          4.1
+        ],
+        "l1": [
+          -1.3,
+          1.67,
+          0.6
+        ],
+        "fov": 54
+      }
+    },
+    {
+      "line": 9,
+      "cue": "up a tree",
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true
+      },
+      "sfx": [
+        "climb"
+      ],
+      "camPath": {
+        "p": [
+          0.6,
+          0.7,
+          3.4
+        ],
+        "l": [
+          -3.0,
+          1.75,
+          -1.0
+        ],
+        "p1": [
+          0.2,
+          0.75,
+          2.9
+        ],
+        "l1": [
+          -3.1,
+          1.9,
+          -1.0
+        ],
+        "fov": 52
+      },
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "T",
+          "expr": "worried",
+          "pose": "hug"
+        },
+        {
+          "who": "spaniard",
+          "spot": "U",
+          "expr": "sideeye",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "set": "castaway",
+      "setProps": {
+        "mood": "sunset",
+        "wreck": false,
+        "camp": true,
+        "tally": 40
+      },
+      "cam": "low",
+      "focus": "selkirk",
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "K",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "think"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "cue": "how to talk",
+      "set": "castaway",
+      "setProps": {
+        "mood": "night",
+        "wreck": false,
+        "camp": true,
+        "tally": 40
+      },
+      "cam": "close",
+      "focus": "selkirk",
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "do": "talk",
+          "expr": "dazed",
+          "pose": "shrug"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "camp": true,
+        "tally": 40
+      },
+      "cam": "medium",
+      "sfx": [
+        "gull"
+      ],
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "shocked",
+          "pose": "shade",
+          "then": {
+            "at": 0.6,
+            "expr": "happy",
+            "pose": "cheer"
+          }
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "cue": "Woodes Rogers",
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "camp": true,
+        "tally": 40
+      },
+      "focus": "rogers",
+      "actors": [
+        {
+          "who": "rogers",
+          "spot": "W",
+          "do": "walk",
+          "to": "B",
+          "expr": "neutral"
+        },
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "wave",
+          "face": "rogers"
+        }
+      ],
+      "camPath": {
+        "p": [
+          0.4,
+          1.44,
+          4.8
+        ],
+        "l": [
+          1.6,
+          1.65,
+          1.5
+        ],
+        "p1": [
+          0.1,
+          1.52,
+          4.3
+        ],
+        "l1": [
+          -0.6,
+          1.69,
+          0.6
+        ],
+        "fov": 54
+      }
+    },
+    {
+      "line": 12,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "camp": true,
+        "tally": 40
+      },
+      "cam": "medium",
+      "focus": "rogers",
+      "actors": [
+        {
+          "who": "rogers",
+          "spot": "B",
+          "expr": "shocked",
+          "pose": "point",
+          "face": "selkirk"
+        },
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "grin",
+          "pose": "shrug",
+          "face": "rogers"
+        }
+      ],
+      "critters": [
+        {
+          "kind": "goat",
+          "from": [
+            -2.3,
+            "isl",
+            -1.4
+          ],
+          "n": 2,
+          "mood": "graze",
+          "spread": 0.7
+        },
+        {
+          "kind": "goatBrown",
+          "from": [
+            2.0,
+            "isl",
+            -1.2
+          ],
+          "n": 1,
+          "mood": "graze"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent"
+      },
+      "cam": "medium",
+      "flashback": true,
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "do": "sit",
+          "expr": "happy",
+          "pose": "present",
+          "hold": "scroll"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "cue": "Robinson Crusoe",
+      "set": "castaway",
+      "setProps": {
+        "mood": "sunset",
+        "wreck": false,
+        "camp": true,
+        "tally": 40
+      },
+      "cam": "low",
+      "focus": "selkirk",
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "smug",
+          "pose": "hips"
+        }
+      ],
+      "critters": [
+        {
+          "kind": "cat",
+          "from": [
+            0.9,
+            "isl",
+            0.9
+          ],
+          "n": 1,
+          "mood": ""
+        },
+        {
+          "kind": "goat",
+          "from": [
+            -1.9,
+            "isl",
+            -0.9
+          ],
+          "n": 1,
+          "mood": "graze"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "set": "shipDeck",
+      "setProps": {
+        "time": "fog",
+        "sink": true
+      },
+      "crowd": false,
+      "fx": "shake",
+      "sfx": [
+        "crack",
+        "splash"
+      ],
+      "actors": [
+        {
+          "who": "captain",
+          "spot": "B",
+          "expr": "shocked",
+          "pose": "armsUp"
+        },
+        {
+          "who": "sailor",
+          "spot": "C",
+          "expr": "shocked",
+          "pose": "armsUp"
+        }
+      ],
+      "camPath": {
+        "p": [
+          6.5,
+          5.6,
+          13.5
+        ],
+        "l": [
+          -0.5,
+          4.8,
+          0
+        ],
+        "p1": [
+          5.6,
+          4.8,
+          12.4
+        ],
+        "l1": [
+          -0.5,
+          3.0,
+          0
+        ],
+        "fov": 50
+      }
+    },
+    {
+      "line": 14,
+      "cue": "really did sink",
+      "set": "castaway",
+      "setProps": {
+        "mood": "sunset",
+        "wreck": false,
+        "camp": true,
+        "tally": 40
+      },
+      "cam": "close",
+      "focus": "selkirk",
+      "actors": [
+        {
+          "who": "selkirk",
+          "spot": "A",
+          "expr": "smug",
+          "pose": "shrug"
+        }
+      ]
+    }
   ]
 }

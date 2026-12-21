@@ -30,6 +30,9 @@ const loadSvg = (svg: string) => {
   return p;
 };
 
+/** reference look switches: real cast shadows from the card silhouette */
+export const CARD_FX = { castShadow: false, blob: 1 };
+
 export type CardProps = Omit<ToonProps, "x" | "y"> & {
   p: V3;
   /** metres per 300 rig units (1 = head centre at 1 m, hat top ~1.5 m) */
@@ -78,6 +81,8 @@ export const Card: React.FC<CardProps> = ({ p, size = 1, res = 768, face = "y", 
     };
     return mm;
   }, [tex]);
+  // the card casts a real shadow of its drawn silhouette (alpha-tested depth), like the reference's characters on the floor
+  const depthMat = useMemo(() => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5, side: THREE.DoubleSide }), [tex]);
   useLayoutEffect(() => { m.color.set(tint); m.userData.u.uShade.value = shade; m.userData.u.uShadeCol.value.set(shadeColor); }, [m, tint, shade, shadeColor]);
   const { advance } = useThree();
   const { delayRender, continueRender, cancelRender } = useDelayRender();
@@ -121,12 +126,12 @@ export const Card: React.FC<CardProps> = ({ p, size = 1, res = 768, face = "y", 
       {shadow && face !== "full" && (
         <mesh position={[0, 0.012 + (hip - thick) * sr, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1 + sr * 1.3, 1, 1]} renderOrder={1}>
           <planeGeometry args={[150 * k * 2, 90 * k * 2]} />
-          <meshBasicMaterial map={softTex()} color="#000000" transparent opacity={shadowO} depthWrite={false} />
+          <meshBasicMaterial map={softTex()} color="#000000" transparent opacity={shadowO * CARD_FX.blob} depthWrite={false} />
         </mesh>
       )}
       <group ref={g}>
         <group position={[0, hip, 0]} rotation={[0, 0, roll]}>
-          <mesh position={[0, 260 * k - hip, 0]} material={m} renderOrder={2}>
+          <mesh position={[0, 260 * k - hip, 0]} material={m} renderOrder={2} castShadow={CARD_FX.castShadow && shadow} customDepthMaterial={depthMat}>
             <planeGeometry args={[600 * k, 600 * k]} />
           </mesh>
         </group>

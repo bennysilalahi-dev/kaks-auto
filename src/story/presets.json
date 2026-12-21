@@ -1,1058 +1,1154 @@
 {
- "_doc": "Set presets for story.json. 'spots' are where actors stand (x, y, z) or {\"climb\":[x,y]} for wall climbers. 'face' = camera yaw base (0 = camera on +z looking -z, 3.14 = from the castle side looking out). 'establishing' presets have no spots (drone/wide only).",
- "castleNight": {
-  "era": "medieval Europe",
-  "desc": "Huge crag with a stone castle on top, town below, moon and stars. Drone/establishing; climbers can be shown on the north face.",
-  "look": "night",
-  "spots": {
-   "A": {
-    "climbRock": [
-     0,
-     20.5
+  "_doc": "Set presets for story.json. 'spots' are where actors stand (x, y, z) or {\"climb\":[x,y]} for wall climbers. 'face' = camera yaw base (0 = camera on +z looking -z, 3.14 = from the castle side looking out). 'establishing' presets have no spots (drone/wide only).",
+  "castleNight": {
+    "era": "medieval Europe",
+    "desc": "Huge crag with a stone castle on top, town below, moon and stars. Drone/establishing; climbers can be shown on the north face.",
+    "look": "night",
+    "spots": {
+      "A": {
+        "climbRock": [
+          0,
+          20.5
+        ]
+      },
+      "B": {
+        "climbRock": [
+          -1.6,
+          18
+        ]
+      },
+      "C": {
+        "climbRock": [
+          1.5,
+          17
+        ]
+      },
+      "D": {
+        "climbRock": [
+          -3.2,
+          15
+        ]
+      }
+    }
+  },
+  "castleDay": {
+    "era": "medieval Europe",
+    "desc": "Same crag and castle in daylight with red banners. Establishing only.",
+    "look": "gold",
+    "spots": {}
+  },
+  "cliffBase": {
+    "era": "medieval Europe",
+    "desc": "Night, foot of a towering rock cliff, grass, boulders, castle wall far above.",
+    "look": "night",
+    "spots": {
+      "A": [
+        0,
+        -30,
+        2.6
+      ],
+      "B": [
+        -0.85,
+        -30,
+        1.5
+      ],
+      "C": [
+        0.9,
+        -30,
+        1.6
+      ],
+      "D": [
+        -1.7,
+        -30,
+        2.0
+      ],
+      "E": [
+        1.8,
+        -30,
+        2.1
+      ]
+    },
+    "crowd": "medieval",
+    "extras": [
+      [
+        -2.6,
+        -30,
+        2.6
+      ],
+      [
+        2.7,
+        -30,
+        2.8
+      ],
+      [
+        -3.4,
+        -30,
+        1.4
+      ]
     ]
-   },
-   "B": {
-    "climbRock": [
-     -1.6,
-     18
+  },
+  "cliffClimb": {
+    "era": "medieval Europe",
+    "desc": "Night, people climbing a sheer rock face (they grip the rock and move up).",
+    "look": "night",
+    "spots": {
+      "A": {
+        "climb": [
+          0.25,
+          -7.2
+        ]
+      },
+      "B": {
+        "climb": [
+          -0.55,
+          -9.3
+        ]
+      },
+      "C": {
+        "climb": [
+          0.6,
+          -11.3
+        ]
+      },
+      "D": {
+        "climb": [
+          -0.9,
+          -12.9
+        ]
+      }
+    }
+  },
+  "cliffLedge": {
+    "era": "medieval Europe",
+    "desc": "Night, narrow rock ledge halfway up a cliff; people stand pressed to the rock.",
+    "look": "night",
+    "spots": {
+      "A": {
+        "ledge": -0.2
+      },
+      "B": {
+        "ledge": 0.6
+      },
+      "C": {
+        "ledge": -1.0
+      },
+      "D": {
+        "ledge": 1.4
+      },
+      "E": {
+        "ledge": -1.8
+      }
+    }
+  },
+  "wallWalk": {
+    "era": "medieval Europe",
+    "desc": "Night, top of a castle wall (battlements, torches), seen from inside looking out at the sky.",
+    "look": "night",
+    "face": 3.1416,
+    "spots": {
+      "A": [
+        0,
+        21.5,
+        -4.45
+      ],
+      "B": [
+        0.8,
+        21.5,
+        -4.9
+      ],
+      "C": [
+        -0.9,
+        21.5,
+        -4.8
+      ],
+      "D": [
+        1.7,
+        21.5,
+        -5.2
+      ]
+    },
+    "crowd": "medieval",
+    "extras": [
+      [
+        -3.4,
+        21.5,
+        -4.6
+      ],
+      [
+        4.2,
+        21.5,
+        -4.7
+      ]
     ]
-   },
-   "C": {
-    "climbRock": [
-     1.5,
-     17
+  },
+  "wallWalkDay": {
+    "era": "medieval Europe",
+    "desc": "Daytime castle wall-walk with battlements.",
+    "look": "gold",
+    "face": 3.1416,
+    "spots": {
+      "A": [
+        0,
+        21.5,
+        -4.45
+      ],
+      "B": [
+        0.8,
+        21.5,
+        -4.9
+      ],
+      "C": [
+        -0.9,
+        21.5,
+        -4.8
+      ]
+    }
+  },
+  "courtyard": {
+    "era": "medieval Europe",
+    "desc": "Night castle courtyard: torches, barrels, spear rack, flag pole (setProps.flag = 0..1 raises a Scottish saltire).",
+    "look": "night",
+    "spots": {
+      "A": [
+        0,
+        0,
+        -1.5
+      ],
+      "B": [
+        -1.4,
+        0,
+        -3.0
+      ],
+      "C": [
+        1.2,
+        0,
+        -2.4
+      ],
+      "D": [
+        -3.0,
+        0,
+        -4.4
+      ],
+      "E": [
+        2.2,
+        0,
+        -0.5
+      ]
+    },
+    "crowd": "medieval",
+    "extras": [
+      [
+        -4.5,
+        0,
+        -6
+      ],
+      [
+        -2,
+        0,
+        -7.2
+      ],
+      [
+        4,
+        0,
+        -6.5
+      ],
+      [
+        5.5,
+        0,
+        -3
+      ],
+      [
+        -6,
+        0,
+        -2.5
+      ]
     ]
-   },
-   "D": {
-    "climbRock": [
-     -3.2,
-     15
+  },
+  "townLane": {
+    "era": "medieval Europe",
+    "desc": "Night medieval town lane, timber houses, candlelit windows, a balcony (spot W).",
+    "look": "palace",
+    "spots": {
+      "A": [
+        0.6,
+        0,
+        -1.0
+      ],
+      "B": [
+        -0.6,
+        0,
+        -1.6
+      ],
+      "C": [
+        0.2,
+        0,
+        -4.0
+      ],
+      "W": [
+        2.4,
+        2.85,
+        -2.0
+      ]
+    },
+    "face": -0.45,
+    "crowd": "medieval",
+    "extras": [
+      [
+        -0.8,
+        0,
+        -6
+      ],
+      [
+        0.9,
+        0,
+        -8.5
+      ],
+      [
+        -0.5,
+        0,
+        -11
+      ],
+      [
+        0.7,
+        0,
+        -14
+      ]
     ]
-   }
-  }
- },
- "castleDay": {
-  "era": "medieval Europe",
-  "desc": "Same crag and castle in daylight with red banners. Establishing only.",
-  "look": "gold",
-  "spots": {}
- },
- "cliffBase": {
-  "era": "medieval Europe",
-  "desc": "Night, foot of a towering rock cliff, grass, boulders, castle wall far above.",
-  "look": "night",
-  "spots": {
-   "A": [
-    0,
-    -30,
-    2.6
-   ],
-   "B": [
-    -0.85,
-    -30,
-    1.5
-   ],
-   "C": [
-    0.9,
-    -30,
-    1.6
-   ],
-   "D": [
-    -1.7,
-    -30,
-    2.0
-   ],
-   "E": [
-    1.8,
-    -30,
-    2.1
-   ]
   },
-  "crowd": "medieval",
-  "extras": [
-   [
-    -2.6,
-    -30,
-    2.6
-   ],
-   [
-    2.7,
-    -30,
-    2.8
-   ],
-   [
-    -3.4,
-    -30,
-    1.4
-   ]
-  ]
- },
- "cliffClimb": {
-  "era": "medieval Europe",
-  "desc": "Night, people climbing a sheer rock face (they grip the rock and move up).",
-  "look": "night",
-  "spots": {
-   "A": {
-    "climb": [
-     0.25,
-     -7.2
+  "castleSiege": {
+    "era": "medieval Europe",
+    "desc": "Castle exterior with gate (setProps.phase: day | siege | winter | dawn).",
+    "look": "battle",
+    "spots": {
+      "A": [
+        0,
+        0,
+        3
+      ],
+      "B": [
+        -1.2,
+        0,
+        2.4
+      ],
+      "C": [
+        1.3,
+        0,
+        2.6
+      ]
+    },
+    "crowd": "medieval",
+    "extras": [
+      [
+        -3,
+        0,
+        0.5
+      ],
+      [
+        3.2,
+        0,
+        0.8
+      ],
+      [
+        -4.5,
+        0,
+        -1
+      ],
+      [
+        4.8,
+        0,
+        -0.5
+      ],
+      [
+        0,
+        0,
+        -1.5
+      ]
     ]
-   },
-   "B": {
-    "climb": [
-     -0.55,
-     -9.3
+  },
+  "warTent": {
+    "era": "medieval Europe",
+    "desc": "Inside a royal war tent / commander's tent.",
+    "look": "gold",
+    "spots": {
+      "A": [
+        0.6,
+        0,
+        0.9
+      ],
+      "B": [
+        -0.6,
+        0,
+        0.7
+      ],
+      "C": [
+        0,
+        0,
+        1.6
+      ]
+    },
+    "maxDist": 4.5
+  },
+  "desert": {
+    "era": "Africa / Middle East / ancient / survival (Sahara, lost in the desert)",
+    "desc": "Desert dunes on a flat caravan track. setProps.mood: day (default) | noon | storm (sandstorm: flying sand, short visibility) | night (moonlit, cold blue). props: camel, fire, tent.",
+    "look": "desert",
+    "spots": {
+      "A": [
+        0,
+        0,
+        0
+      ],
+      "B": [
+        1.2,
+        0,
+        0.6
+      ],
+      "C": [
+        -1.2,
+        0,
+        0.5
+      ],
+      "D": [
+        2.4,
+        0,
+        -0.5
+      ]
+    },
+    "crowd": "desert",
+    "extras": [
+      [
+        -3,
+        0,
+        -3
+      ],
+      [
+        3.5,
+        0,
+        -3.5
+      ],
+      [
+        -5,
+        0,
+        -6
+      ]
     ]
-   },
-   "C": {
-    "climb": [
-     0.6,
-     -11.3
+  },
+  "desertDusk": {
+    "era": "Africa / Middle East / ancient / survival (Sahara, lost in the desert)",
+    "desc": "Desert dunes at sunset/dusk.",
+    "look": "dusk",
+    "spots": {
+      "A": [
+        0,
+        0,
+        0
+      ],
+      "B": [
+        1.2,
+        0,
+        0.6
+      ],
+      "C": [
+        -1.2,
+        0,
+        0.5
+      ]
+    }
+  },
+  "royalCourt": {
+    "era": "Africa / Middle East / ancient kingdoms",
+    "desc": "Mud-brick royal palace court with a throne dais (A is on the dais).",
+    "look": "desert",
+    "spots": {
+      "A": [
+        0,
+        0.4,
+        -4.8
+      ],
+      "B": [
+        -1.7,
+        0,
+        -3.6
+      ],
+      "C": [
+        2.6,
+        0,
+        -3.4
+      ],
+      "D": [
+        0,
+        0,
+        -1.6
+      ],
+      "E": [
+        -1.2,
+        0,
+        -1.0
+      ]
+    },
+    "crowd": "desert",
+    "extras": [
+      [
+        -1.4,
+        0,
+        -3.4
+      ],
+      [
+        1.6,
+        0,
+        -3.2
+      ],
+      [
+        -2.4,
+        0,
+        -2.0
+      ],
+      [
+        2.6,
+        0,
+        -1.6
+      ]
     ]
-   },
-   "D": {
-    "climb": [
-     -0.9,
-     -12.9
+  },
+  "pyramids": {
+    "era": "Egypt / ancient",
+    "desc": "Pyramids of Giza at sunset.",
+    "look": "dusk",
+    "spots": {
+      "A": [
+        0,
+        0,
+        0
+      ],
+      "B": [
+        -0.8,
+        0,
+        1.4
+      ],
+      "C": [
+        1.2,
+        0,
+        0.8
+      ]
+    },
+    "crowd": "desert",
+    "extras": [
+      [
+        -3,
+        0,
+        -2
+      ],
+      [
+        3,
+        0,
+        -2.5
+      ]
     ]
-   }
+  },
+  "bazaar": {
+    "era": "Middle East / medieval Islamic world",
+    "desc": "Busy market street of an old city (domes, minarets, stalls).",
+    "look": "desert",
+    "spots": {
+      "A": [
+        0,
+        0,
+        0.2
+      ],
+      "B": [
+        -0.95,
+        0,
+        -0.3
+      ],
+      "C": [
+        1.0,
+        0,
+        -0.2
+      ],
+      "D": [
+        1.6,
+        0,
+        1.4
+      ]
+    },
+    "crowd": "desert",
+    "extras": [
+      [
+        -1.8,
+        0,
+        -3
+      ],
+      [
+        2.0,
+        0,
+        -4
+      ],
+      [
+        -1.2,
+        0,
+        -6.5
+      ],
+      [
+        1.5,
+        0,
+        -8
+      ],
+      [
+        0.2,
+        0,
+        -10
+      ]
+    ]
+  },
+  "shipDeck": {
+    "era": "age of sail / pirates / explorers",
+    "desc": "Wooden ship deck at sea (setProps.time: night | day | sunset | battle | fog), lanterns, cannons. setProps.sink: true = the ship lists and sinks during the shot.",
+    "look": "night",
+    "spots": {
+      "A": [
+        0.2,
+        0,
+        0.2
+      ],
+      "B": [
+        -0.9,
+        0,
+        -0.6
+      ],
+      "C": [
+        1.0,
+        0,
+        -0.4
+      ],
+      "D": [
+        -0.2,
+        0,
+        1.0
+      ]
+    },
+    "deck": true,
+    "maxDist": 3.8,
+    "crowd": "sea",
+    "extras": [
+      [
+        -2.2,
+        0,
+        0.8
+      ],
+      [
+        2.4,
+        0,
+        0.3
+      ],
+      [
+        1.8,
+        0,
+        -1.6
+      ]
+    ]
+  },
+  "harbour": {
+    "era": "age of sail",
+    "desc": "Daytime harbour quay with ships.",
+    "look": "tropic",
+    "spots": {
+      "A": [
+        -0.6,
+        0.6,
+        10.4
+      ],
+      "B": [
+        -0.5,
+        0.6,
+        8.4
+      ],
+      "C": [
+        0.8,
+        0.6,
+        9.4
+      ]
+    },
+    "crowd": "sea",
+    "extras": [
+      [
+        -2.5,
+        0.6,
+        7.5
+      ],
+      [
+        2.2,
+        0.6,
+        8.0
+      ],
+      [
+        -1.5,
+        0.6,
+        5.5
+      ]
+    ]
+  },
+  "treasureHold": {
+    "era": "any (treasure / riches)",
+    "desc": "Ship's hold or vault heaped with gold coins, bars and a treasure chest.",
+    "look": "gold",
+    "spots": {
+      "A": [
+        0,
+        0.05,
+        1.3
+      ],
+      "B": [
+        -0.95,
+        0,
+        0.9
+      ],
+      "C": [
+        0.95,
+        0,
+        0.9
+      ]
+    },
+    "maxDist": 4.2
+  },
+  "tropicPorch": {
+    "era": "colonial / Caribbean / islands",
+    "desc": "Tropical island: beach, palms, governor's porch (A on porch).",
+    "look": "tropic",
+    "spots": {
+      "A": [
+        0.2,
+        0.7,
+        -3.6
+      ],
+      "B": [
+        0,
+        "sand",
+        -1.9
+      ],
+      "C": [
+        -0.75,
+        "sand",
+        1.4
+      ]
+    }
+  },
+  "towerLondon": {
+    "era": "England / Tudor-Stuart",
+    "desc": "Tower of London style fortress courtyard in daylight (setProps.dusk true for evening).",
+    "look": "gold",
+    "spots": {
+      "A": [
+        -33,
+        0,
+        57.2
+      ],
+      "B": [
+        -34.2,
+        0,
+        56.6
+      ],
+      "C": [
+        -31.8,
+        0,
+        56.8
+      ]
+    },
+    "crowd": "tudor",
+    "extras": [
+      [
+        -36,
+        0,
+        54
+      ],
+      [
+        -30,
+        0,
+        53.5
+      ],
+      [
+        -37.5,
+        0,
+        58
+      ],
+      [
+        -28.5,
+        0,
+        58.5
+      ]
+    ]
+  },
+  "jewelRoom": {
+    "era": "royal palace interior",
+    "desc": "Dim stone room with a barred treasure display (crown jewels).",
+    "look": "palace",
+    "spots": {
+      "A": [
+        -1.35,
+        0,
+        -2.6
+      ],
+      "B": [
+        -0.45,
+        0,
+        -0.75
+      ],
+      "C": [
+        0.5,
+        0,
+        -0.55
+      ],
+      "D": [
+        1.15,
+        0,
+        -0.15
+      ]
+    },
+    "maxDist": 4.0
+  },
+  "snowPass": {
+    "era": "survival / mountains",
+    "desc": "High mountain pass in snow. setProps.mood: storm (blizzard, default) | clear | dusk. props: bear, wolf, fire, tent.",
+    "look": "fog",
+    "tint": "#E2E8F0",
+    "spots": {
+      "A": [
+        0,
+        "pass",
+        0
+      ],
+      "B": [
+        -0.9,
+        "pass",
+        -0.4
+      ],
+      "C": [
+        0.95,
+        "pass",
+        -0.3
+      ],
+      "D": [
+        -1.7,
+        "pass",
+        -0.8
+      ],
+      "F": [
+        0.9,
+        "pass",
+        -1.0
+      ],
+      "X": [
+        0.2,
+        "pass",
+        -2.2
+      ]
+    },
+    "crowd": "modern",
+    "extras": [
+      [
+        -2.6,
+        "pass",
+        -1.6
+      ],
+      [
+        2.4,
+        "pass",
+        -1.4
+      ]
+    ]
+  },
+  "pineValley": {
+    "era": "survival / wilderness",
+    "desc": "Pine forest valley under mountains (wilderness, rivers, bears). setProps.mood: summer (default) | autumn | dusk | clear. props: bear, bearwalk, wolf, fire, tent.",
+    "look": "gold",
+    "spots": {
+      "A": [
+        0.3,
+        "pass",
+        12.5
+      ],
+      "B": [
+        -0.7,
+        "pass",
+        12.0
+      ],
+      "C": [
+        1.2,
+        "pass",
+        12.2
+      ],
+      "D": [
+        -1.8,
+        "pass",
+        10.8
+      ],
+      "F": [
+        0.9,
+        "pass",
+        11.3
+      ],
+      "X": [
+        0.4,
+        "pass",
+        9.0
+      ]
+    }
+  },
+  "oceanBoat": {
+    "era": "survival / sea",
+    "desc": "A small open lifeboat floating on the ocean swell (it rides the waves; no water inside). setProps.mood: atlantic (day, default) | night | dawn | aegean (calm, sunny); icebergs: true. Spots are inside the boat on the floor boards (use do: sit for rowing/waiting).",
+    "look": "fog",
+    "xform": {
+      "p": [
+        0,
+        -0.2,
+        0
+      ],
+      "ry": -0.2
+    },
+    "maxDist": 5.5,
+    "spots": {
+      "A": [
+        0.4,
+        0.26,
+        0.25
+      ],
+      "B": [
+        -0.9,
+        0.26,
+        -0.35
+      ],
+      "C": [
+        1.7,
+        0.26,
+        -0.4
+      ],
+      "D": [
+        -2.2,
+        0.26,
+        0.3
+      ]
+    }
+  },
+  "jungle": {
+    "era": "survival / rainforest",
+    "desc": "Dense rainforest clearing on a muddy river bank (R = at the river edge). setProps.rain: true, night: true. props: fire.",
+    "look": "tropic",
+    "tint": "#F0F8E8",
+    "spots": {
+      "A": [
+        0,
+        "jungle",
+        0
+      ],
+      "B": [
+        -1.0,
+        "jungle",
+        -0.5
+      ],
+      "C": [
+        1.1,
+        "jungle",
+        -0.4
+      ],
+      "D": [
+        -1.8,
+        "jungle",
+        -1.2
+      ],
+      "R": [
+        0.5,
+        "jungle",
+        -2.2
+      ],
+      "F": [
+        0.9,
+        "jungle",
+        -1.0
+      ]
+    },
+    "crowd": "modern",
+    "extras": [
+      [
+        -2.6,
+        "jungle",
+        -1.2
+      ],
+      [
+        2.8,
+        "jungle",
+        0.6
+      ]
+    ]
+  },
+  "castaway": {
+    "era": "survival / desert island",
+    "desc": "Small tropical castaway island with palms, driftwood and a wreck. setProps.mood: tropic (default) | sunset | night | fog; sos: true (SOS in stones); wreck: false. props: fire, crate. setProps.camp: true (castaway camp: hut, goatskin rack, day-tally post, fire ring; spots H = hut door, K = tally post); tree: true (leafy hide tree; spot T = up on its branch, U = under it). W / E = east / west shore (walk-ins from the sea side).",
+    "look": "tropic",
+    "spots": {
+      "A": [
+        0,
+        "isl",
+        0.5
+      ],
+      "B": [
+        -1.0,
+        "isl",
+        0.2
+      ],
+      "C": [
+        1.1,
+        "isl",
+        0.3
+      ],
+      "D": [
+        -1.6,
+        "isl",
+        -0.6
+      ],
+      "F": [
+        0.8,
+        "isl",
+        -0.8
+      ],
+      "S": [
+        0.4,
+        "isl",
+        4.6
+      ],
+      "T": [
+        -3.3,
+        2.32,
+        -1.0
+      ],
+      "U": [
+        -2.4,
+        "isl",
+        -0.1
+      ],
+      "H": [
+        -1.75,
+        "isl",
+        -1.05
+      ],
+      "K": [
+        1.45,
+        "isl",
+        -0.05
+      ],
+      "W": [
+        3.6,
+        "isl",
+        2.2
+      ],
+      "E": [
+        -3.6,
+        "isl",
+        2.0
+      ]
+    }
+  },
+  "shelter": {
+    "era": "survival (any era)",
+    "desc": "Tight interior, open towards the camera. setProps.kind: shrine (mud-brick desert shrine, bright doorway, drifted sand) | cave (rock cave with a campfire at F) | ice (inside a glacier crevasse: blue ice walls, slit of sky above) | tent (expedition tent: canvas, lantern, sleeping bags). setProps.night: true for night outside. Use medium/close/low/ots/push cameras (no drone/wide).",
+    "look": "gold",
+    "maxDist": 3.8,
+    "spots": {
+      "A": [
+        0,
+        0,
+        0.2
+      ],
+      "B": [
+        -0.6,
+        0,
+        -0.45
+      ],
+      "C": [
+        0.6,
+        0,
+        -0.35
+      ],
+      "D": [
+        0,
+        0,
+        -2.2
+      ],
+      "E": [
+        -0.3,
+        0,
+        1.2
+      ],
+      "F": [
+        0.9,
+        0,
+        -1.1
+      ]
+    }
+  },
+  "yacht": {
+    "era": "modern",
+    "desc": "A 44-ft sailing yacht floating on the open ocean (bow towards +x); the cast stands on its deck and rides the swell. setProps.mood: day | sunset | night | dawn | storm (dark sky, rain, lightning, big seas); rig: full | reefed | broken (mast snapped, wreckage over the side) | jury (stub mast + small yellow storm sail); tether: true (a harness line trailing over the side); wave: true (a rogue wave rolls in and knocks the boat flat by the end of the shot); island: true (Hawaii on the horizon); ship: true (a research ship standing by). Spots: A/B cockpit benches, H helm (wheel), D companionway hatch, M by the mast, C on the foredeck.",
+    "look": "tropic",
+    "maxDist": 15,
+    "spots": {
+      "A": [
+        -3.1,
+        1.05,
+        0.62
+      ],
+      "B": [
+        -3.3,
+        1.05,
+        -0.62
+      ],
+      "H": [
+        -6.0,
+        1.05,
+        0
+      ],
+      "D": [
+        -2.0,
+        1.05,
+        0
+      ],
+      "M": [
+        2.6,
+        1.05,
+        0.75
+      ],
+      "C": [
+        4.6,
+        1.05,
+        0
+      ]
+    }
+  },
+  "yachtCabin": {
+    "era": "modern",
+    "desc": "The yacht's saloon below deck: wood panels, blue settee berths, portholes, a table on a steel post, the companionway ladder up to the hatch. Open towards the camera. setProps.flooded: true (knee-deep water and floating debris); storm: true (grey storm light, the cabin sways). Spots: A centre, B by the table, L at the foot of the ladder, E near the lens. Use medium/close/low/push cameras.",
+    "look": "gold",
+    "maxDist": 4.5,
+    "spots": {
+      "A": [
+        0,
+        0,
+        0.3
+      ],
+      "B": [
+        0.45,
+        0,
+        -1.2
+      ],
+      "L": [
+        0,
+        0,
+        -2.7
+      ],
+      "E": [
+        -0.4,
+        0,
+        1.2
+      ]
+    }
   }
- },
- "cliffLedge": {
-  "era": "medieval Europe",
-  "desc": "Night, narrow rock ledge halfway up a cliff; people stand pressed to the rock.",
-  "look": "night",
-  "spots": {
-   "A": {
-    "ledge": -0.2
-   },
-   "B": {
-    "ledge": 0.6
-   },
-   "C": {
-    "ledge": -1.0
-   },
-   "D": {
-    "ledge": 1.4
-   },
-   "E": {
-    "ledge": -1.8
-   }
-  }
- },
- "wallWalk": {
-  "era": "medieval Europe",
-  "desc": "Night, top of a castle wall (battlements, torches), seen from inside looking out at the sky.",
-  "look": "night",
-  "face": 3.1416,
-  "spots": {
-   "A": [
-    0,
-    21.5,
-    -4.45
-   ],
-   "B": [
-    0.8,
-    21.5,
-    -4.9
-   ],
-   "C": [
-    -0.9,
-    21.5,
-    -4.8
-   ],
-   "D": [
-    1.7,
-    21.5,
-    -5.2
-   ]
-  },
-  "crowd": "medieval",
-  "extras": [
-   [
-    -3.4,
-    21.5,
-    -4.6
-   ],
-   [
-    4.2,
-    21.5,
-    -4.7
-   ]
-  ]
- },
- "wallWalkDay": {
-  "era": "medieval Europe",
-  "desc": "Daytime castle wall-walk with battlements.",
-  "look": "gold",
-  "face": 3.1416,
-  "spots": {
-   "A": [
-    0,
-    21.5,
-    -4.45
-   ],
-   "B": [
-    0.8,
-    21.5,
-    -4.9
-   ],
-   "C": [
-    -0.9,
-    21.5,
-    -4.8
-   ]
-  }
- },
- "courtyard": {
-  "era": "medieval Europe",
-  "desc": "Night castle courtyard: torches, barrels, spear rack, flag pole (setProps.flag = 0..1 raises a Scottish saltire).",
-  "look": "night",
-  "spots": {
-   "A": [
-    0,
-    0,
-    -1.5
-   ],
-   "B": [
-    -1.4,
-    0,
-    -3.0
-   ],
-   "C": [
-    1.2,
-    0,
-    -2.4
-   ],
-   "D": [
-    -3.0,
-    0,
-    -4.4
-   ],
-   "E": [
-    2.2,
-    0,
-    -0.5
-   ]
-  },
-  "crowd": "medieval",
-  "extras": [
-   [
-    -4.5,
-    0,
-    -6
-   ],
-   [
-    -2,
-    0,
-    -7.2
-   ],
-   [
-    4,
-    0,
-    -6.5
-   ],
-   [
-    5.5,
-    0,
-    -3
-   ],
-   [
-    -6,
-    0,
-    -2.5
-   ]
-  ]
- },
- "townLane": {
-  "era": "medieval Europe",
-  "desc": "Night medieval town lane, timber houses, candlelit windows, a balcony (spot W).",
-  "look": "palace",
-  "spots": {
-   "A": [
-    0.6,
-    0,
-    -1.0
-   ],
-   "B": [
-    -0.6,
-    0,
-    -1.6
-   ],
-   "C": [
-    0.2,
-    0,
-    -4.0
-   ],
-   "W": [
-    2.4,
-    2.85,
-    -2.0
-   ]
-  },
-  "face": -0.45,
-  "crowd": "medieval",
-  "extras": [
-   [
-    -0.8,
-    0,
-    -6
-   ],
-   [
-    0.9,
-    0,
-    -8.5
-   ],
-   [
-    -0.5,
-    0,
-    -11
-   ],
-   [
-    0.7,
-    0,
-    -14
-   ]
-  ]
- },
- "castleSiege": {
-  "era": "medieval Europe",
-  "desc": "Castle exterior with gate (setProps.phase: day | siege | winter | dawn).",
-  "look": "battle",
-  "spots": {
-   "A": [
-    0,
-    0,
-    3
-   ],
-   "B": [
-    -1.2,
-    0,
-    2.4
-   ],
-   "C": [
-    1.3,
-    0,
-    2.6
-   ]
-  },
-  "crowd": "medieval",
-  "extras": [
-   [
-    -3,
-    0,
-    0.5
-   ],
-   [
-    3.2,
-    0,
-    0.8
-   ],
-   [
-    -4.5,
-    0,
-    -1
-   ],
-   [
-    4.8,
-    0,
-    -0.5
-   ],
-   [
-    0,
-    0,
-    -1.5
-   ]
-  ]
- },
- "warTent": {
-  "era": "medieval Europe",
-  "desc": "Inside a royal war tent / commander's tent.",
-  "look": "gold",
-  "spots": {
-   "A": [
-    0.6,
-    0,
-    0.9
-   ],
-   "B": [
-    -0.6,
-    0,
-    0.7
-   ],
-   "C": [
-    0,
-    0,
-    1.6
-   ]
-  },
-  "maxDist": 4.5
- },
- "desert": {
-  "era": "Africa / Middle East / ancient / survival (Sahara, lost in the desert)",
-  "desc": "Desert dunes on a flat caravan track. setProps.mood: day (default) | noon | storm (sandstorm: flying sand, short visibility) | night (moonlit, cold blue). props: camel, fire, tent.",
-  "look": "desert",
-  "spots": {
-   "A": [
-    0,
-    0,
-    0
-   ],
-   "B": [
-    1.2,
-    0,
-    0.6
-   ],
-   "C": [
-    -1.2,
-    0,
-    0.5
-   ],
-   "D": [
-    2.4,
-    0,
-    -0.5
-   ]
-  },
-  "crowd": "desert",
-  "extras": [
-   [
-    -3,
-    0,
-    -3
-   ],
-   [
-    3.5,
-    0,
-    -3.5
-   ],
-   [
-    -5,
-    0,
-    -6
-   ]
-  ]
- },
- "desertDusk": {
-  "era": "Africa / Middle East / ancient / survival (Sahara, lost in the desert)",
-  "desc": "Desert dunes at sunset/dusk.",
-  "look": "dusk",
-  "spots": {
-   "A": [
-    0,
-    0,
-    0
-   ],
-   "B": [
-    1.2,
-    0,
-    0.6
-   ],
-   "C": [
-    -1.2,
-    0,
-    0.5
-   ]
-  }
- },
- "royalCourt": {
-  "era": "Africa / Middle East / ancient kingdoms",
-  "desc": "Mud-brick royal palace court with a throne dais (A is on the dais).",
-  "look": "desert",
-  "spots": {
-   "A": [
-    0,
-    0.4,
-    -4.8
-   ],
-   "B": [
-    -1.7,
-    0,
-    -3.6
-   ],
-   "C": [
-    2.6,
-    0,
-    -3.4
-   ],
-   "D": [
-    0,
-    0,
-    -1.6
-   ],
-   "E": [
-    -1.2,
-    0,
-    -1.0
-   ]
-  },
-  "crowd": "desert",
-  "extras": [
-   [
-    -1.4,
-    0,
-    -3.4
-   ],
-   [
-    1.6,
-    0,
-    -3.2
-   ],
-   [
-    -2.4,
-    0,
-    -2.0
-   ],
-   [
-    2.6,
-    0,
-    -1.6
-   ]
-  ]
- },
- "pyramids": {
-  "era": "Egypt / ancient",
-  "desc": "Pyramids of Giza at sunset.",
-  "look": "dusk",
-  "spots": {
-   "A": [
-    0,
-    0,
-    0
-   ],
-   "B": [
-    -0.8,
-    0,
-    1.4
-   ],
-   "C": [
-    1.2,
-    0,
-    0.8
-   ]
-  },
-  "crowd": "desert",
-  "extras": [
-   [
-    -3,
-    0,
-    -2
-   ],
-   [
-    3,
-    0,
-    -2.5
-   ]
-  ]
- },
- "bazaar": {
-  "era": "Middle East / medieval Islamic world",
-  "desc": "Busy market street of an old city (domes, minarets, stalls).",
-  "look": "desert",
-  "spots": {
-   "A": [
-    0,
-    0,
-    0.2
-   ],
-   "B": [
-    -0.95,
-    0,
-    -0.3
-   ],
-   "C": [
-    1.0,
-    0,
-    -0.2
-   ],
-   "D": [
-    1.6,
-    0,
-    1.4
-   ]
-  },
-  "crowd": "desert",
-  "extras": [
-   [
-    -1.8,
-    0,
-    -3
-   ],
-   [
-    2.0,
-    0,
-    -4
-   ],
-   [
-    -1.2,
-    0,
-    -6.5
-   ],
-   [
-    1.5,
-    0,
-    -8
-   ],
-   [
-    0.2,
-    0,
-    -10
-   ]
-  ]
- },
- "shipDeck": {
-  "era": "age of sail / pirates / explorers",
-  "desc": "Wooden ship deck at sea (setProps.time: night | day | sunset | battle | fog), lanterns, cannons.",
-  "look": "night",
-  "spots": {
-   "A": [
-    0.2,
-    0,
-    0.2
-   ],
-   "B": [
-    -0.9,
-    0,
-    -0.6
-   ],
-   "C": [
-    1.0,
-    0,
-    -0.4
-   ],
-   "D": [
-    -0.2,
-    0,
-    1.0
-   ]
-  },
-  "deck": true,
-  "maxDist": 3.8,
-  "crowd": "sea",
-  "extras": [
-   [
-    -2.2,
-    0,
-    0.8
-   ],
-   [
-    2.4,
-    0,
-    0.3
-   ],
-   [
-    1.8,
-    0,
-    -1.6
-   ]
-  ]
- },
- "harbour": {
-  "era": "age of sail",
-  "desc": "Daytime harbour quay with ships.",
-  "look": "tropic",
-  "spots": {
-   "A": [
-    -0.6,
-    0.6,
-    10.4
-   ],
-   "B": [
-    -0.5,
-    0.6,
-    8.4
-   ],
-   "C": [
-    0.8,
-    0.6,
-    9.4
-   ]
-  },
-  "crowd": "sea",
-  "extras": [
-   [
-    -2.5,
-    0.6,
-    7.5
-   ],
-   [
-    2.2,
-    0.6,
-    8.0
-   ],
-   [
-    -1.5,
-    0.6,
-    5.5
-   ]
-  ]
- },
- "treasureHold": {
-  "era": "any (treasure / riches)",
-  "desc": "Ship's hold or vault heaped with gold coins, bars and a treasure chest.",
-  "look": "gold",
-  "spots": {
-   "A": [
-    0,
-    0.05,
-    1.3
-   ],
-   "B": [
-    -0.95,
-    0,
-    0.9
-   ],
-   "C": [
-    0.95,
-    0,
-    0.9
-   ]
-  },
-  "maxDist": 4.2
- },
- "tropicPorch": {
-  "era": "colonial / Caribbean / islands",
-  "desc": "Tropical island: beach, palms, governor's porch (A on porch).",
-  "look": "tropic",
-  "spots": {
-   "A": [
-    0.2,
-    0.7,
-    -3.6
-   ],
-   "B": [
-    0,
-    "sand",
-    -1.9
-   ],
-   "C": [
-    -0.75,
-    "sand",
-    1.4
-   ]
-  }
- },
- "towerLondon": {
-  "era": "England / Tudor-Stuart",
-  "desc": "Tower of London style fortress courtyard in daylight (setProps.dusk true for evening).",
-  "look": "gold",
-  "spots": {
-   "A": [
-    -33,
-    0,
-    57.2
-   ],
-   "B": [
-    -34.2,
-    0,
-    56.6
-   ],
-   "C": [
-    -31.8,
-    0,
-    56.8
-   ]
-  },
-  "crowd": "tudor",
-  "extras": [
-   [
-    -36,
-    0,
-    54
-   ],
-   [
-    -30,
-    0,
-    53.5
-   ],
-   [
-    -37.5,
-    0,
-    58
-   ],
-   [
-    -28.5,
-    0,
-    58.5
-   ]
-  ]
- },
- "jewelRoom": {
-  "era": "royal palace interior",
-  "desc": "Dim stone room with a barred treasure display (crown jewels).",
-  "look": "palace",
-  "spots": {
-   "A": [
-    -1.35,
-    0,
-    -2.6
-   ],
-   "B": [
-    -0.45,
-    0,
-    -0.75
-   ],
-   "C": [
-    0.5,
-    0,
-    -0.55
-   ],
-   "D": [
-    1.15,
-    0,
-    -0.15
-   ]
-  },
-  "maxDist": 4.0
- },
- "snowPass": {
-  "era": "survival / mountains",
-  "desc": "High mountain pass in snow. setProps.mood: storm (blizzard, default) | clear | dusk. props: bear, wolf, fire, tent.",
-  "look": "fog",
-  "tint": "#E2E8F0",
-  "spots": {
-   "A": [
-    0,
-    "pass",
-    0
-   ],
-   "B": [
-    -0.9,
-    "pass",
-    -0.4
-   ],
-   "C": [
-    0.95,
-    "pass",
-    -0.3
-   ],
-   "D": [
-    -1.7,
-    "pass",
-    -0.8
-   ],
-   "F": [
-    0.9,
-    "pass",
-    -1.0
-   ],
-   "X": [
-    0.2,
-    "pass",
-    -2.2
-   ]
-  },
-  "crowd": "modern",
-  "extras": [
-   [
-    -2.6,
-    "pass",
-    -1.6
-   ],
-   [
-    2.4,
-    "pass",
-    -1.4
-   ]
-  ]
- },
- "pineValley": {
-  "era": "survival / wilderness",
-  "desc": "Pine forest valley under mountains (wilderness, rivers, bears). setProps.mood: summer (default) | autumn | dusk | clear. props: bear, bearwalk, wolf, fire, tent.",
-  "look": "gold",
-  "spots": {
-   "A": [
-    0.3,
-    "pass",
-    12.5
-   ],
-   "B": [
-    -0.7,
-    "pass",
-    12.0
-   ],
-   "C": [
-    1.2,
-    "pass",
-    12.2
-   ],
-   "D": [
-    -1.8,
-    "pass",
-    10.8
-   ],
-   "F": [
-    0.9,
-    "pass",
-    11.3
-   ],
-   "X": [
-    0.4,
-    "pass",
-    9.0
-   ]
-  }
- },
- "oceanBoat": {
-  "era": "survival / sea",
-  "desc": "A small open lifeboat floating on the ocean swell (it rides the waves; no water inside). setProps.mood: atlantic (day, default) | night | dawn | aegean (calm, sunny); icebergs: true. Spots are inside the boat on the floor boards (use do: sit for rowing/waiting).",
-  "look": "fog",
-  "xform": {
-   "p": [
-    0,
-    -0.2,
-    0
-   ],
-   "ry": -0.2
-  },
-  "maxDist": 5.5,
-  "spots": {
-   "A": [
-    0.4,
-    0.26,
-    0.25
-   ],
-   "B": [
-    -0.9,
-    0.26,
-    -0.35
-   ],
-   "C": [
-    1.7,
-    0.26,
-    -0.4
-   ],
-   "D": [
-    -2.2,
-    0.26,
-    0.3
-   ]
-  }
- },
- "jungle": {
-  "era": "survival / rainforest",
-  "desc": "Dense rainforest clearing on a muddy river bank (R = at the river edge). setProps.rain: true, night: true. props: fire.",
-  "look": "tropic",
-  "tint": "#F0F8E8",
-  "spots": {
-   "A": [
-    0,
-    "jungle",
-    0
-   ],
-   "B": [
-    -1.0,
-    "jungle",
-    -0.5
-   ],
-   "C": [
-    1.1,
-    "jungle",
-    -0.4
-   ],
-   "D": [
-    -1.8,
-    "jungle",
-    -1.2
-   ],
-   "R": [
-    0.5,
-    "jungle",
-    -2.2
-   ],
-   "F": [
-    0.9,
-    "jungle",
-    -1.0
-   ]
-  },
-  "crowd": "modern",
-  "extras": [
-   [
-    -2.6,
-    "jungle",
-    -1.2
-   ],
-   [
-    2.8,
-    "jungle",
-    0.6
-   ]
-  ]
- },
- "castaway": {
-  "era": "survival / desert island",
-  "desc": "Small tropical castaway island with palms, driftwood and a wreck. setProps.mood: tropic (default) | sunset | night | fog; sos: true (SOS in stones); wreck: false. props: fire, crate.",
-  "look": "tropic",
-  "spots": {
-   "A": [
-    0,
-    "isl",
-    0.5
-   ],
-   "B": [
-    -1.0,
-    "isl",
-    0.2
-   ],
-   "C": [
-    1.1,
-    "isl",
-    0.3
-   ],
-   "D": [
-    -1.6,
-    "isl",
-    -0.6
-   ],
-   "F": [
-    0.8,
-    "isl",
-    -0.8
-   ],
-   "S": [
-    0.4,
-    "isl",
-    4.6
-   ]
-  }
- },
- "shelter": {
-  "era": "survival (any era)",
-  "desc": "Tight interior, open towards the camera. setProps.kind: shrine (mud-brick desert shrine, bright doorway, drifted sand) | cave (rock cave with a campfire at F) | ice (inside a glacier crevasse: blue ice walls, slit of sky above) | tent (expedition tent: canvas, lantern, sleeping bags). setProps.night: true for night outside. Use medium/close/low/ots/push cameras (no drone/wide).",
-  "look": "gold",
-  "maxDist": 3.8,
-  "spots": {
-   "A": [
-    0,
-    0,
-    0.2
-   ],
-   "B": [
-    -0.6,
-    0,
-    -0.45
-   ],
-   "C": [
-    0.6,
-    0,
-    -0.35
-   ],
-   "D": [
-    0,
-    0,
-    -2.2
-   ],
-   "E": [
-    -0.3,
-    0,
-    1.2
-   ],
-   "F": [
-    0.9,
-    0,
-    -1.1
-   ]
-  }
- }
 }

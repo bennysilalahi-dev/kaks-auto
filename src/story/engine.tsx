@@ -1,7 +1,7 @@
 import type { Caption } from "@remotion/captions";
 import { Audio } from "@remotion/media";
 import React from "react";
-import { AbsoluteFill, Easing, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { CamPath } from "../blood3d/shots3d";
 import { Pouch3 } from "../blood3d/props3d";
 import { mat } from "../blood3d/rig";
@@ -20,8 +20,6 @@ import { Grade } from "../every3d/grade";
 import { Cannon3, Deck3, DECK_Y, Harbour3, Hold3, Nassau3, sandY, SeaMood } from "../every3d/sets";
 import { Cairo3, Camel3, DesertSky, Dunes3, Giza3, MaliCourt3, Nugget3, Parasol3, Tent3 } from "../musa3d/sets";
 import { FONT, Lights, V3 } from "../three/common";
-import { Card } from "../edin/card";
-import { PROPS2D } from "./props2d";
 import { Island3, islY, Jungle3, jungleY } from "./survival";
 import { AlpsMood, Blizzard, ValleyPines } from "../alps/sets";
 import { Boulders, Mountains, passY } from "../alps/terrain";
@@ -29,7 +27,6 @@ import { Bear, Wolf } from "../alps/animals";
 import { Iceberg } from "../violet/sets";
 import { OceanBoat } from "./boat";
 import { Fire } from "../blood3d/kit3d";
-import { POSES } from "../toon/Toon";
 import { Stage } from "../three/Stage";
 import { boing, clamp01, ease, Scene, Word } from "../toon/lib";
 import { NameTag } from "../toon/shots";
@@ -41,6 +38,26 @@ import PRESETS from "./presets.json";
 import { Clutter, Foreground, PaintedPatch, type Family, type Paint } from "./look";
 import { duneY } from "../musa3d/sets";
 import { Shelter, type ShelterKind } from "./shelter";
+import { Atmos, LightRig, SurfaceDetail } from "./surface";
+import { Handoff, LIT, useBlenderLight } from "./handoff";
+import { Yacht, YachtCabin, yachtLift, type YachtMood, type YachtRig } from "./yacht";
+import { Critter3D, type CritterKind } from "./critters";
+import { HAND3 } from "./hold3d";
+import { P3, RIG_FX, Toon3D, type Pose3 } from "../blood3d/rig";
+import { CARD_FX } from "../edin/card";
+import { TOON_V2 } from "../toon/Toon";
+
+/* reference look (Ricks Clips castle Short): v2 characters, real card shadows */
+TOON_V2.on = true;
+CARD_FX.castShadow = true;
+CARD_FX.blob = 0.55;
+/* the cast is now fully 3D (toon-lit bodies, ink hulls, lit faces) */
+RIG_FX.lit = true;
+/* storybook cast (v3): toon steps, thick ink, sleeves, gloves, boots, big eyes; a story can opt out with "castStyle": "v2" */
+RIG_FX.v3 = (storyData as { castStyle?: string }).castStyle !== "v2";
+/** reference-look grade knobs */
+const REF = { ink: 0.12, ao: 0 };
+const AIR: Record<string, string> = { night: "#AFC4FF", dusk: "#FFD2A8", fog: "#E6ECF2", tropic: "#FFF0C4", gold: "#FFE2A8", desert: "#FFE4B8", palace: "#FFE2B8", battle: "#FFE0C0" };
 
 /* ======================================================================== *
  *  STORY ENGINE: turns one story.json (script + cast + shot list) into a   *
@@ -56,12 +73,20 @@ export type StoryActor = {
 };
 export type StoryShot = {
   line: number; cue?: string; nth?: number; set: string; setProps?: Record<string, unknown>;
+  /** hybrid shot: an AI-made clip (stories/<slug>/ai/<file>) plays over the 3D shot; aiSec = its length (it is time-stretched to fit, 0.75x-1.33x) */
+  ai?: string; aiSec?: number;
   cam?: "drone" | "wide" | "medium" | "close" | "low" | "high" | "orbit" | "push" | "ots" | "topdown"; focus?: string;
   actors?: StoryActor[]; props?: { kind: string; spot?: string; at?: V3; ry?: number; s?: number }[];
   text?: { kind: "word" | "tag" | "plaque" | "label" | "flashback"; text: string; sub?: string; color?: string };
   flashback?: boolean; fx?: "shake"; sfx?: unknown[];
   /** background extras (figuran) for presets that have a crowd; default true */
   crowd?: boolean;
+  /** 2D cartoon animals: goats, cats, rats walking/running between spots (n = herd size) */
+  critters?: { kind: CritterKind; from: string | V3; to?: string | V3; n?: number; at?: number; until?: number; run?: boolean; mood?: string; spread?: number }[];
+  /** which side the camera swings to (-1 / 1); default alternates per line */
+  side?: number;
+  /** explicit camera move (world coords) for hand-framed shots */
+  camPath?: { p: V3; l: V3; p1?: V3; l1?: V3; fov?: number };
   /** objects thrown / dropped with real ballistic arcs and bounces */
   throw?: { kind: string; from: string | V3; to: string | V3; at?: number; arc?: number }[];
 };
@@ -169,7 +194,7 @@ const SceneProp: React.FC<{ set: string; k: { kind: string; spot?: string; at?: 
     case "bear": return <Bear p={p} ry={ry} s={s} pose="roar" />;
     case "bearwalk": return <Bear p={p} ry={ry} s={s} pose="walk" />;
     case "wolf": return <Wolf p={p} ry={ry} s={s} pose="howl" />;
-    case "fire": return <Fire p={p} s={0.7 * s} light={5} />;
+    case "fire": return <Fire p={p} s={0.7 * s} light={5 * s} />;
     case "iceberg": return <Iceberg p={p} s={s} seed={5} />;
     default: return null;
   }
@@ -195,7 +220,11 @@ const SCENES: Record<string, (c: Ctx) => React.ReactNode> = {
   royalCourt: (c) => <><MaliCourt3 /><Parasol3 p={[1.25, 0.4, -5.4]} s={0.9} />{c.children}</>,
   pyramids: (c) => <><Giza3 mood="sunset" />{c.children}</>,
   bazaar: (c) => <><Cairo3 />{c.children}</>,
-  shipDeck: (c) => <><SeaMood mood={(c.props.time as "night") ?? "night"} shadowAt={[c.T[0], DECK_Y, c.T[2]]} shadowSize={10} /><Deck3 lanterns={4}>{c.children}<pointLight position={[c.T[0] + 1.2, 2.2, c.T[2] + 1.6]} color="#FFB070" intensity={5} distance={7} decay={1.4} /></Deck3></>,
+  shipDeck: (c) => {
+    // setProps.sink: the ship lists, rolls and goes down over the shot (the deck, its people and props with it)
+    const k = c.props.sink === true ? ease(c.f, 0, c.dur, 0, 1, Easing.in(Easing.quad)) : 0;
+    return <><SeaMood mood={(c.props.time as "night") ?? "night"} shadowAt={[c.T[0], DECK_Y, c.T[2]]} shadowSize={10} /><group position={[0, -3.6 * k, 0]} rotation={[-0.1 * k, 0, 0.3 * k]}><Deck3 lanterns={4}>{c.children}<pointLight position={[c.T[0] + 1.2, 2.2, c.T[2] + 1.6]} color="#FFB070" intensity={5} distance={7} decay={1.4} /></Deck3></group></>;
+  },
   harbour: (c) => <><Harbour3 mood="day" />{c.children}</>,
   treasureHold: (c) => <><Hold3 /><CoinPile p={[0, 0, -0.4]} r={1.4} h={0.8} n={1400} seed={11} bars={10} gems={30} /><BarStack p={[-1.7, 0, 0.6]} ry={-0.5} /><TreasureChest p={[1.7, 0, 0.6]} ry={-0.6} open={1} />{c.children}</>,
   tropicPorch: (c) => <><Nassau3 porch />{c.children}</>,
@@ -203,9 +232,11 @@ const SCENES: Record<string, (c: Ctx) => React.ReactNode> = {
   shelter: (c) => <><Shelter kind={(c.props.kind as ShelterKind) ?? "cave"} night={c.props.night === true} at={[0, 0, 0]} />{c.children}</>,
   snowPass: (c) => <><AlpsMood mood={(c.props.mood as "storm") ?? "storm"} shadowAt={c.T} shadowSize={8} /><Mountains snow={1} /><Boulders n={50} />{(c.props.mood ?? "storm") === "storm" && <Blizzard at={[c.T[0], c.T[1] + 1.4, c.T[2]]} size={[12, 5, 10]} n={900} wind={[-10, -1.2, 2.5]} />}{c.children}</>,
   pineValley: (c) => <><AlpsMood mood={(c.props.mood as "summer") ?? "summer"} shadowAt={c.T} shadowSize={10} /><Mountains snow={c.props.mood === "clear" ? 1 : 0.35} /><ValleyPines />{c.children}</>,
+  yacht: (c) => <Yacht mood={(c.props.mood as YachtMood) ?? "day"} rig={(c.props.rig as YachtRig) ?? "full"} tether={c.props.tether === true} wave={c.props.wave === true} island={c.props.island === true} ship={c.props.ship === true} f={c.f} dur={c.dur}>{c.children}</Yacht>,
+  yachtCabin: (c) => <YachtCabin flooded={c.props.flooded === true} storm={c.props.storm === true}>{c.children}</YachtCabin>,
   oceanBoat: (c) => <OceanBoat mood={(c.props.mood as "atlantic") ?? "atlantic"} icebergs={c.props.icebergs === true}>{c.children}</OceanBoat>,
   jungle: (c) => <><Jungle3 rain={c.props.rain === true} night={c.props.night === true} />{c.children}</>,
-  castaway: (c) => <><SeaMood mood={(c.props.mood as "tropic") ?? "tropic"} shadowAt={c.T} shadowSize={14} /><Island3 sos={c.props.sos === true} wreck={c.props.wreck !== false} />{c.children}</>,
+  castaway: (c) => <><SeaMood mood={(c.props.mood as "tropic") ?? "tropic"} shadowAt={c.T} shadowSize={14} /><Island3 sos={c.props.sos === true} wreck={c.props.wreck !== false} camp={c.props.camp === true} tree={c.props.tree === true} tally={num(c.props.tally, 23)} />{c.children}</>,
   jewelRoom: (c) => <><Lights bg="#000000" sun={0.35} keyPos={[3, 6, 4]} keyColor="#FFE0B8" shadowAt={[0, 0, 0]} shadowSize={6} hemi={0.45} /><pointLight position={[0.5, 2.2, 1.6]} intensity={2.5} color="#FFE0C0" distance={8} /><JewelHouse3 grille={1} />{c.children}</>,
 };
 /** establishing / drone flights per preset (f in frames) */
@@ -222,8 +253,13 @@ const DRONES: Record<string, (dur: number) => { f: number; p: V3; l: V3; fov?: n
 const cam = (t: V3, d: number, yaw: number, pitch = 0): V3 => [t[0] + d * Math.sin(yaw) * Math.cos(pitch), t[1] + d * Math.sin(pitch), t[2] + d * Math.cos(yaw) * Math.cos(pitch)];
 type Key = { f: number; p: V3; l: V3; fov?: number; roll?: number };
 const cameraFor = (s: StoryShot, dur: number, pts: V3[], yb: number, focus: V3, maxD = 99): Key[] => {
+  if (s.camPath) { const c = s.camPath; return [{ f: 0, p: c.p, l: c.l, fov: c.fov ?? 52 }, { f: dur, p: c.p1 ?? c.p, l: c.l1 ?? c.l, fov: c.fov ?? 52 }]; }
   const kind = s.cam ?? (pts.length ? "medium" : "drone");
   const T: V3 = [focus[0], focus[1] + 0.95, focus[2]];
+  // reference framing: lens a little below the eye line looking slightly up, subject on a third, sides alternate per line
+  const sd = s.side ?? (s.line % 2 ? 1 : -1);
+  const lowAt = (d: number, yaw: number, h: number): V3 => [T[0] + d * Math.sin(yaw), focus[1] + h, T[2] + d * Math.cos(yaw)];
+  const third = (p: V3, l: V3, k: number): V3 => { const dx = l[0] - p[0], dz = l[2] - p[2], n = Math.hypot(dx, dz) || 1; return [l[0] - (dz / n) * k * sd, l[1], l[2] + (dx / n) * k * sd]; };
   const H: V3 = [focus[0], focus[1] + 1.12, focus[2]];
   const xs = pts.map((p) => p[0]), spread = pts.length > 1 ? Math.max(...xs) - Math.min(...xs) + Math.abs(Math.max(...pts.map((p) => p[2])) - Math.min(...pts.map((p) => p[2]))) * 0.5 : 0;
   const fit = (fov: number) => Math.min(maxD, (spread / 2 + 0.65) / (Math.tan(((fov / 2) * Math.PI) / 180) * 0.5625));
@@ -235,7 +271,7 @@ const cameraFor = (s: StoryShot, dur: number, pts: V3[], yb: number, focus: V3, 
       return [{ f: 0, p: cam(c, 22, yb + 0.7, 0.55), l: c, fov: 44 }, { f: dur, p: cam(c, 9, yb + 0.25, 0.25), l: c, fov: 44 }];
     }
     case "wide": { const d = Math.min(maxD * 1.3, Math.max(5.2, fit(52))); return [{ f: 0, p: cam(T, d * 1.1, yb + 0.25, 0.12), l: T, fov: 52 }, { f: dur, p: cam(T, d, yb + 0.18, 0.1), l: T, fov: 52 }]; }
-    case "close": return [{ f: 0, p: cam(H, 1.85, yb + 0.14, 0.02), l: [H[0], H[1] - 0.18, H[2]], fov: 50 }, { f: dur, p: cam(H, 1.62, yb + 0.1, 0.02), l: [H[0], H[1] - 0.16, H[2]], fov: 50 }];
+    case "close": { const a = lowAt(2.35, yb + 0.2 * sd, 1.0), b = lowAt(2.1, yb + 0.12 * sd, 1.0); const l: V3 = [H[0], H[1] - 0.14, H[2]]; return [{ f: 0, p: a, l: third(a, l, 0.2), fov: 48 }, { f: dur, p: b, l: third(b, l, 0.18), fov: 48 }]; }
     case "low": { const b = focus; return [{ f: 0, p: [b[0] + Math.sin(yb + 0.15) * 2.6, b[1] + 0.42, b[2] + Math.cos(yb + 0.15) * 2.6], l: [b[0], b[1] + 1.2, b[2]], fov: 58 }, { f: dur, p: [b[0] + Math.sin(yb + 0.1) * 2.3, b[1] + 0.42, b[2] + Math.cos(yb + 0.1) * 2.3], l: [b[0], b[1] + 1.25, b[2]], fov: 58 }]; }
     case "high": return [{ f: 0, p: cam(T, 5.2, yb + 0.35, 0.8), l: T, fov: 46 }, { f: dur, p: cam(T, 4.4, yb + 0.25, 0.75), l: T, fov: 46 }];
     case "orbit": { const d = Math.max(3.1, fit(52)); return [{ f: 0, p: cam(T, d, yb - 0.55, 0.08), l: T, fov: 52 }, { f: dur * 0.5, p: cam(T, d, yb - 0.1, 0.08), l: T, fov: 52 }, { f: dur, p: cam(T, d, yb + 0.35, 0.08), l: T, fov: 52 }]; }
@@ -250,78 +286,85 @@ const cameraFor = (s: StoryShot, dur: number, pts: V3[], yb: number, focus: V3, 
       const l: V3 = [A[0], A[1] + 1.05, A[2]];
       return [{ f: 0, p: p0, l, fov: 46 }, { f: dur, p: [p0[0] - (dx / n) * 0.25, p0[1], p0[2] - (dz / n) * 0.25], l, fov: 46 }];
     }
-    default: { const d = Math.max(2.5, fit(54)); return [{ f: 0, p: cam(T, d * 1.08, yb + 0.16, 0.05), l: T, fov: 54 }, { f: dur, p: cam(T, d * 0.95, yb + 0.1, 0.04), l: T, fov: 54 }]; }
+    default: {
+      const d = Math.max(2.7, fit(58)), k = pts.length <= 1 ? 0.12 * d : 0;
+      const a = lowAt(d * 1.2, yb + 0.24 * sd, 0.7), b = lowAt(d * 1.06, yb + 0.13 * sd, 0.72);
+      return [{ f: 0, p: a, l: third(a, T, k), fov: 58 }, { f: dur, p: b, l: third(b, T, k), fov: 58 }];
+    }
   }
 };
 
 /* ------------------------------- actors (flat 2D cards, reference style) ------------------------------- */
 const S_ACT = 1.15 / 1.08; // kept for spacing maths (3D-era)
-const SIZE2D = 1.15; // card size: head centre ~1.15 m
 const CLIMB_RATE = 1 / 18;
 type ThrowT = NonNullable<StoryShot["throw"]>[number];
 /** card tint per look so the unlit 2D characters sit in the light of the set */
 const TINTS: Record<string, string> = { night: "#C9D3F0", dusk: "#FFE3CF", palace: "#FFE6C6", fog: "#E6EAF0", battle: "#F4E4D4", gold: "#FFF6E8", tropic: "#FFFFFF", desert: "#FFF4E4" };
-/** cool/warm shade side of the painted card light, per look */
-const SHADE: Record<string, string> = { night: "#5E6CA8", dusk: "#8A6A9A", palace: "#9A8070", fog: "#8290B4", battle: "#8A7A80", gold: "#9A8A9A", tropic: "#7A9A8A", desert: "#B08A78" };
-const pose2 = (p?: string): string => (p && POSES[p] ? p : p === "run" ? "run" : "idle");
 /** which side of the screen a point is on, seen from camera p0 looking at l0 (true = left) */
 const leftOf = (cam: { p: V3; l: V3 }, from: V3, to: V3) => {
   const dx = cam.l[0] - cam.p[0], dz = cam.l[2] - cam.p[2];
   const rx = -dz, rz = dx; // camera right vector (y up)
   return (to[0] - from[0]) * rx + (to[2] - from[2]) * rz > 0;
 };
-const ActorView: React.FC<{ a: StoryActor; set: string; f: number; dur: number; g: number; line: number; voice: string; others: Record<string, V3>; yb: number; speakerAt?: V3; throws: ThrowT[]; cam: { p: V3; l: V3 }; tint: string; look: string }> = ({ a, set, f, dur, g, line, voice, others, speakerAt, throws, cam, tint, look }) => {
+const poseOf = (p?: string): Pose3 | string => (p && P3[p] ? p : "idle");
+const ActorView: React.FC<{ a: StoryActor; set: string; f: number; dur: number; g: number; line: number; voice: string; others: Record<string, V3>; yb: number; speakerAt?: V3; throws: ThrowT[]; cam: { p: V3; l: V3 }; tint: string; look: string; sd: number; kind: string; focus: boolean }> = ({ a, set, f, dur, g, line, voice, others, yb, speakerAt, throws, cam, sd, kind, focus }) => {
   const climbing = a.do === "climb" || a.do === "descend";
-  const c = climbing ? (a.do === "descend" ? -1 : 1) * f * CLIMB_RATE : 0;
-  const sp = resolveSpot(set, a.spot, climbing ? 0.4 * c : 0);
+  const sp0 = resolveSpot(set, a.spot);
+  const c = climbing ? (a.do === "descend" ? -1 : 1) * f * CLIMB_RATE : undefined;
+  const sp = climbing ? resolveSpot(set, a.spot, 0.4 * S_ACT * (c ?? 0)) : sp0;
   let p = sp.p;
   const late = a.then && f >= (a.then.at ?? 0.5) * dur;
   const expr = (late ? a.then!.expr : undefined) ?? a.expr ?? "neutral";
-  let pose: string = pose2((late ? a.then!.pose : undefined) ?? a.pose);
+  let pose: Pose3 | string = poseOf((late ? a.then!.pose : undefined) ?? a.pose);
   const talk = a.who === voice ? speak(g, line) : a.do === "talk" ? Math.abs(Math.sin(f * 0.55)) * 0.45 : 0;
   const myThrow = throws.find((t) => t.from === a.who || t.from === a.spot);
   const tf = myThrow ? Math.round((myThrow.at ?? 0.3) * dur) : 1e9;
   if (myThrow && f >= tf - 5 && f < tf) pose = "shout";
   if (myThrow && f >= tf && f < tf + 14) pose = "pointFwd";
-  const Hold = a.hold && !(myThrow && f >= tf) ? PROPS2D[a.hold] : undefined;
+  const Hold = a.hold && !(myThrow && f >= tf) ? HAND3[a.hold] : undefined;
   const thenAt = a.then ? Math.round((a.then.at ?? 0.5) * dur) : -99;
   const squash = f >= thenAt && f < thenAt + 6 ? 1 + Math.sin((f - thenAt) * 1.1) * 0.06 : 1;
   const lookTarget = a.face && others[a.face] ? others[a.face] : speakerAt && a.who !== voice ? speakerAt : undefined;
-  let flip = lookTarget ? leftOf(cam, p, lookTarget) : false;
-  let walk: number | null = null;
-  if (climbing || sp.climb) {
-    // hand over hand: arms alternate, the card hugs the rock
-    pose = Math.sin(c * Math.PI) > 0 ? "climbL" : "climbR";
-    return <Card who={a.who as Who} p={p} size={SIZE2D} expr={expr} talk={talk} pose={pose} walk={Math.sin(c * Math.PI) * 0.6} tint={tint} shade={0.9} shadeColor={SHADE[look] ?? "#8A96C0"} frame={f} res={768} shadow={false} />;
-  }
-  const shadeColor = SHADE[look] ?? "#8A96C0";
-  if (a.do === "crawl" || a.do === "lie") {
-    // crawling on the belly (slowly towards `to`) or lying flat: the card rolls in the picture plane
+  // in a close-up the framed face stays on the lens: the head only turns halfway to whoever it addresses
+  const closeUp = focus && (kind === "close" || kind === "push");
+  const lookAt: V3 | undefined = lookTarget ? (closeUp ? [(lookTarget[0] + cam.p[0]) / 2, (lookTarget[1] + 1.12 + cam.p[1]) / 2, (lookTarget[2] + cam.p[2]) / 2] : [lookTarget[0], lookTarget[1] + 1.12, lookTarget[2]]) : undefined;
+  const hold = Hold ? <Hold /> : undefined;
+  if (climbing || sp.climb) return <Toon3D who={a.who as Who} p={p} s={S_ACT} expr={expr} talk={talk} yaw={Math.PI + 0.45} climb={c ?? 0} />;
+  const camYaw = Math.atan2(cam.p[0] - p[0], cam.p[2] - p[2]);
+  if (a.do === "lie") return <Toon3D who={a.who as Who} p={p} s={S_ACT} expr={expr} talk={talk} pose={a.pose ? pose : "idle"} yaw={camYaw - 0.25} lying={1.5} idle={false} lookAt={lookAt} blink={expr === "neutral" || expr === "dazed" ? true : undefined} />;
+  if (a.do === "crawl") {
     let q = p;
-    if (a.do === "crawl" && a.to) {
+    let dirYaw = camYaw;
+    if (a.to) {
       const to = resolveSpot(set, a.to).p;
       const k = ease(f, 0, dur, 0, 1, Easing.linear) * 0.6;
       q = [p[0] + (to[0] - p[0]) * k, p[1] + (to[1] - p[1]) * k, p[2] + (to[2] - p[2]) * k];
-      flip = !leftOf(cam, sp.p, to) ? false : true;
+      dirYaw = Math.atan2(to[0] - p[0], to[2] - p[2]);
     }
-    const crawl = a.do === "crawl";
-    const roll = (flip ? 1 : -1) * (crawl ? 1.22 + Math.sin(f * 0.22) * 0.04 : 1.5);
-    return <Card who={a.who as Who} p={q} size={SIZE2D} expr={expr} talk={talk} pose={crawl ? (Math.sin(f * 0.22) > 0 ? "climbL" : "climbR") : a.pose ? pose : "idle"} walk={crawl ? f * 0.22 : null}
-      flip={flip} roll={roll} holdR={Hold ? <Hold /> : undefined} tint={tint} shade={0.9} shadeColor={shadeColor} frame={f} res={1024} />;
+    // belly down, head toward the destination: yaw sideways to the path so the z-roll lays him along it
+    return <Toon3D who={a.who as Who} p={q} s={S_ACT} expr={expr} talk={talk} pose={Math.sin(f * 0.22) > 0 ? "climbL" : "climbR"} yaw={dirYaw - Math.PI / 2} lying={-1.3} idle={false} holdR={hold} />;
   }
+  let yaw: number | "camera" = "camera";
+  let yawOffset = 0;
+  let gait: number | undefined;
   if ((a.do === "walk" || a.do === "run") && a.to) {
     const q = resolveSpot(set, a.to).p;
     const k = ease(f, 0, dur, 0, 1, Easing.linear);
     p = [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k];
-    walk = f * (a.do === "run" ? 0.5 : 0.32);
-    flip = leftOf(cam, sp.p, q);
-    if (a.do === "run" && !a.pose) pose = "run";
+    yaw = Math.atan2(q[0] - sp.p[0], q[2] - sp.p[2]);
+    gait = (Math.hypot(q[0] - sp.p[0], q[2] - sp.p[2]) * k) / S_ACT;
+  } else if (a.face && others[a.face]) {
+    const o = others[a.face];
+    const toO = Math.atan2(o[0] - p[0], o[2] - p[2]);
+    // three-quarter: body halfway between the other person and the camera, head turns the rest
+    let d = camYaw - toO; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    yaw = toO + d * (closeUp ? 0.75 : 0.45);
+  } else {
+    // playing to camera, but turned a little like the reference's three-quarter stance
+    yawOffset = 0.32 * sd;
   }
-  const bob = a.do === "cheer" ? Math.abs(Math.sin(f * 0.4)) * 8 : Math.sin(f * 0.13 + a.who.length) * 1.2;
-  return (
-    <Card who={a.who as Who} p={p} size={SIZE2D} expr={expr} talk={talk} pose={a.do === "cheer" && !a.pose ? "cheer" : pose} walk={walk} run={a.do === "run"}
-      sit={a.do === "sit"} bob={bob} squash={squash} flip={flip} holdR={Hold ? <Hold /> : undefined} tint={tint} shade={0.9} shadeColor={shadeColor} frame={f} res={1024} />
-  );
+  const bob = a.do === "cheer" ? Math.abs(Math.sin(f * 0.4)) * 0.07 : 0;
+  return <Toon3D who={a.who as Who} p={p} s={S_ACT} expr={expr} talk={talk} pose={a.do === "cheer" && !a.pose ? "cheer" : pose} yaw={yaw} yawOffset={yawOffset} gait={gait} run={a.do === "run"} sit={a.do === "sit"} bob={bob} squash={squash} lookAt={lookAt} holdR={hold} />;
 };
 
 /* ------------------------------- extras (figuran) ------------------------------- */
@@ -376,8 +419,8 @@ const Extras: React.FC<{ set: string; f: number; dur: number; focus: V3; beat: s
         const expr: Expr = cheer ? "happy" : scared ? "worried" : beat === "comic" ? "grin" : i % 3 === 0 ? "neutral" : "happy";
         const talk = !walker && !cheer && i % 3 === 1 ? Math.max(0, Math.sin(f * 0.5 + i)) * 0.4 : 0;
         return (
-          <Card key={i} who={who} p={pp} size={SIZE2D * (0.95 + rnd * 0.1)} expr={expr} talk={talk} pose={cheer ? "cheer" : scared && i % 2 ? "chin" : "idle"}
-            bob={cheer ? Math.abs(Math.sin(f * 0.4 + i)) * 8 : 0} walk={walker ? f * 0.3 : null} flip={walker ? dx < 0 : rnd > 0.5} tint={tint} frame={f + i * 7} res={512} shadowO={0.3} />
+          <Toon3D key={i} who={who} p={pp} s={S_ACT * (0.95 + rnd * 0.1)} expr={expr} talk={talk} pose={cheer ? "cheer" : scared && i % 2 ? "chin" : "idle"}
+            bob={cheer ? Math.abs(Math.sin(f * 0.4 + i)) * 0.07 : 0} yaw={walker ? (dx > 0 ? Math.PI / 2 : -Math.PI / 2) : "camera"} yawOffset={walker ? 0 : (rnd - 0.5) * 0.9} gait={walker ? (Math.abs(dx) * k) / S_ACT : undefined} />
         );
       })}
     </>
@@ -495,6 +538,7 @@ const DOF: Record<string, [number, number]> = { close: [2.4, 1.4], ots: [2.2, 2.
 const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, dur, from }) => {
   const f = useCurrentFrame();
   const g = from + f;
+  const blenderLight = useBlenderLight(g);
   const meta = META[s.set] ?? META.castleNight;
   const yb = meta.face ?? 0;
   const actors = s.actors ?? [];
@@ -519,8 +563,9 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
   moving.forEach((m, i) => { if (!m) return; const a0 = pts[i], k = actors[i].do === "crawl" ? 0.6 : 1; framePts.push([a0[0] + (m[0] - a0[0]) * k, a0[1] + (m[1] - a0[1]) * k, a0[2] + (m[2] - a0[2]) * k]); });
   const keys0 = cameraFor(s, dur, framePts.map(W), yb, W(focus), meta.maxDist);
   // at sea the lens stays clear of the swell (no water splashing over the camera)
-  const keys = s.set === "oceanBoat" ? keys0.map((k) => ({ ...k, p: [k.p[0], Math.max(k.p[1], 0.8), k.p[2]] as V3 })) : keys0;
-  const look = s.flashback ? "palace" : sk === "ice" ? "fog" : sk && s.setProps?.night === true ? "night" : meta.look;
+  const keys = s.set === "oceanBoat" || s.set === "yacht" ? keys0.map((k) => ({ ...k, p: [k.p[0], Math.max(k.p[1], 0.8), k.p[2]] as V3 })) : keys0;
+  const ym = s.set === "yacht" ? ((s.setProps?.mood as string) ?? "day") : "";
+  const look = s.flashback ? "palace" : sk === "ice" ? "fog" : sk && s.setProps?.night === true ? "night" : ym ? ({ storm: "fog", night: "night", sunset: "dusk", dawn: "dusk", day: "tropic" } as Record<string, Look>)[ym] ?? meta.look : s.set === "yachtCabin" && s.setProps?.storm === true ? "fog" : meta.look;
   const shake = s.fx === "shake" && f > dur * 0.25 && f < dur * 0.25 + 9 ? 0.04 : 0;
   const k0 = keys[0];
   const camLocal = { p: [k0.p[0], k0.p[1] - yOff, k0.p[2]] as V3, l: [k0.l[0], k0.l[1] - yOff, k0.l[2]] as V3 };
@@ -542,27 +587,53 @@ const ShotView: React.FC<{ s: StoryShot; dur: number; from: number }> = ({ s, du
   const kind = s.cam ?? (pts.length ? "medium" : "drone");
   const fgKey = kind === "push" ? keys[keys.length - 1] : keys[0];
   const camDist = Math.hypot(fgKey.l[0] - fgKey.p[0], fgKey.l[2] - fgKey.p[2]);
-  const fg = ["drone", "topdown", "high", "low"].includes(kind) || actors[fi]?.do === "climb" || (s.set === "shelter" && sk !== "shrine") ? null
+  const fg = ["drone", "topdown", "high", "low"].includes(kind) || actors[fi]?.do === "climb" || s.set === "yacht" || (s.set === "shelter" && sk !== "shrine") ? null
     : Math.floor(from / 13) % 3 === 2 ? null : { cam: { p: fgKey.p, l: fgKey.l }, side: Math.floor(from / 11) % 2 ? 1 : -1, dist: Math.min(1.8, camDist * 0.5), fov: fgKey.fov ?? 50 };
   const dof = DOF[kind];
   const scene = (SCENES[s.set] ?? SCENES.castleNight)({
     f, dur, T: focus, props: s.setProps ?? {},
     children: <>
-      {actors.map((a, i) => <ActorView key={i} a={a} set={s.set} f={f} dur={dur} g={g} line={s.line} voice={voice} others={others} yb={yb} speakerAt={speakerAt} throws={s.throw ?? []} cam={camLocal} tint={tint} look={look} />)}
+      {actors.map((a, i) => <ActorView key={i} a={a} set={s.set} f={f} dur={dur} g={g} line={s.line} voice={voice} others={others} yb={yb} speakerAt={speakerAt} throws={s.throw ?? []} cam={camLocal} tint={tint} look={look} sd={s.side ?? (s.line % 2 ? 1 : -1)} kind={kind} focus={i === Math.max(0, fi)} />)}
       {(s.props ?? []).map((k, i) => <SceneProp key={`p${i}`} set={s.set} k={k} />)}
       {s.crowd !== false && <Extras set={s.set} f={f} dur={dur} focus={focus} beat={beat} tint={tint} />}
       {dress && dress.paint && <PaintedPatch at={patchAt} ground={dress.ground} kind={dress.paint} tile={dress.tile ?? 2.6} size={36} tint={s.set === "desertDusk" ? "#E8B8A0" : "#FFFFFF"} />}
       {dress && <Clutter fam={dress.fam} at={patchAt} ground={dress.ground} avoid={pts} seed={s.line + 1} />}
       {dress && fg && <Foreground fam={dress.fam} cam={fg.cam} ground={dress.ground} side={fg.side} dist={fg.dist} fov={fg.fov} seed={from} />}
       <Throws s={s} f={f} dur={dur} where={where} />
+      <Atmos at={[focus[0], focus[1], focus[2]]} color={sk && s.setProps?.night !== true ? "#FFC890" : AIR[look] ?? "#FFF0C8"} night={look === "night"} dust={sk || s.set === "jungle" || meta.deck ? 55 : 22} shafts={(sk && sk !== "tent") || s.set === "jungle" ? 3 : 0} />
+      {(s.critters ?? []).map((c, ci) => {
+        const P = (q: string | V3): V3 => (Array.isArray(q) ? groundPt(q as unknown[]) : resolveSpot(s.set, q).p);
+        const A = P(c.from), B = c.to ? P(c.to) : A;
+        const n = c.n ?? 1, t0 = (c.at ?? 0) * dur, t1 = (c.until ?? 1) * dur;
+        const u = c.to ? Math.min(1, Math.max(0, (f - t0) / Math.max(1, t1 - t0))) : 0;
+        const moving = c.to && f > t0 && f < t1;
+        const fl = leftOf(camLocal, A, B);
+        return Array.from({ length: n }, (_, j) => {
+          const jr = (k: number) => { const v = Math.sin((ci * 13 + j) * 91.7 + k * 17.3) * 43758.5; return v - Math.floor(v); };
+          const sp = c.spread ?? (c.kind === "rat" ? 0.35 : 0.8);
+          const ox = n > 1 ? (jr(1) - 0.5) * sp * 2 : 0, oz = n > 1 ? (jr(2) - 0.5) * sp : 0;
+          const uj = Math.min(1, Math.max(0, u * (1 + jr(3) * 0.25) - jr(4) * 0.1));
+          const q: V3 = [A[0] + (B[0] - A[0]) * uj + ox, A[1] + (B[1] - A[1]) * uj, A[2] + (B[2] - A[2]) * uj + oz];
+          const dist = Math.hypot(B[0] - A[0], B[2] - A[2]) * uj;
+          const stride = c.kind === "rat" ? 0.07 : c.kind === "cat" ? 0.22 : 0.45;
+          const ph = moving ? (dist / stride) * Math.PI + jr(5) * 6 : Math.sin(f * 0.05 + j) * 0.15;
+          const yawC = c.to ? Math.atan2(B[0] - A[0], B[2] - A[2]) : (jr(6) - 0.5) * 3.2 + (fl ? 0.4 : -0.4);
+          return <Critter3D key={`c${ci}-${j}`} kind={c.kind} p={q} yaw={yawC} ph={ph} run={c.run ? 1 : 0} mood={moving ? "" : c.mood ?? ""} />;
+        });
+      })}
+      <LightRig keyMul={look === "night" ? 1.15 : 1.35} fill={sk && look === "night" ? 1.3 : look === "night" ? 0.85 : 0.66} />
+      {/* animation-style character fill from the lens side (soft, no shadows) so faces read in night and backlit shots */}
+      <pointLight position={[keys[0].p[0] - 0.4, keys[0].p[1] + 0.9, keys[0].p[2]]} intensity={look === "night" || sk ? 1.3 : 0.45} decay={0} distance={0} color={look === "night" ? "#C8D4FF" : "#FFE6CC"} />
+      <SurfaceDetail />
     </>,
   });
   return (
     <AbsoluteFill>
       <Stage>
-        <CamPath keys={keys} shake={shake} />
+        <CamPath keys={keys} shake={shake} avoid={!s.camPath} lift={s.set === "yacht" ? yachtLift(f, ((s.setProps?.mood as YachtMood) ?? "day"), s.setProps?.wave === true, f, dur) * (s.setProps?.wave === true ? 0.35 : 0.85) : 0} />
         {scene}
-        <Grade ms={PERF.ms} look={look} bloom={0.6} grain={s.flashback ? 0.16 : 0.06} vignette={s.flashback ? 0.85 : 0.55} focus={dof && pts.length ? W([focus[0], focus[1] + 1.05, focus[2]]) : undefined} bokeh={dof?.[0] ?? 2.5} range={dof?.[1] ?? 0.02} ink={0.9} inkFar={kind === "wide" || kind === "drone" ? 140 : 60} />
+        <Handoff frame={g} />
+        <Grade light={blenderLight} ms={PERF.ms} look={look} bloom={0.6} grain={s.flashback ? 0.16 : 0.06} vignette={s.flashback ? 0.85 : 0.55} focus={dof && pts.length ? W([focus[0], focus[1] + 1.05, focus[2]]) : undefined} bokeh={dof?.[0] ?? 2.5} range={dof?.[1] ?? 0.02} ink={LIT ? 0.85 : REF.ink} inkFar={kind === "wide" || kind === "drone" ? 140 : 60} ao={REF.ao} refLook />
       </Stage>
       <Overlay s={s} f={f} />
     </AbsoluteFill>
@@ -574,6 +645,7 @@ const Body: React.FC<{ audio: boolean }> = ({ audio }) => (
     {SHOTS.map(({ s, from, dur }, i) => (
       <Sequence key={i} name={`${i + 1}-${s.set}-${s.cam ?? ""}`} from={from} durationInFrames={dur}>
         <ShotView s={s} dur={dur} from={from} />
+        {s.ai && <AbsoluteFill><OffthreadVideo src={staticFile(`story/ai/${s.ai}`)} muted playbackRate={Math.min(1.33, Math.max(0.75, ((s.aiSec ?? dur / 30) * 30) / dur))} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></AbsoluteFill>}
       </Sequence>
     ))}
     {audio && <Audio src={staticFile("story/mix.wav")} />}

@@ -1,0 +1,771 @@
+{
+  "slug": "2026-12-19-tami-oldham-adrift",
+  "mood": "survival",
+  "gapMs": 360,
+  "sentenceMs": 260,
+  "meta": {
+    "title": "She Woke Up Alone on a Broken Boat in the Middle of the Pacific ⛵",
+    "hashtags": [
+      "#shorts",
+      "#survival",
+      "#truestory",
+      "#sailing",
+      "#lostatsea"
+    ],
+    "tags": [
+      "tami oldham ashcraft",
+      "adrift true story",
+      "41 days adrift",
+      "hurricane raymond 1983",
+      "lost at sea survival",
+      "survival at sea",
+      "sailing survival story",
+      "sextant navigation",
+      "true survival story",
+      "survival tips",
+      "boat capsized",
+      "stay with the boat",
+      "animated history",
+      "survival shorts"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tami_Oldham_Ashcraft",
+      "https://explorersweb.com/a-survival-classic-tami-oldham-ashcrafts-41-days-alone-at-sea/",
+      "https://rnli.org/magazine/magazine-featured-list/2019/april/adrift-tami-oldham-ashcraft",
+      "https://www.outsideonline.com/culture/books-media/tami-ashcraft-surviving-41-days-adrift-shailene-woodley/"
+    ],
+    "lesson": "If your boat still floats, stay with it: it is shelter, and rescuers spot a boat far more easily than a person in the water.",
+    "lessonSources": [
+      "https://handbook.safetransport.vic.gov.au/boating-essentials/emergency-procedures/abandoning-vessel/",
+      "https://www.uscgboating.org/"
+    ],
+    "dramatized": "Richard's line is invented. She was unconscious for about 27 hours by most accounts (her book says about 30). The boat capsized/rolled in the storm; exactly how is told differently. 'Measures the sun every day' simplifies her sextant navigation. She was spotted near Hawaii by a Japanese research vessel and towed into Hilo. The yacht Hazana and the research ship are staged sets, not exact replicas.",
+    "trend": "Queue pick for today: evergreen survival story (the film Adrift), first episode with the lesson rule.",
+    "description": "In 1983, Tami Oldham (23) and her fiancé Richard Sharp were delivering the 44-ft yacht Hazana from Tahiti to San Diego when Category 4 Hurricane Raymond caught them. Richard sent Tami below and stayed at the wheel, clipped to the boat. A huge wave knocked the yacht over and Tami was thrown unconscious in the cabin. She woke about 27 hours later: the cabin half flooded, the mast broken, the radio dead. Richard was gone; only his broken safety line was left.\n\nShe pumped out the water, rigged a small jury sail, and with a sextant and a watch navigated about 1,500 miles toward Hawaii, living on canned food and peanut butter. After 41 days a Japanese research vessel found her off the Big Island and towed her into Hilo. Her story became the book Red Sky in Mourning and the film Adrift (2018).\n\n\"Richard died so I could live.\" (Tami Oldham Ashcraft)"
+  },
+  "voices": {
+    "nf": [
+      "am_michael",
+      1.0
+    ],
+    "tami": [
+      "af_bella",
+      0.92
+    ],
+    "richard": [
+      "bm_lewis",
+      1.0
+    ]
+  },
+  "say": {
+    "Oldham": "Old-um",
+    "Hilo": "Hee-low",
+    "Tahiti": "Tah-hee-tee"
+  },
+  "cast": {
+    "tami": {
+      "robe": "#3E8AC8",
+      "robeDark": "#2A6496",
+      "hat": "none",
+      "hair": "bun",
+      "hairColor": "#E8C878",
+      "skin": "#F0C8A0",
+      "scarf": "#F2EEE2",
+      "belt": "#2A2A2A"
+    },
+    "richard": {
+      "robe": "#C8282E",
+      "robeDark": "#8A1A20",
+      "hat": "beanie",
+      "hatColor": "#22305A",
+      "hair": "short",
+      "hairColor": "#3A2414",
+      "beard": "full",
+      "facial": "#3A2414",
+      "belt": "#2A2A2A"
+    }
+  },
+  "lines": [
+    {
+      "v": "nf",
+      "text": "What if you woke up alone on a broken boat, fifteen hundred miles from land?",
+      "beat": "hook"
+    },
+    {
+      "v": "nf",
+      "text": "Tami Oldham and her fiancé Richard are sailing a forty-four foot yacht from Tahiti to San Diego.",
+      "beat": "context"
+    },
+    {
+      "v": "nf",
+      "text": "Then Hurricane Raymond finds them. Waves as tall as a house.",
+      "beat": "tension"
+    },
+    {
+      "v": "richard",
+      "text": "Get below, Tami! I've got the wheel.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "Richard clips himself to the boat. Then a giant wave flips the yacht over.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "Tami wakes up twenty-seven hours later, in a flooded cabin.",
+      "beat": "silence"
+    },
+    {
+      "v": "nf",
+      "text": "On deck, the mast is snapped. And Richard is gone. Only his broken safety line is left.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "The radio is dead. She has a sextant, a watch, and some canned food.",
+      "beat": "calm"
+    },
+    {
+      "v": "nf",
+      "text": "So she pumps out the water, and builds a tiny sail from what is left.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "Every day, she measures the sun, to work out where she is.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "Hawaii is fifteen hundred miles away. If she misses it, there is nothing but ocean.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "Forty-one days later, Hawaii appears. A research ship tows her into Hilo.",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "The lesson? If your boat still floats, stay with it. A boat is much easier to find than a person in the water.",
+      "beat": "lesson"
+    },
+    {
+      "v": "tami",
+      "text": "Richard died so I could live.",
+      "beat": "warm"
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "set": "yacht",
+      "setProps": {
+        "mood": "dawn",
+        "rig": "broken"
+      },
+      "cam": "drone",
+      "sfx": [
+        "waves",
+        "wind"
+      ],
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "C",
+          "expr": "worried",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "cue": "fifteen hundred",
+      "set": "yacht",
+      "setProps": {
+        "mood": "dawn",
+        "rig": "broken"
+      },
+      "cam": "close",
+      "focus": "tami",
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "C",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "set": "yacht",
+      "setProps": {
+        "mood": "day",
+        "rig": "full"
+      },
+      "cam": "wide",
+      "sfx": [
+        "waves",
+        "gull"
+      ],
+      "actors": [
+        {
+          "who": "richard",
+          "spot": "H",
+          "expr": "happy",
+          "pose": "hold"
+        },
+        {
+          "who": "tami",
+          "spot": "M",
+          "expr": "happy",
+          "pose": "wave"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "cue": "from Tahiti",
+      "set": "yacht",
+      "setProps": {
+        "mood": "sunset",
+        "rig": "full"
+      },
+      "cam": "medium",
+      "focus": "tami",
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "point"
+        },
+        {
+          "who": "richard",
+          "spot": "B",
+          "expr": "grin",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "set": "yacht",
+      "setProps": {
+        "mood": "storm",
+        "rig": "reefed"
+      },
+      "cam": "drone",
+      "sfx": [
+        "rain",
+        "wind",
+        "boom"
+      ],
+      "actors": [
+        {
+          "who": "richard",
+          "spot": "H",
+          "expr": "worried",
+          "pose": "hold"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "cue": "Waves as",
+      "set": "yacht",
+      "setProps": {
+        "mood": "storm",
+        "rig": "reefed"
+      },
+      "cam": "low",
+      "focus": "richard",
+      "shake": 0.04,
+      "actors": [
+        {
+          "who": "richard",
+          "spot": "H",
+          "expr": "determined",
+          "pose": "hold"
+        },
+        {
+          "who": "tami",
+          "spot": "A",
+          "expr": "shocked",
+          "pose": "armsUp"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "set": "yacht",
+      "setProps": {
+        "mood": "storm",
+        "rig": "reefed"
+      },
+      "cam": "close",
+      "focus": "richard",
+      "sfx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "who": "richard",
+          "spot": "H",
+          "do": "talk",
+          "expr": "shout",
+          "pose": "point"
+        },
+        {
+          "who": "tami",
+          "spot": "D",
+          "expr": "worried"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "set": "yacht",
+      "setProps": {
+        "mood": "storm",
+        "rig": "reefed",
+        "tether": true
+      },
+      "cam": "medium",
+      "focus": "richard",
+      "actors": [
+        {
+          "who": "richard",
+          "spot": "H",
+          "expr": "determined",
+          "pose": "hold"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "cue": "Then a",
+      "set": "yacht",
+      "setProps": {
+        "mood": "storm",
+        "rig": "reefed",
+        "wave": true
+      },
+      "cam": "wide",
+      "sfx": [
+        "boom",
+        "splash"
+      ],
+      "actors": [
+        {
+          "who": "richard",
+          "spot": "H",
+          "expr": "shocked",
+          "pose": "armsUp"
+        }
+      ],
+      "camPath": {
+        "p": [
+          3.0,
+          2.4,
+          16
+        ],
+        "l": [
+          -1.0,
+          1.8,
+          0
+        ],
+        "p1": [
+          2.0,
+          1.8,
+          13
+        ],
+        "l1": [
+          -1.0,
+          1.6,
+          0
+        ],
+        "fov": 50
+      }
+    },
+    {
+      "line": 5,
+      "set": "yachtCabin",
+      "setProps": {
+        "flooded": true,
+        "storm": true
+      },
+      "cam": "push",
+      "focus": "tami",
+      "sfx": [
+        "creak",
+        "heartbeat"
+      ],
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "A",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "cue": "flooded cabin",
+      "set": "yachtCabin",
+      "setProps": {
+        "flooded": true,
+        "storm": true
+      },
+      "cam": "medium",
+      "focus": "tami",
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "E",
+          "expr": "shocked",
+          "pose": "facepalm"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "set": "yacht",
+      "setProps": {
+        "mood": "dawn",
+        "rig": "broken"
+      },
+      "cam": "wide",
+      "sfx": [
+        "waves",
+        "creak"
+      ],
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "D",
+          "do": "walk",
+          "to": "A",
+          "expr": "shocked"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "cue": "Richard is gone",
+      "set": "yacht",
+      "setProps": {
+        "mood": "dawn",
+        "rig": "broken",
+        "tether": true
+      },
+      "cam": "medium",
+      "focus": "tami",
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "H",
+          "expr": "shocked",
+          "pose": "reach"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "cue": "Only his",
+      "set": "yacht",
+      "setProps": {
+        "mood": "dawn",
+        "rig": "broken",
+        "tether": true
+      },
+      "cam": "high",
+      "focus": "tami",
+      "sfx": [
+        "sigh"
+      ],
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "H",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ],
+      "camPath": {
+        "p": [
+          -2.4,
+          2.3,
+          3.8
+        ],
+        "l": [
+          -5.4,
+          1.1,
+          1.2
+        ],
+        "p1": [
+          -2.9,
+          2.0,
+          3.4
+        ],
+        "l1": [
+          -5.6,
+          1.0,
+          1.0
+        ],
+        "fov": 48
+      }
+    },
+    {
+      "line": 7,
+      "set": "yachtCabin",
+      "setProps": {
+        "flooded": true
+      },
+      "cam": "medium",
+      "focus": "tami",
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "B",
+          "expr": "worried",
+          "pose": "think"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "cue": "a sextant",
+      "set": "yachtCabin",
+      "setProps": {
+        "flooded": true
+      },
+      "cam": "close",
+      "focus": "tami",
+      "sfx": [
+        "clink"
+      ],
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "B",
+          "expr": "determined",
+          "pose": "hold",
+          "hold": "sextant"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "set": "yachtCabin",
+      "setProps": {
+        "flooded": true
+      },
+      "cam": "medium",
+      "focus": "tami",
+      "sfx": [
+        "splash"
+      ],
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "hammerDown"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "cue": "builds a",
+      "set": "yacht",
+      "setProps": {
+        "mood": "day",
+        "rig": "jury"
+      },
+      "cam": "wide",
+      "sfx": [
+        "clang"
+      ],
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "M",
+          "expr": "determined",
+          "pose": "hammer"
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "set": "yacht",
+      "setProps": {
+        "mood": "day",
+        "rig": "jury"
+      },
+      "cam": "low",
+      "focus": "tami",
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "C",
+          "expr": "determined",
+          "pose": "hold",
+          "hold": "sextant"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "set": "yacht",
+      "setProps": {
+        "mood": "sunset",
+        "rig": "jury"
+      },
+      "cam": "drone",
+      "sfx": [
+        "waves"
+      ],
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "H",
+          "expr": "neutral",
+          "pose": "hold"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "cue": "If she misses",
+      "set": "yacht",
+      "setProps": {
+        "mood": "night",
+        "rig": "jury"
+      },
+      "cam": "medium",
+      "focus": "tami",
+      "sfx": [
+        "wind"
+      ],
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "A",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "set": "yacht",
+      "setProps": {
+        "mood": "day",
+        "rig": "jury",
+        "island": true
+      },
+      "cam": "ots",
+      "focus": "tami",
+      "sfx": [
+        "gull"
+      ],
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "C",
+          "expr": "shocked",
+          "pose": "pointFwd"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "cue": "A research",
+      "set": "yacht",
+      "setProps": {
+        "mood": "day",
+        "rig": "jury",
+        "island": true,
+        "ship": true
+      },
+      "cam": "wide",
+      "sfx": [
+        "cheer"
+      ],
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "C",
+          "do": "cheer",
+          "expr": "happy",
+          "pose": "armsUp"
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "set": "yacht",
+      "setProps": {
+        "mood": "day",
+        "rig": "broken"
+      },
+      "cam": "drone",
+      "sfx": [
+        "waves"
+      ],
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "D",
+          "expr": "determined",
+          "pose": "present"
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "cue": "A boat is",
+      "set": "yacht",
+      "setProps": {
+        "mood": "day",
+        "rig": "broken"
+      },
+      "cam": "medium",
+      "focus": "tami",
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "A",
+          "do": "talk",
+          "expr": "determined",
+          "pose": "point"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "set": "yacht",
+      "setProps": {
+        "mood": "sunset",
+        "rig": "jury"
+      },
+      "cam": "close",
+      "focus": "tami",
+      "actors": [
+        {
+          "who": "tami",
+          "spot": "C",
+          "do": "talk",
+          "expr": "neutral",
+          "pose": "heart"
+        }
+      ]
+    }
+  ]
+}

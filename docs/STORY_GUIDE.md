@@ -133,13 +133,20 @@ that key is also a cast member, their mouth lip-syncs.
 
 **Cast** (one entry per character; the key is used as `who`):
 - `robe`, `robeDark`: `#RRGGBB`; `long`: true for long robes or dresses.
-- `hat`: one of `parson crown plume bandana cap bonnet tudor tricorn nightcap turban kufi wrap beanie helm kettle leather kerchief none`; `hatColor`.
+- `hat`: one of `parson crown plume bandana cap bonnet tudor tricorn nightcap turban kufi wrap beanie helm kettle leather kerchief aviator pith none`; `hatColor`.
+  `aviator` = leather flying cap with ear flaps and goggles (pilots, balloonists, early motorists); `pith` = safari helmet (explorers, surveyors, colonial-era travellers), `hatBand` sets its band colour.
 - `hair`: one of `wig bald bun messy short none`; `hairColor`.
 - `stache`: `handlebar thin bushy`; `beard`: `goatee full`; `facial` (colour); `stubble`, `specs`, `eyepatch`.
 - Extras: `skin` (`#RRGGBB` for darker skin tones), `belt`, `buttons`, `trim`, `sash`, `apron`, `stripes`, `ermine`, `collar` (`bands ruff lace`), `saltire`, `badge`, `plume`, `rope`.
 - **Survival gear (use it, the reference look is busy and specific):** `pack` (backpack colour), `scarf` (colour),
   `goggles` (true, snow/desert goggles on the forehead), `plaid` (check pattern colour on the jacket), `frost` (true, ice on the face).
   Example climber: `{ "robe": "#E8782A", "robeDark": "#B85A1A", "hat": "beanie", "hatColor": "#C8282E", "pack": "#3E6A9A", "goggles": true }`.
+- **Storybook cast (v3, default from 2026-12-22):** sleeves take the `robe` colour; set `pants` (trousers), `boots` and
+  `glove` colours for every main character (gloves default to the skin/face colour, boots to dark brown), and `pockets`
+  (true) for shirts and jackets with chest pockets. Dress each role in its kit: pilot = `aviator` + brown leather `robe`
+  + `scarf` + brown `glove`; explorer = `pith` + khaki/olive `robe` + `pockets` + `pack` + tan `pants`.
+  Example explorer: `{ "robe": "#8A8A52", "robeDark": "#62663A", "hat": "pith", "hatColor": "#C8B07A", "pack": "#6A5030", "pockets": true, "pants": "#B8A47A", "boots": "#5A3A22" }`.
+  A story can go back to the old stick-limb cast with top-level `"castStyle": "v2"`.
 
 Give every main character a unique hat plus a unique robe colour, so they read at thumbnail size.
 
@@ -155,11 +162,29 @@ Give every main character a unique hat plus a unique robe colour, so they read a
 **Camera** `cam`:
 - `drone`: an establishing flight. Some presets have a custom one; otherwise a high swoop.
 - `wide`, `medium` (default), `close` (head and chest), `push` (medium to close).
-- The engine frames like the reference: chest-height lens, characters big in frame, a blurred foreground object in a
-  bottom corner, ground clutter, ink outlines and a soft background. Prefer `medium`, `close`, `ots` and `push`
+- The engine frames like the reference: lens a little below the eye line looking slightly up, the subject on a third,
+  textured sets in warm contrast light, dust in the air, real character shadows, a blurred foreground object in a
+  bottom corner and a soft background. Prefer `medium`, `close`, `ots` and `push`
   for most shots; use `wide` about once per location and `drone` at most once per video.
 - `low` (hero angle from the knees), `high`, `orbit`, `ots` (over the second actor's shoulder onto the first), `topdown` (vertigo).
 - `focus`: who or which spot the camera frames (default: the group).
+
+**Reference look v2 (Ricks Clips castle Short) — write every shot list to it:**
+- **One action per shot.** Every shot shows a character *doing* something (run, walk, crawl, hammer, hide, point,
+  hold an item, react with `then`), never a row of people standing and talking to camera. Two consecutive shots
+  must not use the same `cam`.
+- **Framing rhythm per line:** an establishing or `low` shot, then `medium` or `ots`, then a `close`/`push` on the
+  reaction. Use `high` for loneliness, `low` for threat or triumph. `side: 1 | -1` picks which side the camera
+  swings to when a mast, tree or post blocks the default side.
+- **Animals** (2D cartoon, same ink style): `"critters": [{ "kind": "goat|goatBrown|cat|rat", "from": "A" | [x, "isl", z],
+  "to": "C", "n": 3, "at": 0.1, "until": 0.9, "run": true, "spread": 0.7, "mood": "graze" }]`. Without `to` they
+  stand (or graze). Use them whenever the narration names an animal (hunting, pests, pets, herds).
+- **Motif props:** repeat one object across the video (the reference repeats the stair step). The castaway preset
+  has `setProps.camp: true` (hut, goatskin rack, a day-tally post with `tally: N` marks, fire ring) and `tree: true`
+  (a hide tree; spot `T` = up on its branch, `U` = under it). Spots `H` (hut door) and `K` (tally post).
+- **Hand-framed shots:** `"camPath": { "p": [x,y,z], "l": [x,y,z], "p1": [..], "l1": [..], "fov": 52 }` for a shot the
+  presets cannot frame (looking up into a tree, a macro on an object). World coordinates; `p1`/`l1` = end of the move.
+- Work poses: `hammer` then `hammerDown` (building), `saw1`/`saw2`.
 
 **On-screen text: none.** The channel shows only the voice-over and the auto subtitles, with no titles,
 name tags, plaques, labels or big words over the picture. Do NOT add `text` to shots (the engine ignores it anyway).
@@ -258,3 +283,11 @@ through the narration plus the place they ended up (there is no plane set). Avoi
 - The title is 60 characters or less, uses curiosity and a concrete detail, and is not clickbait that the video doesn't deliver.
 - The description retells the story in 3–5 short paragraphs and ends with a question.
 - Use 3–5 hashtags, always including `#shorts` and `#history`.
+
+## Hybrid shots (AI clips, optional, made by hand)
+
+A shot can play an AI-generated clip over the 3D shot: add `"ai": "hook.mp4", "aiSec": 5` to the shot and put the file in
+`stories/<slug>/ai/hook.mp4` (vertical 9:16, no burned-in text; captions and the voice mix still come from the engine).
+The clip is time-stretched 0.75x-1.33x to fit the shot; if it is still shorter, the 3D shot shows after it ends.
+Use it only for the hook (first 3 s) and the climax. The daily run never adds these (they cost credits): they are
+made in chat on request, from the engine's own still of that shot as the start frame plus the cast as reference images.

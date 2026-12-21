@@ -1,5 +1,5 @@
 import { useThree } from "@react-three/fiber";
-import React, { useLayoutEffect, useMemo } from "react";
+import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { PostFX, softTex } from "../alps/fx";
@@ -27,28 +27,93 @@ const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 /* ------------------------------- camera ------------------------------- */
 type Key = { f: number; p: V3; l: V3; fov?: number; roll?: number };
 /** keyframed camera: Catmull-Rom through the keys, eased over the whole move */
-export const CamPath: React.FC<{ keys: Key[]; shake?: number; far?: number; linear?: boolean; near?: number }> = ({ keys, shake = 0, far = 4000, linear = false, near = 0.05 }) => {
+/* spring-arm camera guard: if set geometry sits between the subject and the lens, the lens slides in front of it */
+const rc = new THREE.Raycaster();
+const occluders = (scene: THREE.Object3D) => {
+  const out: THREE.Object3D[] = [];
+  const walk = (o: THREE.Object3D) => {
+    if (!o.visible || o.userData?.noOcclude) return;
+    const m = o as THREE.Mesh;
+    if (m.isMesh && !(o as THREE.Points).isPoints && !(o as THREE.Sprite).isSprite) {
+      const mt = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material | undefined;
+      if (mt && !mt.transparent && mt.side !== THREE.BackSide && mt.depthWrite !== false) {
+        if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+        const r = (m.geometry.boundingSphere?.radius ?? 0) * Math.max(m.scale.x, m.scale.y, m.scale.z);
+        if (r < 60) out.push(o);
+      }
+    }
+    o.children.forEach(walk);
+  };
+  walk(scene);
+  return out;
+};
+/** how far along the ray from the subject towards the lens the view stays clear (parallel rays cover the frame core) */
+const clearance = (occ: THREE.Object3D[], p: THREE.Vector3, l: THREE.Vector3) => {
+  const d = p.clone().sub(l), dist = d.length();
+  const n = d.clone().normalize();
+  const right = new THREE.Vector3().crossVectors(n, new THREE.Vector3(0, 1, 0)).normalize();
+  let hit = dist;
+  for (const [ox, oy] of [[0, 0], [0.18, 0], [-0.18, 0], [0, 0.15], [0, -0.28]]) {
+    const o = l.clone().addScaledVector(right, ox).add(new THREE.Vector3(0, oy, 0));
+    rc.set(o, n); rc.near = 0.45; rc.far = dist + 0.2;
+    const h = rc.intersectObjects(occ, false)[0];
+    if (h && h.distance < hit) hit = h.distance;
+  }
+  return { hit, dist };
+};
+/** one swing for the whole shot (no frame-to-frame popping): yaw around the subject and/or a lift that keeps every sampled frame clear */
+const SWINGS: [number, number][] = [[0, 0], [0.28, 0], [-0.28, 0], [0, 0.4], [0.5, 0], [-0.5, 0], [0.28, 0.4], [-0.28, 0.4], [0.8, 0], [-0.8, 0], [0.5, 0.5], [-0.5, 0.5]];
+const swing = (p: THREE.Vector3, l: THREE.Vector3, a: number, up: number) => {
+  const d = p.clone().sub(l);
+  d.applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
+  return l.clone().add(d).add(new THREE.Vector3(0, up, 0));
+};
+
+export const CamPath: React.FC<{ keys: Key[]; shake?: number; far?: number; linear?: boolean; near?: number; avoid?: boolean; lift?: number }> = ({ keys, shake = 0, far = 4000, linear = false, near = 0.05, avoid = false, lift = 0 }) => {
   const frame = useCurrentFrame();
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
+  const scene = useThree((s) => s.scene);
+  const pick = useRef<[number, number] | null>(null);
   const curves = useMemo(() => {
     if (keys.length < 2) return null;
     return { p: new THREE.CatmullRomCurve3(keys.map((k) => new THREE.Vector3(...k.p)), false, "centripetal"), l: new THREE.CatmullRomCurve3(keys.map((k) => new THREE.Vector3(...k.l)), false, "centripetal") };
   }, [keys]);
   useLayoutEffect(() => {
-    const n = keys.length;
-    let p: THREE.Vector3, l: THREE.Vector3, fov = keys[0].fov ?? 40, roll = keys[0].roll ?? 0;
-    if (!curves) { p = new THREE.Vector3(...keys[0].p); l = new THREE.Vector3(...keys[0].l); }
-    else {
+    const sample = (fr: number) => {
+      const n = keys.length;
+      if (!curves) return { p: new THREE.Vector3(...keys[0].p), l: new THREE.Vector3(...keys[0].l), fov: keys[0].fov ?? 40, roll: keys[0].roll ?? 0 };
       const f0 = keys[0].f, fN = keys[n - 1].f;
-      const T = interpolate(frame, [f0, fN], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: linear ? Easing.linear : Easing.inOut(Easing.cubic) });
+      const T = interpolate(fr, [f0, fN], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: linear ? Easing.linear : Easing.inOut(Easing.cubic) });
       const tt = f0 + T * (fN - f0);
       let i = 0;
       while (i < n - 2 && tt > keys[i + 1].f) i++;
       const s = clamp01((tt - keys[i].f) / Math.max(1e-6, keys[i + 1].f - keys[i].f));
       const u = (i + s) / (n - 1);
-      p = curves.p.getPoint(u); l = curves.l.getPoint(u);
-      fov = (keys[i].fov ?? 40) + ((keys[i + 1].fov ?? keys[i].fov ?? 40) - (keys[i].fov ?? 40)) * s;
-      roll = (keys[i].roll ?? 0) + ((keys[i + 1].roll ?? 0) - (keys[i].roll ?? 0)) * s;
+      return { p: curves.p.getPoint(u), l: curves.l.getPoint(u), fov: (keys[i].fov ?? 40) + ((keys[i + 1].fov ?? keys[i].fov ?? 40) - (keys[i].fov ?? 40)) * s, roll: (keys[i].roll ?? 0) + ((keys[i + 1].roll ?? 0) - (keys[i].roll ?? 0)) * s };
+    };
+    const cur = sample(frame);
+    let p = cur.p.clone().add(new THREE.Vector3(0, lift, 0));
+    const l = cur.l.clone().add(new THREE.Vector3(0, lift * 0.9, 0)), fov = cur.fov, roll = cur.roll;
+    if (avoid) {
+      scene.updateMatrixWorld(true);
+      const occ = occluders(scene);
+      if (!pick.current) {
+        let best: [number, number] = [0, 0], bestBad = 1e9;
+        for (const [a, up] of SWINGS) {
+          let bad = 0;
+          for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+            const s0 = sample(keys[0].f + t * (keys[keys.length - 1].f - keys[0].f));
+            const c = clearance(occ, swing(s0.p, s0.l, a, up), s0.l);
+            if (c.hit < c.dist) bad += c.dist - c.hit + 0.5;
+          }
+          if (bad < bestBad - 1e-6) { bestBad = bad; best = [a, up]; }
+          if (bad === 0) break;
+        }
+        pick.current = best;
+      }
+      p = swing(p, l, pick.current[0], pick.current[1]);
+      const c = clearance(occ, p, l);
+      if (c.hit < c.dist) p = l.clone().addScaledVector(p.clone().sub(l).normalize(), Math.max(c.dist * 0.6, c.hit - 0.35));
     }
     const sx = shake * (Math.sin(frame * 1.9) * 0.6 + Math.sin(frame * 3.3) * 0.4), sy = shake * (Math.cos(frame * 2.3) * 0.6 + Math.sin(frame * 2.9) * 0.4);
     camera.position.set(p.x + sx, p.y + sy, p.z);
@@ -57,7 +122,7 @@ export const CamPath: React.FC<{ keys: Key[]; shake?: number; far?: number; line
     if (roll) camera.rotateZ(roll);
     camera.fov = fov; camera.near = near; camera.far = far;
     camera.updateProjectionMatrix();
-  }, [frame, camera, keys, curves, shake, far, linear, near]);
+  }, [frame, camera, keys, curves, shake, far, linear, near, avoid, scene, lift]);
   return null;
 };
 
