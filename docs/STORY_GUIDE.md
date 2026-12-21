@@ -283,3 +283,11 @@ through the narration plus the place they ended up (there is no plane set). Avoi
 - The title is 60 characters or less, uses curiosity and a concrete detail, and is not clickbait that the video doesn't deliver.
 - The description retells the story in 3–5 short paragraphs and ends with a question.
 - Use 3–5 hashtags, always including `#shorts` and `#history`.
+
+## Hybrid shots (AI clips, optional, made by hand)
+
+A shot can play an AI-generated clip over the 3D shot: add `"ai": "hook.mp4", "aiSec": 5` to the shot and put the file in
+`stories/<slug>/ai/hook.mp4` (vertical 9:16, no burned-in text; captions and the voice mix still come from the engine).
+The clip is time-stretched 0.75x-1.33x to fit the shot; if it is still shorter, the 3D shot shows after it ends.
+Use it only for the hook (first 3 s) and the climax. The daily run never adds these (they cost credits): they are
+made in chat on request, from the engine's own still of that shot as the start frame plus the cast as reference images.

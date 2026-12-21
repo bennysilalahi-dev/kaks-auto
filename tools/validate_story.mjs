@@ -64,6 +64,12 @@ if (shots.length < 18 || shots.length > 34) W(`${shots.length} shots (target 22-
 let last = -1;
 const lineHas = new Set();
 shots.forEach((s, i) => {
+  if (s.ai !== undefined) {
+    const f = path.join(path.dirname(file), "ai", String(s.ai));
+    if (!/^[\w.-]+\.mp4$/.test(String(s.ai))) E(`shot ${i}: ai must be a file name like hook.mp4`);
+    else if (!fs.existsSync(f)) E(`shot ${i}: ai clip ${f} not found`);
+    if (s.aiSec !== undefined && !(s.aiSec > 0)) E(`shot ${i}: aiSec must be the clip length in seconds`);
+  }
   const at = `shot ${i}`;
   if (!(s.line >= 0 && s.line < lines.length)) return E(`${at}: bad line ${s.line}`);
   if (s.line < last) E(`${at}: shots must follow line order`);

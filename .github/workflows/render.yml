@@ -125,6 +125,11 @@ jobs:
           name: prep
           path: .
 
+      - name: Hybrid AI clips, if the story has any
+        run: |
+          SLUG=$(node -p "require('./src/data/story.json').slug")
+          if [ -d "stories/$SLUG/ai" ]; then mkdir -p public/story/ai && cp "stories/$SLUG/ai/"* public/story/ai/ && ls public/story/ai; fi
+
       - name: Render this chunk's frames
         run: |
           N=${{ needs.prep.outputs.frames }}; I=${{ matrix.chunk }}

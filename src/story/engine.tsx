@@ -1,7 +1,7 @@
 import type { Caption } from "@remotion/captions";
 import { Audio } from "@remotion/media";
 import React from "react";
-import { AbsoluteFill, Easing, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { CamPath } from "../blood3d/shots3d";
 import { Pouch3 } from "../blood3d/props3d";
 import { mat } from "../blood3d/rig";
@@ -73,6 +73,8 @@ export type StoryActor = {
 };
 export type StoryShot = {
   line: number; cue?: string; nth?: number; set: string; setProps?: Record<string, unknown>;
+  /** hybrid shot: an AI-made clip (stories/<slug>/ai/<file>) plays over the 3D shot; aiSec = its length (it is time-stretched to fit, 0.75x-1.33x) */
+  ai?: string; aiSec?: number;
   cam?: "drone" | "wide" | "medium" | "close" | "low" | "high" | "orbit" | "push" | "ots" | "topdown"; focus?: string;
   actors?: StoryActor[]; props?: { kind: string; spot?: string; at?: V3; ry?: number; s?: number }[];
   text?: { kind: "word" | "tag" | "plaque" | "label" | "flashback"; text: string; sub?: string; color?: string };
@@ -643,6 +645,7 @@ const Body: React.FC<{ audio: boolean }> = ({ audio }) => (
     {SHOTS.map(({ s, from, dur }, i) => (
       <Sequence key={i} name={`${i + 1}-${s.set}-${s.cam ?? ""}`} from={from} durationInFrames={dur}>
         <ShotView s={s} dur={dur} from={from} />
+        {s.ai && <AbsoluteFill><OffthreadVideo src={staticFile(`story/ai/${s.ai}`)} muted playbackRate={Math.min(1.33, Math.max(0.75, ((s.aiSec ?? dur / 30) * 30) / dur))} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></AbsoluteFill>}
       </Sequence>
     ))}
     {audio && <Audio src={staticFile("story/mix.wav")} />}
