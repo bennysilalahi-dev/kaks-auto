@@ -133,13 +133,20 @@ that key is also a cast member, their mouth lip-syncs.
 
 **Cast** (one entry per character; the key is used as `who`):
 - `robe`, `robeDark`: `#RRGGBB`; `long`: true for long robes or dresses.
-- `hat`: one of `parson crown plume bandana cap bonnet tudor tricorn nightcap turban kufi wrap beanie helm kettle leather kerchief none`; `hatColor`.
+- `hat`: one of `parson crown plume bandana cap bonnet tudor tricorn nightcap turban kufi wrap beanie helm kettle leather kerchief aviator pith none`; `hatColor`.
+  `aviator` = leather flying cap with ear flaps and goggles (pilots, balloonists, early motorists); `pith` = safari helmet (explorers, surveyors, colonial-era travellers), `hatBand` sets its band colour.
 - `hair`: one of `wig bald bun messy short none`; `hairColor`.
 - `stache`: `handlebar thin bushy`; `beard`: `goatee full`; `facial` (colour); `stubble`, `specs`, `eyepatch`.
 - Extras: `skin` (`#RRGGBB` for darker skin tones), `belt`, `buttons`, `trim`, `sash`, `apron`, `stripes`, `ermine`, `collar` (`bands ruff lace`), `saltire`, `badge`, `plume`, `rope`.
 - **Survival gear (use it, the reference look is busy and specific):** `pack` (backpack colour), `scarf` (colour),
   `goggles` (true, snow/desert goggles on the forehead), `plaid` (check pattern colour on the jacket), `frost` (true, ice on the face).
   Example climber: `{ "robe": "#E8782A", "robeDark": "#B85A1A", "hat": "beanie", "hatColor": "#C8282E", "pack": "#3E6A9A", "goggles": true }`.
+- **Storybook cast (v3, default from 2026-12-22):** sleeves take the `robe` colour; set `pants` (trousers), `boots` and
+  `glove` colours for every main character (gloves default to the skin/face colour, boots to dark brown), and `pockets`
+  (true) for shirts and jackets with chest pockets. Dress each role in its kit: pilot = `aviator` + brown leather `robe`
+  + `scarf` + brown `glove`; explorer = `pith` + khaki/olive `robe` + `pockets` + `pack` + tan `pants`.
+  Example explorer: `{ "robe": "#8A8A52", "robeDark": "#62663A", "hat": "pith", "hatColor": "#C8B07A", "pack": "#6A5030", "pockets": true, "pants": "#B8A47A", "boots": "#5A3A22" }`.
+  A story can go back to the old stick-limb cast with top-level `"castStyle": "v2"`.
 
 Give every main character a unique hat plus a unique robe colour, so they read at thumbnail size.
 

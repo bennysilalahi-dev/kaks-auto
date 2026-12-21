@@ -19,8 +19,9 @@ type Spec = {
   robe: string; robeDark: string; long?: boolean; // long robe hides most of the legs
   collar?: "bands" | "ruff" | "none" | "lace";
   trim?: string; buttons?: string; belt?: string; stripes?: string; ermine?: boolean; apron?: string; sash?: string;
-  hat: "parson" | "crown" | "plume" | "bandana" | "cap" | "bonnet" | "tudor" | "tricorn" | "nightcap" | "turban" | "kufi" | "wrap" | "beanie" | "helm" | "kettle" | "leather" | "kerchief" | "none";
+  hat: "parson" | "crown" | "plume" | "bandana" | "cap" | "bonnet" | "tudor" | "tricorn" | "nightcap" | "turban" | "kufi" | "wrap" | "beanie" | "helm" | "kettle" | "leather" | "kerchief" | "aviator" | "pith" | "none";
   hatColor?: string;
+  /** v3 cast: trousers, boots, gloves, chest pockets */ pants?: string; boots?: string; glove?: string; pockets?: boolean; hatBand?: string;
   hair?: "wig" | "bald" | "bun" | "messy" | "short" | "none"; hairColor?: string;
   stache?: "handlebar" | "thin" | "bushy" | "none"; beard?: "goatee" | "full" | "none"; facial?: string;
   saltire?: string; badge?: string; plume?: string; rope?: boolean;

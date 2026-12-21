@@ -53,6 +53,8 @@ CARD_FX.castShadow = true;
 CARD_FX.blob = 0.55;
 /* the cast is now fully 3D (toon-lit bodies, ink hulls, lit faces) */
 RIG_FX.lit = true;
+/* storybook cast (v3): toon steps, thick ink, sleeves, gloves, boots, big eyes; a story can opt out with "castStyle": "v2" */
+RIG_FX.v3 = (storyData as { castStyle?: string }).castStyle !== "v2";
 /** reference-look grade knobs */
 const REF = { ink: 0.12, ao: 0 };
 const AIR: Record<string, string> = { night: "#AFC4FF", dusk: "#FFD2A8", fog: "#E6ECF2", tropic: "#FFF0C4", gold: "#FFE2A8", desert: "#FFE4B8", palace: "#FFE2B8", battle: "#FFE0C0" };
