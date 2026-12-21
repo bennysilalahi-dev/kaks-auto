@@ -1,0 +1,992 @@
+{
+ "slug": "2026-12-21-shackleton-james-caird",
+ "mood": "survival",
+ "meta": {
+  "title": "800 Miles in a Tiny Lifeboat to Save 22 Men 🌊",
+  "description": "In 1915, Ernest Shackleton's ship Endurance was trapped and then crushed by the pack ice of Antarctica's Weddell Sea. Her crew camped on drifting ice for months, then rowed three small boats to Elephant Island, a bare, frozen rock where no ship would ever look for them.\n\nOn April 24, 1916, Shackleton set out with five men in the James Caird, a lifeboat only 22 feet long, to fetch help from the whaling stations on South Georgia, about 800 miles away across the Southern Ocean. Navigator Frank Worsley steered by the few sun sightings he could get. Shackleton later wrote that one wave was the biggest he had seen in 26 years at sea.\n\nAfter about 16 days they landed on South Georgia, but on the wrong side of the island. Shackleton, Worsley and Tom Crean crossed its unmapped mountains and glaciers for about 36 hours to reach the whaling station at Stromness. On Elephant Island, Frank Wild kept the 22 men busy with daily routines. On August 30, 1916, on Shackleton's fourth attempt, the Chilean ship Yelcho reached them. Every man of the Endurance crew survived.\n\nThe twist: at Stromness, the station manager, who had met Shackleton before, did not recognize the filthy, bearded man at his door until he said his name.\n\nThe lesson: in a long emergency, set priorities and tackle tasks in small steps, and give everyone a job (Red Cross advice). What job would you take in that boat?",
+  "hashtags": [
+   "#shorts",
+   "#history",
+   "#survival",
+   "#shackleton",
+   "#truestory"
+  ],
+  "tags": [
+   "shackleton",
+   "james caird",
+   "endurance expedition",
+   "ernest shackleton",
+   "elephant island",
+   "antarctica survival",
+   "true survival story",
+   "survival story",
+   "frank worsley",
+   "lifeboat journey",
+   "south georgia",
+   "endurance shipwreck",
+   "polar exploration",
+   "lost at sea"
+  ],
+  "sources": [
+   "https://www.history.com/news/shackleton-endurance-survival",
+   "https://maritime-executive.com/features/1916-the-greatest-boat-journey-ever-made",
+   "https://www.sea.museum/2015/03/30/shackleton/stranded-on-elephant-island",
+   "https://www.amnh.org/learn-teach/curriculum-collections/antarctica/exploration/the-voyage-of-the-james-caird",
+   "https://en.wikipedia.org/wiki/Point_Wild",
+   "https://gutenberg.org/files/5199/5199-h/5199-h.htm"
+  ],
+  "dramatized": "Quoted lines are dramatized: 'Keep them busy. I'll come back.' is invented; 'Pack up, boys. The Boss may come today.' paraphrases what Frank Wild is reported to have told the men each morning (Shackleton's book South and later accounts). 'My name is Shackleton' is from Shackleton's own account in South of meeting station manager Thoralf Sorlle at Stromness. Voyage length is given as 16 or 17 days and 'over 800 miles' (one History.com caption says 750). The 'biggest wave' is Shackleton's own description. Elephant Island stay is about four and a half months; the wait after the Caird left was 128 days. Deputy Frank Wild is unnamed in the narration.",
+  "lesson": "In a long emergency, set priorities, tackle tasks in small steps, and give everyone in the group a job.",
+  "lessonSources": [
+   "https://www.redcross.org/get-help/disaster-relief-and-recovery-services/recovering-emotionally.html",
+   "https://www.cdc.gov/prepare-your-health/plan-ahead/stay-calm.html"
+  ],
+  "trend": "Queued for today; Endurance interest stays high since the wreck was found in 2022, and December is the start of the Antarctic expedition season."
+ },
+ "voices": {
+  "nf": [
+   "am_michael",
+   1.17
+  ],
+  "shack": [
+   "bm_george",
+   1.0
+  ],
+  "wild": [
+   "bm_lewis",
+   1.04
+  ]
+ },
+ "cast": {
+  "shack": {
+   "robe": "#2E4E9A",
+   "robeDark": "#1E3670",
+   "hat": "beanie",
+   "hatColor": "#C8282E",
+   "hair": "short",
+   "hairColor": "#3A2414",
+   "stubble": true,
+   "facial": "#3A2414",
+   "scarf": "#E8B830",
+   "frost": true
+  },
+  "worsley": {
+   "robe": "#E8782A",
+   "robeDark": "#B85A1A",
+   "hat": "cap",
+   "hatColor": "#1E2A44",
+   "hair": "short",
+   "hairColor": "#6A4A2A",
+   "beard": "full",
+   "facial": "#6A4A2A",
+   "scarf": "#3E8A9A"
+  },
+  "wild": {
+   "robe": "#3E7A4A",
+   "robeDark": "#2A5634",
+   "hat": "kettle",
+   "hatColor": "#6A4426",
+   "hair": "bald",
+   "stache": "bushy",
+   "facial": "#8A6A4A",
+   "plaid": "#2A4A30",
+   "scarf": "#F2EEE2"
+  },
+  "crean": {
+   "robe": "#8A2A6A",
+   "robeDark": "#5E1A48",
+   "hat": "bandana",
+   "hatColor": "#E8B830",
+   "hair": "short",
+   "hairColor": "#1A1210",
+   "stubble": true,
+   "facial": "#1A1210",
+   "pack": "#3E6A9A",
+   "goggles": true
+  },
+  "manager": {
+   "robe": "#5A5A6A",
+   "robeDark": "#3A3A48",
+   "hat": "tricorn",
+   "hatColor": "#2A2A2A",
+   "hair": "short",
+   "hairColor": "#C8B890",
+   "stache": "handlebar",
+   "facial": "#C8B890",
+   "buttons": true
+  },
+  "sailor": {
+   "robe": "#C8A040",
+   "robeDark": "#987828",
+   "hat": "wrap",
+   "hatColor": "#4A6A9A",
+   "hair": "messy",
+   "hairColor": "#8A5A2A",
+   "beard": "goatee",
+   "facial": "#8A5A2A",
+   "frost": true
+  }
+ },
+ "lines": [
+  {
+   "v": "nf",
+   "text": "What if your ship is crushed by ice, and help is 800 miles of ocean away?",
+   "beat": "hook"
+  },
+  {
+   "v": "nf",
+   "text": "You see, their ship, the Endurance, sinks in the Antarctic ice.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "In 1916, Ernest Shackleton gets his men to a frozen rock called Elephant Island.",
+   "beat": "calm"
+  },
+  {
+   "v": "nf",
+   "text": "So he takes five men and a lifeboat just 22 feet long.",
+   "beat": "tension"
+  },
+  {
+   "v": "shack",
+   "text": "Keep them busy. I'll come back.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "Freezing waves smash the boat. Ice coats everything.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "Then the biggest wave Shackleton has ever seen buries them.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "They bail like crazy. Somehow, the boat floats.",
+   "beat": "silence"
+  },
+  {
+   "v": "nf",
+   "text": "Navigator Frank Worsley steers by the sun, when it shows.",
+   "beat": "calm"
+  },
+  {
+   "v": "nf",
+   "text": "After 16 days, they hit South Georgia, but the wrong side.",
+   "beat": "triumph"
+  },
+  {
+   "v": "nf",
+   "text": "Three of them cross icy mountains for 36 hours to a whaling station.",
+   "beat": "action"
+  },
+  {
+   "v": "wild",
+   "text": "Pack up, boys. The Boss may come today.",
+   "beat": "warm"
+  },
+  {
+   "v": "nf",
+   "text": "Four months later, a ship appears. Every single man is alive.",
+   "beat": "triumph"
+  },
+  {
+   "v": "nf",
+   "text": "In an emergency, give everyone a small job, one step at a time.",
+   "beat": "lesson"
+  },
+  {
+   "v": "nf",
+   "text": "But at that whaling station, a manager who knows Shackleton doesn't recognize him.",
+   "beat": "twist"
+  },
+  {
+   "v": "shack",
+   "text": "My name is Shackleton.",
+   "beat": "twist"
+  }
+ ],
+ "shots": [
+  {
+   "line": 0,
+   "set": "shipDeck",
+   "cam": "medium",
+   "setProps": {
+    "time": "fog"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "armsUp"
+    },
+    {
+     "who": "worsley",
+     "spot": "B",
+     "expr": "worried",
+     "pose": "hug",
+     "face": "shack"
+    }
+   ],
+   "fx": "shake",
+   "focus": "shack",
+   "sfx": [
+    "crack"
+   ]
+  },
+  {
+   "line": 0,
+   "cue": "800 miles",
+   "set": "oceanBoat",
+   "cam": "wide",
+   "setProps": {
+    "mood": "atlantic",
+    "icebergs": true
+   },
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "do": "sit",
+     "expr": "worried",
+     "pose": "shade"
+    }
+   ],
+   "focus": "shack",
+   "sfx": [
+    "waves"
+   ]
+  },
+  {
+   "line": 1,
+   "set": "snowPass",
+   "cam": "drone",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false
+  },
+  {
+   "line": 1,
+   "cue": "Endurance sinks",
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "facepalm"
+    },
+    {
+     "who": "wild",
+     "spot": "B",
+     "expr": "shocked",
+     "face": "shack"
+    }
+   ],
+   "props": [
+    {
+     "kind": "crate",
+     "spot": "C"
+    }
+   ],
+   "focus": "shack",
+   "sfx": [
+    "sigh"
+   ]
+  },
+  {
+   "line": 2,
+   "set": "snowPass",
+   "cam": "low",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "point"
+    },
+    {
+     "who": "sailor",
+     "spot": "C",
+     "do": "walk",
+     "to": "B",
+     "expr": "dazed",
+     "pose": "hug"
+    }
+   ],
+   "focus": "shack",
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 2,
+   "cue": "a frozen rock",
+   "set": "shelter",
+   "cam": "medium",
+   "setProps": {
+    "kind": "cave",
+    "night": true
+   },
+   "actors": [
+    {
+     "who": "wild",
+     "spot": "A",
+     "do": "sit",
+     "expr": "worried",
+     "pose": "hug"
+    },
+    {
+     "who": "sailor",
+     "spot": "B",
+     "do": "sit",
+     "expr": "dazed",
+     "pose": "hug"
+    }
+   ],
+   "props": [
+    {
+     "kind": "fire",
+     "spot": "F"
+    }
+   ],
+   "focus": "wild"
+  },
+  {
+   "line": 3,
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "pointFwd"
+    },
+    {
+     "who": "worsley",
+     "spot": "B",
+     "expr": "grin",
+     "face": "shack",
+     "hold": "compass"
+    },
+    {
+     "who": "crean",
+     "spot": "C",
+     "expr": "determined",
+     "hold": "paddle"
+    }
+   ],
+   "focus": "shack"
+  },
+  {
+   "line": 3,
+   "cue": "22 feet",
+   "set": "oceanBoat",
+   "cam": "push",
+   "setProps": {
+    "mood": "atlantic"
+   },
+   "actors": [
+    {
+     "who": "worsley",
+     "spot": "A",
+     "do": "sit",
+     "expr": "sideeye",
+     "pose": "shrug"
+    },
+    {
+     "who": "crean",
+     "spot": "B",
+     "do": "sit",
+     "expr": "worried"
+    }
+   ],
+   "focus": "worsley"
+  },
+  {
+   "line": 4,
+   "set": "snowPass",
+   "cam": "ots",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "handshake",
+     "face": "wild"
+    },
+    {
+     "who": "wild",
+     "spot": "B",
+     "expr": "worried",
+     "face": "shack"
+    }
+   ],
+   "focus": "shack"
+  },
+  {
+   "line": 5,
+   "set": "oceanBoat",
+   "cam": "medium",
+   "setProps": {
+    "mood": "night"
+   },
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "do": "sit",
+     "expr": "worried",
+     "pose": "hug"
+    },
+    {
+     "who": "crean",
+     "spot": "B",
+     "do": "sit",
+     "expr": "shocked",
+     "pose": "row"
+    }
+   ],
+   "focus": "shack",
+   "sfx": [
+    "waves",
+    "splash"
+   ]
+  },
+  {
+   "line": 5,
+   "cue": "Ice coats",
+   "set": "oceanBoat",
+   "cam": "close",
+   "setProps": {
+    "mood": "night"
+   },
+   "actors": [
+    {
+     "who": "sailor",
+     "spot": "A",
+     "do": "sit",
+     "expr": "dazed",
+     "pose": "hug"
+    }
+   ],
+   "focus": "sailor",
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 6,
+   "set": "oceanBoat",
+   "cam": "low",
+   "setProps": {
+    "mood": "atlantic",
+    "icebergs": true
+   },
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "do": "sit",
+     "expr": "shocked",
+     "pose": "pointUp"
+    }
+   ],
+   "focus": "shack",
+   "sfx": [
+    "riser"
+   ]
+  },
+  {
+   "line": 6,
+   "cue": "buries them",
+   "set": "oceanBoat",
+   "cam": "wide",
+   "setProps": {
+    "mood": "atlantic",
+    "icebergs": true
+   },
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "do": "sit",
+     "expr": "shout",
+     "pose": "armsUp"
+    },
+    {
+     "who": "worsley",
+     "spot": "B",
+     "do": "sit",
+     "expr": "shocked",
+     "pose": "armsUp"
+    }
+   ],
+   "fx": "shake",
+   "focus": "shack",
+   "sfx": [
+    "splash",
+    "boom"
+   ]
+  },
+  {
+   "line": 7,
+   "set": "oceanBoat",
+   "cam": "medium",
+   "setProps": {
+    "mood": "atlantic"
+   },
+   "actors": [
+    {
+     "who": "crean",
+     "spot": "A",
+     "do": "sit",
+     "expr": "determined",
+     "pose": "carry",
+     "hold": "bottle"
+    },
+    {
+     "who": "sailor",
+     "spot": "B",
+     "do": "sit",
+     "expr": "worried",
+     "pose": "row"
+    }
+   ],
+   "focus": "crean",
+   "sfx": [
+    "splash"
+   ]
+  },
+  {
+   "line": 7,
+   "cue": "Somehow",
+   "set": "oceanBoat",
+   "cam": "close",
+   "setProps": {
+    "mood": "dawn"
+   },
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "do": "sit",
+     "expr": "dazed",
+     "then": {
+      "at": 0.6,
+      "expr": "happy"
+     }
+    }
+   ],
+   "focus": "shack",
+   "sfx": [
+    "sigh"
+   ]
+  },
+  {
+   "line": 8,
+   "set": "oceanBoat",
+   "cam": "push",
+   "setProps": {
+    "mood": "dawn"
+   },
+   "actors": [
+    {
+     "who": "worsley",
+     "spot": "A",
+     "do": "sit",
+     "expr": "determined",
+     "pose": "shade",
+     "hold": "compass"
+    }
+   ],
+   "focus": "worsley"
+  },
+  {
+   "line": 8,
+   "cue": "when it shows",
+   "set": "oceanBoat",
+   "cam": "ots",
+   "setProps": {
+    "mood": "atlantic"
+   },
+   "actors": [
+    {
+     "who": "worsley",
+     "spot": "A",
+     "do": "sit",
+     "expr": "sideeye",
+     "pose": "think",
+     "hold": "map"
+    },
+    {
+     "who": "shack",
+     "spot": "B",
+     "do": "sit",
+     "expr": "worried",
+     "face": "worsley"
+    }
+   ],
+   "focus": "worsley"
+  },
+  {
+   "line": 9,
+   "set": "oceanBoat",
+   "cam": "medium",
+   "setProps": {
+    "mood": "dawn"
+   },
+   "actors": [
+    {
+     "who": "crean",
+     "spot": "A",
+     "do": "sit",
+     "expr": "happy",
+     "pose": "pointFwd"
+    },
+    {
+     "who": "shack",
+     "spot": "B",
+     "do": "sit",
+     "expr": "grin",
+     "pose": "cheer"
+    }
+   ],
+   "focus": "crean",
+   "sfx": [
+    "gull"
+   ]
+  },
+  {
+   "line": 9,
+   "cue": "the wrong side",
+   "set": "snowPass",
+   "cam": "close",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "worsley",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "facepalm"
+    }
+   ],
+   "focus": "worsley"
+  },
+  {
+   "line": 10,
+   "set": "snowPass",
+   "cam": "wide",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "do": "walk",
+     "to": "D",
+     "expr": "determined",
+     "hold": "axe"
+    },
+    {
+     "who": "worsley",
+     "spot": "B",
+     "do": "walk",
+     "to": "D",
+     "expr": "dazed"
+    },
+    {
+     "who": "crean",
+     "spot": "C",
+     "do": "walk",
+     "to": "D",
+     "expr": "determined",
+     "hold": "rope"
+    }
+   ],
+   "focus": "shack",
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 10,
+   "cue": "36 hours",
+   "set": "snowPass",
+   "cam": "close",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "crean",
+     "spot": "A",
+     "expr": "dazed",
+     "pose": "hug"
+    }
+   ],
+   "focus": "crean",
+   "sfx": [
+    "heartbeat"
+   ]
+  },
+  {
+   "line": 11,
+   "set": "shelter",
+   "cam": "medium",
+   "setProps": {
+    "kind": "cave"
+   },
+   "actors": [
+    {
+     "who": "wild",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "wave"
+    },
+    {
+     "who": "sailor",
+     "spot": "B",
+     "do": "sit",
+     "expr": "dazed",
+     "face": "wild"
+    }
+   ],
+   "props": [
+    {
+     "kind": "fire",
+     "spot": "F"
+    }
+   ],
+   "focus": "wild"
+  },
+  {
+   "line": 11,
+   "cue": "The Boss",
+   "set": "snowPass",
+   "cam": "close",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "wild",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "shade",
+     "hold": "binoculars"
+    }
+   ],
+   "focus": "wild",
+   "sfx": [
+    "waves"
+   ]
+  },
+  {
+   "line": 12,
+   "set": "shipDeck",
+   "cam": "wide",
+   "setProps": {
+    "time": "day"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "shade"
+    }
+   ],
+   "focus": "shack",
+   "sfx": [
+    "gull"
+   ]
+  },
+  {
+   "line": 12,
+   "cue": "Every single man",
+   "set": "snowPass",
+   "cam": "low",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "wild",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "cheer"
+    },
+    {
+     "who": "sailor",
+     "spot": "B",
+     "expr": "happy",
+     "pose": "armsUp"
+    },
+    {
+     "who": "shack",
+     "spot": "C",
+     "expr": "grin",
+     "pose": "wave"
+    }
+   ],
+   "focus": "wild",
+   "sfx": [
+    "cheer"
+   ]
+  },
+  {
+   "line": 13,
+   "set": "shelter",
+   "cam": "medium",
+   "setProps": {
+    "kind": "tent"
+   },
+   "actors": [
+    {
+     "who": "wild",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "point",
+     "face": "sailor"
+    },
+    {
+     "who": "sailor",
+     "spot": "B",
+     "expr": "happy",
+     "hold": "canteen"
+    }
+   ],
+   "focus": "wild"
+  },
+  {
+   "line": 13,
+   "cue": "one step",
+   "set": "shelter",
+   "cam": "push",
+   "setProps": {
+    "kind": "tent"
+   },
+   "actors": [
+    {
+     "who": "sailor",
+     "spot": "B",
+     "do": "sit",
+     "expr": "grin",
+     "pose": "carry",
+     "hold": "fish"
+    }
+   ],
+   "focus": "sailor"
+  },
+  {
+   "line": 14,
+   "set": "harbour",
+   "cam": "medium",
+   "crowd": false,
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "A",
+     "do": "walk",
+     "to": "B",
+     "expr": "dazed"
+    },
+    {
+     "who": "manager",
+     "spot": "C",
+     "expr": "neutral",
+     "face": "shack"
+    }
+   ],
+   "focus": "shack",
+   "sfx": [
+    "steps"
+   ]
+  },
+  {
+   "line": 14,
+   "cue": "doesn't recognize",
+   "set": "harbour",
+   "cam": "ots",
+   "crowd": false,
+   "actors": [
+    {
+     "who": "manager",
+     "spot": "C",
+     "expr": "sideeye",
+     "pose": "chin",
+     "face": "shack"
+    },
+    {
+     "who": "shack",
+     "spot": "B",
+     "expr": "grin"
+    }
+   ],
+   "focus": "manager"
+  },
+  {
+   "line": 15,
+   "set": "harbour",
+   "cam": "close",
+   "crowd": false,
+   "actors": [
+    {
+     "who": "shack",
+     "spot": "B",
+     "expr": "grin",
+     "pose": "present",
+     "face": "manager"
+    },
+    {
+     "who": "manager",
+     "spot": "C",
+     "expr": "neutral",
+     "then": {
+      "at": 0.5,
+      "expr": "shocked",
+      "pose": "armsUp"
+     }
+    }
+   ],
+   "focus": "shack",
+   "sfx": [
+    "gasp"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,909 @@
+{
+ "slug": "2026-12-20-beck-weathers-everest",
+ "mood": "survival",
+ "meta": {
+  "title": "Left for Dead on Everest Twice, Then He Walked In 🏔️",
+  "description": "On May 10, 1996, Dallas doctor Beck Weathers was climbing Mount Everest with Rob Hall's Adventure Consultants team when an earlier eye surgery (radial keratotomy) failed him in the thin air and he could barely see. He was told to wait high on the mountain until Hall came back to take him down. Hall, still far above and far past the team's turnaround time, never returned; he died on the mountain.\n\nA blizzard hit. Beck and other climbers got lost in the dark near the high camp on the South Col. The next morning, climber Stuart Hutchison found him half-buried in snow, barely conscious, and judged that he could not be saved. Back home, his wife Peach and their two children were told he had died.\n\nThen, after hours in the storm, Beck woke up. He later said he saw his family's faces, stood up, and stumbled into camp, nearly blind, using the wind on his face to steer. He was put in an empty tent and expected to die again that night. By morning he was still alive. Climbers helped him walk down, and a helicopter evacuated him from the Western Cwm, at the time the highest-altitude helicopter rescue ever flown. Frostbite cost him his right hand and his nose.\n\nThe twist: Beck says Everest turned out to be the best thing that ever happened to him, because it changed how he lived with his family.\n\nThe lesson: before any climb or hike, pick a turn-back time and stick to it (National Park Service advice). Would you have turned back before the top?",
+  "hashtags": [
+   "#shorts",
+   "#history",
+   "#survival",
+   "#everest",
+   "#truestory"
+  ],
+  "tags": [
+   "beck weathers",
+   "left for dead",
+   "mount everest",
+   "1996 everest disaster",
+   "into thin air",
+   "everest survival",
+   "true survival story",
+   "survival story",
+   "rob hall",
+   "mountain survival",
+   "everest movie",
+   "hiking safety",
+   "turnaround time"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Beck_Weathers",
+   "https://www.irishtimes.com/news/back-from-the-dead-part-1-1.288217",
+   "https://www.irishtimes.com/news/back-from-the-dead-part-2-1.288220",
+   "https://www.pbs.org/wgbh/pages/frontline/everest/stories/lifeafter.html",
+   "https://www.nationalgeographic.com/adventure/article/ed-viesturs",
+   "https://history.howstuffworks.com/historical-figures/beck-weathers.htm"
+  ],
+  "dramatized": "Quoted lines are dramatized: Rob Hall's 'Wait here, I'll come back for you' paraphrases the instruction to wait on the Balcony until Hall returned; 'Is that Beck?' is invented. 'The best thing that ever happened to me' paraphrases Weathers' own words in PBS Frontline. Seeing his family's faces is Weathers' own account. 'A climber finds him' is Stuart Hutchison (with Sherpas), who also found Yasuko Namba, who died; the decision to leave them is debated, and accounts differ on details and timings (Krakauer vs. Boukreev). 'Higher than any rescue before' = highest-altitude helicopter medical evacuation up to that time (Western Cwm). 'Turn-back time': National Geographic says the standard summit-day turnaround is around 2 p.m.; Hall summited after 3 p.m. and waited for Doug Hansen until about 4 p.m.",
+  "lesson": "Pick a turn-back time before any climb or hike and stick to it, even if the top is close.",
+  "lessonSources": [
+   "https://home.nps.gov/articles/hiking-safety.htm",
+   "https://www.nationalgeographic.com/adventure/article/ed-viesturs"
+  ],
+  "trend": "Evergreen Everest interest (the 2015 film 'Everest' and 'Into Thin Air' keep the 1996 disaster in searches), and the 30th anniversary year of the 1996 disaster; queued for today."
+ },
+ "voices": {
+  "nf": [
+   "am_michael",
+   1.17
+  ],
+  "rob": [
+   "bm_daniel",
+   1.02
+  ],
+  "climber": [
+   "am_onyx",
+   1.05
+  ],
+  "beck": [
+   "am_adam",
+   1.0
+  ]
+ },
+ "cast": {
+  "beck": {
+   "robe": "#E8782A",
+   "robeDark": "#B85A1A",
+   "hat": "beanie",
+   "hatColor": "#C8282E",
+   "hair": "short",
+   "hairColor": "#B8B0A0",
+   "stache": "thin",
+   "facial": "#8A7A6A",
+   "pack": "#3E6A9A",
+   "goggles": true,
+   "frost": true,
+   "scarf": "#E8B830"
+  },
+  "rob": {
+   "robe": "#2E4E9A",
+   "robeDark": "#1E3670",
+   "hat": "cap",
+   "hatColor": "#E8B830",
+   "hair": "short",
+   "hairColor": "#3A2414",
+   "beard": "full",
+   "facial": "#3A2414",
+   "pack": "#C8282E",
+   "goggles": true,
+   "rope": true
+  },
+  "hutch": {
+   "robe": "#3E7A4A",
+   "robeDark": "#2A5634",
+   "hat": "bandana",
+   "hatColor": "#6A3A8A",
+   "hair": "short",
+   "hairColor": "#2A1A10",
+   "pack": "#E8782A",
+   "goggles": true,
+   "scarf": "#F2EEE2"
+  },
+  "climber": {
+   "robe": "#8A2A6A",
+   "robeDark": "#5E1A48",
+   "hat": "leather",
+   "hatColor": "#6A4426",
+   "hair": "short",
+   "hairColor": "#1A1210",
+   "stubble": true,
+   "facial": "#1A1210",
+   "plaid": "#4A1A3A",
+   "scarf": "#3E8A9A"
+  },
+  "peach": {
+   "robe": "#6A8AD0",
+   "robeDark": "#4A68B0",
+   "long": true,
+   "hat": "none",
+   "hair": "bun",
+   "hairColor": "#C8A060",
+   "scarf": "#F08AA8"
+  }
+ },
+ "lines": [
+  {
+   "v": "nf",
+   "text": "His team left him for dead on Mount Everest. Not once, but twice.",
+   "beat": "hook"
+  },
+  {
+   "v": "nf",
+   "text": "You see, up here the air is so thin, your body shuts down.",
+   "beat": "context"
+  },
+  {
+   "v": "nf",
+   "text": "It's May 1996. Doctor Beck Weathers can't see. An old eye surgery fails up here.",
+   "beat": "calm"
+  },
+  {
+   "v": "rob",
+   "text": "Wait here. I'll come back for you.",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "Beck waits for hours. But his guide, Rob Hall, is way past the turn-back time.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "Rob never returns. A blizzard hits, and Beck is lost in the dark.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "At dawn, a climber finds him buried in snow and decides he can't be saved.",
+   "beat": "tension"
+  },
+  {
+   "v": "nf",
+   "text": "Back home, his wife is told he's dead.",
+   "beat": "silence"
+  },
+  {
+   "v": "nf",
+   "text": "But then Beck opens his eyes, sees his family's faces, and stands up.",
+   "beat": "warm"
+  },
+  {
+   "v": "nf",
+   "text": "Nearly blind, he follows the wind and staggers into camp alone.",
+   "beat": "action"
+  },
+  {
+   "v": "climber",
+   "text": "Wait. Is that Beck?",
+   "beat": "comic"
+  },
+  {
+   "v": "nf",
+   "text": "Left for dead again, alone in a tent. At dawn, he's still breathing.",
+   "beat": "hit"
+  },
+  {
+   "v": "nf",
+   "text": "A helicopter flies him out from higher than any rescue before.",
+   "beat": "triumph"
+  },
+  {
+   "v": "nf",
+   "text": "Here's what could save you: before any hike, pick a turn-back time and keep it.",
+   "beat": "lesson"
+  },
+  {
+   "v": "nf",
+   "text": "So how does Beck remember Everest?",
+   "beat": "twist"
+  },
+  {
+   "v": "beck",
+   "text": "The best thing that ever happened to me.",
+   "beat": "twist"
+  }
+ ],
+ "shots": [
+  {
+   "line": 0,
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "do": "lie",
+     "expr": "dazed"
+    }
+   ],
+   "focus": "beck",
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 0,
+   "cue": "Not once",
+   "set": "snowPass",
+   "cam": "close",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "hutch",
+     "spot": "B",
+     "expr": "worried",
+     "pose": "shrug",
+     "face": "A"
+    },
+    {
+     "who": "beck",
+     "spot": "A",
+     "do": "lie",
+     "expr": "dazed"
+    }
+   ],
+   "focus": "hutch",
+   "sfx": [
+    "heartbeat"
+   ]
+  },
+  {
+   "line": 1,
+   "set": "snowPass",
+   "cam": "drone",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false
+  },
+  {
+   "line": 1,
+   "cue": "body shuts",
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "do": "walk",
+     "to": "B",
+     "expr": "worried",
+     "pose": "hug"
+    },
+    {
+     "who": "rob",
+     "spot": "C",
+     "expr": "determined",
+     "pose": "pointUp"
+    }
+   ],
+   "focus": "beck"
+  },
+  {
+   "line": 2,
+   "set": "snowPass",
+   "cam": "wide",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "rob",
+     "spot": "A",
+     "do": "walk",
+     "to": "D",
+     "expr": "determined"
+    },
+    {
+     "who": "beck",
+     "spot": "B",
+     "do": "walk",
+     "to": "D",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "cue": "can't see",
+   "set": "snowPass",
+   "cam": "close",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "facepalm"
+    }
+   ],
+   "focus": "beck",
+   "sfx": [
+    "gasp"
+   ]
+  },
+  {
+   "line": 2,
+   "cue": "old eye surgery",
+   "set": "shelter",
+   "cam": "push",
+   "setProps": {
+    "kind": "tent"
+   },
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "do": "sit",
+     "expr": "worried",
+     "pose": "think"
+    }
+   ],
+   "flashback": true,
+   "focus": "beck"
+  },
+  {
+   "line": 3,
+   "set": "snowPass",
+   "cam": "ots",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "rob",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "point",
+     "face": "beck"
+    },
+    {
+     "who": "beck",
+     "spot": "B",
+     "expr": "worried",
+     "face": "rob"
+    }
+   ],
+   "focus": "rob"
+  },
+  {
+   "line": 4,
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "do": "sit",
+     "expr": "worried",
+     "pose": "hug"
+    }
+   ],
+   "focus": "beck",
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 4,
+   "cue": "Rob Hall",
+   "set": "snowPass",
+   "cam": "low",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "rob",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "shade",
+     "hold": "binoculars"
+    }
+   ],
+   "focus": "rob"
+  },
+  {
+   "line": 4,
+   "cue": "turn-back time",
+   "set": "snowPass",
+   "cam": "close",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "rob",
+     "spot": "A",
+     "expr": "worried",
+     "pose": "think"
+    }
+   ],
+   "focus": "rob",
+   "sfx": [
+    "heartbeat"
+   ]
+  },
+  {
+   "line": 5,
+   "set": "snowPass",
+   "cam": "close",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "do": "sit",
+     "expr": "worried",
+     "pose": "shade"
+    }
+   ],
+   "focus": "beck"
+  },
+  {
+   "line": 5,
+   "cue": "blizzard hits",
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "armsUp"
+    }
+   ],
+   "fx": "shake",
+   "focus": "beck",
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 5,
+   "cue": "in the dark",
+   "set": "snowPass",
+   "cam": "wide",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "B",
+     "do": "crawl",
+     "to": "D",
+     "expr": "dazed"
+    }
+   ],
+   "focus": "beck"
+  },
+  {
+   "line": 6,
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "hutch",
+     "spot": "C",
+     "do": "walk",
+     "to": "B",
+     "expr": "worried",
+     "pose": "shade"
+    },
+    {
+     "who": "beck",
+     "spot": "A",
+     "do": "lie",
+     "expr": "dazed"
+    }
+   ],
+   "focus": "hutch"
+  },
+  {
+   "line": 6,
+   "cue": "can't be saved",
+   "set": "snowPass",
+   "cam": "close",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "hutch",
+     "spot": "B",
+     "expr": "worried",
+     "pose": "facepalm",
+     "face": "A"
+    }
+   ],
+   "focus": "hutch",
+   "sfx": [
+    "sigh"
+   ]
+  },
+  {
+   "line": 7,
+   "set": "pineValley",
+   "cam": "close",
+   "setProps": {
+    "mood": "dusk"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "peach",
+     "spot": "A",
+     "expr": "shocked",
+     "then": {
+      "at": 0.5,
+      "expr": "worried",
+      "pose": "hug"
+     }
+    }
+   ],
+   "focus": "peach",
+   "sfx": [
+    "heartbeat"
+   ]
+  },
+  {
+   "line": 8,
+   "set": "snowPass",
+   "cam": "close",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "do": "lie",
+     "expr": "shocked"
+    }
+   ],
+   "focus": "beck",
+   "sfx": [
+    "gasp"
+   ]
+  },
+  {
+   "line": 8,
+   "cue": "family's faces",
+   "set": "pineValley",
+   "cam": "push",
+   "setProps": {
+    "mood": "summer"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "peach",
+     "spot": "A",
+     "expr": "love",
+     "pose": "heart"
+    },
+    {
+     "who": "beck",
+     "spot": "B",
+     "expr": "happy",
+     "pose": "wave",
+     "face": "peach"
+    }
+   ],
+   "flashback": true,
+   "focus": "peach"
+  },
+  {
+   "line": 8,
+   "cue": "stands up",
+   "set": "snowPass",
+   "cam": "low",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "armsUp"
+    }
+   ],
+   "focus": "beck",
+   "sfx": [
+    "riser"
+   ]
+  },
+  {
+   "line": 9,
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "B",
+     "do": "walk",
+     "to": "A",
+     "expr": "dazed",
+     "pose": "reach"
+    }
+   ],
+   "focus": "beck",
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 9,
+   "cue": "staggers into camp",
+   "set": "snowPass",
+   "cam": "wide",
+   "setProps": {
+    "mood": "storm"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "D",
+     "do": "walk",
+     "to": "A",
+     "expr": "determined"
+    }
+   ],
+   "props": [
+    {
+     "kind": "tent",
+     "spot": "F"
+    }
+   ],
+   "focus": "beck"
+  },
+  {
+   "line": 10,
+   "set": "shelter",
+   "cam": "ots",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "actors": [
+    {
+     "who": "climber",
+     "spot": "A",
+     "expr": "shocked",
+     "pose": "armsUp",
+     "face": "beck"
+    },
+    {
+     "who": "beck",
+     "spot": "C",
+     "expr": "dazed"
+    }
+   ],
+   "focus": "climber",
+   "sfx": [
+    "gasp"
+   ]
+  },
+  {
+   "line": 11,
+   "set": "shelter",
+   "cam": "medium",
+   "setProps": {
+    "kind": "tent",
+    "night": true
+   },
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "do": "lie",
+     "expr": "dazed"
+    }
+   ],
+   "focus": "beck",
+   "sfx": [
+    "wind"
+   ]
+  },
+  {
+   "line": 11,
+   "cue": "At dawn",
+   "set": "shelter",
+   "cam": "push",
+   "setProps": {
+    "kind": "tent"
+   },
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "do": "sit",
+     "expr": "grin"
+    },
+    {
+     "who": "climber",
+     "spot": "C",
+     "expr": "shocked",
+     "face": "beck"
+    }
+   ],
+   "focus": "beck"
+  },
+  {
+   "line": 12,
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "climber",
+     "spot": "B",
+     "do": "walk",
+     "to": "D",
+     "expr": "determined"
+    },
+    {
+     "who": "beck",
+     "spot": "A",
+     "do": "walk",
+     "to": "D",
+     "expr": "dazed"
+    }
+   ],
+   "focus": "beck"
+  },
+  {
+   "line": 12,
+   "cue": "higher than",
+   "set": "snowPass",
+   "cam": "low",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "expr": "happy",
+     "pose": "wave"
+    },
+    {
+     "who": "climber",
+     "spot": "C",
+     "expr": "happy",
+     "pose": "cheer"
+    }
+   ],
+   "focus": "beck",
+   "sfx": [
+    "cheer"
+   ]
+  },
+  {
+   "line": 13,
+   "cue": "pick a turn-back",
+   "set": "snowPass",
+   "cam": "medium",
+   "setProps": {
+    "mood": "clear"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "expr": "determined",
+     "pose": "pointUp"
+    },
+    {
+     "who": "hutch",
+     "spot": "B",
+     "do": "walk",
+     "to": "D",
+     "expr": "happy"
+    }
+   ],
+   "focus": "beck"
+  },
+  {
+   "line": 14,
+   "set": "shelter",
+   "cam": "medium",
+   "setProps": {
+    "kind": "tent"
+   },
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "do": "sit",
+     "expr": "neutral",
+     "pose": "think"
+    },
+    {
+     "who": "peach",
+     "spot": "C",
+     "do": "sit",
+     "expr": "worried",
+     "face": "beck"
+    }
+   ],
+   "focus": "beck"
+  },
+  {
+   "line": 15,
+   "set": "pineValley",
+   "cam": "push",
+   "setProps": {
+    "mood": "summer"
+   },
+   "crowd": false,
+   "actors": [
+    {
+     "who": "beck",
+     "spot": "A",
+     "expr": "grin",
+     "pose": "hug"
+    },
+    {
+     "who": "peach",
+     "spot": "B",
+     "expr": "love",
+     "face": "beck"
+    }
+   ],
+   "focus": "beck",
+   "sfx": [
+    "tweet"
+   ]
+  }
+ ]
+}
