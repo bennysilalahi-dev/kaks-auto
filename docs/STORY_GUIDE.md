@@ -291,3 +291,22 @@ A shot can play an AI-generated clip over the 3D shot: add `"ai": "hook.mp4", "a
 The clip is time-stretched 0.75x-1.33x to fit the shot; if it is still shorter, the 3D shot shows after it ends.
 Use it only for the hook (first 3 s) and the climax. The daily run never adds these (they cost credits): they are
 made in chat on request, from the engine's own still of that shot as the start frame plus the cast as reference images.
+
+## Make it look like the new episodes (checklist, from 2026-12-22)
+
+The early episodes looked cheap: identical plain outfits, fast talking, cuts with no sense of where anyone is.
+Before pushing, check every point:
+1. **Cast kit.** Every main character has a unique hat and robe colour plus `pants`, `boots` and `glove`, and at
+   least one role detail (`pockets`, `pack`, `scarf`, `goggles`, `specs`, beard). Never leave the storybook cast
+   fields out, never set `"castStyle": "v2"`.
+2. **Pace.** Top-level `"gapMs": 340, "sentenceMs": 240`; narrator speed 1.0 (quoted characters 0.92-1.0); one idea
+   per line; 150-180 words.
+3. **Sense of place.** The first shot of every new location is `drone` or `wide`; the same thing stays on the same
+   spot for the whole location (helm is always H, the river is always R); walks use `do: "walk"` with `to` or a
+   `camPath` so the viewer sees the route.
+4. **Time passing is shown, not told:** change the set's mood (day → noon → dusk → night) and the expressions
+   (`determined` → `worried` → `dazed` → `happy`).
+5. **Variety.** Mix drone/wide, medium, close and low; no camera kind three times in a row; at most three actors
+   in a shot; a close-up for every emotional beat; the lesson line gets a shot that shows the lesson.
+6. **Clean frame.** No text props over faces, no actor standing inside props (keep 1 m between spots you use
+   together), and no hook line longer than 16 words.
