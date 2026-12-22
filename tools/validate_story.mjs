@@ -29,6 +29,15 @@ if (!/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(S.slug ?? "") && S.slug !== "_test") 
 if (!MOODS.includes(S.mood)) E(`mood must be one of ${MOODS}`);
 for (const k of ["title", "description", "tags", "sources"]) if (!S.meta?.[k]) E(`meta.${k} missing`);
 if (S.meta?.title && S.meta.title.length > 70) W("title longer than 70 chars");
+// new look (from 2026-12-22): full storybook kit on every character and the slower pace
+if ((S.slug ?? "") >= "2026-12-22") {
+  if (S.castStyle === "v2") E('"castStyle": "v2" is the old look; leave it out');
+  for (const [k, c] of Object.entries(S.cast ?? {})) {
+    const miss = ["pants", "boots", "glove"].filter((f) => !c[f]);
+    if (miss.length) E(`cast ${k}: add ${miss.join(", ")} (storybook kit, see "Make it look like the new episodes")`);
+  }
+  if (!(S.gapMs >= 300)) E('set top-level "gapMs": 340 (and "sentenceMs": 240) for the slower pace');
+}
 // survival episodes teach one usable lesson, backed by an authority link (from 2026-12-19)
 const survival = /survival/i.test(S.mood ?? "") || (S.meta?.tags ?? []).some((t) => /surviv/i.test(t));
 if (survival && (S.slug ?? "") >= "2026-12-19") {
