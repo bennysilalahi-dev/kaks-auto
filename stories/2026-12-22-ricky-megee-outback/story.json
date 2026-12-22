@@ -1,0 +1,788 @@
+{
+  "slug": "2026-12-22-ricky-megee-outback",
+  "mood": "survival",
+  "gapMs": 340,
+  "sentenceMs": 240,
+  "meta": {
+    "title": "He Survived 71 Days in the Outback on Frogs and Leeches 🐸",
+    "description": "In January 2006, Ricky Megee set off on a remote desert highway in Australia's Northern Territory, heading for a new job in Port Hedland, Western Australia. Then his story gets strange: he first said his car broke down, and later said strangers drugged him and he woke up half-buried in a shallow grave.\n\nHe says he walked for about ten days along the edge of the Tanami Desert, then camped at a cattle dam, sleeping in a hole under an old trough. He lived on leeches, grasshoppers, lizards and frogs he dried on a wire.\n\nAfter about 71 days, station hands from Birrindudu Station found him on 5 April 2006. The station manager called him \"just a walking skeleton\": he had lost more than half his body weight. Police never found his car and never confirmed his version of events.\n\nThe lesson: if you break down or get lost in remote country, stay with your vehicle. It gives shade and shelter, and it is far easier for searchers to find than a person on foot.\n\nWould you have stayed with the car?",
+    "hashtags": [
+      "#shorts",
+      "#history",
+      "#survival",
+      "#truestory",
+      "#outback"
+    ],
+    "tags": [
+      "ricky megee",
+      "71 days in the outback",
+      "lost in the outback",
+      "australian outback survival",
+      "tanami desert",
+      "true survival story",
+      "survival tips",
+      "stay with your car",
+      "outback breakdown",
+      "lost in the desert",
+      "survival shorts",
+      "animated survival story",
+      "frogs and leeches",
+      "walking skeleton"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ricky_Megee",
+      "https://archive.seattletimes.com/archive/20060416/outback16/man-says-he-ate-lizards-frogs-bugs-to-survive-in-outback",
+      "https://www.upi.com/Hero-or-fraud-Survivors-story-doubted/53891145160053/",
+      "https://www.scmp.com/article/545079/police-take-closer-look-claims-outback-survivor"
+    ],
+    "dramatized": "Much of Ricky Megee's account is his own and unverified: his story changed (first a breakdown, later being drugged and left in a shallow grave), police found no evidence of a crime and never found his car, and some outlets doubted him while he tried to sell his story. '71 days' is the commonly reported figure from late January to his rescue on 5 April 2006. Ricky's line 'Frogs again. Lucky me.' is invented. The station manager Mark Clifford said he was 'just a walking skeleton'; he is shown at the scene for staging. The cave set stands in for the hole he dug at the dam under an upturned feed trough; the dunes stand in for the scrubby Tanami fringe.",
+    "lesson": "If your car breaks down or you get lost in remote country, stay with your vehicle: it gives you shade and shelter, and searchers find a car far more easily than a person on foot.",
+    "lessonSources": [
+      "https://www.flyingdoctor.org.au/support-us/visit-us/preparing-to-travel/",
+      "https://www.police.sa.gov.au/__data/assets/pdf_file/0009/1253565/Remote-Travel-Safety.pdf"
+    ],
+    "trend": "Queue pick for today: evergreen, much-shared outback survival story (still viral as a 'shallow grave' survival clip); December is Australia's summer road-trip season, when outback breakdown advice matters most."
+  },
+  "voices": {
+    "nf": [
+      "am_michael",
+      1.0
+    ],
+    "ricky": [
+      "am_puck",
+      0.95
+    ],
+    "mark": [
+      "am_onyx",
+      0.95
+    ]
+  },
+  "say": {
+    "Megee": "Meg-ee",
+    "Tanami": "Tah-nah-mee"
+  },
+  "cast": {
+    "ricky": {
+      "robe": "#B89A62",
+      "robeDark": "#8A7044",
+      "hat": "cap",
+      "hatColor": "#C0443A",
+      "hair": "short",
+      "hairColor": "#5A3A22",
+      "skin": "#F0C8A0",
+      "stubble": true,
+      "pockets": true,
+      "scarf": "#7A5A3A",
+      "pants": "#3E5A8A",
+      "boots": "#5A3A22",
+      "glove": "#F0C8A0",
+      "belt": "#3A2A1A"
+    },
+    "mark": {
+      "robe": "#4A7A9A",
+      "robeDark": "#2E5670",
+      "hat": "leather",
+      "hatColor": "#6A4A2A",
+      "hair": "short",
+      "hairColor": "#8A6A44",
+      "stache": "bushy",
+      "facial": "#8A6A44",
+      "skin": "#E8B890",
+      "pockets": true,
+      "pants": "#B8A47A",
+      "boots": "#3A2414",
+      "glove": "#8A6A44",
+      "belt": "#3A2A1A"
+    }
+  },
+  "lines": [
+    {
+      "v": "nf",
+      "text": "What if you woke up alone in the outback, with no car, no shoes, and no water?",
+      "beat": "hook"
+    },
+    {
+      "v": "nf",
+      "text": "This is Ricky Megee. He is driving a lonely desert track toward a new job.",
+      "beat": "context"
+    },
+    {
+      "v": "nf",
+      "text": "Then his story gets strange. First, he says his car broke down.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "Later, he says strangers drugged him, and left him in a shallow grave.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "Either way, the car is gone. And nobody knows where he is.",
+      "beat": "silence"
+    },
+    {
+      "v": "nf",
+      "text": "So he walks, for about ten days, along the Tanami Desert.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "The rule that could save you: if you break down out here, never leave your car.",
+      "beat": "lesson"
+    },
+    {
+      "v": "nf",
+      "text": "It gives you shade, and from the air, a car is far easier to spot than a man.",
+      "beat": "lesson"
+    },
+    {
+      "v": "nf",
+      "text": "Ricky finds an old cattle dam instead. He digs a hole and hides under a trough.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "Dinner? Leeches, grasshoppers, lizards, and dried frogs.",
+      "beat": "calm"
+    },
+    {
+      "v": "ricky",
+      "text": "Frogs again. Lucky me.",
+      "beat": "comic"
+    },
+    {
+      "v": "nf",
+      "text": "Weeks pass. He loses more than half his body weight.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "After seventy-one days, station hands find him by the dam.",
+      "beat": "triumph"
+    },
+    {
+      "v": "mark",
+      "text": "He's just a walking skeleton!",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "But police never find the car. What really happened out there is still a mystery.",
+      "beat": "twist"
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "set": "desert",
+      "setProps": {
+        "mood": "noon"
+      },
+      "sfx": [
+        "wind"
+      ],
+      "cam": "drone",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "A",
+          "expr": "dazed",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "cue": "no shoes",
+      "set": "desert",
+      "setProps": {
+        "mood": "noon"
+      },
+      "focus": "ricky",
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "set": "desert",
+      "setProps": {
+        "mood": "day"
+      },
+      "sfx": [
+        "steps"
+      ],
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "C",
+          "do": "walk",
+          "to": "B",
+          "expr": "happy",
+          "pose": "wave"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "cue": "new job",
+      "set": "desert",
+      "setProps": {
+        "mood": "day"
+      },
+      "focus": "ricky",
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "B",
+          "expr": "grin",
+          "hold": "map",
+          "pose": "hold"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "set": "desert",
+      "setProps": {
+        "mood": "day"
+      },
+      "focus": "ricky",
+      "cam": "low",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "B",
+          "expr": "sideeye",
+          "pose": "chin"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "cue": "car broke",
+      "set": "desert",
+      "setProps": {
+        "mood": "day"
+      },
+      "focus": "ricky",
+      "sfx": [
+        "thud"
+      ],
+      "cam": "push",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "B",
+          "expr": "worried",
+          "pose": "shrug"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "set": "desert",
+      "setProps": {
+        "mood": "night"
+      },
+      "sfx": [
+        "heartbeat"
+      ],
+      "cam": "high",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "A",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "cue": "shallow grave",
+      "set": "desert",
+      "setProps": {
+        "mood": "night"
+      },
+      "focus": "ricky",
+      "fx": "shake",
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "A",
+          "expr": "shocked",
+          "pose": "armsUp",
+          "then": {
+            "at": 0.4,
+            "expr": "dazed"
+          }
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "set": "desert",
+      "setProps": {
+        "mood": "day"
+      },
+      "sfx": [
+        "wind"
+      ],
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "C",
+          "expr": "worried",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "cue": "nobody knows",
+      "set": "desert",
+      "setProps": {
+        "mood": "day"
+      },
+      "focus": "ricky",
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "C",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "set": "desertDusk",
+      "sfx": [
+        "steps",
+        "wind"
+      ],
+      "cam": "wide",
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "C",
+          "do": "walk",
+          "to": "B",
+          "expr": "determined",
+          "hold": "stick"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "cue": "ten days",
+      "set": "desert",
+      "setProps": {
+        "mood": "noon"
+      },
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "A",
+          "do": "walk",
+          "to": "D",
+          "expr": "worried",
+          "hold": "stick"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "cue": "Tanami Desert",
+      "set": "desert",
+      "setProps": {
+        "mood": "storm"
+      },
+      "focus": "ricky",
+      "sfx": [
+        "wind"
+      ],
+      "cam": "low",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "D",
+          "expr": "dazed",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "set": "desert",
+      "setProps": {
+        "mood": "day"
+      },
+      "focus": "ricky",
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "B",
+          "expr": "determined",
+          "pose": "pointFwd"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "cue": "never leave",
+      "set": "desert",
+      "setProps": {
+        "mood": "noon"
+      },
+      "camPath": {
+        "p": [
+          0,
+          9,
+          9
+        ],
+        "l": [
+          0,
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          16,
+          14
+        ],
+        "l1": [
+          0,
+          0,
+          -2
+        ],
+        "fov": 50
+      },
+      "cam": "high",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "set": "desert",
+      "setProps": {
+        "mood": "noon"
+      },
+      "focus": "ricky",
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "B",
+          "expr": "neutral",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "cue": "from the air",
+      "set": "desert",
+      "setProps": {
+        "mood": "noon"
+      },
+      "cam": "drone",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "A",
+          "expr": "dazed",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "set": "desert",
+      "setProps": {
+        "mood": "day"
+      },
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "C",
+          "do": "crawl",
+          "to": "A",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "cue": "digs a",
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "cam": "medium",
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "hammer"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "cue": "under a",
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "focus": "ricky",
+      "cam": "close",
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "B",
+          "do": "lie",
+          "expr": "worried"
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "sfx": [
+        "fire"
+      ],
+      "cam": "push",
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "A",
+          "do": "sit",
+          "expr": "sideeye",
+          "hold": "stick"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "focus": "ricky",
+      "cam": "close",
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "A",
+          "do": "talk",
+          "expr": "smug",
+          "pose": "shrug"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "set": "desert",
+      "setProps": {
+        "mood": "night"
+      },
+      "sfx": [
+        "wind"
+      ],
+      "cam": "high",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "A",
+          "do": "sit",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "cue": "more than",
+      "set": "desert",
+      "setProps": {
+        "mood": "noon"
+      },
+      "focus": "ricky",
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "A",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "set": "desertDusk",
+      "sfx": [
+        "steps"
+      ],
+      "cam": "wide",
+      "actors": [
+        {
+          "who": "mark",
+          "spot": "C",
+          "do": "walk",
+          "to": "B",
+          "expr": "shocked",
+          "pose": "shade"
+        },
+        {
+          "who": "ricky",
+          "spot": "A",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "cue": "find him",
+      "set": "desert",
+      "setProps": {
+        "mood": "day"
+      },
+      "focus": "mark",
+      "cam": "low",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "mark",
+          "spot": "B",
+          "expr": "shocked",
+          "pose": "point"
+        },
+        {
+          "who": "ricky",
+          "spot": "A",
+          "do": "crawl",
+          "to": "C",
+          "expr": "happy"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "set": "desert",
+      "setProps": {
+        "mood": "day"
+      },
+      "focus": "mark",
+      "sfx": [
+        "gasp"
+      ],
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "mark",
+          "spot": "B",
+          "do": "talk",
+          "expr": "shocked",
+          "pose": "armsUp",
+          "face": "ricky"
+        },
+        {
+          "who": "ricky",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "wave"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "set": "desertDusk",
+      "cam": "medium",
+      "actors": [
+        {
+          "who": "ricky",
+          "spot": "B",
+          "expr": "sideeye",
+          "pose": "shrug"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "cue": "still a mystery",
+      "set": "desert",
+      "setProps": {
+        "mood": "night"
+      },
+      "sfx": [
+        "wind"
+      ],
+      "cam": "drone",
+      "crowd": false
+    }
+  ]
+}
