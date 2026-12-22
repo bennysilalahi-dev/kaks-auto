@@ -178,11 +178,16 @@ export const usePlanks = (base: string, dark: string, rows = 8, repeat: [number,
     },
     [],
   );
+  // only re-upload when the wrap mode really changes: an inline repeat array is new every frame, and a
+  // per-frame re-upload under the headless GL sometimes samples a half-uploaded texture (grey flicker on decks)
+  const [rx, ry] = repeat;
   useLayoutEffect(() => {
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(repeat[0], repeat[1]);
-    tex.needsUpdate = true;
-  }, [tex, repeat]);
+    if (tex.wrapS !== THREE.RepeatWrapping || tex.wrapT !== THREE.RepeatWrapping) {
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.needsUpdate = true;
+    }
+    tex.repeat.set(rx, ry);
+  }, [tex, rx, ry]);
   return tex;
 };
 

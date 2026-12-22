@@ -69,7 +69,7 @@ const swing = (p: THREE.Vector3, l: THREE.Vector3, a: number, up: number) => {
   return l.clone().add(d).add(new THREE.Vector3(0, up, 0));
 };
 
-export const CamPath: React.FC<{ keys: Key[]; shake?: number; far?: number; linear?: boolean; near?: number; avoid?: boolean; lift?: number }> = ({ keys, shake = 0, far = 4000, linear = false, near = 0.05, avoid = false, lift = 0 }) => {
+export const CamPath: React.FC<{ keys: Key[]; shake?: number; far?: number; linear?: boolean; near?: number; avoid?: boolean; lift?: number }> = ({ keys, shake = 0, far = 1800, linear = false, near = 0.12, avoid = false, lift = 0 }) => {
   const frame = useCurrentFrame();
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const scene = useThree((s) => s.scene);

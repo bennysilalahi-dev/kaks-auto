@@ -169,7 +169,8 @@ export const Deck3: React.FC<{ jolly?: boolean; sail?: boolean; children?: React
   return (
     <group position={[0, DECK_Y, 0]} rotation={[Math.sin(f * 0.035) * 0.02 * rock, 0, Math.sin(f * 0.045) * 0.03 * rock]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} material={deckM} receiveShadow><planeGeometry args={[18, 9]} /></mesh>
-      <mesh position={[0, -0.8, 0]} material={mat("#3A2414")}><boxGeometry args={[18, 1.6, 9]} /></mesh>
+      {/* hull block kept 3 cm under the deck planks: coplanar faces z-fight into flickering grey bands */}
+      <mesh position={[0, -0.83, 0]} material={mat("#3A2414")}><boxGeometry args={[18, 1.6, 9]} /></mesh>
       {[-1, 1].map((sd) => (
         <group key={sd}>
           <mesh position={[0, 0.5, sd * 4.4]} material={wood} castShadow receiveShadow><boxGeometry args={[18, 1.0, 0.2]} /></mesh>
