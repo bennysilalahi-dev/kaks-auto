@@ -1,0 +1,968 @@
+{
+  "slug": "2026-12-23-stolpa-snowbound",
+  "mood": "survival",
+  "gapMs": 340,
+  "sentenceMs": 240,
+  "meta": {
+    "title": "Trapped in a Blizzard With a Baby and No Food Left ❄️",
+    "description": "On December 29, 1992, Jim Stolpa (21), his wife Jennifer (20) and their 5-month-old son Clayton left California for a family funeral in Pocatello, Idaho. With the big highways closed by snow, they took a shortcut through remote northwest Nevada on a dirt county road that is closed in winter. Their pickup got stuck in deep snow east of Vya.\n\nThey waited five nights in the truck. Planes flew over, but no one came, and their small supply of cookies, chips and vitamins ran out. Jim later said: \"We had to decide whether to stay put and die or do something and die.\"\n\nSo they walked about twelve miles through waist-deep drifts in tennis shoes and sheltered under a rock ledge, with a sleeping bag hung across it. The next morning Jim went for help alone. After about 22 hours of walking, a road worker spotted him near Vya. He described the landmarks, and that evening rescuers found Jennifer and Clayton alive. Both parents had frostbite; baby Clayton came through in good condition.\n\nThe lesson: before a winter road trip, check road conditions, stay on open roads, and keep blankets, warm boots, water and snacks in the car.\n\nWould you have stayed with the truck, or walked?",
+    "hashtags": [
+      "#shorts",
+      "#history",
+      "#survival",
+      "#truestory",
+      "#winter"
+    ],
+    "tags": [
+      "stolpa family",
+      "jim and jennifer stolpa",
+      "snowbound true story",
+      "stranded in a blizzard",
+      "nevada blizzard 1992",
+      "winter survival story",
+      "winter road trip safety",
+      "winter car emergency kit",
+      "true survival story",
+      "survival tips",
+      "stuck in snow",
+      "snow cave survival",
+      "survival shorts",
+      "animated survival story"
+    ],
+    "sources": [
+      "https://archive.seattletimes.com/archive/19930107/1678699/stranded-family-found-alive----couple-infant-in-cave-man-hiked-40-miles",
+      "https://archive.seattletimes.com/archive/19930108/1678890/snowbound-parents-survived-for-our-baby----couple-recount-terrors-of-cold-cave-coyotes",
+      "https://www.deseret.com/1993/1/11/19026168/courage-prayer-save-stranded-young-family/",
+      "https://lasvegassun.com/news/2013/dec/12/20-years-later-marooned-couple-recalls-nevada-resc/",
+      "https://en.wikipedia.org/wiki/Snowbound:_The_Jim_and_Jennifer_Stolpa_Story"
+    ],
+    "dramatized": "Jim's line is shortened from his real quote: \"We had to decide whether to stay put and die or do something and die.\" Jennifer's line is her real quote (\"He is more than a hero to me\"), said to reporters after the rescue, not at the scene. Reports differ on details: five nights in the truck (some say four days), the walk to the shelter about twelve miles, Jim's walk given as 22 hours or 'more than 40 miles' in total. The shelter was a rocky ledge/overhang in a snowy canyon; the cave set (which shows a small campfire) stands in for it, and accounts do not mention a fire. There is no truck in the 3D set: the pickup is told in the narration. Baby Clayton is not shown as a figure; Jennifer holding her arms close stands for carrying him. Both parents had frostbite (they later lost toes); Clayton was reported in good condition. The road worker is shown at the cave for staging; rescuers led by local officers reached it about five hours after Jim was found.",
+    "lesson": "Before a winter road trip, check road conditions, stay on open main roads, and keep blankets, warm clothes and boots, water and snacks in your car.",
+    "lessonSources": [
+      "https://www.ready.gov/car",
+      "https://www.cdc.gov/winter-weather/safety/"
+    ],
+    "trend": "Holiday road-trip week with winter storms in the news, and the 34th anniversary of the Stolpas' ordeal (it began December 29, 1992); 'stranded in snow' survival stories spike every Christmas travel season."
+  },
+  "voices": {
+    "nf": [
+      "am_michael",
+      1
+    ],
+    "jim": [
+      "am_eric",
+      0.95
+    ],
+    "jennifer": [
+      "af_sarah",
+      0.95
+    ]
+  },
+  "say": {
+    "Stolpa": "Stole-pah",
+    "Vya": "Vye-uh"
+  },
+  "cast": {
+    "jim": {
+      "robe": "#5A6A3A",
+      "robeDark": "#3E4A26",
+      "hat": "beanie",
+      "hatColor": "#22305A",
+      "hair": "short",
+      "hairColor": "#4A3020",
+      "skin": "#F0C8A0",
+      "pockets": true,
+      "pack": "#7A5A3A",
+      "scarf": "#8A2A2A",
+      "pants": "#3A4A6A",
+      "boots": "#4A3020",
+      "glove": "#2A2A2A",
+      "belt": "#2A2A2A"
+    },
+    "jennifer": {
+      "robe": "#C8507A",
+      "robeDark": "#8E3456",
+      "hat": "kerchief",
+      "hatColor": "#F2EEE2",
+      "hair": "bun",
+      "hairColor": "#7A4A2A",
+      "skin": "#F2CDA8",
+      "scarf": "#F2EEE2",
+      "pants": "#4A6A9A",
+      "boots": "#E8E8E8",
+      "glove": "#F2CDA8"
+    },
+    "worker": {
+      "robe": "#E8782A",
+      "robeDark": "#B85A1A",
+      "hat": "cap",
+      "hatColor": "#F0C030",
+      "hair": "short",
+      "hairColor": "#6A5A4A",
+      "stache": "bushy",
+      "facial": "#6A5A4A",
+      "skin": "#E8B890",
+      "pockets": true,
+      "pants": "#5A5A5A",
+      "boots": "#3A2414",
+      "glove": "#C8A040",
+      "belt": "#2A2A2A"
+    }
+  },
+  "lines": [
+    {
+      "v": "nf",
+      "text": "What if you were trapped in a blizzard, with a baby, and no food left?",
+      "beat": "hook"
+    },
+    {
+      "v": "nf",
+      "text": "Jim and Jennifer Stolpa are driving to a funeral, with their baby son, Clayton.",
+      "beat": "context"
+    },
+    {
+      "v": "nf",
+      "text": "Snow closes the highways. So they take a shortcut, a dirt road closed for winter.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "Nevada, 1992. Their pickup gets stuck in deep snow.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "Five nights in the truck. Planes fly over. Nobody stops.",
+      "beat": "silence"
+    },
+    {
+      "v": "nf",
+      "text": "Their cookies and chips run out.",
+      "beat": "tension"
+    },
+    {
+      "v": "jim",
+      "text": "Stay put and die, or do something?",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "So they walk twelve miles through waist-deep snow, in tennis shoes.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "Under a rock ledge, they hang a sleeping bag against the wind.",
+      "beat": "calm"
+    },
+    {
+      "v": "nf",
+      "text": "Next morning, Jim goes for help, alone.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "He walks for twenty-two hours. His feet are freezing.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "A road worker spots him. Jim describes the landmarks to rescuers.",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "That evening, they find Jennifer and Clayton. Alive.",
+      "beat": "triumph"
+    },
+    {
+      "v": "jennifer",
+      "text": "He is more than a hero to me.",
+      "beat": "warm"
+    },
+    {
+      "v": "nf",
+      "text": "Here's what could save you: before a winter road trip, check road conditions, and never take a closed road.",
+      "beat": "lesson"
+    },
+    {
+      "v": "nf",
+      "text": "Pack blankets, boots, water and snacks in the car.",
+      "beat": "lesson"
+    },
+    {
+      "v": "nf",
+      "text": "Both parents get frostbite. Baby Clayton? Not a scratch.",
+      "beat": "twist"
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "cam": "drone",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jennifer",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "hug"
+        },
+        {
+          "who": "jim",
+          "spot": "C",
+          "expr": "worried",
+          "pose": "shade"
+        }
+      ],
+      "sfx": [
+        "wind"
+      ]
+    },
+    {
+      "line": 0,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jennifer",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "cue": "with a baby",
+      "focus": "jennifer"
+    },
+    {
+      "line": 1,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "B",
+          "do": "walk",
+          "to": "A",
+          "expr": "neutral",
+          "hold": "map",
+          "pose": "hold"
+        },
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "expr": "neutral",
+          "pose": "hug"
+        }
+      ],
+      "sfx": [
+        "steps"
+      ]
+    },
+    {
+      "line": 1,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "expr": "happy",
+          "pose": "hug",
+          "face": "jim"
+        },
+        {
+          "who": "jim",
+          "spot": "A",
+          "expr": "neutral"
+        }
+      ],
+      "cue": "baby son",
+      "focus": "jennifer"
+    },
+    {
+      "line": 2,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "cam": "low",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "A",
+          "expr": "sideeye",
+          "pose": "hold",
+          "hold": "map"
+        }
+      ],
+      "focus": "jim"
+    },
+    {
+      "line": 2,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "cam": "push",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "pointFwd"
+        },
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "cue": "a dirt road",
+      "focus": "jim"
+    },
+    {
+      "line": 3,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "B",
+          "expr": "shocked",
+          "pose": "armsUp"
+        },
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "sfx": [
+        "wind",
+        "thud"
+      ]
+    },
+    {
+      "line": 3,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "B",
+          "expr": "worried",
+          "pose": "grab",
+          "then": {
+            "at": 0.5,
+            "expr": "shocked",
+            "pose": "facepalm"
+          }
+        }
+      ],
+      "cue": "Their pickup",
+      "focus": "jim",
+      "fx": "shake"
+    },
+    {
+      "line": 4,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "cam": "high",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "B",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "hug"
+        },
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "sfx": [
+        "wind"
+      ]
+    },
+    {
+      "line": 4,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "cam": "low",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "shade",
+          "then": {
+            "at": 0.6,
+            "expr": "angry",
+            "pose": "armsUp"
+          }
+        }
+      ],
+      "cue": "Planes fly over",
+      "focus": "jim",
+      "sfx": [
+        "whoosh"
+      ]
+    },
+    {
+      "line": 4,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ],
+      "cue": "Nobody stops",
+      "focus": "jennifer",
+      "sfx": [
+        "sigh"
+      ]
+    },
+    {
+      "line": 5,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "B",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "hold",
+          "hold": "pouch"
+        },
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "focus": "jim"
+    },
+    {
+      "line": 5,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "B",
+          "expr": "worried",
+          "pose": "hug"
+        },
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "cue": "run out",
+      "sfx": [
+        "wind"
+      ]
+    },
+    {
+      "line": 6,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "B",
+          "do": "talk",
+          "expr": "determined",
+          "pose": "point",
+          "face": "jennifer"
+        },
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "focus": "jim"
+    },
+    {
+      "line": 7,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "D",
+          "do": "walk",
+          "to": "A",
+          "expr": "determined"
+        },
+        {
+          "who": "jennifer",
+          "spot": "B",
+          "do": "walk",
+          "to": "C",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "sfx": [
+        "steps",
+        "wind"
+      ]
+    },
+    {
+      "line": 7,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "cam": "low",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ],
+      "cue": "in tennis shoes",
+      "focus": "jennifer"
+    },
+    {
+      "line": 8,
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "B",
+          "expr": "determined",
+          "pose": "hammer"
+        },
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "focus": "jim",
+      "sfx": [
+        "wind"
+      ]
+    },
+    {
+      "line": 8,
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "do": "sit",
+          "expr": "neutral",
+          "pose": "hug"
+        }
+      ],
+      "cue": "against the wind",
+      "focus": "jennifer"
+    },
+    {
+      "line": 9,
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "cam": "ots",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "D",
+          "expr": "determined",
+          "pose": "wave"
+        },
+        {
+          "who": "jennifer",
+          "spot": "A",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "focus": "jim"
+    },
+    {
+      "line": 9,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "D",
+          "do": "walk",
+          "to": "X",
+          "expr": "determined"
+        }
+      ],
+      "cue": "goes for help",
+      "sfx": [
+        "steps",
+        "wind"
+      ]
+    },
+    {
+      "line": 10,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "cam": "high",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "B",
+          "do": "walk",
+          "to": "C",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ],
+      "sfx": [
+        "wind"
+      ]
+    },
+    {
+      "line": 10,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "C",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ],
+      "cue": "His feet",
+      "focus": "jim",
+      "sfx": [
+        "heartbeat"
+      ]
+    },
+    {
+      "line": 11,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "worker",
+          "spot": "C",
+          "expr": "shocked",
+          "pose": "pointFwd"
+        },
+        {
+          "who": "jim",
+          "spot": "B",
+          "do": "crawl",
+          "to": "A",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "A",
+          "do": "talk",
+          "expr": "determined",
+          "pose": "point"
+        },
+        {
+          "who": "worker",
+          "spot": "C",
+          "expr": "worried",
+          "pose": "hold",
+          "hold": "map",
+          "face": "jim"
+        }
+      ],
+      "cue": "Jim describes",
+      "focus": "jim"
+    },
+    {
+      "line": 12,
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "cam": "push",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jennifer",
+          "spot": "A",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hug",
+          "then": {
+            "at": 0.55,
+            "expr": "happy",
+            "pose": "hug"
+          }
+        },
+        {
+          "who": "worker",
+          "spot": "D",
+          "expr": "happy",
+          "pose": "wave"
+        }
+      ],
+      "focus": "jennifer",
+      "sfx": [
+        "gasp"
+      ]
+    },
+    {
+      "line": 12,
+      "set": "shelter",
+      "setProps": {
+        "kind": "cave",
+        "night": true
+      },
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jennifer",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "hug"
+        }
+      ],
+      "cue": "Alive",
+      "focus": "jennifer",
+      "sfx": [
+        "cheer"
+      ]
+    },
+    {
+      "line": 13,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "do": "talk",
+          "expr": "love",
+          "pose": "heart",
+          "face": "jim"
+        },
+        {
+          "who": "jim",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "hug"
+        }
+      ],
+      "focus": "jennifer"
+    },
+    {
+      "line": 14,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "cam": "low",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "present",
+          "hold": "map"
+        }
+      ],
+      "focus": "jim"
+    },
+    {
+      "line": 14,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jim",
+          "spot": "B",
+          "expr": "determined",
+          "pose": "point"
+        },
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "expr": "neutral",
+          "pose": "think"
+        }
+      ],
+      "cue": "never take",
+      "focus": "jim"
+    },
+    {
+      "line": 15,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jennifer",
+          "spot": "C",
+          "expr": "grin",
+          "pose": "present",
+          "hold": "bottle"
+        }
+      ],
+      "focus": "jennifer"
+    },
+    {
+      "line": 16,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "cam": "push",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "jennifer",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "hug"
+        },
+        {
+          "who": "jim",
+          "spot": "C",
+          "expr": "grin",
+          "pose": "hug"
+        }
+      ],
+      "focus": "jennifer"
+    }
+  ]
+}
