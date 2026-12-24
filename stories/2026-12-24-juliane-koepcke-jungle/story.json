@@ -1,0 +1,714 @@
+{
+  "slug": "2026-12-24-juliane-koepcke-jungle",
+  "mood": "survival",
+  "gapMs": 340,
+  "sentenceMs": 240,
+  "meta": {
+    "title": "She Fell 2 Miles Into the Amazon and Walked Out Alive 🌿",
+    "description": "On Christmas Eve 1971, LANSA Flight 508 was struck by lightning over the Peruvian Amazon and broke apart. 17-year-old Juliane Koepcke fell about 3 km (10,000 ft), still strapped to her seat row. She woke on the forest floor with a broken collarbone, a deep cut on her arm, no glasses and only one sandal. Her mother, the ornithologist Maria Koepcke, had been sitting next to her. Juliane was the only survivor.\n\nShe had lived at Panguana, the jungle research station her biologist parents founded, and remembered their advice: find moving water and follow it, because rivers lead to people. With a small bag of candy as her only food, she followed a creek to a stream and then a river.\n\nAfter about nine days she reached an empty forest workers' camp. The workers returned, cleaned her wounds and took her by canoe to a village, and she was flown to a hospital: eleven days after the crash.\n\nThe lesson: if you are lost, stop and stay calm, because panic is your greatest enemy, and always tell someone your route and return time before you go (US Forest Service). Juliane later became a biologist and today directs Panguana, in the same rainforest.\n\nWhat would you have done first?",
+    "hashtags": [
+      "#shorts",
+      "#history",
+      "#survival",
+      "#truestory",
+      "#amazon"
+    ],
+    "tags": [
+      "juliane koepcke",
+      "lansa flight 508",
+      "plane crash survivor",
+      "fell from a plane",
+      "amazon survival",
+      "jungle survival story",
+      "true survival story",
+      "christmas eve 1971",
+      "sole survivor",
+      "panguana",
+      "wings of hope",
+      "lost in the jungle",
+      "survival tips",
+      "survival shorts"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Juliane_Koepcke",
+      "https://www.irishtimes.com/life-and-style/people/she-fell-3km-out-of-the-sky-and-walked-away-1.4600329",
+      "https://history.howstuffworks.com/historical-figures/juliane-koepcke.htm",
+      "https://www.vice.com/en_ca/read/the-woman-who-fell-to-earth-508-v17n9"
+    ],
+    "dramatized": "The father's quoted line is a paraphrase of her parents' advice (accounts credit both parents). 'Two miles' rounds her ~3 km (10,000 ft) fall. Sources differ on the camp timing (found after about 9-10 days; workers returned and she reached a village on day 11). The workers' camp is staged with the tent interior; the plane crash is told only in narration (no plane set). The 'map' prop in the lesson shot is illustrative.",
+    "lesson": "If you are lost, stop and stay calm (panic is your greatest enemy), and before any trip tell someone your route and when you will be back.",
+    "lessonSources": [
+      "https://www.fs.usda.gov/visit/know-before-you-go/if-you-get-lost"
+    ],
+    "trend": "55th anniversary today: LANSA Flight 508 crashed on Christmas Eve, 24 December 1971."
+  },
+  "voices": {
+    "nf": [
+      "am_michael",
+      1.0
+    ],
+    "father": [
+      "bm_george",
+      0.95
+    ]
+  },
+  "say": {
+    "Koepcke": "Kep-keh",
+    "Juliane": "Yoo-lee-ah-neh"
+  },
+  "cast": {
+    "juliane": {
+      "robe": "#F2F2EE",
+      "robeDark": "#9AB4D8",
+      "hat": "none",
+      "hair": "bun",
+      "hairColor": "#E8C878",
+      "skin": "#F2CDA8",
+      "pants": "#F2CDA8",
+      "boots": "#E8E8E8",
+      "glove": "#F2CDA8",
+      "trim": "#9AB4D8"
+    },
+    "julianeYoung": {
+      "robe": "#F2F2EE",
+      "robeDark": "#9AB4D8",
+      "hat": "none",
+      "hair": "bun",
+      "hairColor": "#E8C878",
+      "skin": "#F2CDA8",
+      "pants": "#F2CDA8",
+      "boots": "#E8E8E8",
+      "glove": "#F2CDA8",
+      "specs": true,
+      "trim": "#9AB4D8"
+    },
+    "father": {
+      "robe": "#6A7A3A",
+      "robeDark": "#4A5626",
+      "hat": "pith",
+      "hatColor": "#C8B07A",
+      "hatBand": "#5A3A22",
+      "hair": "short",
+      "hairColor": "#8A7050",
+      "beard": "full",
+      "facial": "#8A7050",
+      "skin": "#F0C8A0",
+      "pockets": true,
+      "pack": "#6A5030",
+      "pants": "#B8A47A",
+      "boots": "#5A3A22",
+      "glove": "#F0C8A0",
+      "specs": true
+    },
+    "worker": {
+      "robe": "#C8642A",
+      "robeDark": "#8E4418",
+      "hat": "cap",
+      "hatColor": "#D8C890",
+      "hair": "short",
+      "hairColor": "#1A1410",
+      "skin": "#C08A60",
+      "pockets": true,
+      "pants": "#4A4A3A",
+      "boots": "#2A2018",
+      "glove": "#C08A60"
+    }
+  },
+  "lines": [
+    {
+      "v": "nf",
+      "text": "Her plane breaks apart two miles above the jungle. And she's still strapped in her seat.",
+      "beat": "hook"
+    },
+    {
+      "v": "nf",
+      "text": "It is Christmas Eve, high over the Amazon in Peru.",
+      "beat": "context"
+    },
+    {
+      "v": "nf",
+      "text": "Seventeen-year-old Juliane Koepcke wakes up on the forest floor. Alone.",
+      "beat": "calm"
+    },
+    {
+      "v": "nf",
+      "text": "Lightning hit the plane. Her mother had been sitting right beside her.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "Her collarbone is broken. Her glasses are gone. All she has is candy.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "Of everyone on board, she is the only survivor.",
+      "beat": "silence"
+    },
+    {
+      "v": "nf",
+      "text": "But she remembers what her father, a biologist, taught her.",
+      "beat": "warm"
+    },
+    {
+      "v": "father",
+      "text": "Find water. Follow it downstream to people.",
+      "beat": "warm"
+    },
+    {
+      "v": "nf",
+      "text": "She finds a tiny creek. It becomes a stream, then a river.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "Rain. Insects. Nights alone in the dark. Her wounds get worse.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "On day nine, she finds an empty forest workers' hut. She waits.",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "The next day, the workers come back. She is saved after eleven days.",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "Here's the lesson: if you're lost, stop and stay calm. Panic is your worst enemy.",
+      "beat": "lesson"
+    },
+    {
+      "v": "nf",
+      "text": "And before any trip, tell someone your route and when you'll be back.",
+      "beat": "lesson"
+    },
+    {
+      "v": "nf",
+      "text": "Today, Juliane runs her parents' research station. In that same jungle.",
+      "beat": "twist"
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "set": "jungle",
+      "cam": "topdown",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ],
+      "sfx": [
+        "wind",
+        "whoosh"
+      ],
+      "focus": "juliane"
+    },
+    {
+      "line": 0,
+      "set": "jungle",
+      "cam": "drone",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ],
+      "cue": "still strapped",
+      "fx": "shake"
+    },
+    {
+      "line": 1,
+      "set": "jungle",
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ],
+      "sfx": [
+        "tweet"
+      ]
+    },
+    {
+      "line": 2,
+      "set": "jungle",
+      "cam": "push",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "do": "lie",
+          "expr": "dazed",
+          "then": {
+            "at": 0.6,
+            "expr": "shocked"
+          }
+        }
+      ],
+      "focus": "juliane",
+      "sfx": [
+        "heartbeat"
+      ]
+    },
+    {
+      "line": 2,
+      "set": "jungle",
+      "cam": "high",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "cue": "Alone",
+      "focus": "juliane"
+    },
+    {
+      "line": 3,
+      "set": "jungle",
+      "cam": "low",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "expr": "shocked",
+          "pose": "shade"
+        }
+      ],
+      "focus": "juliane",
+      "sfx": [
+        "crack"
+      ]
+    },
+    {
+      "line": 3,
+      "set": "jungle",
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "reach"
+        }
+      ],
+      "cue": "Her mother",
+      "focus": "juliane",
+      "sfx": [
+        "sigh"
+      ]
+    },
+    {
+      "line": 4,
+      "set": "jungle",
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "focus": "juliane"
+    },
+    {
+      "line": 4,
+      "set": "jungle",
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "expr": "dazed",
+          "pose": "think"
+        }
+      ],
+      "cue": "glasses are gone",
+      "focus": "juliane"
+    },
+    {
+      "line": 4,
+      "set": "jungle",
+      "cam": "ots",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "hold",
+          "hold": "pouch"
+        }
+      ],
+      "cue": "All she",
+      "focus": "juliane"
+    },
+    {
+      "line": 5,
+      "set": "jungle",
+      "cam": "high",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "B",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ],
+      "focus": "juliane"
+    },
+    {
+      "line": 6,
+      "set": "jungle",
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "father",
+          "spot": "B",
+          "expr": "happy",
+          "pose": "pointFwd",
+          "face": "R"
+        },
+        {
+          "who": "julianeYoung",
+          "spot": "C",
+          "expr": "happy",
+          "face": "father"
+        }
+      ],
+      "flashback": true,
+      "sfx": [
+        "tweet"
+      ]
+    },
+    {
+      "line": 6,
+      "set": "jungle",
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "julianeYoung",
+          "spot": "C",
+          "expr": "happy",
+          "face": "father"
+        }
+      ],
+      "cue": "a biologist",
+      "flashback": true,
+      "focus": "julianeYoung"
+    },
+    {
+      "line": 7,
+      "set": "jungle",
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "father",
+          "spot": "B",
+          "do": "talk",
+          "expr": "determined",
+          "pose": "point",
+          "face": "R"
+        },
+        {
+          "who": "julianeYoung",
+          "spot": "C",
+          "expr": "neutral",
+          "face": "father"
+        }
+      ],
+      "flashback": true,
+      "focus": "father"
+    },
+    {
+      "line": 8,
+      "set": "jungle",
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "D",
+          "do": "walk",
+          "to": "R",
+          "expr": "determined"
+        }
+      ],
+      "sfx": [
+        "splash",
+        "steps"
+      ]
+    },
+    {
+      "line": 8,
+      "set": "jungle",
+      "cam": "low",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "R",
+          "expr": "determined",
+          "pose": "shade"
+        }
+      ],
+      "cue": "then a river",
+      "focus": "juliane"
+    },
+    {
+      "line": 9,
+      "set": "jungle",
+      "setProps": {
+        "rain": true
+      },
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "C",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "sfx": [
+        "rain"
+      ],
+      "focus": "juliane"
+    },
+    {
+      "line": 9,
+      "set": "jungle",
+      "setProps": {
+        "night": true
+      },
+      "cam": "high",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "B",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ],
+      "cue": "Nights alone",
+      "sfx": [
+        "owl"
+      ],
+      "focus": "juliane"
+    },
+    {
+      "line": 9,
+      "set": "jungle",
+      "setProps": {
+        "night": true
+      },
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "B",
+          "do": "sit",
+          "expr": "dazed"
+        }
+      ],
+      "cue": "Her wounds",
+      "focus": "juliane"
+    },
+    {
+      "line": 10,
+      "set": "jungle",
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "D",
+          "do": "crawl",
+          "to": "F",
+          "expr": "dazed"
+        }
+      ],
+      "sfx": [
+        "steps"
+      ]
+    },
+    {
+      "line": 10,
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent"
+      },
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "B",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ],
+      "cue": "She waits",
+      "focus": "juliane"
+    },
+    {
+      "line": 11,
+      "set": "jungle",
+      "cam": "wide",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "worker",
+          "spot": "D",
+          "do": "walk",
+          "to": "C",
+          "expr": "shocked"
+        },
+        {
+          "who": "juliane",
+          "spot": "F",
+          "do": "sit",
+          "expr": "dazed"
+        }
+      ],
+      "sfx": [
+        "steps",
+        "gasp"
+      ]
+    },
+    {
+      "line": 11,
+      "set": "jungle",
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "F",
+          "do": "sit",
+          "expr": "happy",
+          "pose": "heart"
+        }
+      ],
+      "cue": "She is saved",
+      "focus": "juliane",
+      "sfx": [
+        "riser"
+      ]
+    },
+    {
+      "line": 12,
+      "set": "jungle",
+      "cam": "medium",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "think"
+        }
+      ],
+      "focus": "juliane"
+    },
+    {
+      "line": 12,
+      "set": "jungle",
+      "cam": "push",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "pointUp"
+        }
+      ],
+      "cue": "Panic is",
+      "focus": "juliane"
+    },
+    {
+      "line": 13,
+      "set": "jungle",
+      "cam": "ots",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "A",
+          "expr": "neutral",
+          "pose": "hold",
+          "hold": "map"
+        }
+      ],
+      "focus": "juliane"
+    },
+    {
+      "line": 14,
+      "set": "jungle",
+      "cam": "drone",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "C",
+          "expr": "happy",
+          "pose": "wave"
+        }
+      ],
+      "sfx": [
+        "tweet"
+      ]
+    },
+    {
+      "line": 14,
+      "set": "jungle",
+      "cam": "close",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "juliane",
+          "spot": "C",
+          "expr": "grin",
+          "pose": "hips"
+        }
+      ],
+      "cue": "In that",
+      "focus": "juliane"
+    }
+  ]
+}
