@@ -1,0 +1,954 @@
+{
+  "slug": "2026-12-25-leon-crane-alaska",
+  "mood": "survival",
+  "gapMs": 340,
+  "sentenceMs": 240,
+  "meta": {
+    "title": "He Survived 84 Days Alone in Alaska With 2 Packs of Matches",
+    "description": "On December 21, 1943, a B-24 Liberator on a high-altitude test flight from Ladd Field near Fairbanks lost an engine at about 25,000 feet and went into a spin. Copilot Leon Crane bailed out through the bomb bay and landed in deep snow near Alaska's Charley River, while the bomber crashed into a mountainside and burned. None of the other four crew were ever found alive.\n\nCrane had no food and had even left his mittens behind. He had a pocketknife, his silk parachute and two packs of matches. At about forty below, he kept a fire going under a spruce tree for nine days and spent Christmas there alone. Homemade spears and bows did nothing against the squirrels.\n\nThen he followed the frozen river and found a trapper's cabin stocked with food, a stove and moose-hide mittens. He recovered for weeks, walked on, nearly drowned after falling through ice, and in March followed sled tracks to trapper Albert Ames, whose family fed him pancakes and moose steak. Back at base, he asked for a hot shower and a milkshake.\n\nLesson: a way to make fire is one of the National Park Service's Ten Essentials. Pack it on every hike, even a short one.\n\nWould you have stayed by the fire or started walking sooner?",
+    "hashtags": [
+      "#shorts",
+      "#history",
+      "#survival",
+      "#truestory",
+      "#alaska"
+    ],
+    "tags": [
+      "leon crane",
+      "leon crane alaska",
+      "81 days below zero",
+      "b-24 crash alaska",
+      "charley river",
+      "ww2 survival story",
+      "alaska survival",
+      "lost in the wilderness",
+      "true survival story",
+      "survival tips",
+      "ten essentials",
+      "winter survival",
+      "christmas survival story",
+      "animated history",
+      "survival shorts"
+    ],
+    "sources": [
+      "https://home.nps.gov/yuch/learn/historyculture/leon-crane-survival-story.htm",
+      "https://adn.com/alaska-life/2023/12/24/lost-in-the-wilderness-for-81-days-the-tortuous-tale-of-leon-cranes-first-christmas-in-alaska",
+      "https://www.airandspaceforces.com/article/valor-alone-in-the-arctic/",
+      "https://en.wikipedia.org/wiki/Leon_Crane"
+    ],
+    "dramatized": "Leon's two quoted lines are invented. Sources differ on his days alone: 81 (Anchorage Daily News, the book '81 Days Below Zero') or 84 (NPS); the title uses the NPS figure. NPS says two packs of matches, the ADN says 40 matches. Flight engineer Richard Pompeo also bailed out but was never found; the video does not show him. The trapper's log cabin (built by Phil Berail) is staged with the tight tent interior, the pancakes are shown at the cabin although the Ames family served them at their own homestead, and the bailout is told through the snowy pass because there is no plane set. 'Forty below' is the NPS's approximate temperature.",
+    "lesson": "Always pack a reliable way to make fire (waterproof matches or a lighter plus fire starter) on every hike: it is one of the Ten Essentials.",
+    "lessonSources": [
+      "https://www.nps.gov/articles/10essentials.htm",
+      "https://www.redcross.org/about-us/news-and-events/news/2026/10-cold-weather-safety-tips-to-help-keep-you-safe.html"
+    ],
+    "trend": "Christmas Day pick: Leon Crane spent Christmas 1943 alone by his fire in the Alaskan wilderness (crash anniversary Dec 21); winter lost-hiker rescues are in the news this month (Arizona man lost since Thanksgiving, rescued Dec 17)."
+  },
+  "voices": {
+    "nf": [
+      "am_michael",
+      1
+    ],
+    "leon": [
+      "am_adam",
+      0.95
+    ]
+  },
+  "say": {
+    "B-24": "B twenty-four",
+    "Ames": "Aims"
+  },
+  "cast": {
+    "leon": {
+      "robe": "#7A4A2A",
+      "robeDark": "#52301A",
+      "hat": "aviator",
+      "hatColor": "#5A3A20",
+      "hair": "short",
+      "hairColor": "#2A1A10",
+      "skin": "#F0C8A0",
+      "scarf": "#F2EEE2",
+      "pockets": true,
+      "pants": "#5E5E44",
+      "boots": "#3A2A1E",
+      "glove": "#F0C8A0",
+      "stubble": true
+    },
+    "leonMitts": {
+      "robe": "#7A4A2A",
+      "robeDark": "#52301A",
+      "hat": "aviator",
+      "hatColor": "#5A3A20",
+      "hair": "short",
+      "hairColor": "#2A1A10",
+      "skin": "#F0C8A0",
+      "scarf": "#F2EEE2",
+      "pockets": true,
+      "pants": "#5E5E44",
+      "boots": "#3A2A1E",
+      "glove": "#8A5A32",
+      "stubble": true
+    },
+    "ames": {
+      "robe": "#B8322E",
+      "robeDark": "#7E1E1C",
+      "plaid": "#2A1A14",
+      "hat": "beanie",
+      "hatColor": "#2E4A6A",
+      "hair": "short",
+      "hairColor": "#8A8A88",
+      "beard": "full",
+      "facial": "#8A8A88",
+      "skin": "#E8B890",
+      "pockets": true,
+      "pants": "#3A3A4A",
+      "boots": "#2A2018",
+      "glove": "#6A4A2A"
+    }
+  },
+  "lines": [
+    {
+      "v": "nf",
+      "text": "What if you jumped from a spinning bomber into forty below zero?",
+      "beat": "hook"
+    },
+    {
+      "v": "nf",
+      "text": "You see, Leon Crane is copilot of a B-24 on a test flight over Alaska, in 1943.",
+      "beat": "context"
+    },
+    {
+      "v": "nf",
+      "text": "Then an engine dies, and the plane starts to spin.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "He jumps, and lands in deep snow. The bomber crashes and burns.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "No food. He even left his mittens behind.",
+      "beat": "silence"
+    },
+    {
+      "v": "nf",
+      "text": "All he has: a pocketknife, his parachute, and two packs of matches.",
+      "beat": "calm"
+    },
+    {
+      "v": "nf",
+      "text": "He builds a fire under a spruce, and sleeps in the parachute.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "He tries to hunt squirrels with a homemade spear.",
+      "beat": "tension"
+    },
+    {
+      "v": "leon",
+      "text": "Missed. Again.",
+      "beat": "comic"
+    },
+    {
+      "v": "nf",
+      "text": "He spends Christmas alone by that fire. Nine days, and no rescue plane.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "So he follows the frozen river downstream.",
+      "beat": "action"
+    },
+    {
+      "v": "leon",
+      "text": "A cabin? Out here?",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "Inside: a stove, canned food, and warm moose-hide mittens.",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "He rests for weeks, walks on, and falls through thin ice.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "After almost three months, sled tracks lead him to trapper Albert Ames, and pancakes.",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "What kept him alive? Those matches. Whenever you hike, pack a way to make fire.",
+      "beat": "lesson"
+    },
+    {
+      "v": "nf",
+      "text": "His first wish back at base? A hot shower, and a milkshake.",
+      "beat": "twist"
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "crowd": false,
+      "cam": "drone",
+      "sfx": [
+        "wind",
+        "whoosh"
+      ],
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "A",
+          "expr": "shocked",
+          "pose": "armsUp"
+        }
+      ],
+      "fx": "shake"
+    },
+    {
+      "line": 0,
+      "cue": "forty below",
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "crowd": false,
+      "cam": "close",
+      "focus": "leon",
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "wide",
+      "flashback": true,
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "B",
+          "expr": "happy",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "cue": "copilot",
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "medium",
+      "focus": "leon",
+      "flashback": true,
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "B",
+          "expr": "grin",
+          "pose": "present"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "cue": "test flight",
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "low",
+      "focus": "leon",
+      "flashback": true,
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "B",
+          "expr": "determined",
+          "pose": "pointUp"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "crowd": false,
+      "cam": "close",
+      "focus": "leon",
+      "sfx": [
+        "boom"
+      ],
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "A",
+          "expr": "shocked",
+          "pose": "pointUp",
+          "then": {
+            "at": 0.5,
+            "expr": "shout",
+            "pose": "armsUp"
+          }
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "cue": "starts to",
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "crowd": false,
+      "cam": "topdown",
+      "focus": "leon",
+      "fx": "shake",
+      "sfx": [
+        "whoosh"
+      ],
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "A",
+          "expr": "shout",
+          "pose": "armsUp"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "wide",
+      "sfx": [
+        "thud",
+        "wind"
+      ],
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "A",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "cue": "The bomber",
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "medium",
+      "focus": "leon",
+      "sfx": [
+        "boom"
+      ],
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "A",
+          "expr": "shocked",
+          "pose": "pointFwd"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "close",
+      "focus": "leon",
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "cue": "his mittens",
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "push",
+      "focus": "leon",
+      "sfx": [
+        "sigh"
+      ],
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "A",
+          "expr": "dazed",
+          "pose": "reach"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "medium",
+      "focus": "leon",
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "B",
+          "expr": "determined",
+          "pose": "hold",
+          "hold": "knife"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "cue": "two packs",
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "close",
+      "focus": "leon",
+      "sfx": [
+        "scratch"
+      ],
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "B",
+          "expr": "determined",
+          "pose": "hold",
+          "hold": "match"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "cam": "low",
+      "focus": "leon",
+      "sfx": [
+        "fire"
+      ],
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "B",
+          "expr": "determined",
+          "pose": "reach"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "cue": "sleeps in",
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "cam": "high",
+      "focus": "leon",
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "B",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "cam": "medium",
+      "focus": "leon",
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "C",
+          "expr": "sneaky",
+          "pose": "hold",
+          "hold": "spear"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "cam": "close",
+      "focus": "leon",
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "C",
+          "do": "talk",
+          "expr": "sideeye",
+          "pose": "facepalm"
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "cam": "push",
+      "focus": "leon",
+      "sfx": [
+        "fire",
+        "wind"
+      ],
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "B",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "cue": "Nine days",
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "cam": "high",
+      "focus": "leon",
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "cam": "wide",
+      "sfx": [
+        "steps"
+      ],
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "B",
+          "do": "walk",
+          "to": "D",
+          "expr": "determined"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "ots",
+      "focus": "leon",
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "D",
+          "do": "talk",
+          "expr": "shocked",
+          "pose": "pointFwd"
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent",
+        "night": true
+      },
+      "crowd": false,
+      "cam": "medium",
+      "focus": "leon",
+      "sfx": [
+        "door",
+        "fire"
+      ],
+      "actors": [
+        {
+          "who": "leon",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "armsUp"
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "cue": "moose-hide mittens",
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent",
+        "night": true
+      },
+      "crowd": false,
+      "cam": "close",
+      "focus": "leonMitts",
+      "actors": [
+        {
+          "who": "leonMitts",
+          "spot": "A",
+          "expr": "grin",
+          "pose": "present"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "wide",
+      "sfx": [
+        "steps",
+        "wind"
+      ],
+      "actors": [
+        {
+          "who": "leonMitts",
+          "spot": "A",
+          "do": "walk",
+          "to": "C",
+          "expr": "determined"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "cue": "falls through",
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "low",
+      "focus": "leonMitts",
+      "fx": "shake",
+      "sfx": [
+        "crack",
+        "splash"
+      ],
+      "actors": [
+        {
+          "who": "leonMitts",
+          "spot": "C",
+          "expr": "shocked",
+          "pose": "armsUp"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "cam": "medium",
+      "sfx": [
+        "steps"
+      ],
+      "actors": [
+        {
+          "who": "leonMitts",
+          "spot": "D",
+          "do": "walk",
+          "to": "B",
+          "expr": "dazed"
+        },
+        {
+          "who": "ames",
+          "spot": "C",
+          "expr": "shocked",
+          "pose": "wave"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "cue": "Albert Ames",
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "cam": "ots",
+      "focus": "ames",
+      "actors": [
+        {
+          "who": "ames",
+          "spot": "C",
+          "expr": "happy",
+          "pose": "handshake",
+          "face": "leonMitts"
+        },
+        {
+          "who": "leonMitts",
+          "spot": "B",
+          "expr": "happy",
+          "pose": "handshake",
+          "face": "ames"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "cue": "and pancakes",
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent",
+        "night": true
+      },
+      "crowd": false,
+      "cam": "close",
+      "focus": "leonMitts",
+      "sfx": [
+        "laugh"
+      ],
+      "actors": [
+        {
+          "who": "leonMitts",
+          "spot": "A",
+          "do": "sit",
+          "expr": "love",
+          "pose": "heart"
+        },
+        {
+          "who": "ames",
+          "spot": "C",
+          "expr": "grin",
+          "pose": "give"
+        }
+      ]
+    },
+    {
+      "line": 15,
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "cam": "push",
+      "focus": "leonMitts",
+      "sfx": [
+        "fire"
+      ],
+      "actors": [
+        {
+          "who": "leonMitts",
+          "spot": "B",
+          "expr": "determined",
+          "pose": "hold",
+          "hold": "match"
+        }
+      ]
+    },
+    {
+      "line": 15,
+      "cue": "Whenever you",
+      "set": "pineValley",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "cam": "medium",
+      "focus": "leonMitts",
+      "actors": [
+        {
+          "who": "leonMitts",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "pointFwd"
+        }
+      ]
+    },
+    {
+      "line": 16,
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent",
+        "night": true
+      },
+      "crowd": false,
+      "cam": "low",
+      "focus": "leonMitts",
+      "actors": [
+        {
+          "who": "leonMitts",
+          "spot": "A",
+          "expr": "smug",
+          "pose": "chin"
+        }
+      ]
+    },
+    {
+      "line": 16,
+      "cue": "a milkshake",
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent",
+        "night": true
+      },
+      "crowd": false,
+      "cam": "close",
+      "focus": "leonMitts",
+      "sfx": [
+        "pop"
+      ],
+      "actors": [
+        {
+          "who": "leonMitts",
+          "spot": "A",
+          "expr": "grin",
+          "pose": "cheer"
+        }
+      ]
+    }
+  ]
+}
