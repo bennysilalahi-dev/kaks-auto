@@ -1,0 +1,851 @@
+{
+  "slug": "2026-12-26-steven-callahan-adrift",
+  "mood": "survival",
+  "gapMs": 340,
+  "sentenceMs": 240,
+  "meta": {
+    "title": "He Survived 76 Days on a 6-Foot Raft in the Atlantic",
+    "description": "In January 1982, Steven Callahan set out alone from El Hierro in the Canary Islands for Antigua in Napoleon Solo, a 21-foot sloop he had designed and built himself. About a week out, during a night gale, something holed the boat. He suspected a whale. He grabbed his emergency kit and got into a six-person inflatable life raft about six feet across.\n\nFor 76 days he drifted west about 1,800 nautical miles. He made drinking water with solar stills and rain catchers, roughly a pint a day, and speared dorado and triggerfish with a small spear gun. In March a speared dorado drove the spear tip through the raft's bottom tube, and he spent days pumping and patching to stay afloat. He saw ships pass; none saw his flares.\n\nOn day 76, in April 1982, fishermen off Marie-Galante near Guadeloupe noticed birds circling over the water and found him beneath them, a third lighter but alive. The birds had been drawn by the fish that had followed his raft for weeks. His book Adrift became a bestseller.\n\nLesson: never drink seawater. Your kidneys need more water to flush the salt than the seawater gives you (NOAA). Collect rain instead.\n\nWould you have been able to resist that first sip?",
+    "hashtags": [
+      "#shorts",
+      "#history",
+      "#survival",
+      "#truestory",
+      "#lostatsea"
+    ],
+    "tags": [
+      "steven callahan",
+      "steve callahan adrift",
+      "76 days adrift",
+      "adrift seventy six days lost at sea",
+      "lost at sea survival",
+      "life raft survival",
+      "napoleon solo",
+      "survival at sea",
+      "never drink seawater",
+      "solar still",
+      "true survival story",
+      "survival tips",
+      "animated history",
+      "survival shorts"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Steven_Callahan",
+      "https://newengland.com/today/lost-at-sea-yankee-classic/",
+      "https://historydaily.org/story-of-steven-callahan"
+    ],
+    "dramatized": "Steven's quoted line is invented. What hit Napoleon Solo is unknown (Callahan suspects a whale). The raft is staged on the wooden oceanBoat set (the real one was a round inflatable Avon), and the night sinking is staged on the yacht set. 'Eighteen hundred miles' is his total drift distance; sources give 8-9 ships passing; the puncture came from a speared dorado driving the spear tip into the bottom tube, and the patching took about ten days. 'A pint a day' is an average (one account says about 20 ounces). Birds over the raft drew the fishermen (Wikipedia); some retellings omit this.",
+    "lesson": "Never drink seawater: your body loses more water getting rid of the salt than you drink. Collect rain or make fresh water instead.",
+    "lessonSources": [
+      "https://oceanservice.noaa.gov/facts/drinksw.html",
+      "https://www.usgs.gov/water-science-school/science/water-qa-why-cant-people-drink-seawater"
+    ],
+    "trend": "Queue pick for today: evergreen survival classic (the book Adrift; Callahan advised Life of Pi); Christmas-week ocean survival follows the yachting season's Atlantic crossings."
+  },
+  "voices": {
+    "nf": [
+      "am_michael",
+      1.0
+    ],
+    "steven": [
+      "am_adam",
+      0.95
+    ]
+  },
+  "say": {
+    "Guadeloupe": "Gwah-duh-loop",
+    "Callahan": "Cal-uh-han"
+  },
+  "cast": {
+    "steven": {
+      "robe": "#F0C030",
+      "robeDark": "#B88A10",
+      "hat": "beanie",
+      "hatColor": "#22305A",
+      "hair": "short",
+      "hairColor": "#5A3A22",
+      "beard": "full",
+      "facial": "#5A3A22",
+      "pockets": true,
+      "pants": "#7A7E86",
+      "boots": "#1E1E1E",
+      "glove": "#2A2A2A",
+      "belt": "#2A2A2A"
+    },
+    "fisher": {
+      "robe": "#2E8A7A",
+      "robeDark": "#1E5E54",
+      "hat": "cap",
+      "hatColor": "#C8282E",
+      "hair": "short",
+      "hairColor": "#1E140C",
+      "skin": "#8A5A3A",
+      "stache": "thin",
+      "facial": "#1E140C",
+      "pants": "#3E4E6A",
+      "boots": "#4A3020",
+      "glove": "#8A5A3A",
+      "scarf": "#F2EEE2"
+    }
+  },
+  "lines": [
+    {
+      "v": "nf",
+      "text": "What if your boat sank at night, leaving you just a rubber raft?",
+      "beat": "hook"
+    },
+    {
+      "v": "nf",
+      "text": "Steven Callahan is sailing alone across the Atlantic, in a boat he built himself.",
+      "beat": "context"
+    },
+    {
+      "v": "nf",
+      "text": "One stormy night, something slams into the hull. Maybe a whale.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "Water pours in. He grabs his emergency bag and jumps into the raft.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "The raft is six feet wide. Land is eighteen hundred miles away.",
+      "beat": "silence"
+    },
+    {
+      "v": "nf",
+      "text": "The sun burns. Salt water is everywhere.",
+      "beat": "tension"
+    },
+    {
+      "v": "steven",
+      "text": "Not one sip. No matter what.",
+      "beat": "comic"
+    },
+    {
+      "v": "nf",
+      "text": "So he catches rain and fixes his solar stills. About a pint a day.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "With a small spear gun, he hunts the fish circling his raft.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "Then a speared fish tears a hole in the raft.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "For days, he pumps and patches to stay afloat.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "Ships pass. Nobody sees his flares.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "Day seventy-six. Fishermen near Guadeloupe see birds circling over the sea.",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "Under them: a tiny raft, and a man a third lighter. Alive.",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "If you're ever adrift, never drink seawater. It dries you out faster. Catch rain instead.",
+      "beat": "lesson"
+    },
+    {
+      "v": "nf",
+      "text": "And the fish that nearly sank him? They drew the birds that saved him.",
+      "beat": "twist"
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "night"
+      },
+      "cam": "drone",
+      "sfx": [
+        "waves",
+        "wind"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "cue": "rubber raft",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "night"
+      },
+      "cam": "close",
+      "focus": "steven",
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "shocked",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "set": "yacht",
+      "setProps": {
+        "mood": "day",
+        "rig": "full"
+      },
+      "cam": "wide",
+      "sfx": [
+        "waves",
+        "gull"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "H",
+          "expr": "happy",
+          "pose": "hold"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "cue": "he built himself",
+      "set": "yacht",
+      "setProps": {
+        "mood": "sunset",
+        "rig": "full"
+      },
+      "cam": "medium",
+      "focus": "steven",
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "M",
+          "expr": "grin",
+          "pose": "hammer"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "set": "yacht",
+      "setProps": {
+        "mood": "storm",
+        "rig": "reefed"
+      },
+      "cam": "wide",
+      "sfx": [
+        "rain",
+        "wind"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "H",
+          "expr": "worried",
+          "pose": "hold"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "cue": "slams into",
+      "set": "yacht",
+      "setProps": {
+        "mood": "storm",
+        "rig": "reefed"
+      },
+      "cam": "low",
+      "focus": "steven",
+      "fx": "shake",
+      "sfx": [
+        "boom",
+        "crack"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "H",
+          "expr": "shocked",
+          "pose": "armsUp"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "cue": "Maybe a whale",
+      "set": "yacht",
+      "setProps": {
+        "mood": "storm",
+        "rig": "reefed"
+      },
+      "cam": "close",
+      "focus": "steven",
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "D",
+          "expr": "worried",
+          "pose": "think"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "set": "yachtCabin",
+      "setProps": {
+        "flooded": true,
+        "storm": true
+      },
+      "cam": "push",
+      "focus": "steven",
+      "sfx": [
+        "splash",
+        "creak"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "L",
+          "expr": "shocked",
+          "pose": "armsUp"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "cue": "He grabs",
+      "set": "yachtCabin",
+      "setProps": {
+        "flooded": true,
+        "storm": true
+      },
+      "cam": "medium",
+      "focus": "steven",
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "carry",
+          "then": {
+            "at": 0.5,
+            "pose": "grab"
+          }
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "cue": "jumps into",
+      "set": "yacht",
+      "setProps": {
+        "mood": "storm",
+        "rig": "reefed"
+      },
+      "cam": "low",
+      "sfx": [
+        "splash"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "D",
+          "do": "run",
+          "to": "A",
+          "expr": "determined"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "dawn"
+      },
+      "cam": "wide",
+      "sfx": [
+        "waves"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "cue": "Land is",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "dawn"
+      },
+      "cam": "high",
+      "focus": "steven",
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "aegean"
+      },
+      "cam": "low",
+      "focus": "steven",
+      "sfx": [
+        "waves"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "worried",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "cue": "salt water",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "aegean"
+      },
+      "cam": "close",
+      "focus": "steven",
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "reach"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "aegean"
+      },
+      "cam": "push",
+      "focus": "steven",
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "B",
+          "do": "talk",
+          "expr": "determined",
+          "pose": "point"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "night"
+      },
+      "cam": "medium",
+      "focus": "steven",
+      "sfx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "happy",
+          "pose": "pointUp"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "cue": "About a pint",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "atlantic"
+      },
+      "cam": "push",
+      "focus": "steven",
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "determined",
+          "pose": "drink",
+          "hold": "bottle"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "atlantic"
+      },
+      "cam": "ots",
+      "focus": "steven",
+      "sfx": [
+        "splash"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "C",
+          "expr": "determined",
+          "pose": "hold",
+          "hold": "spear"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "cue": "circling his",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "atlantic"
+      },
+      "cam": "close",
+      "focus": "steven",
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "C",
+          "expr": "grin",
+          "pose": "present",
+          "hold": "fish"
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "atlantic"
+      },
+      "cam": "medium",
+      "focus": "steven",
+      "fx": "shake",
+      "sfx": [
+        "splash",
+        "pop"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "C",
+          "expr": "shocked",
+          "pose": "armsUp",
+          "hold": "spear"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "night"
+      },
+      "cam": "low",
+      "focus": "steven",
+      "sfx": [
+        "wind"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "B",
+          "expr": "determined",
+          "pose": "hammerDown"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "cue": "stay afloat",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "dawn"
+      },
+      "cam": "close",
+      "focus": "steven",
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "B",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hammer"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "night"
+      },
+      "cam": "wide",
+      "sfx": [
+        "whoosh"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "expr": "shout",
+          "pose": "pointUp",
+          "hold": "flare"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "cue": "Nobody sees",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "night"
+      },
+      "cam": "close",
+      "focus": "steven",
+      "sfx": [
+        "sigh"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "dawn"
+      },
+      "cam": "drone",
+      "sfx": [
+        "gull",
+        "waves"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "D",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "cue": "see birds",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "dawn"
+      },
+      "cam": "medium",
+      "focus": "fisher",
+      "sfx": [
+        "gull"
+      ],
+      "actors": [
+        {
+          "who": "fisher",
+          "spot": "C",
+          "expr": "shocked",
+          "pose": "shade"
+        },
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "aegean"
+      },
+      "cam": "push",
+      "focus": "steven",
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "reach"
+        },
+        {
+          "who": "fisher",
+          "spot": "C",
+          "expr": "happy",
+          "pose": "give",
+          "face": "steven"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "cue": "Alive",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "aegean"
+      },
+      "cam": "close",
+      "focus": "steven",
+      "sfx": [
+        "cheer"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "happy",
+          "pose": "heart"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "atlantic"
+      },
+      "cam": "medium",
+      "focus": "steven",
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "B",
+          "do": "talk",
+          "expr": "determined",
+          "pose": "point"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "cue": "Catch rain",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "night"
+      },
+      "cam": "low",
+      "focus": "steven",
+      "sfx": [
+        "rain"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "happy",
+          "pose": "drink",
+          "hold": "bottle"
+        }
+      ]
+    },
+    {
+      "line": 15,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "atlantic"
+      },
+      "cam": "ots",
+      "focus": "steven",
+      "sfx": [
+        "splash"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "C",
+          "expr": "sideeye",
+          "pose": "hold",
+          "hold": "fish"
+        }
+      ]
+    },
+    {
+      "line": 15,
+      "cue": "the birds",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "dawn"
+      },
+      "cam": "wide",
+      "sfx": [
+        "gull"
+      ],
+      "actors": [
+        {
+          "who": "steven",
+          "spot": "A",
+          "do": "sit",
+          "expr": "grin",
+          "pose": "pointUp"
+        },
+        {
+          "who": "fisher",
+          "spot": "C",
+          "expr": "happy",
+          "pose": "wave"
+        }
+      ]
+    }
+  ]
+}
