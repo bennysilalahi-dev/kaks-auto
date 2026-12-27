@@ -1,0 +1,1095 @@
+{
+  "slug": "2026-12-27-pikelot-sos-sand",
+  "mood": "survival",
+  "gapMs": 340,
+  "sentenceMs": 240,
+  "meta": {
+    "title": "Stranded on an Empty Island, They Wrote 3 Letters in the Sand",
+    "description": "In late July 2020, three sailors left Pulawat atoll in Micronesia in a 23-foot open skiff for Pulap atoll, only about 26 miles away. They veered off course and ran out of fuel, and the current carried them to Pikelot, a tiny uninhabited island roughly 118 miles west of where they started.\n\nWhen they failed to arrive, the alarm went to search and rescue in Guam, which asked Australian and US forces for help. On the island, the men dug a giant SOS into the beach.\n\nNearly three days after they went missing, searchers spotted the SOS from the air. A helicopter from the Australian warship HMAS Canberra landed with food and water and found all three in good condition, and a Micronesian patrol vessel was sent to bring them home.\n\nIn April 2024, three more sailors stranded on the very same island spelled HELP with palm leaves. A US Navy plane spotted it, and the Coast Guard brought them home too.\n\nLesson: if you are stranded, make a ground signal rescuers can see from the air: SOS or HELP in letters about 12 feet tall, in rocks, logs or gear that contrast with the ground (Utah Be Ready / state emergency management).\n\nWhat would you have used to write your SOS?",
+    "hashtags": [
+      "#shorts",
+      "#history",
+      "#survival",
+      "#truestory",
+      "#castaway"
+    ],
+    "tags": [
+      "sos in the sand",
+      "pikelot island",
+      "stranded on island",
+      "castaways rescued",
+      "micronesia sailors",
+      "help sign palm leaves",
+      "deserted island survival",
+      "true survival story",
+      "survival tips",
+      "ground to air signal",
+      "how to signal for help",
+      "lost at sea",
+      "coast guard rescue",
+      "animated survival story",
+      "survival shorts"
+    ],
+    "sources": [
+      "https://www.goodmorningamerica.com/news/story/sos-message-saves-men-stranded-tiny-uninhabited-island-72164197",
+      "https://newsinfo.inquirer.net/1316675/giant-sos-on-pacific-isle-leads-to-rescue-of-3-stranded-sailors",
+      "https://www.marinelink.com/news/giant-sos-leads-rescue-three-sailors-480687",
+      "https://www.npr.org/2024/04/12/1244265417/men-rescued-island-leaves-coast-guard",
+      "https://cbsnews.com/news/help-sign-tiny-pacific-island-coast-guard-rescues-stranded-mariners"
+    ],
+    "lesson": "If you are stranded, make a ground signal that rescuers can see from the air: SOS or HELP in huge letters (about 12 feet tall) made of something that contrasts with the ground.",
+    "lessonSources": [
+      "https://beready.utah.gov/?p=4067",
+      "https://cpw.state.co.us/learn/Pages/SurvivalSignal.aspx"
+    ],
+    "dramatized": "The three 2020 sailors were not named publicly; their look, the quoted lines (\"We're out of fuel!\", \"Bigger. They look from the sky.\", the pilot's \"You three okay?\") and the digging with sticks are dramatized.  Reports differ on which aircraft saw the SOS first (Australian and US aircraft were searching; the helicopter crew saw it near the men's shelter); the helicopter type and the final pickup vessel are not shown exactly. The SOS is drawn with stones in the set (it was dug in sand), and the 2024 HELP sign is not shown. 2024 details (route, how long) differ slightly between reports.",
+    "trend": "Lost-and-found survival is in the news this month (a man lost in the Arizona wilderness since Thanksgiving was found when a helicopter crew spotted a light on the ground), so a 'how searchers spot you' lesson is timely; the SOS-in-the-sand rescue is an evergreen viral story."
+  },
+  "voices": {
+    "nf": [
+      "am_michael",
+      1.0
+    ],
+    "skipper": [
+      "am_onyx",
+      0.95
+    ],
+    "mate": [
+      "am_eric",
+      0.95
+    ],
+    "pilot": [
+      "bm_daniel",
+      0.95
+    ]
+  },
+  "say": {
+    "Pulawat": "Poo-la-wat",
+    "Pikelot": "Pee-keh-lot",
+    "Micronesia": "My-kro-nee-zha"
+  },
+  "cast": {
+    "skipper": {
+      "robe": "#2E8A7A",
+      "robeDark": "#1E5E54",
+      "hat": "cap",
+      "hatColor": "#C8282E",
+      "hair": "short",
+      "hairColor": "#1E140C",
+      "skin": "#8A5A3A",
+      "stache": "thin",
+      "facial": "#1E140C",
+      "pockets": true,
+      "pants": "#3E4E6A",
+      "boots": "#4A3020",
+      "glove": "#8A5A3A",
+      "belt": "#2A2A2A"
+    },
+    "mate": {
+      "robe": "#F0A030",
+      "robeDark": "#B87410",
+      "hat": "bandana",
+      "hatColor": "#3E6AC8",
+      "hair": "short",
+      "hairColor": "#1E140C",
+      "skin": "#7A4E30",
+      "beard": "goatee",
+      "facial": "#1E140C",
+      "scarf": "#F2EEE2",
+      "pants": "#6A5A3A",
+      "boots": "#3A2A1A",
+      "glove": "#7A4E30"
+    },
+    "crew": {
+      "robe": "#E8E2D0",
+      "robeDark": "#B8B2A0",
+      "hat": "wrap",
+      "hatColor": "#8A2A6A",
+      "hair": "short",
+      "hairColor": "#1E140C",
+      "skin": "#9A6844",
+      "stubble": true,
+      "pants": "#2A3A4A",
+      "boots": "#2A1E14",
+      "glove": "#9A6844",
+      "rope": true
+    },
+    "pilot": {
+      "robe": "#6A7044",
+      "robeDark": "#4A4E2E",
+      "hat": "aviator",
+      "hatColor": "#5A3A22",
+      "hair": "short",
+      "hairColor": "#B88A4A",
+      "scarf": "#F2EEE2",
+      "pockets": true,
+      "pack": "#3A3E2A",
+      "pants": "#5E6440",
+      "boots": "#1E1E1E",
+      "glove": "#5A3A22",
+      "belt": "#2A2A2A"
+    },
+    "fisher1": {
+      "robe": "#C8282E",
+      "robeDark": "#8A1A20",
+      "hat": "beanie",
+      "hatColor": "#F0C030",
+      "hair": "short",
+      "hairColor": "#1E140C",
+      "skin": "#7A4E30",
+      "pants": "#4A4A52",
+      "boots": "#2A1E14",
+      "glove": "#7A4E30",
+      "pockets": true
+    },
+    "fisher2": {
+      "robe": "#3E8AC8",
+      "robeDark": "#2A6496",
+      "hat": "kerchief",
+      "hatColor": "#F2EEE2",
+      "hair": "short",
+      "hairColor": "#1E140C",
+      "skin": "#8A5A3A",
+      "beard": "full",
+      "facial": "#1E140C",
+      "pants": "#B8A47A",
+      "boots": "#4A3020",
+      "glove": "#8A5A3A"
+    }
+  },
+  "lines": [
+    {
+      "v": "nf",
+      "text": "What if three letters in the sand were your only way home?",
+      "beat": "hook"
+    },
+    {
+      "v": "nf",
+      "text": "Three sailors leave Pulawat atoll in a small open boat, for a twenty-six mile trip.",
+      "beat": "context"
+    },
+    {
+      "v": "nf",
+      "text": "They drift off course. Then the fuel runs out.",
+      "beat": "tension"
+    },
+    {
+      "v": "skipper",
+      "text": "We're out of fuel!",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "The current carries them over a hundred miles west, to an empty island called Pikelot.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "No people. Just palm trees and open ocean.",
+      "beat": "silence"
+    },
+    {
+      "v": "nf",
+      "text": "This is 2020, in Micronesia. The Pacific is enormous.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "So they grab sticks and dig into the beach.",
+      "beat": "action"
+    },
+    {
+      "v": "mate",
+      "text": "Bigger. They look from the sky.",
+      "beat": "comic"
+    },
+    {
+      "v": "nf",
+      "text": "S. O. S. Giant letters. Then they wait in the shade.",
+      "beat": "calm"
+    },
+    {
+      "v": "nf",
+      "text": "Nearly three days later, searchers spot the letters from the air.",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "An Australian helicopter lands with food and water.",
+      "beat": "action"
+    },
+    {
+      "v": "pilot",
+      "text": "You three okay?",
+      "beat": "warm"
+    },
+    {
+      "v": "nf",
+      "text": "All three are fine. A patrol boat takes them home.",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "Stranded? Spell SOS or HELP huge, about twelve feet tall, in something that stands out. Rescuers look down.",
+      "beat": "lesson"
+    },
+    {
+      "v": "nf",
+      "text": "Four years later, three more sailors are stranded on the same island. They spell HELP. It works again.",
+      "beat": "twist"
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "set": "castaway",
+      "setProps": {
+        "mood": "sunset",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "drone",
+      "sfx": [
+        "waves",
+        "wind"
+      ],
+      "crowd": false,
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "S",
+          "expr": "worried",
+          "pose": "shade"
+        },
+        {
+          "who": "mate",
+          "spot": "C",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "cue": "your only",
+      "set": "castaway",
+      "setProps": {
+        "mood": "sunset",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "close",
+      "focus": "skipper",
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "S",
+          "expr": "worried",
+          "pose": "pointUp"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "aegean"
+      },
+      "cam": "wide",
+      "sfx": [
+        "waves",
+        "gull"
+      ],
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "happy",
+          "do": "sit",
+          "pose": "hold",
+          "hold": "paddle"
+        },
+        {
+          "who": "mate",
+          "spot": "B",
+          "expr": "grin",
+          "do": "sit",
+          "pose": "wave"
+        },
+        {
+          "who": "crew",
+          "spot": "C",
+          "expr": "happy",
+          "do": "sit"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "cue": "small open boat",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "aegean"
+      },
+      "cam": "medium",
+      "focus": "mate",
+      "actors": [
+        {
+          "who": "mate",
+          "spot": "B",
+          "expr": "grin",
+          "do": "sit",
+          "pose": "point"
+        },
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "happy",
+          "do": "sit"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "atlantic"
+      },
+      "cam": "high",
+      "sfx": [
+        "wind"
+      ],
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "worried",
+          "do": "sit",
+          "pose": "shade"
+        },
+        {
+          "who": "mate",
+          "spot": "B",
+          "expr": "worried",
+          "do": "sit",
+          "pose": "think"
+        },
+        {
+          "who": "crew",
+          "spot": "C",
+          "expr": "worried",
+          "do": "sit"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "cue": "fuel runs out",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "atlantic"
+      },
+      "cam": "close",
+      "focus": "skipper",
+      "sfx": [
+        "pop",
+        "thud"
+      ],
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "shocked",
+          "do": "sit",
+          "pose": "armsUp"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "atlantic"
+      },
+      "cam": "push",
+      "focus": "skipper",
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "shout",
+          "do": "talk",
+          "pose": "shout"
+        },
+        {
+          "who": "mate",
+          "spot": "B",
+          "expr": "shocked",
+          "do": "sit",
+          "face": "skipper"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "dawn"
+      },
+      "cam": "low",
+      "sfx": [
+        "waves"
+      ],
+      "actors": [
+        {
+          "who": "crew",
+          "spot": "C",
+          "expr": "dazed",
+          "do": "sit",
+          "pose": "hug"
+        },
+        {
+          "who": "mate",
+          "spot": "B",
+          "expr": "dazed",
+          "do": "sit",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "cue": "empty island",
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true
+      },
+      "cam": "wide",
+      "sfx": [
+        "waves",
+        "gull"
+      ],
+      "crowd": false,
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "W",
+          "expr": "determined",
+          "do": "walk",
+          "to": "A"
+        },
+        {
+          "who": "mate",
+          "spot": "E",
+          "expr": "dazed",
+          "do": "walk",
+          "to": "B"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true
+      },
+      "cam": "high",
+      "focus": "skipper",
+      "crowd": false,
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "shade"
+        },
+        {
+          "who": "mate",
+          "spot": "B",
+          "expr": "worried",
+          "pose": "hug"
+        },
+        {
+          "who": "crew",
+          "spot": "C",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "cue": "open ocean",
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true
+      },
+      "cam": "ots",
+      "focus": "mate",
+      "actors": [
+        {
+          "who": "mate",
+          "spot": "S",
+          "expr": "dazed",
+          "pose": "shade"
+        },
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "worried",
+          "face": "mate"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "set": "castaway",
+      "setProps": {
+        "mood": "sunset",
+        "wreck": false,
+        "tree": true
+      },
+      "cam": "medium",
+      "focus": "crew",
+      "sfx": [
+        "wind"
+      ],
+      "actors": [
+        {
+          "who": "crew",
+          "spot": "U",
+          "expr": "worried",
+          "do": "sit",
+          "pose": "think"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "cue": "the Pacific",
+      "set": "castaway",
+      "setProps": {
+        "mood": "sunset",
+        "wreck": false,
+        "tree": true
+      },
+      "cam": "wide",
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "shade"
+        },
+        {
+          "who": "crew",
+          "spot": "U",
+          "expr": "worried",
+          "do": "sit"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true
+      },
+      "cam": "low",
+      "focus": "skipper",
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "hold",
+          "hold": "stick"
+        },
+        {
+          "who": "mate",
+          "spot": "C",
+          "expr": "determined",
+          "pose": "grab"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "cue": "dig into",
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true
+      },
+      "cam": "medium",
+      "focus": "skipper",
+      "sfx": [
+        "scratch"
+      ],
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "S",
+          "expr": "determined",
+          "pose": "hammer",
+          "hold": "stick",
+          "then": {
+            "at": 0.5,
+            "pose": "hammerDown"
+          }
+        },
+        {
+          "who": "crew",
+          "spot": "C",
+          "expr": "determined",
+          "pose": "hammerDown",
+          "hold": "stick"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true
+      },
+      "cam": "close",
+      "focus": "mate",
+      "actors": [
+        {
+          "who": "mate",
+          "spot": "C",
+          "expr": "grin",
+          "do": "talk",
+          "pose": "pointUp",
+          "face": "skipper"
+        },
+        {
+          "who": "skipper",
+          "spot": "S",
+          "expr": "sideeye"
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "high",
+      "focus": "skipper",
+      "sfx": [
+        "scratch"
+      ],
+      "camPath": {
+        "p": [
+          0.4,
+          9,
+          7.5
+        ],
+        "l": [
+          0.4,
+          0,
+          4.4
+        ],
+        "p1": [
+          0.4,
+          12,
+          6.5
+        ],
+        "l1": [
+          0.4,
+          0,
+          4.6
+        ],
+        "fov": 50
+      },
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "S",
+          "expr": "happy",
+          "pose": "cheer"
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "cue": "wait in",
+      "set": "castaway",
+      "setProps": {
+        "mood": "sunset",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "medium",
+      "focus": "crew",
+      "actors": [
+        {
+          "who": "crew",
+          "spot": "U",
+          "expr": "dazed",
+          "do": "sit",
+          "pose": "hug"
+        },
+        {
+          "who": "mate",
+          "spot": "B",
+          "expr": "worried",
+          "do": "sit",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "low",
+      "focus": "skipper",
+      "sfx": [
+        "whoosh",
+        "wind"
+      ],
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "S",
+          "expr": "shocked",
+          "pose": "shade",
+          "then": {
+            "at": 0.5,
+            "expr": "happy",
+            "pose": "wave"
+          }
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "cue": "the letters",
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "close",
+      "focus": "mate",
+      "sfx": [
+        "cheer"
+      ],
+      "actors": [
+        {
+          "who": "mate",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "cheer"
+        },
+        {
+          "who": "crew",
+          "spot": "C",
+          "expr": "happy",
+          "pose": "armsUp"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "wide",
+      "sfx": [
+        "wind",
+        "whoosh"
+      ],
+      "actors": [
+        {
+          "who": "pilot",
+          "spot": "W",
+          "expr": "determined",
+          "do": "walk",
+          "to": "C"
+        },
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "wave"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "cue": "food and water",
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "ots",
+      "focus": "pilot",
+      "actors": [
+        {
+          "who": "pilot",
+          "spot": "C",
+          "expr": "happy",
+          "pose": "give",
+          "hold": "canteen",
+          "face": "skipper"
+        },
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "reach"
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "close",
+      "focus": "pilot",
+      "actors": [
+        {
+          "who": "pilot",
+          "spot": "C",
+          "expr": "happy",
+          "do": "talk",
+          "pose": "pointFwd",
+          "face": "skipper"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "medium",
+      "focus": "skipper",
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "drink",
+          "hold": "canteen"
+        },
+        {
+          "who": "mate",
+          "spot": "B",
+          "expr": "happy",
+          "pose": "heart"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "cue": "takes them home",
+      "set": "oceanBoat",
+      "setProps": {
+        "mood": "aegean"
+      },
+      "cam": "wide",
+      "sfx": [
+        "waves",
+        "gull"
+      ],
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "A",
+          "expr": "happy",
+          "do": "sit",
+          "pose": "wave"
+        },
+        {
+          "who": "mate",
+          "spot": "B",
+          "expr": "happy",
+          "do": "sit"
+        },
+        {
+          "who": "crew",
+          "spot": "C",
+          "expr": "grin",
+          "do": "sit",
+          "pose": "cheer"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "push",
+      "focus": "skipper",
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "S",
+          "expr": "determined",
+          "pose": "point"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "cue": "stands out",
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "topdown",
+      "camPath": {
+        "p": [
+          0.4,
+          11,
+          7
+        ],
+        "l": [
+          0.4,
+          0,
+          4.5
+        ],
+        "fov": 52
+      },
+      "actors": [
+        {
+          "who": "skipper",
+          "spot": "S",
+          "expr": "happy",
+          "pose": "wave"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "cue": "look down",
+      "set": "castaway",
+      "setProps": {
+        "mood": "tropic",
+        "wreck": false,
+        "tree": true,
+        "sos": true
+      },
+      "cam": "low",
+      "focus": "pilot",
+      "actors": [
+        {
+          "who": "pilot",
+          "spot": "C",
+          "expr": "happy",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 15,
+      "set": "castaway",
+      "setProps": {
+        "mood": "sunset",
+        "wreck": false,
+        "tree": true
+      },
+      "cam": "wide",
+      "sfx": [
+        "waves"
+      ],
+      "actors": [
+        {
+          "who": "fisher1",
+          "spot": "S",
+          "expr": "worried",
+          "pose": "carry"
+        },
+        {
+          "who": "fisher2",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 15,
+      "cue": "It works again",
+      "set": "castaway",
+      "setProps": {
+        "mood": "sunset",
+        "wreck": false,
+        "tree": true
+      },
+      "cam": "close",
+      "focus": "fisher1",
+      "sfx": [
+        "whoosh",
+        "cheer"
+      ],
+      "actors": [
+        {
+          "who": "fisher1",
+          "spot": "S",
+          "expr": "happy",
+          "pose": "cheer"
+        },
+        {
+          "who": "fisher2",
+          "spot": "A",
+          "expr": "grin",
+          "pose": "wave"
+        }
+      ]
+    }
+  ]
+}
