@@ -103,6 +103,27 @@ def parts_of(c):
     return [(float(c["start"]), float(c["end"]))]
 
 
+def snap(parts, segments):
+    """Move each cut to the nearest word boundary so no word is clipped: start just before the first
+    word that begins at/after `start`, end just after the last word that ends at/before `end`."""
+    words = [w for seg in segments for w in seg.get("words", [])]
+    out = []
+    for a, b in parts:
+        first = next((k for k, w in enumerate(words) if w["s"] >= a - 0.3), None)
+        last = max((k for k, w in enumerate(words) if w["e"] <= b + 0.3), default=None)
+        if first is None or last is None or last < first:
+            out.append((a, b))
+            continue
+        a2 = words[first]["s"] - 0.08
+        if first > 0:
+            a2 = max(a2, words[first - 1]["e"] + 0.02)
+        b2 = words[last]["e"] + 0.25
+        if last + 1 < len(words):
+            b2 = min(b2, words[last + 1]["s"] - 0.02)
+        out.append((max(a2, 0), b2))
+    return out
+
+
 def assemble(src, parts, tmp):
     """Join the parts into one clip (short audio fades at the joins) and return its path."""
     ins, fl = [], []
@@ -118,6 +139,37 @@ def assemble(src, parts, tmp):
                            "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
                            "-c:a", "aac", "-b:a", "192k", out])
     return out
+
+
+def fix_words(segs, fixes):
+    """Correct transcription mistakes in the captions: {"mbasari": "Mbah Sari", "banyak terperosok": "truknya terperosok"}.
+    Keys are matched on whole words (case and punctuation ignored); a multi-word key replaces that run of words."""
+    import re
+    norm = lambda t: re.sub(r"[^\w-]", "", t.lower())
+    words = []
+    for w in segs[0]["words"]:  # whisper splits "satu-satunya" into "satu" + "-satunya": join them
+        if words and w["w"].startswith("-"):
+            words[-1] = {**words[-1], "w": words[-1]["w"] + w["w"], "e": w["e"]}
+        else:
+            words.append(dict(w))
+    keys = sorted(((k.lower().split(), v) for k, v in fixes.items()), key=lambda kv: -len(kv[0]))
+    out, i = [], 0
+    while i < len(words):
+        for kw, v in keys:
+            n = len(kw)
+            if [norm(w["w"]) for w in words[i:i + n]] == kw:
+                tail = words[i + n - 1]["w"][len(words[i + n - 1]["w"].rstrip(".,?!;:")):]
+                vs = v.split()
+                span = (words[i + n - 1]["e"] - words[i]["s"]) / len(vs)
+                for k, x in enumerate(vs):
+                    out.append({"w": x + (tail if k == len(vs) - 1 else ""), "s": words[i]["s"] + k * span,
+                                "e": words[i]["s"] + (k + 1) * span})
+                i += n
+                break
+        else:
+            out.append(words[i])
+            i += 1
+    return [{"words": out}]
 
 
 def shifted_words(segments, parts):
@@ -205,13 +257,14 @@ def plan_crop(path, cw_ratio):
     return merged, fps
 
 
-def render_vertical(joined, ass, captions, out):
+def render_vertical(joined, ass, captions, out, keep=1.0):
     """Full-screen 9:16: each shot is cropped to the window plan_crop chose, with a slow push-in."""
     import cv2, numpy as np
     m = probe(joined)
     fw, fh = m["width"], m["height"]
     vertical = fw / fh < 0.75
-    cw = min(fw, int(round(fh * 9 / 16)))
+    uh = int(fh * keep)  # usable height: rows below it hold the long video's own subtitles
+    cw = min(fw, int(round(uh * 9 / 16)))
     shots, fps = plan_crop(joined, cw / fw) if not vertical else ([(0, 10 ** 9, 0.0)], 30)
     enc = subprocess.Popen([
         "ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30",
@@ -236,9 +289,9 @@ def render_vertical(joined, ass, captions, out):
             # push-in: 1.00 -> 1.06 over the shot, centred on the window
             t = (idx - a) / max(b - a, 1)
             z = 1.0 + 0.06 * min(t, 1.0)
-            ww, hh = int(cw / z), int(fh / z)
+            ww, hh = int(cw / z), int(uh / z)
             x0 = x + (cw - ww) // 2
-            y0 = int((fh - hh) * 0.45)
+            y0 = int((uh - hh) * 0.45)
             crop = fr[y0:y0 + hh, x0:x0 + ww]
         crop = cv2.resize(crop, (W, H), interpolation=cv2.INTER_LANCZOS4) if not vertical else \
             cv2.resize(fr, (W, H))
@@ -261,14 +314,16 @@ def cut(src, clips_path, transcript_path, outdir):
     for i, c in enumerate(cj["clips"], 1):
         if only and str(i) not in only.split(","):
             continue
-        parts = parts_of(c)
+        parts = snap(parts_of(c), tr["segments"])
         tmp = f"{outdir}/tmp-{i}"
         os.makedirs(tmp, exist_ok=True)
         joined = assemble(src, parts, tmp)
         ass = os.path.abspath(f"{tmp}/captions.ass")
-        write_ass(ass, caption_events(shifted_words(tr["segments"], parts), 0, sum(b - a for a, b in parts)))
+        evs = caption_events(fix_words(shifted_words(tr["segments"], parts), cj.get("fixes", {})),
+                             0, sum(b - a for a, b in parts))
+        write_ass(ass, evs)
         out = f"{outdir}/short-{i}.mp4"
-        n = render_vertical(joined, ass, captions, out)
+        n = render_vertical(joined, ass, captions, out, float(cj.get("keepTop", 1.0)))
         dur = probe(out)["duration"]
         rng = ", ".join(f"{int(a) // 60:02d}:{int(a) % 60:02d}-{int(b) // 60:02d}:{int(b) % 60:02d}" for a, b in parts)
         tags = ", ".join(c.get("tags", []))
