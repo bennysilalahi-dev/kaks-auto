@@ -84,10 +84,17 @@ jobs:
           python tools/longform/make_shorts.py cut work/src.mp4 "longform/$NAME/clips.json" "longform/$NAME/transcript.json" out
           TAG="short-$NAME"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            # a later day adds its Short: keep the earlier notes, append the new ones
+            # keep the other Shorts' notes, replace the sections of the Shorts made now
             gh release view "$TAG" --json body -q .body > out/old.md
-            printf '\n\n---\n\n' >> out/old.md
-            cat out/notes.md >> out/old.md
+            python - <<'PY'
+          import re
+          old = open("out/old.md").read().split("\n---\n\n")
+          new = open("out/notes.md").read().split("\n---\n\n")
+          made = {re.match(r"## (short-\d+\.mp4)", n).group(1) for n in new if re.match(r"## short-\d+", n)}
+          keep = [o for o in old if o.strip() and not any(o.lstrip().startswith("## " + m) for m in made)]
+          secs = sorted(keep + new, key=lambda t: int(re.search(r"short-(\d+)", t).group(1)) if re.search(r"short-(\d+)", t) else 99)
+          open("out/old.md", "w").write("\n---\n\n".join(x.strip() for x in secs) + "\n")
+          PY
             gh release upload "$TAG" out/short-*.mp4 --clobber
             gh release edit "$TAG" --notes-file out/old.md
           else
