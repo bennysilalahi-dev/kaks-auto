@@ -64,6 +64,9 @@ jobs:
         run: |
           python tools/longform/make_shorts.py transcribe work/src.mp4 "longform/$NAME"
           printf '%s\n' "$SRC" > "longform/$NAME/source.txt"
+          # three sample frames so the scheduled task can see whether subtitles are already burned in
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 work/src.mp4)
+          for p in 20 50 80; do ffmpeg -y -v error -ss $(python -c "print($D*$p/100)") -i work/src.mp4 -frames:v 1 -vf scale=640:-2 "longform/$NAME/frame-$p.jpg"; done
           git config user.name "kaks-bot"
           git config user.email "kaks-bot@users.noreply.github.com"
           git add "longform/$NAME"
