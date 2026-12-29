@@ -1,0 +1,100 @@
+name: Vertical 3D Short
+
+# Renders vertical3d/stories/<story>/ (native 9:16 3D scenes) in parallel chunks, lays the voice and music of the
+# long video under it and publishes the Release <tag> with the MP4, a cover image and the upload notes.
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Folder in vertical3d/stories (e.g. nenek-garam)"
+        required: true
+      source:
+        description: "Google Drive file id (shared by link) or https URL of the long video, for its sound"
+        required: true
+      tag:
+        description: "Release tag (empty = short-<story>)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vertical3d-${{ github.event.inputs.story }}
+  cancel-in-progress: true
+
+env:
+  CHUNKS: 20
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      max-parallel: 20
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: vertical3d/package-lock.json
+      - name: Install
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          cd vertical3d && npm ci --no-audit --no-fund
+      - name: Render frames
+        env:
+          STORY: ${{ github.event.inputs.story }}
+          CHUNK: ${{ matrix.chunk }}
+        run: |
+          mkdir -p out && cd vertical3d
+          node render.mjs "$STORY" "$CHUNK" "$CHUNKS" "../out/$(printf 'c%02d' "$CHUNK").mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: out/*.mp4
+          retention-days: 3
+
+  final:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      STORY: ${{ github.event.inputs.story }}
+      SRC: ${{ github.event.inputs.source }}
+      TAG_IN: ${{ github.event.inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: chunks
+      - name: Join, add the sound, publish
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          pip install -q gdown
+          case "$SRC" in
+            http*) curl -fL --retry 3 -o long.mp4 "$SRC" ;;
+            *)     gdown "$SRC" -O long.mp4 ;;
+          esac
+          D="vertical3d/stories/$STORY"; mkdir -p out
+          END=$(python -c "import json;print(json.load(open('$D/timing.json'))['end'])")
+          ls chunks/c*.mp4 | sort | sed "s|^|file '$PWD/|;s|$|'|" > list.txt; cat list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy video.mp4
+          FO=$(python -c "print($END-0.5)")
+          ffmpeg -y -v error -i video.mp4 -i long.mp4 -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st=$FO:d=0.5" -ar 48000 -c:a aac -b:a 192k -t "$END" -movflags +faststart out/short.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,nb_frames -of default=nw=1 out/short.mp4
+          T=$(cat "$D/cover.txt" 2>/dev/null || echo 1); ffmpeg -y -v error -ss "$T" -i out/short.mp4 -frames:v 1 -q:v 2 out/cover.jpg
+          TAG="${TAG_IN:-short-$STORY}"; [ -n "$TAG" ] || TAG="short-$STORY"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/short.mp4 out/cover.jpg --clobber
+            gh release edit "$TAG" --notes-file "$D/notes.md"
+          else
+            gh release create "$TAG" out/short.mp4 out/cover.jpg --title "$TAG" --notes-file "$D/notes.md"
+          fi

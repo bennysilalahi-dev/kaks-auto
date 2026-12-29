@@ -1,0 +1,33 @@
+# Vertical 3D Shorts (Benny's rules, 2026-12-30)
+
+A Short is **not** a crop of the long video. The story is staged again in 3D, natively in 9:16, over the long video's
+own voice and music. Reference: a Facebook reel Benny sent (hard cuts about every 2.7 s, real camera work).
+
+**What Benny asked for**
+- Tell the **whole story**; longer than a minute is fine (YouTube allows Shorts up to 3 minutes; stay under 2:59).
+- The camera goes to **whoever talks**; framing not too close, nobody cut off at the edge.
+- Vary the shots: over the shoulder, low and high angles, tracking a walk, macro inserts, crane moves, time-lapse
+  (sun and night sweep past), match cuts. No two neighbouring shots from the same angle.
+- **The only text is the subtitles.** No numbers, titles or counters on screen, no black strip, no blurred bars.
+  (Words printed on a prop, like GARAM on a sack, are fine.)
+- Release notes carry title, description, tags and best time to post.
+
+**Files**
+- `src/core.js` helpers and toon/ink materials; `src/actor.js` the 3D cast rig (IK arms and legs, painted faces, lip-sync);
+  `src/cast.js` characters; `src/props.js`, `src/sets.js` places (`village`, `market`, `bedroom`, `soilSet`, `beach`);
+  `src/stage.js` light rigs (`day morning sore senja malam mendung kamar studio`), grade, captions; `src/director.js` plays the shots, `ots()` = over-the-shoulder.
+- `stories/<name>/story.js` the shot list; `script.txt` the exact words (`|` = new caption); `timing.json` captions, speakers and
+  lip-sync; `notes.md` upload notes; `cover.txt` second used for the cover image.
+
+**Making a new story**
+1. Sound: extract the audio, separate the voice (demucs `htdemucs`), transcribe it with faster-whisper `medium`
+   (word timestamps, language `id`) -> `words.json`. Look at one frame per second of the long video for the right
+   spelling, the characters, the places and what happens when.
+2. Copy `stories/nenek-garam/make_timing.py`; set `END`, `SPK` (who speaks when) and `FIX`; write `script.txt`; run it -> `timing.json`.
+3. Add characters in `cast.js` (same look as in the long video) and any missing set in `sets.js`.
+4. Write `story.js`: one shot every 2-3 s starting on the phrase it shows; everything is a pure function of `t`/`x`/`u`
+   (chunks render separately, so nothing may depend on earlier frames).
+5. Check with `node still.mjs <story> 0.4 out/a.jpg "sheet(0,24)" out/b.jpg "strip(0,20,24,8)"` and look at every shot: speaker in
+   frame, nothing blocking the lens, hands and props right. Then a few full-size frames: `node still.mjs <story> 1 out/f.jpg "frame(300)"`.
+6. Push, then run the workflow `vertical3d.yml` (inputs `story`, `source` = Drive file id of the long video). About 15-25 minutes.
+   Download the MP4, look at frames across the whole film and check the sound is in sync before telling Benny.

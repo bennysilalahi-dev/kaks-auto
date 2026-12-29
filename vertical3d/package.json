@@ -1,0 +1,12 @@
+{
+  "name": "kaks-vertical3d",
+  "private": true,
+  "type": "module",
+  "description": "Native 9:16 3D story engine: real camera moves, speaker coverage, karaoke captions",
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.2.0",
+    "esbuild": "^0.25.0",
+    "three": "^0.180.0",
+    "playwright-core": "^1.56.0"
+  }
+}

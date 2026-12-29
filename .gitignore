@@ -4,3 +4,7 @@ kokoro/
 public/story/
 .DS_Store
 node_modules
+
+vertical3d/dist/
+vertical3d/out/
+__pycache__/
