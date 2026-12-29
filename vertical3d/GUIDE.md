@@ -20,7 +20,8 @@ own voice and music. Reference: a Facebook reel Benny sent (hard cuts about ever
   lip-sync; `notes.md` upload notes; `cover.txt` second used for the cover image.
 
 **Making a new story**
-1. Sound: extract the audio, separate the voice (demucs `htdemucs`), transcribe it with faster-whisper `medium`
+0. Long video over 2:58? Pick the parts that tell the whole story and write `parts.json` (cut in the pauses between phrases).
+1. Sound: `python sound.py stories/<name> long.mp4 sound.wav`, then on that file: separate the voice (demucs `htdemucs`), transcribe it with faster-whisper `medium`
    (word timestamps, language `id`) -> `words.json`. Look at one frame per second of the long video for the right
    spelling, the characters, the places and what happens when.
 2. Copy `stories/nenek-garam/make_timing.py`; set `END`, `SPK` (who speaks when) and `FIX`; write `script.txt`; run it -> `timing.json`.

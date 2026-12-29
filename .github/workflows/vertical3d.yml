@@ -88,7 +88,8 @@ jobs:
           ls chunks/c*.mp4 | sort | sed "s|^|file '$PWD/|;s|$|'|" > list.txt; cat list.txt
           ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy video.mp4
           FO=$(python -c "print($END-0.5)")
-          ffmpeg -y -v error -i video.mp4 -i long.mp4 -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st=$FO:d=0.5" -ar 48000 -c:a aac -b:a 192k -t "$END" -movflags +faststart out/short.mp4
+          python vertical3d/sound.py "$D" long.mp4 sound.wav
+          ffmpeg -y -v error -i video.mp4 -i sound.wav -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st=$FO:d=0.5" -ar 48000 -c:a aac -b:a 192k -t "$END" -movflags +faststart out/short.mp4
           ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,nb_frames -of default=nw=1 out/short.mp4
           T=$(cat "$D/cover.txt" 2>/dev/null || echo 1); ffmpeg -y -v error -ss "$T" -i out/short.mp4 -frames:v 1 -q:v 2 out/cover.jpg
           TAG="${TAG_IN:-short-$STORY}"; [ -n "$TAG" ] || TAG="short-$STORY"
