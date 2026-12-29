@@ -84,7 +84,7 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1
+Style: Cap,DejaVu Sans,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,2,60,60,720,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -184,14 +184,53 @@ def shifted_words(segments, parts):
     return [{"words": out}]
 
 
-def plan_crop(path, cw_ratio):
-    """Find the shots and, per shot, the horizontal window (width = cw_ratio * frame width) that holds the
-    most character detail: the cast has thick black ink lines and white heads, so the window with the most
-    edges + motion + bright-white blobs is where the action is. One fixed window per shot (no wobbly pans)."""
+def faces(fr, band_top=1.0):
+    import cv2, numpy as np
+    """Cartoon faces = pairs of round white eyes (with a dark pupil) side by side. Returns [(cx, cy, size)] in px."""
+    H0, W0 = fr.shape[:2]
+    sc = 960 / W0
+    sm = cv2.resize(fr[: int(H0 * band_top)], None, fx=sc, fy=sc)
+    hsv = cv2.cvtColor(sm, cv2.COLOR_BGR2HSV)
+    white = ((hsv[..., 2] > 185) & (hsv[..., 1] < 70)).astype(np.uint8)
+    # fill holes (the pupil sits inside the white): flood the outside, invert
+    cnts, _ = cv2.findContours(white, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    white = np.zeros_like(white); cv2.drawContours(white, cnts, -1, 1, -1)
+    n, lab, st, cen = cv2.connectedComponentsWithStats(white)
+    hh = sm.shape[0]
+    eyes = []
+    for L in range(1, n):
+        x, y, w, h, a = st[L]
+        if not (hh * 0.018 < h < hh * 0.16 and 0.55 < w / h < 1.6): continue
+        fill = a / (w * h)
+        if fill < 0.55: continue  # round-ish
+        # a pupil: dark pixels inside the bounding box
+        roi = hsv[y:y + h, x:x + w, 2]
+        if not (0.03 < (roi < 90).mean() < 0.6): continue
+        eyes.append((cen[L][0], cen[L][1], (w + h) / 2))
+    out, used = [], set()
+    for i, a in enumerate(eyes):
+        best = None
+        for j, b in enumerate(eyes):
+            if j <= i or j in used or i in used: continue
+            s = (a[2] + b[2]) / 2
+            if abs(a[1] - b[1]) < s * 0.6 and s * 0.6 < abs(a[0] - b[0]) < s * 3.2 and 0.6 < a[2] / b[2] < 1.6:
+                d = abs(a[0] - b[0])
+                if best is None or d < best[0]: best = (d, j)
+        if best:
+            b = eyes[best[1]]; used |= {i, best[1]}
+            out.append(((a[0] + b[0]) / 2 / sc, (a[1] + b[1]) / 2 / sc, (a[2] + b[2]) / 2 / sc))
+    return out
+
+def plan_crop(path, cw_ratio, band=None):
+    """Plan a camera path: for every frame the left edge (fraction of the frame width) of a full-height
+    9:16 window. The camera aims at whoever is talking: the cast is drawn with thick black ink outlines,
+    so ink pixels mark the characters, and ink that moves (mouths, hands) marks the speaker. Big on-screen
+    text near the top and the long video's own subtitle band are ignored. Inside a shot the camera holds
+    still and only pans (eased) when the speaker clearly changes; at a cut it jumps."""
     import cv2, numpy as np
     cap = cv2.VideoCapture(path)
     fps = cap.get(cv2.CAP_PROP_FPS) or 30
-    scores, cuts, prev_hist, prev_g, idx = [], [0], None, None, 0
+    cols, cuts, prev_hist, prev_g, idx = [], [0], None, None, 0
     while True:
         ok, fr = cap.read()
         if not ok:
@@ -203,69 +242,136 @@ def plan_crop(path, cw_ratio):
         g = cv2.cvtColor(sm, cv2.COLOR_BGR2GRAY)
         if prev_hist is not None and cv2.compareHist(prev_hist, hist, cv2.HISTCMP_BHATTACHARYYA) > 0.45:
             cuts.append(idx)
-        edges = cv2.Canny(g, 80, 160).astype(np.float32) / 255
-        white = ((hsv[..., 2] > 225) & (hsv[..., 1] < 35)).astype(np.float32)
-        motion = (cv2.absdiff(g, prev_g) > 18).astype(np.float32) if prev_g is not None and cuts[-1] != idx else 0 * edges
-        hgt = edges.shape[0]
-        rows = np.linspace(0.5, 1.0, hgt)[:, None]  # the top (sky, ceilings) matters less
-        col = ((edges * 1.0 + white * 1.5 + motion * 2.0) * rows).sum(0)
-        scores.append(col)
+        v = hsv[..., 2]
+        bright = cv2.dilate((v > 140).astype(np.uint8), np.ones((3, 3), np.uint8))
+        ink = ((v < 55).astype(np.uint8) & bright).astype(np.float32)
+        if prev_g is not None and cuts[-1] != idx:
+            mot = (cv2.absdiff(g, prev_g) > 16).astype(np.uint8)
+            talk = (mot & cv2.dilate(ink.astype(np.uint8), np.ones((5, 5), np.uint8))).astype(np.float32)
+        else:
+            talk = 0 * ink
+        hgt, wid = ink.shape
+        keep = np.ones((hgt, 1), np.float32)
+        if band:
+            keep[int(hgt * band[0]):] = 0  # the long video's own subtitles
+        inkb = (ink * keep).astype(np.uint8)
+        talkb = talk * keep
+        # characters = big connected ink blobs (an outlined body); short wide blobs are on-screen text
+        if idx % 3 == 0:
+            fcs = [(cx * 320 / fr.shape[1], cy * 320 / fr.shape[1]) for cx, cy, _ in faces(fr, band[0] if band else 1.0)]
+        merged = cv2.dilate(inkb, np.ones((9, 9), np.uint8))
+        nlab, lab, stats, _ = cv2.connectedComponentsWithStats(merged)
+        blobs = []
+        for L in range(1, nlab):
+            x, y, bw, bh, area = stats[L]
+            if bh < hgt * 0.18 or area < hgt * wid * 0.004:
+                continue
+            if bw > bh * 2.2 and y < hgt * 0.35:
+                continue  # a title like "1 TAHUN"
+            m_ = lab == L
+            hy = y + max(1, int(bh * 0.35))
+            t_ = float(talkb[y:hy][m_[y:hy]].sum())  # only the head moves when someone talks (mouth)
+            top = m_[y:hy]
+            hx = x + float(np.nonzero(top)[1].mean()) if top.any() else x + bw / 2  # the head
+            fb = sum(1 for cx, cy in fcs if x <= cx <= x + bw and y <= cy <= y + bh)
+            if fb:
+                hx = float(np.mean([cx for cx, cy in fcs if x <= cx <= x + bw and y <= cy <= y + bh]))
+            blobs.append((t_, float(inkb[m_].sum()), x, bw, hx, fb))
+        cols.append(blobs)
         prev_hist, prev_g = hist, g
         idx += 1
     cap.release()
     cuts.append(idx)
-    nc = len(scores[0])
+    n, nc = idx, 320
     wpx = max(1, int(round(cw_ratio * nc)))
-    mid = (nc - wpx) // 2
+    mid = (nc - wpx) / 2
 
-    def best_left(col):
-        csum = np.convolve(col, np.ones(wpx), "valid")
-        best = int(np.argmax(csum))
-        # prefer the centre unless one side clearly holds more of the action
-        return mid if csum[best] < csum[mid] * 1.12 else best
+    def target(frames):
+        """The speaker over a short stretch of frames: the blob whose ink moves most (talking), else the
+        biggest character. Frame the whole body if it fits, else centre on the head."""
+        acc = {}
+        for blobs in frames:
+            for t_, mass, x, bw, hx, fb in blobs:
+                key = int((x + bw / 2) // 24)  # the same character across neighbouring frames
+                a_ = acc.setdefault(key, [0.0, 0.0, [], [], [], 0])
+                a_[0] += t_; a_[1] += mass; a_[2].append(x); a_[3].append(bw); a_[4].append(hx); a_[5] += fb
+        if not acc:
+            return None
+        nf = max(1, len(frames))
+        chars = []
+        for a_ in acc.values():
+            if len(a_[2]) < nf * 0.3:
+                continue  # flickering blob, not a character
+            x, bw, hx = float(np.median(a_[2])), float(np.median(a_[3])), float(np.median(a_[4]))
+            score = a_[0] / nf * 3 + (a_[5] / nf) * 400 + a_[1] / nf * 0.2
+            chars.append((score, x, bw, hx, a_[0] / nf))
+        if not chars:
+            return None
+        chars.sort(reverse=True)
+        lo = min(c[1] for c in chars[:2]); hi = max(c[1] + c[2] for c in chars[:2])
+        if len(chars) >= 2 and hi - lo <= wpx * 0.8:
+            c = (lo + hi) / 2  # both fit: a wider two-shot
+        else:
+            # the one talking (moving mouth) if clear, else the strongest character
+            talker = max(chars, key=lambda c_: c_[4])
+            sel = talker if talker[4] > 25 and talker[4] > 1.6 * sorted([c_[4] for c_ in chars])[-2 if len(chars) > 1 else -1] else chars[0]
+            _, x, bw, hx, _ = sel
+            c = x + bw / 2 if bw <= wpx * 0.9 else hx
+        return min(max(c - wpx / 2, 0), nc - wpx)
 
-    shots = []
-    win = max(1, int(fps * 0.7))
+    xs = np.zeros(n)
+    half = max(1, int(fps * 0.4))
+    hold_need, ease = int(fps * 0.45), int(fps * 0.5)
+    shots = 0
     for a, b in zip(cuts, cuts[1:]):
         if b <= a:
             continue
-        # the best window over a sliding 0.7 s; when the action moves (a pan, someone walks over) and
-        # stays moved for 0.5 s, reframe with a new fixed window instead of drifting
-        per = [best_left(np.mean(scores[max(a, k - win // 2):min(b, k + win // 2 + 1)], axis=0)) for k in range(a, b)]
-        seg_start, cur = a, int(np.median(per[: min(len(per), win)]))
-        run = 0
+        shots += 1
+        tg = []
         for k in range(a, b):
-            if abs(per[k - a] - cur) > nc * 0.15:
-                run += 1
-                if run >= fps * 0.5:
-                    ns = k - run + 1
-                    if ns > seg_start:
-                        shots.append((seg_start, ns, cur / nc))
-                    seg_start = ns
-                    cur = int(np.median(per[ns - a:k - a + 1]))
-                    run = 0
+            t = target(cols[max(a, k - half):min(b, k + half + 1)])
+            tg.append(mid if t is None else t)
+        cur = float(np.median(tg[: max(1, min(len(tg), int(fps)))]))
+        k, run = a, 0
+        moving = None  # (start frame, from, to)
+        while k < b:
+            t = tg[k - a]
+            if moving:
+                s0, x0, x1 = moving
+                u = min((k - s0) / ease, 1.0)
+                u = u * u * (3 - 2 * u)
+                xs[k] = x0 + (x1 - x0) * u
+                if u >= 1:
+                    cur, moving = x1, None
             else:
-                run = 0
-        shots.append((seg_start, b, cur / nc))
-    # merge tiny shots (flashes, false cuts) into the one before
-    merged = []
-    for sh in shots:
-        if merged and sh[1] - sh[0] < fps * 0.4:
-            merged[-1] = (merged[-1][0], sh[1], merged[-1][2])
-        else:
-            merged.append(sh)
-    return merged, fps
+                xs[k] = cur
+                if abs(t - cur) > nc * 0.10:
+                    run += 1
+                    if run >= hold_need:
+                        moving = (k, cur, float(np.median(tg[k - a - run + 1:k - a + 1])))
+                        run = 0
+                else:
+                    run = 0
+            k += 1
+    return xs / nc, shots
 
 
-def render_vertical(joined, ass, captions, out, keep=1.0):
-    """Full-screen 9:16: each shot is cropped to the window plan_crop chose, with a slow push-in."""
+def render_vertical(joined, ass, captions, out, band=None):
+    """Full-screen 9:16 at the full height of the frame (no extra zoom, no blurred bars), the camera
+    following the speaker. A `band` [top, bottom] (fractions of the height) is where the long video's
+    own subtitles are: everything from there down goes under a dark strip and new captions sit higher."""
     import cv2, numpy as np
     m = probe(joined)
     fw, fh = m["width"], m["height"]
     vertical = fw / fh < 0.75
-    uh = int(fh * keep)  # usable height: rows below it hold the long video's own subtitles
-    cw = min(fw, int(round(uh * 9 / 16)))
-    shots, fps = plan_crop(joined, cw / fw) if not vertical else ([(0, 10 ** 9, 0.0)], 30)
+    cw = min(fw, int(round(fh * 9 / 16)))
+    xs, shots = plan_crop(joined, cw / fw, band) if not vertical else (None, 1)
+    grad = None
+    if band:  # the old subtitles go under a dark strip at the bottom (where the Shorts UI sits anyway)
+        y0, y1 = int(H * (band[0] - 0.035)), int(H * band[0])
+        grad = np.zeros((H, 1, 1), np.float32)
+        grad[y0:y1, 0, 0] = np.linspace(0, 1.0, y1 - y0)
+        grad[y1:, 0, 0] = 1.0
     enc = subprocess.Popen([
         "ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30",
         "-i", "-", "-i", joined, "-map", "0:v", "-map", "1:a",
@@ -273,35 +379,26 @@ def render_vertical(joined, ass, captions, out, keep=1.0):
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     cap = cv2.VideoCapture(joined)
-    idx, si, x_prev = 0, 0, None
+    idx = 0
     while True:
         ok, fr = cap.read()
         if not ok:
             break
-        while si + 1 < len(shots) and idx >= shots[si][1]:
-            si += 1
-        a, b, left = shots[si]
         if vertical:
-            crop = fr
+            img = cv2.resize(fr, (W, H), interpolation=cv2.INTER_AREA)
         else:
-            x = int(round(left * fw))
+            x = int(round(xs[min(idx, len(xs) - 1)] * fw))
             x = min(max(x, 0), fw - cw)
-            # push-in: 1.00 -> 1.06 over the shot, centred on the window
-            t = (idx - a) / max(b - a, 1)
-            z = 1.0 + 0.06 * min(t, 1.0)
-            ww, hh = int(cw / z), int(uh / z)
-            x0 = x + (cw - ww) // 2
-            y0 = int((uh - hh) * 0.45)
-            crop = fr[y0:y0 + hh, x0:x0 + ww]
-        crop = cv2.resize(crop, (W, H), interpolation=cv2.INTER_LANCZOS4) if not vertical else \
-            cv2.resize(fr, (W, H))
-        enc.stdin.write(np.ascontiguousarray(crop).tobytes())
+            img = cv2.resize(fr[:, x:x + cw], (W, H), interpolation=cv2.INTER_CUBIC)
+        if grad is not None:
+            img = (img.astype(np.float32) * (1 - grad) + np.array([14, 12, 12], np.float32) * grad).astype(np.uint8)
+        enc.stdin.write(np.ascontiguousarray(img).tobytes())
         idx += 1
     cap.release()
     enc.stdin.close()
     if enc.wait():
         raise SystemExit("ffmpeg encode failed")
-    return len(shots)
+    return shots
 
 
 def cut(src, clips_path, transcript_path, outdir):
@@ -323,7 +420,7 @@ def cut(src, clips_path, transcript_path, outdir):
                              0, sum(b - a for a, b in parts))
         write_ass(ass, evs)
         out = f"{outdir}/short-{i}.mp4"
-        n = render_vertical(joined, ass, captions, out, float(cj.get("keepTop", 1.0)))
+        n = render_vertical(joined, ass, captions, out, cj.get("subBand"))
         dur = probe(out)["duration"]
         rng = ", ".join(f"{int(a) // 60:02d}:{int(a) % 60:02d}-{int(b) // 60:02d}:{int(b) % 60:02d}" for a, b in parts)
         tags = ", ".join(c.get("tags", []))

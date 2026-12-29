@@ -1,6 +1,9 @@
 {
   "captions": true,
-  "keepTop": 0.8,
+  "subBand": [
+    0.835,
+    0.96
+  ],
   "fixes": {
     "hensip": "hansip",
     "paslamet": "Pak Slamet",
