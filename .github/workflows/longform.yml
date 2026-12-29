@@ -1,0 +1,83 @@
+name: Shorts from a long video
+
+# Two steps, both started by the daily "Short dari video panjang" scheduled task (or by hand):
+#   mode=transcribe - download the long video, transcribe it with timestamps, commit
+#                     longform/<name>/transcript.json + transcript.txt + meta.json
+#   mode=cut        - cut the clips in longform/<name>/clips.json into vertical 9:16 Shorts with
+#                     word captions and publish them as the Release short-<name>
+# The source is a Google Drive file id (the file must be shared "anyone with the link") or an https URL.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "transcribe or cut"
+        required: true
+        default: transcribe
+      name:
+        description: "Short name for the folder longform/<name> (e.g. 2026-12-30-alaska-long)"
+        required: true
+      source:
+        description: "Google Drive file id, or an https URL to the video file"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: longform-${{ github.event.inputs.name }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      NAME: ${{ github.event.inputs.name }}
+      SRC: ${{ github.event.inputs.source }}
+      MODE: ${{ github.event.inputs.mode }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q gdown
+          if [ "$MODE" = transcribe ]; then pip install -q faster-whisper; fi
+
+      - name: Download the long video
+        run: |
+          mkdir -p work
+          case "$SRC" in
+            http*) curl -fL --retry 3 -o work/src.mp4 "$SRC" ;;
+            *)     gdown --fuzzy "https://drive.google.com/uc?id=$SRC" -O work/src.mp4 ;;
+          esac
+          ls -la work
+          ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 work/src.mp4
+
+      - name: Transcribe
+        if: github.event.inputs.mode == 'transcribe'
+        run: |
+          python tools/longform/make_shorts.py transcribe work/src.mp4 "longform/$NAME"
+          printf '%s\n' "$SRC" > "longform/$NAME/source.txt"
+          git config user.name "kaks-bot"
+          git config user.email "kaks-bot@users.noreply.github.com"
+          git add "longform/$NAME"
+          git commit -m "longform: transcript $NAME"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+
+      - name: Cut the Shorts and publish them
+        if: github.event.inputs.mode == 'cut'
+        run: |
+          python tools/longform/make_shorts.py cut work/src.mp4 "longform/$NAME/clips.json" "longform/$NAME/transcript.json" out
+          TAG="short-$NAME"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/short-*.mp4 --clobber
+            gh release edit "$TAG" --notes-file out/notes.md
+          else
+            gh release create "$TAG" out/short-*.mp4 --title "$TAG — Shorts from a long video" --notes-file out/notes.md
+          fi
