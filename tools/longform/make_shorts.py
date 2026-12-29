@@ -6,7 +6,7 @@ usage:
   make_shorts.py cut SRC CLIPS.json TRANSCRIPT.json OUTDIR
                                                 -> OUTDIR/short-1.mp4 ... and OUTDIR/notes.md
 
-CLIPS.json: {"clips": [{"start": 12.5, "end": 68.0, "title": "...", "hook": "..."}]}
+CLIPS.json: {"captions": true, "clips": [{"start": 12.5, "end": 68.0, "title": "...", "hook": "..."}]}
 A 16:9 source is zoomed to 760 px high (the left/right edges are trimmed) and placed in the middle of
 the 1080x1920 frame over a blurred, zoomed copy of itself; a vertical source is just scaled/cropped.
 """
@@ -95,7 +95,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 def cut(src, clips_path, transcript_path, outdir):
     os.makedirs(outdir, exist_ok=True)
-    clips = json.load(open(clips_path))["clips"]
+    cj = json.load(open(clips_path))
+    clips = cj["clips"]
+    captions = cj.get("captions", True)  # false when the long video already has burned-in subtitles
     tr = json.load(open(transcript_path))
     meta = probe(src)
     vertical = meta["width"] / meta["height"] < 0.75
@@ -105,13 +107,14 @@ def cut(src, clips_path, transcript_path, outdir):
         e = min(e, meta["duration"])
         ass = os.path.abspath(f"{outdir}/short-{i}.ass")
         write_ass(ass, caption_events(tr["segments"], s, e))
+        sub = f"ass={ass}" if captions else "null"
         if vertical:
-            vf = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,ass={ass}[v]"
+            vf = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,{sub}[v]"
         else:
             vf = (f"[0:v]split[a][b];"
                   f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:4,eq=brightness=-0.08[bg];"
                   f"[b]scale=-2:760,crop={W}:760[fg];"
-                  f"[bg][fg]overlay=0:(H-h)/2-80,setsar=1,ass={ass}[v]")
+                  f"[bg][fg]overlay=0:(H-h)/2-80,setsar=1,{sub}[v]")
         out = f"{outdir}/short-{i}.mp4"
         subprocess.check_call([
             "ffmpeg", "-y", "-v", "error", "-ss", f"{s:.2f}", "-t", f"{e - s:.2f}", "-i", src,

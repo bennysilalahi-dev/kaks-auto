@@ -11,4 +11,5 @@ Benny drops a finished long video into the Google Drive folder **Kaks Clips - Vi
    (`short-1.mp4` ... plus a suggested title, description and hashtags for each),
 5. notifies Benny, who uploads them to YouTube himself.
 
-`clips.json`: `{"clips": [{"start": 12.4, "end": 61.0, "title": "...", "description": "...", "hashtags": ["#shorts", "#survival"]}]}`
+`clips.json`: `{"captions": true, "clips": [{"start": 12.4, "end": 61.0, "title": "...", "description": "...", "hashtags": ["#shorts", "#survival"]}]}`
+`captions: false` when the long video already has subtitles burned in (otherwise they double up).
