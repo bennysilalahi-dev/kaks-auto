@@ -1,0 +1,849 @@
+{
+  "slug": "2026-12-29-tyson-steele-alaska",
+  "mood": "survival",
+  "gapMs": 340,
+  "sentenceMs": 240,
+  "meta": {
+    "title": "His Cabin Burned at 15 Below. 20 Miles From Anyone 🔥❄️",
+    "description": "In December 2019, Tyson Steele, 30, was living alone on a remote homestead in Alaska's Susitna Valley, about 20 miles from the tiny community of Skwentna and reachable only by small plane. Around 1 or 2 a.m. on December 17 or 18, at about 15 below zero, a spark from his woodstove landed on the plastic roof of his Quonset-style cabin. In minutes it was gone. His chocolate Lab, Phil, died in the fire, and he lost his snowshoes, much of his food and his inReach satellite messenger.\n\nHe slept in a snow cave for two nights, then built a tarp-and-lumber shelter around the old woodstove and rationed the canned food he dug out of the ashes, about two cans a day. He stamped a huge SOS into the snow and darkened it with ash for any plane flying over.\n\nNo plane came. But his parents noticed he had gone two holidays without calling. They contacted his pilot, and an Alaska State Troopers welfare check followed. On January 9, 2020, about 23 days after the fire, a trooper helicopter spotted the SOS and Tyson running out, waving his arms.\n\nLesson: before you go somewhere remote, leave a trip plan with someone you trust: where you're going and when you'll check in, so they know when to call for help (U.S. National Park Service).\n\nWho would notice first if you went quiet?",
+    "hashtags": [
+      "#shorts",
+      "#history",
+      "#survival",
+      "#truestory",
+      "#alaska"
+    ],
+    "tags": [
+      "tyson steele",
+      "alaska cabin fire",
+      "sos in the snow",
+      "alaska survival story",
+      "23 days alaska wilderness",
+      "alaska state troopers rescue",
+      "winter survival",
+      "true survival story",
+      "survival tips",
+      "trip plan",
+      "off grid alaska",
+      "skwentna",
+      "animated survival story",
+      "survival shorts"
+    ],
+    "sources": [
+      "https://dps.alaska.gov/getmedia/4d477f96-1d92-4082-8ec9-76dd97580108/Winter-Fire-Survivor_1-10-2020",
+      "https://www.ksl.com/article/news/us/a-fire-an-sos-a-rescue-man-spends-weeks-in-remote-alaska/46703602",
+      "https://www.garmin.com/en-US/blog/outdoor/man-survives-23-days-alaska/",
+      "https://www.cbc.ca/1.5377523"
+    ],
+    "dramatized": "Tyson's quoted line is invented. The fire date is 'December 17 or 18' (he wasn't sure). Accounts differ on who asked for the welfare check: the troopers say friends, the Garmin interview says his parents contacted his pilot, who suggested the troopers; the script follows the parents version. 'Two cans a day' is his own estimate. Sets are staged: the snowy mountain pass stands in for the Susitna Valley, the expedition tent stands in for his cabin and tarp shelter, the ice cave for his snow cave, the SOS letters and the helicopter are not shown, and the pilot/trooper figures are generic.",
+    "lesson": "Before you go somewhere remote, leave a trip plan with someone you trust: where you are going and when you will check in, so they know when to call for help.",
+    "lessonSources": [
+      "https://www.nps.gov/subjects/healthandsafety/trip-planning-guide.htm",
+      "https://www.nps.gov/articles/gtgtripplan.htm"
+    ],
+    "trend": "Deep-winter season: lost-in-the-wilderness rescues are in the news this month (e.g. the Arizona man found after weeks, Dec 2026), and Tyson Steele's ordeal ran over Christmas and New Year's, rescued Jan 9."
+  },
+  "voices": {
+    "nf": [
+      "am_michael",
+      1.0
+    ],
+    "tyson": [
+      "am_adam",
+      0.95
+    ]
+  },
+  "say": {
+    "Steele": "Steel"
+  },
+  "cast": {
+    "tyson": {
+      "robe": "#B8322A",
+      "robeDark": "#82201A",
+      "plaid": "#2A1A14",
+      "hat": "beanie",
+      "hatColor": "#E8A030",
+      "hair": "short",
+      "hairColor": "#5A3A22",
+      "beard": "full",
+      "facial": "#5A3A22",
+      "pack": "#3E5A3A",
+      "scarf": "#4A6A8A",
+      "pockets": true,
+      "pants": "#3A4A5E",
+      "boots": "#3A2414",
+      "glove": "#2A2A2A",
+      "belt": "#2A2A2A"
+    },
+    "trooper": {
+      "robe": "#2A3A5A",
+      "robeDark": "#1C2840",
+      "hat": "cap",
+      "hatColor": "#1E2A44",
+      "hair": "short",
+      "hairColor": "#2A1A10",
+      "stache": "thin",
+      "facial": "#2A1A10",
+      "badge": "#E8B830",
+      "pockets": true,
+      "belt": "#1A1A1A",
+      "pants": "#2A3A5A",
+      "boots": "#1A1A1A",
+      "glove": "#2A2A2A"
+    },
+    "pilot": {
+      "robe": "#7A4A2A",
+      "robeDark": "#55311A",
+      "hat": "aviator",
+      "hatColor": "#5A3A22",
+      "hair": "short",
+      "hairColor": "#8A8A8A",
+      "specs": true,
+      "scarf": "#F2EEE2",
+      "pockets": true,
+      "pants": "#B8A47A",
+      "boots": "#3A2414",
+      "glove": "#6A4426"
+    }
+  },
+  "lines": [
+    {
+      "v": "nf",
+      "text": "His cabin burns down at fifteen below. The nearest neighbor is twenty miles away.",
+      "beat": "hook"
+    },
+    {
+      "v": "nf",
+      "text": "You see, Tyson Steele lives alone in the Alaska wilderness, reachable only by small plane.",
+      "beat": "context"
+    },
+    {
+      "v": "nf",
+      "text": "It is December 2019. A spark from his woodstove lands on the plastic roof.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "In minutes, everything burns. His dog, Phil, doesn't make it out.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "His snowshoes, much of his food, his satellite messenger: gone.",
+      "beat": "silence"
+    },
+    {
+      "v": "nf",
+      "text": "For two nights, he sleeps in a snow cave.",
+      "beat": "calm"
+    },
+    {
+      "v": "nf",
+      "text": "Then he builds a tarp shelter around the old stove. Two cans of food a day.",
+      "beat": "action"
+    },
+    {
+      "v": "tyson",
+      "text": "Somebody has to fly over.",
+      "beat": "comic"
+    },
+    {
+      "v": "nf",
+      "text": "So he stamps a giant SOS into the snow, and darkens it with ash.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "Christmas passes. New Year's passes. No plane.",
+      "beat": "tension"
+    },
+    {
+      "v": "nf",
+      "text": "But far away, his parents notice. Two holidays, and not one call.",
+      "beat": "hit"
+    },
+    {
+      "v": "nf",
+      "text": "They call his pilot, and the Alaska State Troopers.",
+      "beat": "action"
+    },
+    {
+      "v": "nf",
+      "text": "On day twenty-three, a trooper helicopter spots the SOS. Tyson runs out, waving.",
+      "beat": "triumph"
+    },
+    {
+      "v": "nf",
+      "text": "Here's what saved him. Going somewhere remote? Tell someone your plan, and when you'll check in.",
+      "beat": "lesson"
+    },
+    {
+      "v": "nf",
+      "text": "The SOS showed them where. But it was his silence that sent the helicopter.",
+      "beat": "twist"
+    }
+  ],
+  "shots": [
+    {
+      "line": 0,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "crowd": false,
+      "sfx": [
+        "fire",
+        "wind",
+        "riser"
+      ],
+      "cam": "drone",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "shocked",
+          "pose": "armsUp"
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "cue": "nearest neighbor",
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "crowd": false,
+      "focus": "tyson",
+      "cam": "close",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "flashback": true,
+      "sfx": [
+        "wind"
+      ],
+      "cam": "wide",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "B",
+          "do": "walk",
+          "to": "A",
+          "expr": "happy",
+          "hold": "axe"
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "cue": "small plane",
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "flashback": true,
+      "focus": "tyson",
+      "cam": "medium",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "grin",
+          "pose": "pointUp"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent",
+        "night": true
+      },
+      "sfx": [
+        "creak"
+      ],
+      "cam": "low",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "neutral",
+          "pose": "hold",
+          "hold": "match"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "cue": "plastic roof",
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent",
+        "night": true
+      },
+      "focus": "tyson",
+      "sfx": [
+        "crack"
+      ],
+      "cam": "push",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "shocked",
+          "pose": "pointUp"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "crowd": false,
+      "fx": "shake",
+      "sfx": [
+        "fire",
+        "boom"
+      ],
+      "cam": "low",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "C",
+          "do": "run",
+          "to": "A",
+          "expr": "shocked"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "cue": "His dog",
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "crowd": false,
+      "focus": "tyson",
+      "sfx": [
+        "sigh"
+      ],
+      "cam": "close",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "props": [
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "crowd": false,
+      "sfx": [
+        "wind"
+      ],
+      "cam": "high",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "dazed",
+          "pose": "shrug"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "set": "shelter",
+      "setProps": {
+        "kind": "ice",
+        "night": true
+      },
+      "sfx": [
+        "wind"
+      ],
+      "cam": "medium",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "do": "lie",
+          "expr": "worried"
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "cue": "snow cave",
+      "set": "shelter",
+      "setProps": {
+        "kind": "ice",
+        "night": true
+      },
+      "focus": "tyson",
+      "cam": "close",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "B",
+          "expr": "worried",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "props": [
+        {
+          "kind": "tent",
+          "spot": "D"
+        },
+        {
+          "kind": "fire",
+          "spot": "F"
+        }
+      ],
+      "crowd": false,
+      "sfx": [
+        "wind"
+      ],
+      "cam": "wide",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "B",
+          "expr": "determined",
+          "pose": "hammer",
+          "then": {
+            "at": 0.5,
+            "pose": "hammerDown"
+          }
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "cue": "Two cans",
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent",
+        "night": true
+      },
+      "sfx": [
+        "fire"
+      ],
+      "cam": "medium",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "do": "sit",
+          "expr": "neutral",
+          "hold": "canteen"
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent",
+        "night": true
+      },
+      "focus": "tyson",
+      "cam": "close",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "do": "talk",
+          "expr": "determined",
+          "pose": "pointUp"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "props": [
+        {
+          "kind": "tent",
+          "spot": "X"
+        }
+      ],
+      "crowd": false,
+      "sfx": [
+        "steps"
+      ],
+      "cam": "topdown",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "D",
+          "do": "walk",
+          "to": "C",
+          "expr": "determined"
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "cue": "with ash",
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "props": [
+        {
+          "kind": "tent",
+          "spot": "X"
+        }
+      ],
+      "crowd": false,
+      "focus": "tyson",
+      "cam": "medium",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "C",
+          "expr": "determined",
+          "pose": "carry",
+          "hold": "stick"
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "storm"
+      },
+      "props": [
+        {
+          "kind": "tent",
+          "spot": "X"
+        }
+      ],
+      "crowd": false,
+      "sfx": [
+        "wind"
+      ],
+      "cam": "high",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "shade"
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "cue": "No plane",
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent",
+        "night": true
+      },
+      "focus": "tyson",
+      "sfx": [
+        "heartbeat"
+      ],
+      "cam": "close",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "do": "sit",
+          "expr": "dazed",
+          "pose": "hug"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent",
+        "night": true
+      },
+      "sfx": [
+        "sigh"
+      ],
+      "cam": "push",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "do": "lie",
+          "expr": "dazed"
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "cue": "not one call",
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "focus": "trooper",
+      "cam": "medium",
+      "actors": [
+        {
+          "who": "trooper",
+          "spot": "A",
+          "expr": "worried",
+          "pose": "think"
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "sfx": [
+        "whoosh"
+      ],
+      "cam": "low",
+      "actors": [
+        {
+          "who": "trooper",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "point"
+        },
+        {
+          "who": "pilot",
+          "spot": "C",
+          "expr": "determined",
+          "pose": "hold",
+          "hold": "map",
+          "face": "trooper"
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "props": [
+        {
+          "kind": "tent",
+          "spot": "X"
+        }
+      ],
+      "crowd": false,
+      "sfx": [
+        "wind",
+        "riser"
+      ],
+      "cam": "wide",
+      "actors": [
+        {
+          "who": "trooper",
+          "spot": "D",
+          "expr": "shocked",
+          "pose": "shade",
+          "hold": "binoculars"
+        },
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "shocked",
+          "pose": "pointUp"
+        }
+      ]
+    },
+    {
+      "line": 12,
+      "cue": "Tyson runs",
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "focus": "tyson",
+      "sfx": [
+        "cheer"
+      ],
+      "cam": "ots",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "do": "run",
+          "to": "C",
+          "expr": "happy",
+          "then": {
+            "at": 0.6,
+            "pose": "wave"
+          }
+        },
+        {
+          "who": "trooper",
+          "spot": "D",
+          "expr": "happy",
+          "pose": "wave"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "clear"
+      },
+      "crowd": false,
+      "cam": "medium",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "handshake",
+          "face": "trooper"
+        },
+        {
+          "who": "trooper",
+          "spot": "C",
+          "expr": "happy",
+          "pose": "handshake",
+          "face": "tyson"
+        }
+      ]
+    },
+    {
+      "line": 13,
+      "cue": "Tell someone",
+      "set": "shelter",
+      "setProps": {
+        "kind": "tent"
+      },
+      "focus": "tyson",
+      "cam": "close",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "determined",
+          "pose": "present",
+          "hold": "map"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "crowd": false,
+      "sfx": [
+        "wind"
+      ],
+      "cam": "high",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "happy",
+          "pose": "wave"
+        },
+        {
+          "who": "trooper",
+          "spot": "C",
+          "expr": "smug",
+          "pose": "hips"
+        }
+      ]
+    },
+    {
+      "line": 14,
+      "cue": "his silence",
+      "set": "snowPass",
+      "setProps": {
+        "mood": "dusk"
+      },
+      "crowd": false,
+      "focus": "tyson",
+      "cam": "close",
+      "actors": [
+        {
+          "who": "tyson",
+          "spot": "A",
+          "expr": "love",
+          "pose": "heart"
+        }
+      ]
+    }
+  ]
+}
