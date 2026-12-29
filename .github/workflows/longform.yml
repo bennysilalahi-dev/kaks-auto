@@ -19,6 +19,10 @@ on:
       source:
         description: "Google Drive file id, or an https URL to the video file"
         required: true
+      only:
+        description: "cut: which Shorts of clips.json to make now, e.g. 1 or 2,3 (empty = all)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -36,6 +40,7 @@ jobs:
       SRC: ${{ github.event.inputs.source }}
       MODE: ${{ github.event.inputs.mode }}
       GH_TOKEN: ${{ github.token }}
+      ONLY: ${{ github.event.inputs.only }}
     steps:
       - uses: actions/checkout@v4
 
@@ -47,14 +52,14 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
           pip install -q gdown
-          if [ "$MODE" = transcribe ]; then pip install -q faster-whisper; fi
+          if [ "$MODE" = transcribe ]; then pip install -q faster-whisper; else pip install -q opencv-python-headless numpy; fi
 
       - name: Download the long video
         run: |
           mkdir -p work
           case "$SRC" in
             http*) curl -fL --retry 3 -o work/src.mp4 "$SRC" ;;
-            *)     gdown --fuzzy "https://drive.google.com/uc?id=$SRC" -O work/src.mp4 ;;
+            *)     gdown "$SRC" -O work/src.mp4 ;;
           esac
           ls -la work
           ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 work/src.mp4
@@ -79,8 +84,12 @@ jobs:
           python tools/longform/make_shorts.py cut work/src.mp4 "longform/$NAME/clips.json" "longform/$NAME/transcript.json" out
           TAG="short-$NAME"
           if gh release view "$TAG" >/dev/null 2>&1; then
+            # a later day adds its Short: keep the earlier notes, append the new ones
+            gh release view "$TAG" --json body -q .body > out/old.md
+            printf '\n\n---\n\n' >> out/old.md
+            cat out/notes.md >> out/old.md
             gh release upload "$TAG" out/short-*.mp4 --clobber
-            gh release edit "$TAG" --notes-file out/notes.md
+            gh release edit "$TAG" --notes-file out/old.md
           else
-            gh release create "$TAG" out/short-*.mp4 --title "$TAG — Shorts from a long video" --notes-file out/notes.md
+            gh release create "$TAG" out/short-*.mp4 --title "$TAG — YouTube Shorts" --notes-file out/notes.md
           fi

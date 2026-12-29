@@ -6,9 +6,11 @@ usage:
   make_shorts.py cut SRC CLIPS.json TRANSCRIPT.json OUTDIR
                                                 -> OUTDIR/short-1.mp4 ... and OUTDIR/notes.md
 
-CLIPS.json: {"captions": true, "clips": [{"start": 12.5, "end": 68.0, "title": "...", "hook": "..."}]}
-A 16:9 source is zoomed to 760 px high (the left/right edges are trimmed) and placed in the middle of
-the 1080x1920 frame over a blurred, zoomed copy of itself; a vertical source is just scaled/cropped.
+CLIPS.json: {"captions": true, "clips": [{"parts": [[200.1, 206.0], [12.5, 58.0]], "title", "description",
+            "hashtags", "tags", "postTime"}]}
+Full-screen 9:16 (no blurred bars): a 16:9 source is reframed shot by shot to the window that holds the
+characters, with a slow push-in; a vertical source is just scaled. A Short can be several parts of the long
+video in a new order ("parts"), so it is edited as a Short, not a plain cut. ONLY=2 makes only short-2.
 """
 import json, os, subprocess, sys
 
@@ -93,42 +95,191 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     open(path, "w").write(head + body)
 
 
+def parts_of(c):
+    """A Short is one or more [start, end] parts of the long video, played in order (e.g. the climax as
+    a cold open, then the build-up). "start"/"end" alone = one part."""
+    if c.get("parts"):
+        return [(float(a), float(b)) for a, b in c["parts"]]
+    return [(float(c["start"]), float(c["end"]))]
+
+
+def assemble(src, parts, tmp):
+    """Join the parts into one clip (short audio fades at the joins) and return its path."""
+    ins, fl = [], []
+    for k, (a, b) in enumerate(parts):
+        ins += ["-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", src]
+        d = b - a
+        fl.append(f"[{k}:v]setpts=PTS-STARTPTS,fps=30[v{k}];"
+                  f"[{k}:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.06,afade=t=out:st={max(d - 0.12, 0):.2f}:d=0.12[a{k}];")
+    n = len(parts)
+    fl.append("".join(f"[v{k}][a{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=1[v][a]")
+    out = f"{tmp}/joined.mp4"
+    subprocess.check_call(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", "".join(fl),
+                           "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+                           "-c:a", "aac", "-b:a", "192k", out])
+    return out
+
+
+def shifted_words(segments, parts):
+    """Word timings of the parts, shifted onto the joined clip's timeline."""
+    out, off = [], 0.0
+    for a, b in parts:
+        for seg in segments:
+            for w in seg.get("words", []):
+                if w["s"] >= a - 0.05 and w["e"] <= b + 0.15:
+                    out.append({"w": w["w"], "s": w["s"] - a + off, "e": min(w["e"], b) - a + off})
+        off += b - a
+    return [{"words": out}]
+
+
+def plan_crop(path, cw_ratio):
+    """Find the shots and, per shot, the horizontal window (width = cw_ratio * frame width) that holds the
+    most character detail: the cast has thick black ink lines and white heads, so the window with the most
+    edges + motion + bright-white blobs is where the action is. One fixed window per shot (no wobbly pans)."""
+    import cv2, numpy as np
+    cap = cv2.VideoCapture(path)
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    scores, cuts, prev_hist, prev_g, idx = [], [0], None, None, 0
+    while True:
+        ok, fr = cap.read()
+        if not ok:
+            break
+        sm = cv2.resize(fr, (320, int(320 * fr.shape[0] / fr.shape[1])))
+        hsv = cv2.cvtColor(sm, cv2.COLOR_BGR2HSV)
+        hist = cv2.calcHist([hsv], [0, 1], None, [16, 8], [0, 180, 0, 256])
+        cv2.normalize(hist, hist)
+        g = cv2.cvtColor(sm, cv2.COLOR_BGR2GRAY)
+        if prev_hist is not None and cv2.compareHist(prev_hist, hist, cv2.HISTCMP_BHATTACHARYYA) > 0.45:
+            cuts.append(idx)
+        edges = cv2.Canny(g, 80, 160).astype(np.float32) / 255
+        white = ((hsv[..., 2] > 225) & (hsv[..., 1] < 35)).astype(np.float32)
+        motion = (cv2.absdiff(g, prev_g) > 18).astype(np.float32) if prev_g is not None and cuts[-1] != idx else 0 * edges
+        hgt = edges.shape[0]
+        rows = np.linspace(0.5, 1.0, hgt)[:, None]  # the top (sky, ceilings) matters less
+        col = ((edges * 1.0 + white * 1.5 + motion * 2.0) * rows).sum(0)
+        scores.append(col)
+        prev_hist, prev_g = hist, g
+        idx += 1
+    cap.release()
+    cuts.append(idx)
+    nc = len(scores[0])
+    wpx = max(1, int(round(cw_ratio * nc)))
+    mid = (nc - wpx) // 2
+
+    def best_left(col):
+        csum = np.convolve(col, np.ones(wpx), "valid")
+        best = int(np.argmax(csum))
+        # prefer the centre unless one side clearly holds more of the action
+        return mid if csum[best] < csum[mid] * 1.12 else best
+
+    shots = []
+    win = max(1, int(fps * 0.7))
+    for a, b in zip(cuts, cuts[1:]):
+        if b <= a:
+            continue
+        # the best window over a sliding 0.7 s; when the action moves (a pan, someone walks over) and
+        # stays moved for 0.5 s, reframe with a new fixed window instead of drifting
+        per = [best_left(np.mean(scores[max(a, k - win // 2):min(b, k + win // 2 + 1)], axis=0)) for k in range(a, b)]
+        seg_start, cur = a, int(np.median(per[: min(len(per), win)]))
+        run = 0
+        for k in range(a, b):
+            if abs(per[k - a] - cur) > nc * 0.15:
+                run += 1
+                if run >= fps * 0.5:
+                    ns = k - run + 1
+                    if ns > seg_start:
+                        shots.append((seg_start, ns, cur / nc))
+                    seg_start = ns
+                    cur = int(np.median(per[ns - a:k - a + 1]))
+                    run = 0
+            else:
+                run = 0
+        shots.append((seg_start, b, cur / nc))
+    # merge tiny shots (flashes, false cuts) into the one before
+    merged = []
+    for sh in shots:
+        if merged and sh[1] - sh[0] < fps * 0.4:
+            merged[-1] = (merged[-1][0], sh[1], merged[-1][2])
+        else:
+            merged.append(sh)
+    return merged, fps
+
+
+def render_vertical(joined, ass, captions, out):
+    """Full-screen 9:16: each shot is cropped to the window plan_crop chose, with a slow push-in."""
+    import cv2, numpy as np
+    m = probe(joined)
+    fw, fh = m["width"], m["height"]
+    vertical = fw / fh < 0.75
+    cw = min(fw, int(round(fh * 9 / 16)))
+    shots, fps = plan_crop(joined, cw / fw) if not vertical else ([(0, 10 ** 9, 0.0)], 30)
+    enc = subprocess.Popen([
+        "ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30",
+        "-i", "-", "-i", joined, "-map", "0:v", "-map", "1:a",
+        *(["-vf", f"ass={ass}"] if captions else []),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    cap = cv2.VideoCapture(joined)
+    idx, si, x_prev = 0, 0, None
+    while True:
+        ok, fr = cap.read()
+        if not ok:
+            break
+        while si + 1 < len(shots) and idx >= shots[si][1]:
+            si += 1
+        a, b, left = shots[si]
+        if vertical:
+            crop = fr
+        else:
+            x = int(round(left * fw))
+            x = min(max(x, 0), fw - cw)
+            # push-in: 1.00 -> 1.06 over the shot, centred on the window
+            t = (idx - a) / max(b - a, 1)
+            z = 1.0 + 0.06 * min(t, 1.0)
+            ww, hh = int(cw / z), int(fh / z)
+            x0 = x + (cw - ww) // 2
+            y0 = int((fh - hh) * 0.45)
+            crop = fr[y0:y0 + hh, x0:x0 + ww]
+        crop = cv2.resize(crop, (W, H), interpolation=cv2.INTER_LANCZOS4) if not vertical else \
+            cv2.resize(fr, (W, H))
+        enc.stdin.write(np.ascontiguousarray(crop).tobytes())
+        idx += 1
+    cap.release()
+    enc.stdin.close()
+    if enc.wait():
+        raise SystemExit("ffmpeg encode failed")
+    return len(shots)
+
+
 def cut(src, clips_path, transcript_path, outdir):
     os.makedirs(outdir, exist_ok=True)
     cj = json.load(open(clips_path))
-    clips = cj["clips"]
     captions = cj.get("captions", True)  # false when the long video already has burned-in subtitles
+    only = os.environ.get("ONLY")  # e.g. "2" = make only short-2 (one Short a day)
     tr = json.load(open(transcript_path))
-    meta = probe(src)
-    vertical = meta["width"] / meta["height"] < 0.75
     notes = []
-    for i, c in enumerate(clips, 1):
-        s, e = float(c["start"]), float(c["end"])
-        e = min(e, meta["duration"])
-        ass = os.path.abspath(f"{outdir}/short-{i}.ass")
-        write_ass(ass, caption_events(tr["segments"], s, e))
-        sub = f"ass={ass}" if captions else "null"
-        if vertical:
-            vf = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,{sub}[v]"
-        else:
-            vf = (f"[0:v]split[a][b];"
-                  f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:4,eq=brightness=-0.08[bg];"
-                  f"[b]scale=-2:760,crop={W}:760[fg];"
-                  f"[bg][fg]overlay=0:(H-h)/2-80,setsar=1,{sub}[v]")
+    for i, c in enumerate(cj["clips"], 1):
+        if only and str(i) not in only.split(","):
+            continue
+        parts = parts_of(c)
+        tmp = f"{outdir}/tmp-{i}"
+        os.makedirs(tmp, exist_ok=True)
+        joined = assemble(src, parts, tmp)
+        ass = os.path.abspath(f"{tmp}/captions.ass")
+        write_ass(ass, caption_events(shifted_words(tr["segments"], parts), 0, sum(b - a for a, b in parts)))
         out = f"{outdir}/short-{i}.mp4"
-        subprocess.check_call([
-            "ffmpeg", "-y", "-v", "error", "-ss", f"{s:.2f}", "-t", f"{e - s:.2f}", "-i", src,
-            "-filter_complex", vf, "-map", "[v]", "-map", "0:a?",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
-            "-c:a", "aac", "-b:a", "160k", "-af", "afade=t=out:st=%.2f:d=0.4" % max(e - s - 0.4, 0),
-            "-movflags", "+faststart", out])
-        m1, s1 = divmod(int(s), 60)
-        m2, s2 = divmod(int(e), 60)
-        notes.append(f"## short-{i}.mp4 ({e - s:.0f} s, from {m1:02d}:{s1:02d} to {m2:02d}:{s2:02d})\n\n"
-                     f"**Title:** {c.get('title', '')}\n\n{c.get('description', '')}\n\n"
-                     f"{' '.join(c.get('hashtags', ['#shorts']))}\n")
-        print("made", out)
-    open(f"{outdir}/notes.md", "w").write("\n".join(notes))
+        n = render_vertical(joined, ass, captions, out)
+        dur = probe(out)["duration"]
+        rng = ", ".join(f"{int(a) // 60:02d}:{int(a) % 60:02d}-{int(b) // 60:02d}:{int(b) % 60:02d}" for a, b in parts)
+        tags = ", ".join(c.get("tags", []))
+        notes.append(
+            f"## short-{i}.mp4  ({dur:.0f} s, {n} shots, from the long video at {rng})\n\n"
+            f"**Title:** {c.get('title', '')}\n\n"
+            f"**Description:**\n\n{c.get('description', '')}\n\n{' '.join(c.get('hashtags', ['#shorts']))}\n\n"
+            f"**Tags:** {tags}\n\n"
+            f"**Best time to post:** {c.get('postTime', cj.get('postTime', ''))}\n")
+        print("made", out, f"{dur:.1f}s", n, "shots")
+    open(f"{outdir}/notes.md", "w").write("\n---\n\n".join(notes))
 
 
 if __name__ == "__main__":
