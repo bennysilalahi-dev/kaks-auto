@@ -99,10 +99,11 @@ export class Chillies {
 // ---------- salt ----------
 export const sackTex = (word = 'GARAM', col = '#1f5fa8') => canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#efe3c6'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(150,120,80,.22)'; g.lineWidth = 2; for (let i = 0; i < 64; i++) { g.beginPath(); g.moveTo(i * 8, 0); g.lineTo(i * 8, h); g.moveTo(0, i * 8); g.lineTo(w, i * 8); g.stroke(); } if (word) { g.fillStyle = col; g.font = '800 92px Baloo'; g.textAlign = 'center'; for (const x of [w * 0.25, w * 0.75]) { g.save(); g.translate(x, h * 0.6); g.scale(0.46, 1); g.fillText(word, 0, 0); g.restore(); } } });
 let _sg = null, _sm = null, _om = null;
-export function sack({ open = false, s = 1, outline = 1 } = {}) {
+const _SM = {};
+export function sack({ open = false, s = 1, outline = 1, word = 'GARAM', col = '#1f5fa8' } = {}) {
   const g = C(); if (!_sg) { const b = new THREE.SphereGeometry(1, 36, 26), p = b.attributes.position, q = (x) => Math.sign(x) * Math.pow(Math.abs(x), 0.55); for (let i = 0; i < p.count; i++) { let x = q(p.getX(i)) * 0.3, y = q(p.getY(i)) * 0.42, z = q(p.getZ(i)) * 0.2; const k = 1 + 0.13 * Math.cos((y + 0.1) * 4.2); p.setXYZ(i, x * k, y, z * k); } b.computeVertexNormals(); b.rotateY(Math.PI); // u=.25 lands on the front
     const uv = b.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) + 0.0); _sg = b; }
-  _sm ||= toon('#fff', { map: sackTex() }); const m = mesh(_sg, _sm, { outline, parent: g, pos: [0, 0.42, 0] }); m.rotation.y = 0;
+  const sm = _SM[word + col] ||= toon('#fff', { map: sackTex(word, col) }); const m = mesh(_sg, sm, { outline, parent: g, pos: [0, 0.42, 0] }); m.rotation.y = 0;
   for (const k of [-1, 1]) mesh(new THREE.ConeGeometry(0.055, 0.14, 8), '#e6d7b4', { outline, parent: g, pos: [k * 0.26, 0.83, 0], rot: [0, 0, -k * 0.6] });
   if (open) mesh(new THREE.ConeGeometry(0.25, 0.26, 24, 3), '#ffffff', { outline: 0.8, parent: g, pos: [0, 0.9, 0], scale: [1, 1, 0.72] }); g.scale.setScalar(s); return g;
 }

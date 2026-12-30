@@ -22,6 +22,10 @@ own voice and music. Reference: a Facebook reel Benny sent (hard cuts about ever
 - `stories/<name>/story.js` the shot list; `script.txt` the exact words (`|` = new caption); `timing.json` captions, speakers and
   lip-sync; `notes.md` upload notes; `cover.txt` second used for the cover image.
 
+**Second story (Misteri Rumah Kosong)** added `src/sets2.js`: sets `rumahKosong` (night house with the glowing round window), `loteng` (attic, owls' nest), `balai` (village hall with a projector `screen`), `sawah` (rice: eaten/young/green/gold, granary, mud, owl houses), `kota`, `studioRacun`; creatures `Owl`, `Cat`, `Rats` (+ `swarm`); props `torch` (a real spot light), `phone`, `hammer`, `camTrap`, `bones`, `kardiTruck`. Light rigs `loteng` and `nv` (night-vision camera look).
+A prop given to a hand with the story's `give()` is shown for that frame only (it sets `userData.shown` to the frame); without it, a held prop shows only with `hold: { R/L }`.
+When the long video's music is loud, make the lip-sync from the syllables of each word (see `misteri-rumah-kosong/make_timing.py`).
+
 **Making a new story**
 0. Long video over 2:58? Pick the parts that tell the whole story and write `parts.json` (cut in the pauses between phrases).
 1. Sound: `python sound.py stories/<name> long.mp4 sound.wav`, then on that file: separate the voice (demucs `htdemucs`), transcribe it with faster-whisper `medium`

@@ -76,6 +76,9 @@ export class Stage {
   finish({ fade = 0, flash = 0, blurX = 0, prev = null, mixT = 1 } = {}) {
     this.render(); const g = this.g, w = W * this.k, h = H * this.k, e = this.e, src = this.r.domElement; g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
     g.drawImage(src, 0, 0, w, h);
+    if (e.nv) { // night-vision camera: green monochrome, lifted blacks, scan lines
+      g.filter = 'grayscale(1) contrast(1.3) brightness(1.45)'; g.drawImage(src, 0, 0, w, h); g.filter = 'none'; g.globalCompositeOperation = 'multiply'; g.fillStyle = '#62ff78'; g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = 'screen'; g.fillStyle = '#0c2e12'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(0,0,0,.22)'; const st = Math.max(2, Math.round(4 * this.k)); for (let y = 0; y < h; y += st * 2) g.fillRect(0, y, w, st); g.globalCompositeOperation = 'source-over'; }
     // glow: blurred highlights on top
     const s = this.sg; s.globalCompositeOperation = 'source-over'; s.filter = 'contrast(1.7) brightness(.72) blur(5px)'; s.drawImage(src, 0, 0, this.small.width, this.small.height); s.filter = 'none';
     g.globalCompositeOperation = 'screen'; g.globalAlpha = e.bloom ?? 0.2; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(this.small, 0, 0, w, h); g.globalAlpha = 1;
@@ -95,6 +98,8 @@ export const ENV = {
   malam: { el: 42, az: -40, sun: '#a8c0ff', sunI: 1.7, sky: '#7288d0', ground: '#3f3d68', amb: 1.3, top: '#0d1636', mid: '#2d3d74', glowI: 0.2, fog: '#22305c', fogD: 0.02, stars: 0.9, bloom: 0.3, grade: ['rgba(60,80,170,.3)', 'rgba(20,16,60,.4)'], vig: 'rgb(120,120,160)' },
   mendung: { el: 40, az: 30, sun: '#d8dce6', sunI: 1.5, sky: '#c8d2dc', ground: '#8d7a68', amb: 1.7, top: '#8fa3b4', mid: '#d5dadb', fog: '#cfd4d3', fogD: 0.024, bloom: 0.12, grade: ['rgba(170,180,200,.3)', 'rgba(90,70,80,.35)'] },
   kamar: { el: 34, az: 158, sun: '#a9c0ff', sunI: 1.7, sky: '#8d92cc', ground: '#6a4656', amb: 1.25, top: '#0d1636', mid: '#2d3d74', fog: '#1d2348', fogD: 0.0, stars: 0.9, bloom: 0.34, grade: ['rgba(90,90,190,.28)', 'rgba(60,20,50,.35)'], vig: 'rgb(110,100,140)' },
+  loteng: { el: 21, az: 180, sun: '#b4c4ff', sunI: 3.4, sky: '#5a64a0', ground: '#3a2a30', amb: 1.05, top: '#0d1636', mid: '#1d2548', fog: '#0e0b14', fogD: 0.0, noSky: true, bg: '#07060b', bloom: 0.38, grade: ['rgba(70,80,170,.3)', 'rgba(30,14,40,.4)'], vig: 'rgb(90,85,120)' },
+  nv: { el: 50, az: -30, sun: '#ffffff', sunI: 1.2, sky: '#ffffff', ground: '#808080', amb: 1.9, top: '#2a2a2a', mid: '#4a4a4a', fog: '#3a3a3a', fogD: 0.03, bloom: 0.1, nv: true, vig: 'rgb(60,80,60)' },
   studio: { el: 44, az: 30, sun: '#fff0d2', sunI: 2.5, sky: '#e6f4ff', ground: '#c99b70', amb: 1.7, top: '#59b4b0', mid: '#cdeedd', glowI: 0.2, fog: '#cdeedd', fogD: 0.0, bloom: 0.15, grade: ['rgba(255,240,200,.3)', 'rgba(120,70,60,.25)'] },
 };
 export function mixEnv(a, b, t) { const o = {}, c = new THREE.Color(), d = new THREE.Color(); for (const k of Object.keys(a)) { const x = a[k], y = b[k]; if (typeof x === 'number') o[k] = lerp(x, y ?? 0, t); else if (typeof x === 'string' && x[0] === '#') o[k] = '#' + c.set(x).lerp(d.set(y || x), t).getHexString(); else o[k] = t < 0.5 ? x : y; } o.stars = lerp(a.stars || 0, b.stars || 0, t); return o; }
