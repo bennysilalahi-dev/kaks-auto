@@ -6,6 +6,9 @@ own voice and music. Reference: a Facebook reel Benny sent (hard cuts about ever
 **What Benny asked for**
 - Tell the **whole story**; longer than a minute is fine (YouTube allows Shorts up to 3 minutes; stay under 2:59).
 - The camera goes to **whoever talks**; framing not too close, nobody cut off at the edge.
+- **Depth of field** like the reference: the face nearest the middle of the frame (speaker first) is in focus automatically, the
+  background goes soft, more in close shots. Per shot or camera: `focus` (metres from the lens; a function of `u` makes a focus pull),
+  `dof` (strength, 0 = off, 1 = default).
 - Vary the shots: over the shoulder, low and high angles, tracking a walk, macro inserts, crane moves, time-lapse
   (sun and night sweep past), match cuts. No two neighbouring shots from the same angle.
 - **The only text is the subtitles.** No numbers, titles or counters on screen, no black strip, no blurred bars.

@@ -23,7 +23,40 @@ export class Stage {
     this.moon = new THREE.Mesh(new THREE.CircleGeometry(9, 40), new THREE.MeshBasicMaterial({ color: '#fff4d2', fog: false })); this.moon.visible = false; this.scene.add(this.moon);
     this.out = document.createElement('canvas'); this.out.width = W * scale; this.out.height = H * scale; this.g = this.out.getContext('2d', { alpha: false });
     this.small = document.createElement('canvas'); this.small.width = W / 8; this.small.height = H / 8; this.sg = this.small.getContext('2d', { willReadFrequently: false });
-    this.span = 7;
+    this.span = 7; this.focus = 5; this.dof = 1; this.initDof();
+  }
+  // Depth of field like a real camera (Benny's reference reel): the subject the camera looks at stays sharp,
+  // the background (and anything right in front of the lens) goes soft, more so the closer the shot.
+  initDof() {
+    const w = W * this.k, h = H * this.k;
+    this.rt = new THREE.WebGLRenderTarget(w, h, { samples: 4, depthTexture: new THREE.DepthTexture(w, h) }); this.rt.texture.colorSpace = THREE.SRGBColorSpace;
+    this.rtB = new THREE.WebGLRenderTarget(Math.round(w / 2), Math.round(h / 2)); this.rtB.texture.colorSpace = THREE.SRGBColorSpace;
+    const U = { tCol: { value: this.rt.texture }, tDep: { value: this.rt.depthTexture }, tBlur: { value: this.rtB.texture }, near: { value: 0.08 }, far: { value: 400 }, focus: { value: 5 }, K: { value: 26 * this.k }, maxC: { value: 14 * this.k }, sc: { value: this.k }, px: { value: new THREE.Vector2(1 / w, 1 / h) } };
+    const head = `#include <packing>
+      uniform sampler2D tCol, tDep, tBlur; uniform float near, far, focus, K, maxC, sc; uniform vec2 px; varying vec2 vUv;
+      float vz(vec2 uv){ return -perspectiveDepthToViewZ(texture2D(tDep, uv).x, near, far); }
+      float coc(float z){ return min(maxC, K * abs(1. / focus - 1. / z)); }`;
+    const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
+    const quad = (fs) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: U, vertexShader: vs, fragmentShader: fs, depthTest: false, depthWrite: false })); m.frustumCulled = false; const s = new THREE.Scene(); s.add(m); return s; };
+    // half-size gather blur: a sample counts if its own blur circle reaches us; things behind a sharp pixel never bleed onto it
+    this.blurScene = quad(`${head}
+      void main(){ float zc = vz(vUv), cc = coc(zc); vec3 acc = texture2D(tCol, vUv).rgb; float ws = 1., fa = cc;
+        for (int i = 0; i < 56; i++) { float r = sqrt((float(i) + .5) / 56.) * maxC, a = float(i) * 2.39996323; vec2 uv = vUv + vec2(cos(a), sin(a)) * r * px;
+          float z = vz(uv), c = coc(z); if (z > zc) c = min(c, cc); float w = smoothstep(r - 1.5, r + .5, c);
+          acc += texture2D(tCol, uv).rgb * w; ws += w; if (z < zc) fa = max(fa, c * w); }
+        gl_FragColor = vec4(acc / ws, fa / maxC); }`);
+    // full-size mix: sharp where in focus, blurred where not (or where a soft foreground spreads over)
+    this.mixScene = quad(`${head}
+      void main(){ vec3 s = texture2D(tCol, vUv).rgb; vec4 b = texture2D(tBlur, vUv); float c = max(coc(vz(vUv)), b.a * maxC);
+        gl_FragColor = vec4(mix(s, b.rgb, smoothstep(.7, 2.6, c / sc)), 1.);
+        #include <colorspace_fragment>
+      }`);
+    this.U = U; this.qcam = new THREE.Camera();
+  }
+  render() {
+    const r = this.r, U = this.U; if (!(this.dof > 0)) { r.setRenderTarget(null); r.render(this.scene, this.cam); return; }
+    U.near.value = this.cam.near; U.far.value = this.cam.far; U.focus.value = Math.max(0.3, this.focus); U.K.value = 26 * this.k * this.dof;
+    r.setRenderTarget(this.rt); r.render(this.scene, this.cam); r.setRenderTarget(this.rtB); r.render(this.blurScene, this.qcam); r.setRenderTarget(null); r.render(this.mixScene, this.qcam);
   }
   env(e) {
     const el = THREE.MathUtils.degToRad(e.el), az = THREE.MathUtils.degToRad(e.az); this.dir = V(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
@@ -41,7 +74,7 @@ export class Stage {
     if (this.moon.visible) { this.moon.position.copy(p).addScaledVector(this.e.moon ? V(...this.e.moon).normalize() : this.dir, 200); this.moon.lookAt(p); }
   }
   finish({ fade = 0, flash = 0, blurX = 0, prev = null, mixT = 1 } = {}) {
-    this.r.render(this.scene, this.cam); const g = this.g, w = W * this.k, h = H * this.k, e = this.e, src = this.r.domElement; g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
+    this.render(); const g = this.g, w = W * this.k, h = H * this.k, e = this.e, src = this.r.domElement; g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
     g.drawImage(src, 0, 0, w, h);
     // glow: blurred highlights on top
     const s = this.sg; s.globalCompositeOperation = 'source-over'; s.filter = 'contrast(1.7) brightness(.72) blur(5px)'; s.drawImage(src, 0, 0, this.small.width, this.small.height); s.filter = 'none';
