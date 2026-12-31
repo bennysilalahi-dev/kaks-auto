@@ -1,5 +1,6 @@
 import { Actor, hair, cloth, glasses } from './actor.js';
-export const cast = {
+import { castKereta } from './cast_kereta.js';
+const castA = {
   mbah: () => new Actor({ seed: 1, scale: 0.95, skin: '#d99a6c', lidCol: '#e0a478', w: 0.98, hip: 0.52, cloth: 'kebaya', top: 'kebaya', sleeve: '#c2267c', sleeveLong: true, lower: 'sarong', lowerCloth: 'batik', shoe: '#3a2016', hair: hair.mbah, face: { eye: 0.72, ex: 18, brow: '#efeef2', browW: 3, old: true, blush: 0.42, iris: '#3b2416' } }),
   bram: () => new Actor({ seed: 2, scale: 1.08, skin: '#f0b27c', cloth: 'hawaii', sleeve: '#f7b51d', lower: 'shorts', lowerColor: '#3a7199', shoe: '#b9361f', hair: hair.bram, face: { brow: '#241631', browW: 4.4, lid: 0.3, lidTilt: 0.12, iris: '#40261a', blush: 0.18 } }),
   penjual: () => new Actor({ seed: 3, scale: 0.98, skin: '#ffd2a8', cloth: cloth.shirt('#e8f1f5', '#4a86ad'), sleeve: '#e8f1f5', sleeveLong: true, lower: 'sarong', lowerCloth: cloth.plaid('#3f7dab', '#dfeef7'), hair: hair.hijab('#dc4a2c', '#b23418'), noEars: true, face: { blush: 0.4 } }),
@@ -20,3 +21,7 @@ export const cast = {
   rani: () => new Actor({ seed: 26, scale: 1.0, skin: '#e9b48a', cloth: cloth.vest('#4d7a46', '#f3efe6'), sleeve: '#f3efe6', lower: 'shorts', trousers: true, lowerColor: '#7a6448', shoe: '#5a3622', hair: hair.ponytail('#2a1914'), face: { blush: 0.32, iris: '#3a2416' } }),
   sari: () => new Actor({ seed: 11, scale: 0.7, R: 0.37, skin: '#c98650', top: 'dress', cloth: cloth.dots('#d02a74', '#ffd1e4'), sleeve: '#d02a74', lower: 'legs', lowerColor: '#c98650', shoe: '#6a3a22', hair: hair.sariKid, face: { eye: 0.74, ex: 18, blush: 0.5 } }),
 };
+// each story's people win over an older story's person of the same name: import { useCast } and pass the story's own cast
+export const cast = { ...castA };
+export const useCast = (extra) => Object.assign(cast, extra);
+export { castKereta };

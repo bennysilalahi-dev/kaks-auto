@@ -1,0 +1,56 @@
+// Shared staging for the three "Kereta Batu Lawang" Shorts: poses, props in hands, where things stand, who is in a crowd.
+import { THREE, V, clamp, lerp, smooth, easeOut, easeIO, step01, pulse } from './core.js';
+import { ENV, mixEnv } from './stage.js'; import { ots } from './director.js'; import { useCast, castKereta } from './cast.js';
+import { umbrella, lantern, tablet, puncher, ticket, watch, plate, spatula, doorAt } from './sets3.js'; import { torch, phone } from './sets2.js'; import { broom } from './props.js';
+useCast(castKereta); export { THREE, V, clamp, lerp, smooth, easeOut, easeIO, step01, pulse, ENV, mixEnv, ots };
+export const H = (x, y, z, e = {}) => ({ h: [x, y, z], ...e }), yawTo = (x, z, tx, tz) => Math.atan2(tx - x, tz - z), WK = (dist, sc = 1) => dist * 9.24 / sc, PI = Math.PI;
+const N = [0.6, -0.8, 0], M = [1, -0.5, 0];
+export const POSE = {
+  hips: { R: H(0.2, 0.05, 0.03, { p: [1, 0.1, -0.5] }), L: H(0.2, 0.05, 0.03, { p: [1, 0.1, -0.5] }) }, clasp: { R: H(-0.02, 0.17, 0.24, { p: M }), L: H(-0.02, 0.17, 0.25, { p: M }) }, up: { R: H(0.34, 0.86, 0.06, { p: [1, 0, 0.1] }), L: H(0.34, 0.86, 0.06, { p: [1, 0, 0.1] }) },
+  cheeks: { R: H(0.3, 0.52, 0.26, { p: [1, -0.4, 0] }), L: H(0.3, 0.52, 0.26, { p: [1, -0.4, 0] }) }, mouth: { R: H(0, 0.5, 0.3, { p: N }) }, chin: { R: H(-0.04, 0.42, 0.33, { p: N }), L: H(-0.06, 0.16, 0.24, { p: M }) }, cross: { R: H(-0.12, 0.2, 0.22, { p: [1, -0.6, 0] }), L: H(-0.1, 0.24, 0.24, { p: [1, -0.6, 0] }) },
+  shrug: { R: H(0.42, 0.24, 0.2, { p: N }), L: H(0.42, 0.24, 0.2, { p: N }) }, hands: { R: H(0.3, 0.42, 0.3, { p: N }), L: H(0.3, 0.42, 0.3, { p: N }) }, stop: { R: H(0.24, 0.5, 0.42, { p: N }), L: H(0.24, 0.5, 0.42, { p: N }) }, salute: { R: H(0.26, 0.74, 0.16, { p: [1, -0.2, 0] }) }, lap: { R: H(0.08, 0.02, 0.24, { p: M }), L: H(0.08, 0.02, 0.24, { p: M }) },
+  desk: { R: H(0.22, 0.14, 0.42, { p: M }), L: H(0.22, 0.14, 0.42, { p: M }) }, sill: { R: H(0.24, 0.1, 0.3, { p: M }), L: H(0.24, 0.1, 0.3, { p: M }) }, fist: { R: H(0.3, 0.66, 0.26, { p: N }), L: H(0.24, 0.1, 0.3, { p: M }) }, sleepy: { R: H(-0.06, 0.1, 0.24, { p: M }), L: H(-0.06, 0.08, 0.26, { p: M }) },
+};
+export const point = (s, h, other = {}) => ({ [s]: H(...h, { point: 1 }), [s === 'R' ? 'L' : 'R']: other }), wave = (t, k = 0) => ({ R: H(0.34 + 0.09 * Math.sin(t * 11 + k), 0.78, 0.12, { p: [1, 0, 0.1] }) });
+// props in a hand, created once per actor; `dir` turns the prop's +y to a world direction
+export const give = (A, side, key, make, p, r) => { A.kit ||= {}; const o = A.kit[key + side] ||= make(); if (A.held[side] !== o) A.hold(side, o); o.position.set(...(p || [0, 0.03, 0])); o.rotation.set(...(r || [0, 0, 0])); o.visible = true; o.userData.shown = A.fid; return o; };
+export const dirY = (A, o, d) => { A.root.updateMatrixWorld(true); const q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), V(...d).normalize()), p = o.parent.getWorldQuaternion(new THREE.Quaternion()); o.quaternion.copy(p.invert().multiply(q)); return o; };
+const front = (A, o, tilt = 0) => { A.root.updateMatrixWorld(true); const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt, A.root.rotation.y, 0, 'YXZ')), p = o.parent.getWorldQuaternion(new THREE.Quaternion()); o.quaternion.copy(p.invert().multiply(q)); return o; };
+export const all = (...f) => (A) => f.forEach((k) => k && k(A));
+export const UMB = { R: H(0.13, 0.27, 0.26, { p: M }) }, UMBUP = { R: H(0.12, 0.62, 0.34, { p: M }), L: H(0.06, 0.56, 0.34, { p: M }) }, UMBF = { R: H(0.05, 0.34, 0.4, { p: M }), L: H(0.03, 0.24, 0.38, { p: M }) }, CARRY = { R: H(0.25, -0.02, 0.1) };
+export const umb = ({ open = 1, fade = 0, d = [0, 1, 0], side = 'R', spin = 0 } = {}) => (A) => { const o = give(A, side, 'umb', umbrella, [0, 0, 0]); o.set(open, fade); dirY(A, o, d); if (spin) o.rotateY(spin); };
+export const lamp = (on = 1, side = 'R') => (A) => { const o = give(A, side, 'lamp', () => lantern(9), [0, 0, 0]); dirY(A, o, [0, 1, 0]); o.light.intensity = 9 * on; o.light.visible = on > 0; };
+export const LAMP = { R: H(0.2, 0.42, 0.36, { p: N }) }, LAMPLOW = { R: H(0.27, 0.16, 0.22, { p: M }) };
+export const torchTo = (T, on = 1, side = 'L') => (A) => { const o = give(A, side, 'torch', torch); A.root.updateMatrixWorld(true); const w = o.getWorldPosition(V()); dirY(A, o, V(...T).sub(w).toArray()); o.light.visible = o.beam.visible = on > 0.05; };
+export const tab = (tilt = -0.25, side = 'R') => (A) => front(A, give(A, side, 'tab', tablet, [0, 0.08, 0.03]), tilt), TAB = { R: H(0.0, 0.2, 0.33, { p: M }), L: H(0.12, 0.12, 0.31, { p: M }) }, TABUP = { R: H(0.12, 0.44, 0.4, { p: N }) };
+export const tick = (c, side = 'R') => (A) => front(A, give(A, side, 'tick', () => ticket(c), [0, 0.03, 0.03])), punch = (side = 'R') => (A) => front(A, give(A, side, 'punch', puncher, [0, 0.03, 0.02])), jam = (side = 'R') => (A) => front(A, give(A, side, 'watch', watch, [0, 0.04, 0.03]));
+export const dish = (side = 'R') => (A) => dirY(A, give(A, side, 'plate', plate, [0, 0.05, 0.05]), [0, 1, 0]), spat = (d = [0.2, 1, 0.3]) => (A) => dirY(A, give(A, 'R', 'spat', spatula, [0, 0, 0]), d), sapu = (d) => (A) => dirY(A, give(A, 'R', 'sapu', broom, [0, 0, 0]), d), telp = (A) => give(A, 'L', 'hp', phone, [0, 0.05, 0.04], [0.2, 0, 0.3]);
+export const handPos = (q, who, side = 'R') => { const A = q.D.actors[who]; A.root.updateMatrixWorld(true); return A.arms[side === 'R' ? 0 : 1].hand.getWorldPosition(V()).toArray(); }, headPos = (q, who) => q.D.actors[who].headPos().toArray();
+export const F = { warm: { mouth: 'smile', brow: [0.3, 0] }, shock: { wide: 1, mouth: 'o', brow: [1.3, -0.3], lid: 0 }, scared: { wide: 0.7, mouth: 'wavy', brow: [1.1, -0.9], sweat: 1 }, sad: { mouth: 'frown', brow: [0.2, -0.9], lid: 0.2 }, smug: { lid: 0.36, lidTilt: 0.14, brow: [0, 0.7], mouth: 'smirk' }, laugh: { eyes: 'happy', mouth: 'laugh', brow: [0.6, 0] }, angry: { brow: [0, 1], mouth: 'frown', lid: 0.15 }, brave: { brow: [0.1, 0.8], mouth: 'flat' }, grin: { mouth: 'grin', brow: [0.8, -0.5], sweat: 1, wide: 0.4 }, curious: { brow: [0.9, -0.2], mouth: 'small' }, flat: { brow: [0.1, 0.2], mouth: 'flat' }, dream: { eyes: 'happy', mouth: 'smile', brow: [0.5, -0.2] }, stern: { brow: [0, 0.7], mouth: 'flat', lid: 0.3 }, straw: { eyes: 'x', mouth: 'stitch' }, sleep: { blink: 1, mouth: 'small', brow: [0.2, -0.2] }, bored: { lid: 0.5, mouth: 'flat', brow: [0.1, 0.1] } };
+export const laughing = (t, k = 0) => ({ lean: -0.08 + Math.sin(t * 15 + k) * 0.04, face: { ...F.laugh, open: 0.75 + 0.25 * Math.sin(t * 15 + k) }, head: [Math.sin(t * 3 + k) * 0.12, -0.12 + Math.sin(t * 15 + k) * 0.05, 0.05 * Math.sin(t * 7 + k)] }), shiver = (t, a = 0.006) => Math.sin(t * 47) * a;
+
+// camera: start, look, fov, end, look end
+export const C = (p, l, fov = 38, p1, l1, e = {}) => ({ p, l, fov, ...(p1 ? { p1 } : {}), ...(l1 ? { l1 } : {}), ...e });
+// ---- station: the train's nose stops at STOP, door of the first carriage at DOOR
+export const Y = 0.58, STOP = 12, DOOR = doorAt(STOP), win = (i, car = 0, z = STOP) => z - 9.65 - 7.35 * car + 7 * (0.104 + 0.1235 * i - 0.5);
+export const P = (x, z, yaw = 0, o = {}) => ({ x, y: Y, z, yaw, ...o }); // on the platform
+export const W = (i, o = {}, car = 0) => ({ x: 1.1, y: 1.34, z: win(i, car), yaw: PI / 2, lean: 0.26, noFeet: true, noLow: true, pose: POSE.sill, ...o }); // leaning out of a window
+export const IN = (o = {}) => ({ x: 0.78, y: 0.98, z: DOOR, yaw: PI / 2, ...o }); // standing in the open door
+export const roll = (z) => z / 0.36, train = (z, o = {}) => ({ z, roll: roll(z), ...o }), parked = (o = {}) => ({ z: STOP, ...o });
+export const DRY = [2.75, 9.2, 3.9, -5.4, 5.4], DRYT = [-2.0, 2.0, 4.0, -15.4, 0.2], DRYC = [-1.85, 1.85, 3.0, -2.3, 1.95], DRYG = [-1.7, 1.7, 3, -9, 4.2];
+export const PAX = ['toni', 'biru', 'ungu', 'oranye', 'belang'];
+// people on carriage seats: seat(row, side) row 0 = nearest the camera (z = 0)
+export const seat = (row, s, o = {}) => ({ x: s * 0.74, z: -1.4 * row + 0.05, yaw: 0, sit: 1, sitH: 0.5, sitZ: 0.32, pose: POSE.lap, ...o });
+export const paxIn = (face, ex = {}) => { const L = { toni: [0, -1], biru: [0, 1], opa: [1, -1], ungu: [1, 1], oranye: [2, -1], belang: [2, 1], kaus: [3, -1], biru2: [3, 1] }, o = {}; for (const n in L) { if (ex[n] === null) continue; o[n] = seat(L[n][0], L[n][1], { face: typeof face === 'function' ? face(n) : face, ...(ex[n] || {}) }); } return o; };
+// a crowd on the platform; look = where they look
+const SPOT = { warso: [4.3, 0.3], tumi: [3.9, 3.3], karyo: [4.6, -1.7], dodo: [3.4, 1.3], didi: [3.5, -0.6], kakek: [4.9, 4.4], kuning: [4.4, 1.9], hijaut: [4.9, -3.2], kaus: [2.7, 3.2], opa: [3.0, -2.6], biru: [3.9, 5.6], oranye: [2.6, -4.0], ungu: [3.9, -4.7], belang: [2.7, 5.2], biru2: [4.4, -6.2], kaus2: [2.6, 7.0], belang2: [3.7, 7.6], oranye2: [4.7, 7.0], hijaut2: [3.1, -6.6], kuning2: [2.5, -7.8] };
+export const crowd = (t, names, look, face = F.warm, ex = {}) => { const o = {}; names.forEach((n, i) => { const [x, z] = SPOT[n]; o[n] = P(x, z, look ? yawTo(x, z, look[0], look[1]) : i * 1.7, { face, head: [Math.sin(t * 0.9 + i) * 0.15, 0, 0], ...(ex[n] || {}) }); }); return o; }, spot = (n) => SPOT[n];
+export const VILL = ['tumi', 'karyo', 'dodo', 'didi', 'kakek', 'kuning', 'hijaut', 'kaus', 'opa']; // plus Sekar and Warso = 11
+// ---- hamlet: the eleven around the lamp
+export const ring = (t, face, ex = {}) => { const L = { warso: [0.9, 0.9], sekar: [1.75, 1.45], tumi: [-0.6, 1.2], karyo: [-1.15, 2.2], dodo: [2.0, 2.4], didi: [1.6, 3.0], kakek: [-0.9, 3.2], kuning: [-0.1, 3.7], hijaut: [0.8, 3.8], kaus: [2.35, 1.0], opa: [-1.6, 3.0] }, o = {}; for (const n in L) { if (ex[n] === null) continue; const [x, z] = L[n]; o[n] = { x, z, yaw: yawTo(x, z, 0.5, 2.0), face, head: [Math.sin(t + x * 3) * 0.12, 0, 0], ...(ex[n] || {}) }; } return o; };
+export const row11 = (t, ex = {}) => { const N11 = ['opa', 'kakek', 'karyo', 'tumi', 'dodo', 'sekar', 'didi', 'warso', 'kuning', 'kaus', 'hijaut'], o = {}; N11.forEach((n, i) => { const x = (i - 5) * 0.62; o[n] = { x: x + 0.4, z: 2.6 + Math.abs(i - 5) * 0.12 + (i % 2) * 0.35 - 0.3, yaw: -x * 0.06, face: F.warm, head: [Math.sin(t + i) * 0.1, 0, 0], ...(ex[n] || {}) }; }); return o; };
+// storm light: lightning bursts at given times
+export const storm = (hits = [], base = 'badai', ex = {}) => ({ t }) => { let k = 0; for (const h of hits) { const x = t - h; if (x > 0 && x < 0.5) k = Math.max(k, x < 0.07 ? 1 : x < 0.14 ? 0.25 : x < 0.22 ? 0.9 : Math.max(0, 0.9 - (x - 0.22) * 3.4)); } const e = { ...ENV[base], ...ex }; if (!k) return e; return { ...e, amb: e.amb + 2.2 * k, sunI: e.sunI + 2.4 * k, sun: '#dfe6ff', mid: k > 0.4 ? '#8f9fdc' : e.mid, top: k > 0.4 ? '#4a5aa0' : e.top }; };
+export const rel = (z) => -z; // reminder: at the gorge the night train drives towards -z (yaw = PI)
+export const nt = (z, o = {}) => ({ z, yaw: PI, night: true, lights: 1, roll: z / 0.36, ...o });
+export const presser = (pr, near = 1, o = {}) => ({ x: 0.05, z: 0.28, sit: 1, sitH: 0.5, sitZ: 0.2, lean: 0.2, face: F.flat, pose: { R: H(0.39, lerp(0.62, 0.5, near) - 0.05 * pr, lerp(0.26, 0.4, near), { p: [1, -0.4, 0], point: 1 }), L: H(0.26, 0.12, 0.36, { p: M }) }, ...o }); // Pak Bram's finger on the horn button (pr = pressed 0..1)

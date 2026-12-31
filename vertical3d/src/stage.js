@@ -53,6 +53,13 @@ export class Stage {
       }`);
     this.U = U; this.qcam = new THREE.Camera();
   }
+  // rain falls in world space around whatever the camera sees; `dry` = [x0, x1, y1, z0, z1] keeps it out from under a roof
+  rain(n, t, dry, col) {
+    if (!this.rm) { if (!n) return; const N = 900, r = rng(77); this.rq = Array.from({ length: N }, () => [r(), r(), r(), r()]); this.rm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.011, 1, 0.011), new THREE.MeshBasicMaterial({ color: '#b9cdf2', transparent: true, opacity: 0.4, depthWrite: false }), N); this.rm.frustumCulled = false; this.rm.renderOrder = 6; this.ro = new THREE.Object3D(); }
+    if (n && !this.rm.parent) this.scene.add(this.rm); if (!n) { if (this.rm.parent) this.scene.remove(this.rm); return; }
+    const c = this.cam.position, f = new THREE.Vector3(); this.cam.getWorldDirection(f); const cx = c.x + f.x * 5.5, cy = c.y + f.y * 3, cz = c.z + f.z * 5.5, W = 13, H = 9, m = (a, b) => ((a % b) + b) % b, o = this.ro; let k = 0; const N = Math.min(this.rq.length, Math.round(this.rq.length * n)); this.rm.material.color.set(col || '#b9cdf2');
+    for (let i = 0; i < N; i++) { const [a, b, d, e] = this.rq[i], sp = 11 + e * 4, y0 = cy - H / 2 + m(b * H - t * sp - cy, H), wx = (cy + H / 2 - y0) * 0.16; const x = cx - W / 2 + m(a * W - cx + W / 2, W) + wx * 0.0 - (y0 - cy) * 0.12, z = cz - W / 2 + m(d * W - cz + W / 2, W); if (dry && x > dry[0] && x < dry[1] && y0 < dry[2] && z > dry[3] && z < dry[4]) continue; const dx = x - c.x, dy = y0 - c.y, dz = z - c.z; if (dx * dx + dy * dy + dz * dz < 1.2) continue; o.position.set(x, y0, z); o.rotation.set(0, 0, 0.12); o.scale.set(1, 0.3 + e * 0.35, 1); o.updateMatrix(); this.rm.setMatrixAt(k++, o.matrix); } this.rm.count = k; this.rm.instanceMatrix.needsUpdate = true;
+  }
   render() {
     const r = this.r, U = this.U; if (!(this.dof > 0)) { r.setRenderTarget(null); r.render(this.scene, this.cam); return; }
     U.near.value = this.cam.near; U.far.value = this.cam.far; U.focus.value = Math.max(0.3, this.focus); U.K.value = 26 * this.k * this.dof;
@@ -100,6 +107,10 @@ export const ENV = {
   kamar: { el: 34, az: 158, sun: '#a9c0ff', sunI: 1.7, sky: '#8d92cc', ground: '#6a4656', amb: 1.25, top: '#0d1636', mid: '#2d3d74', fog: '#1d2348', fogD: 0.0, stars: 0.9, bloom: 0.34, grade: ['rgba(90,90,190,.28)', 'rgba(60,20,50,.35)'], vig: 'rgb(110,100,140)' },
   loteng: { el: 21, az: 180, sun: '#b4c4ff', sunI: 3.4, sky: '#5a64a0', ground: '#3a2a30', amb: 1.05, top: '#0d1636', mid: '#1d2548', fog: '#0e0b14', fogD: 0.0, noSky: true, bg: '#07060b', bloom: 0.38, grade: ['rgba(70,80,170,.3)', 'rgba(30,14,40,.4)'], vig: 'rgb(90,85,120)' },
   nv: { el: 50, az: -30, sun: '#ffffff', sunI: 1.2, sky: '#ffffff', ground: '#808080', amb: 1.9, top: '#2a2a2a', mid: '#4a4a4a', fog: '#3a3a3a', fogD: 0.03, bloom: 0.1, nv: true, vig: 'rgb(60,80,60)' },
+  badai: { el: 46, az: 34, sun: '#9fb4ec', sunI: 1.25, sky: '#7f94d6', ground: '#464c76', amb: 1.6, top: '#0e1533', mid: '#2a3764', glowI: 0.1, fog: '#1f2b52', fogD: 0.018, bloom: 0.34, rain: 0.8, grade: ['rgba(60,80,170,.3)', 'rgba(16,16,56,.42)'], vig: 'rgb(112,114,156)' },
+  hujan: { el: 48, az: 30, sun: '#cfd8e6', sunI: 1.25, sky: '#b9c6d6', ground: '#7a7468', amb: 1.5, top: '#7d8fa4', mid: '#b9c4cc', fog: '#b4c0c8', fogD: 0.022, bloom: 0.12, rain: 0.7, rainCol: '#dfe9f5', grade: ['rgba(150,170,200,.35)', 'rgba(70,64,84,.38)'], vig: 'rgb(150,150,168)' },
+  terowongan: { el: 60, az: 0, sun: '#8fa4e0', sunI: 0.35, sky: '#7486c8', ground: '#40436a', amb: 1.5, top: '#0b1024', mid: '#22305a', fog: '#141b38', fogD: 0.03, bloom: 0.36, grade: ['rgba(50,70,160,.3)', 'rgba(12,12,44,.4)'], vig: 'rgb(100,102,146)' },
+  salju: { el: 30, az: -40, sun: '#fff0dc', sunI: 2.1, sky: '#d9e8fa', ground: '#c3d0e2', amb: 1.75, top: '#7fb2dc', mid: '#e6f0f8', fog: '#e2ecf5', fogD: 0.02, bloom: 0.22, grade: ['rgba(215,232,250,.35)', 'rgba(110,120,170,.28)'], vig: 'rgb(178,184,206)' },
   studio: { el: 44, az: 30, sun: '#fff0d2', sunI: 2.5, sky: '#e6f4ff', ground: '#c99b70', amb: 1.7, top: '#59b4b0', mid: '#cdeedd', glowI: 0.2, fog: '#cdeedd', fogD: 0.0, bloom: 0.15, grade: ['rgba(255,240,200,.3)', 'rgba(120,70,60,.25)'] },
 };
 export function mixEnv(a, b, t) { const o = {}, c = new THREE.Color(), d = new THREE.Color(); for (const k of Object.keys(a)) { const x = a[k], y = b[k]; if (typeof x === 'number') o[k] = lerp(x, y ?? 0, t); else if (typeof x === 'string' && x[0] === '#') o[k] = '#' + c.set(x).lerp(d.set(y || x), t).getHexString(); else o[k] = t < 0.5 ? x : y; } o.stars = lerp(a.stars || 0, b.stars || 0, t); return o; }

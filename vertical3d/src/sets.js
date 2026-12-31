@@ -118,3 +118,4 @@ export function beach() {
 }
 
 export * from './sets2.js';
+export * from './sets3.js';

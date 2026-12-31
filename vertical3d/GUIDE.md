@@ -26,6 +26,11 @@ own voice and music. Reference: a Facebook reel Benny sent (hard cuts about ever
 A prop given to a hand with the story's `give()` is shown for that frame only (it sets `userData.shown` to the frame); without it, a held prop shows only with `hold: { R/L }`.
 When the long video's music is loud, make the lip-sync from the syllables of each word (see `misteri-rumah-kosong/make_timing.py`).
 
+**Third story (Kereta Batu Lawang, three Shorts from one 8:30 video)**: `src/sets3.js` has `stasiun`, `gerbong` (carriage), `kabin` (driver's cab), `jurang` (hillside, tunnel, gorge, bridge that falls), `kampung`, `longsor`, `hokkaido`, `trestle`, `depot`, plus `Train`, `Goat`, `Flakes` and hand props (umbrella, lantern, tablet, ticket ...); `src/cast_kereta.js` its characters; `src/kereta.js` the shared staging (poses, faces, props in a hand, where people stand, `storm()` lightning). Light rigs `badai hujan` (3D rain; `dry: [x0,x1,yTop,z0,z1]` on a shot keeps it from under a roof), `terowongan`, `salju`.
+A long video over 6 minutes: make 2-3 Shorts, each with its own hook and enough recap to stand alone, "Bagian 1/3" in the title.
+`python timing.py stories/<name>` replaces the per-story `make_timing.py`: words.json of the long video + `parts.json` + `script.txt` (`name: text` = who speaks) + `source.json` (caption colours) -> `timing.json`.
+Look at a place without a story: `ENTRY=settest.js node still.mjs nenek-garam 0.5 out/a.jpg "view('stasiun','day',[px,py,pz],[lx,ly,lz],46,{options},{warso:K.P(4,0)})"`.
+
 **Making a new story**
 0. Long video over 2:58? Pick the parts that tell the whole story and write `parts.json` (cut in the pauses between phrases).
 1. Sound: `python sound.py stories/<name> long.mp4 sound.wav`, then on that file: separate the voice (demucs `htdemucs`), transcribe it with faster-whisper `medium`
