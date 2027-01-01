@@ -31,6 +31,10 @@ A long video over 6 minutes: make 2-3 Shorts, each with its own hook and enough 
 `python timing.py stories/<name>` replaces the per-story `make_timing.py`: words.json of the long video + `parts.json` + `script.txt` (`name: text` = who speaks) + `source.json` (caption colours) -> `timing.json`.
 Look at a place without a story: `ENTRY=settest.js node still.mjs nenek-garam 0.5 out/a.jpg "view('stasiun','day',[px,py,pz],[lx,ly,lz],46,{options},{warso:K.P(4,0)})"`.
 
+**Fourth story (Lapangan Tanpa Tanah, one Short with the whole of an 8:25 video)**: `src/sets4.js` has `kampungLaut` (village on stilts, stall, toilet booth, TV night), `apung` (floating pitch; `cliff` = Koh Panyee), `samudra` (open sea, boats, stadium quay), `bengkel` (boat shed), `stadion` (grass pitch; `wet` 0..1.3 = puddles, `flood` = the gutter), `ganti` (changing room), plus water, `perahu`, `bola`, `piala`, `Otter`, `Splash`, `Crowd`; `src/cast_lapangan.js` its characters (kids, the same kids in team shirts with a `j` at the end, Elang Kota, villagers). The story starts with `useCast(castLapangan)`.
+Whole story of a long video with a lot of talk in one Short: `mix.py` (chosen phrases of the voice stem over a music bed that never cuts, tempo x1.13 at most ~1.15). It writes `sound.m4a` into the story folder and `sound.py` then uses that file as it is.
+Check every shot at its start, middle and end: `sheet(0,24,8,0.04)`, `sheet(0,24)`, `sheet(0,24,8,0.96)`.
+
 **Making a new story**
 0. Long video over 2:58? Pick the parts that tell the whole story and write `parts.json` (cut in the pauses between phrases).
 1. Sound: `python sound.py stories/<name> long.mp4 sound.wav`, then on that file: separate the voice (demucs `htdemucs`), transcribe it with faster-whisper `medium`

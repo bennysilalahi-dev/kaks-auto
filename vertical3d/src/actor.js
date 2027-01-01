@@ -165,7 +165,7 @@ export class Actor {
       if (o.feet) { fx += o.feet[i][0]; fy += o.feet[i][1]; fz += o.feet[i][2]; }
       fy += (o.jump || 0);
       F.position.set(fx, fy, fz); F.rotation.x = -fr; F.rotation.y = s * 0.16; F.visible = !o.noFeet;
-      if (this.legs) this._solve(this.legs[i], V(s * 0.085, hy - 0.06, 0), V(fx, fy + 0.07, fz), o.sit ? V(0, 1, 0.5) : V(s * 0.1, 0, 1)); });
+      if (this.legs) { const [, T] = this._solve(this.legs[i], V(s * 0.085, hy - 0.06, 0), V(fx, fy + 0.07, fz), o.sit ? V(0, 1, 0.5) : V(s * 0.1, 0, 1)); F.position.set(T.x, T.y - 0.07, T.z); } }); // a step longer than the leg: the foot stays on the leg
     // arms
     const P = o.pose || {}; [0, 1].forEach((i) => { const A = this.arms[i], s = A.s, q = (i ? P.L : P.R) || {};
       let h = q.h ? V(...q.h) : V(0.255, -0.03, 0.05); if (wk != null && !q.h) h = V(0.24, -0.02 + Math.abs(Math.sin(wk)) * 0.02, Math.sin(wk + (i ? 0 : Math.PI)) * 0.17);

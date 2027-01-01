@@ -4,6 +4,9 @@
 # and make words.json / timing.json from ITS output, so every time refers to the finished sound.
 import json, os, subprocess, sys
 story, src, out = sys.argv[1:4]; p = os.path.join(story, 'parts.json')
+# a finished sound in the story folder (sound.m4a: made with stems, see GUIDE.md) is used as it is
+if os.path.exists(f'{story}/sound.m4a'):
+    subprocess.check_call(['ffmpeg', '-y', '-v', 'error', '-i', f'{story}/sound.m4a', '-ac', '2', '-ar', '48000', out]); sys.exit()
 if not os.path.exists(p):
     subprocess.check_call(['ffmpeg', '-y', '-v', 'error', '-i', src, '-vn', '-ac', '2', '-ar', '48000', out]); sys.exit()
 parts = json.load(open(p)); X = 0.08; f, inp = [], []
