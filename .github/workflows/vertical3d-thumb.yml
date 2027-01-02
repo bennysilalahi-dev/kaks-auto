@@ -1,0 +1,35 @@
+name: Vertical 3D Thumbnail
+
+# Renders vertical3d/stories/<story>/thumb.js at 2160x3840 and adds it to the story's Release (short-<story>) as thumbnail.jpg.
+on:
+  workflow_dispatch:
+    inputs:
+      stories:
+        description: "Folders in vertical3d/stories, separated by spaces"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  thumb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      STORIES: ${{ github.event.inputs.stories }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: vertical3d/package-lock.json
+      - name: Render and publish
+        run: |
+          cd vertical3d && npm ci --no-audit --no-fund
+          for s in $STORIES; do
+            [ -f "stories/$s/thumb.js" ] || { echo "no thumb.js for $s"; exit 1; }
+            mkdir -p "out/$s"; node thumb.mjs "$s" 2 "out/$s/thumbnail.jpg"
+            gh release upload "short-$s" "out/$s/thumbnail.jpg" --clobber
+          done
