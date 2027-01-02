@@ -1,0 +1,2 @@
+// light effects for the stories' `behind` / `front` hooks (positions in px of the 1080x1920 picture)
+export const glow = (g, k, x, y, r, c, a = 1) => { g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = a; const q = g.createRadialGradient(x * k, y * k, 0, x * k, y * k, r * k); q.addColorStop(0, c); q.addColorStop(0.35, c.replace(/[\d.]+\)$/, '0.35)')); q.addColorStop(1, c.replace(/[\d.]+\)$/, '0)')); g.fillStyle = q; g.fillRect((x - r) * k, (y - r) * k, 2 * r * k, 2 * r * k); g.restore(); };

@@ -1,0 +1,14 @@
+import { THREE, V } from '../../src/core.js'; import { ENV } from '../../src/stage.js'; import { torch } from '../../src/sets2.js'; import { glow } from '../../src/thumbfx.js';
+const H = (x, y, z, e = {}) => ({ h: [x, y, z], ...e });
+const lit = (T) => (A) => { A.kit ||= {}; const o = A.kit.torch ||= torch(); if (A.held.R !== o) A.hold('R', o); o.position.set(0, 0.03, 0); A.root.updateMatrixWorld(true); const wp = o.getWorldPosition(V()), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), V(...T).sub(wp).normalize()), pq = o.parent.getWorldQuaternion(new THREE.Quaternion()); o.quaternion.copy(pq.invert().multiply(q)); o.visible = true; o.userData.shown = A.fid; o.light.visible = true; o.beam.visible = false; };
+export default {
+  t: 1, shot: { set: 'rumahKosong', env: { ...ENV.malam, amb: 1.7, top: '#0b0f34', mid: '#4a3590', fog: '#33307a', fogD: 0.016, el: 44, az: -46, sun: '#a9b4ff', sunI: 2.6, moon: [-0.166, 0.3, -0.953] }, o: { eyes: 1, door: 0.5 }, lamp: [0.1, 0.45, 9.95], lampI: 2.4,
+    cam: { p: [0.0, 0.95, 12.15], l: [0.0, 1.78, 9.3], fov: 44, raw: true, dof: 0.35 },
+    act: (q) => { q.S.house.eyes.scale.set(2.1, 2.1, 1); return { dimas: { x: 0, z: 9.35, yaw: 0.05, lean: 0.05, face: { wide: 1, mouth: 'wavy', brow: [1.3, -0.9], sweat: 1, lid: 0 }, pose: { R: H(0.04, 0.12, 0.34, { p: [1, -0.6, 0] }), L: H(0.3, 0.5, 0.26, { p: [1, -0.4, 0] }) }, head: [0.04, -0.05, 0.05], props: lit([0.0, 2.4, 9.9]) } }; } },
+  hero: ['dimas'],
+  look: { sat: 1.25, bri: 0.92, top: 'rgba(8,6,34,0.8)', topH: 900, rim: '#7f9bff', rimA: 0.55, vig: 0.62 },
+  behind: (g, k, { proj }) => { const [x, y] = proj(0, 3.62, 2.6); glow(g, k, x, y, 560, 'rgba(255,150,30,0.5)'); glow(g, k, x, y, 230, 'rgba(255,214,90,0.75)'); for (const s of [-1, 1]) { const [a, b] = proj(s * 0.27, 3.62, 2.7); glow(g, k, a, b, 90, 'rgba(255,240,150,0.95)'); }
+    g.save(); g.fillStyle = '#0a0820'; for (const [bx, by, r, t] of [[168, 866, 34, -0.2], [300, 968, 24, 0.25], [905, 900, 38, 0.2], [800, 1010, 22, -0.15]]) { g.save(); g.translate(bx * k, by * k); g.rotate(t); g.scale(r * k / 10, r * k / 10); g.beginPath(); g.moveTo(0, -2); g.lineTo(-1.5, -4); g.lineTo(-2.2, -1.6); g.quadraticCurveTo(-8, -8, -14, -3); g.quadraticCurveTo(-9.5, -3, -8.5, 1); g.quadraticCurveTo(-6, -1, -4.5, 2); g.quadraticCurveTo(-2, 0.5, 0, 4); g.quadraticCurveTo(2, 0.5, 4.5, 2); g.quadraticCurveTo(6, -1, 8.5, 1); g.quadraticCurveTo(9.5, -3, 14, -3); g.quadraticCurveTo(8, -8, 2.2, -1.6); g.lineTo(1.5, -4); g.closePath(); g.fill(); g.restore(); } g.restore(); },
+  text: { font: 'abril-fatface', x: 540, y: 268, gap: 60, lines: [['RUMAH', 900, 1.12, 0, ['#ffffff', '#cfd6ff']], ['HANTU?', 900, 1.22, 0, ['#ffe95c', '#ff7d08']]], face: ['#ffffff', '#ffd98a'], edge: '#fff8d8', side: '#6a3ad0', side2: '#160a3c', glow: '#8a5cff', glowA: 0.6, fat: 2, shadow: '#05030f' },
+  kicker: { t: 'JANGAN MASUK KE SINI!', y: 158, size: 74, bg: ['#e22a2a', '#8f0f16'], w: 880 },
+};

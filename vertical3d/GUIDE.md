@@ -35,6 +35,8 @@ Look at a place without a story: `ENTRY=settest.js node still.mjs nenek-garam 0.
 Whole story of a long video with a lot of talk in one Short: `mix.py` (chosen phrases of the voice stem over a music bed that never cuts, tempo x1.13 at most ~1.15). It writes `sound.m4a` into the story folder and `sound.py` then uses that file as it is.
 Check every shot at its start, middle and end: `sheet(0,24,8,0.04)`, `sheet(0,24)`, `sheet(0,24,8,0.96)`.
 
+**Thumbnails**: `node thumb.mjs <story> 2 out/thumb.jpg` renders `stories/<name>/thumb.js` at 2160x3840 (what YouTube recommends for a custom Shorts thumbnail): one specially staged 3D picture, real extruded letters (Abril Fatface) standing behind the main character, a ribbon with the hook, a round badge for a series part. Scale 1 for a draft. Keep the words in the top half (views and title cover the bottom), 2-3 big words with the keyword of the title, and check it at 170 px wide. Upload it to the story's Release as `thumbnail.jpg`.
+
 **Making a new story**
 0. Long video over 2:58? Pick the parts that tell the whole story and write `parts.json` (cut in the pauses between phrases).
 1. Sound: `python sound.py stories/<name> long.mp4 sound.wav`, then on that file: separate the voice (demucs `htdemucs`), transcribe it with faster-whisper `medium`
